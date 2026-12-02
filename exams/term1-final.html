@@ -1,0 +1,2919 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="narrative">
+<meta name="design-style" content="briefing">
+<title>情報Ⅰ 1学期期末考査 学習・解説サイト</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+<style>
+:root {
+  color-scheme: light;
+
+  /* 1. Briefing style tokens */
+  --background: #faf9f5;
+  --surface-container-low: #ffffff;
+  --surface-container: #f1efe8;
+  --surface-container-high: #e6e2d6;
+
+  --on-surface: #17181a;
+  --on-surface-variant: #56585c;
+
+  --outline: #17181a;
+  --outline-variant: #dedad0;
+
+  --primary: #17181a;
+  --on-primary: #faf9f5;
+  --primary-container: #f2b705;
+  --on-primary-container: #17181a;
+  --secondary: #1f4e5f;
+  --tertiary: #785008;
+  --error: #b42318;
+  --on-error: #ffffff;
+
+  --data-1: #1f4e5f;
+  --data-2: #d99000;
+  --data-3: #2b6e52;
+  --data-4: #b84a39;
+  --data-context: #c4bfb2;
+
+  --font-headline: 'Noto Serif JP', 'Source Serif 4', serif;
+  --font-body: 'Noto Sans JP', 'Plus Jakarta Sans', sans-serif;
+  --font-label: 'Geist Mono', 'Noto Sans JP', monospace;
+
+  --rounded: 0.25rem;
+  --rounded-lg: 0.375rem;
+  --rounded-full: 0.25rem;
+
+  --section-rule: 1.5px solid var(--outline);
+  --card-border: 1px solid var(--outline-variant);
+  --badge-radius: 2px;
+  --heading-tracking: -0.02em;
+  --label-tracking: 0.08em;
+
+  /* 2. Shared semantic & domain tokens */
+  --positive: #2b6e52;
+  --positive-container: #e7f3ed;
+  --warning: #d99000;
+  --warning-container: #fdf4dc;
+  --error-container: #fbeae9;
+  --secondary-container: #e4eef2;
+  --focus: #1f4e5f;
+
+  --rle-blue: #1f4e5f;
+  --rle-white: #ffffff;
+  --cmy-cyan: #00a3d9;
+  --cmy-magenta: #d91e78;
+  --cmy-yellow: #f2c400;
+  --cmy-mix-light: #a9abb0;
+  --cmy-mix-mid: #6e7075;
+  --cmy-mix-dark: #222428;
+  --rgb-red: #d92626;
+  --rgb-green: #1fa64a;
+  --rgb-blue: #2264d9;
+
+  /* Type scale (Narrative) */
+  --display-size: clamp(1.85rem, 1.35rem + 2.1vw, 2.85rem);
+  --headline-size: clamp(1.375rem, 1.1rem + 1.1vw, 1.9rem);
+  --subhead-size: clamp(1.0625rem, 0.98rem + 0.4vw, 1.25rem);
+  --body-size: clamp(0.96875rem, 0.94rem + 0.16vw, 1.0625rem);
+  --label-size: clamp(0.75rem, 0.72rem + 0.1vw, 0.8125rem);
+
+  /* Spacing scale */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+}
+
+/* Base reset */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background-color: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+header { position: static !important; }
+button, input, select, textarea { font-family: inherit; }
+
+/* Focus accessibility */
+:focus-visible {
+  outline: 2.5px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Page layout */
+.page-shell {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: var(--space-lg) var(--space-lg) var(--space-3xl);
+}
+
+.page-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 230px) minmax(0, 1fr);
+  gap: var(--space-xl);
+  align-items: start;
+}
+.page-layout * { min-width: 0; }
+
+/* Dossier bar */
+.dossier-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  border-bottom: var(--section-rule);
+  padding-bottom: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+.dossier-bar-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.dossier-pill {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: var(--label-size);
+  letter-spacing: 0.04em;
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--badge-radius);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+.dossier-meta {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+}
+
+/* Hero header */
+.hero-header {
+  padding-bottom: var(--space-xl);
+  margin-bottom: var(--space-lg);
+  border-bottom: var(--card-border);
+}
+.hero-title {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: var(--display-size);
+  line-height: 1.15;
+  letter-spacing: var(--heading-tracking);
+  margin: 0;
+  color: var(--on-surface);
+}
+.standfirst {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: var(--subhead-size);
+  color: var(--secondary);
+  margin: var(--space-sm) 0 0;
+  max-width: 65ch;
+  line-height: 1.55;
+}
+
+/* KPI Grid */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+  gap: var(--space-md);
+  margin-top: var(--space-lg);
+}
+.figure-card {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md) var(--space-lg);
+}
+.figure-card-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs);
+}
+.figure-card .value {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: var(--headline-size);
+  font-variant-numeric: tabular-nums;
+  color: var(--on-surface);
+  margin: var(--space-xs) 0;
+  line-height: 1.1;
+}
+.figure-card-desc {
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  margin: 0;
+}
+
+/* Sticky progress & status strip */
+.progress-strip {
+  margin-top: var(--space-md);
+  background: var(--surface-container);
+  border-top: var(--section-rule);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md) var(--space-lg);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+.progress-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-lg);
+}
+.progress-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-size: var(--label-size);
+  color: var(--on-surface);
+  font-weight: 600;
+}
+.progress-bar-track {
+  width: 110px;
+  height: 8px;
+  background: var(--surface-container-high);
+  border-radius: var(--rounded);
+  overflow: hidden;
+}
+.progress-bar-fill {
+  height: 100%;
+  background: var(--secondary);
+  width: 0%;
+  transition: width var(--dur-short) var(--ease-out);
+}
+.progress-bar-fill.is-positive {
+  background: var(--positive);
+}
+
+/* Mobile / Compact Horizontal Jump Nav */
+.mobile-jump-nav {
+  display: none;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-lg);
+  padding: var(--space-sm);
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+}
+
+/* Desktop Sidebar TOC */
+.toc-aside {
+  position: sticky;
+  top: var(--space-lg);
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-top: var(--section-rule);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md);
+}
+.toc-heading {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  color: var(--on-surface-variant);
+  margin: 0 0 var(--space-sm);
+  padding-bottom: var(--space-xs);
+  border-bottom: var(--card-border);
+}
+.toc-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.toc-link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm);
+  border-radius: var(--rounded);
+  text-decoration: none;
+  color: var(--on-surface);
+  font-size: 0.875rem;
+  font-weight: 500;
+  min-height: 44px;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+}
+.toc-link:hover {
+  background: var(--surface-container);
+  color: var(--secondary);
+}
+.toc-link.is-active {
+  background: var(--secondary-container);
+  color: var(--secondary);
+  font-weight: 700;
+}
+.index-num {
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: var(--label-size);
+  color: var(--secondary);
+  flex-shrink: 0;
+}
+
+/* Sections */
+.study-section {
+  margin-bottom: var(--space-2xl);
+  scroll-margin-top: var(--space-lg);
+}
+.section-title {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: var(--headline-size);
+  line-height: 1.25;
+  letter-spacing: var(--heading-tracking);
+  margin: 0 0 var(--space-xs);
+}
+.section-deck {
+  color: var(--secondary);
+  font-weight: 600;
+  margin: 0 0 var(--space-lg);
+  max-width: 65ch;
+}
+
+/* Cards & Editorial Grids */
+.two-col-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: var(--space-lg);
+  margin-bottom: var(--space-lg);
+}
+.card {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+}
+.card-title {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: var(--subhead-size);
+  margin: 0 0 var(--space-sm);
+  color: var(--on-surface);
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.aside-box {
+  background: var(--surface-container);
+  border-top: var(--section-rule);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md) var(--space-lg);
+  margin-top: var(--space-md);
+}
+.aside-box-title {
+  font-weight: 700;
+  color: var(--tertiary);
+  font-size: 0.9375rem;
+  margin: 0 0 var(--space-xs);
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+/* Tags & Badges */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--rounded);
+  font-size: var(--label-size);
+  font-weight: 700;
+  background: var(--warning-container);
+  color: var(--tertiary);
+}
+.tag.is-blue {
+  background: var(--secondary-container);
+  color: var(--secondary);
+}
+.tag.is-ok {
+  background: var(--positive-container);
+  color: var(--positive);
+}
+.tag.is-ng {
+  background: var(--error-container);
+  color: var(--error);
+}
+.keyword {
+  font-weight: 700;
+  color: var(--secondary);
+  background: var(--secondary-container);
+  padding: 0.08rem 0.35rem;
+  border-radius: var(--badge-radius);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--rounded);
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  border: 1px solid var(--outline);
+  background: var(--primary);
+  color: var(--on-primary);
+  transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+  text-decoration: none;
+}
+.btn:hover { background: var(--secondary); border-color: var(--secondary); }
+.btn:active { transform: translateY(1px); }
+.btn-secondary {
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  border: 1px solid var(--outline-variant);
+}
+.btn-secondary:hover {
+  background: var(--surface-container);
+  border-color: var(--outline);
+  color: var(--on-surface);
+}
+.btn-secondary.is-selected {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+.btn-gold {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  border: 1px solid var(--primary-container);
+}
+.btn-gold:hover {
+  background: var(--warning);
+  border-color: var(--warning);
+}
+.btn-sm {
+  min-height: 36px;
+  padding: var(--space-xs) var(--space-sm);
+  font-size: var(--label-size);
+}
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: center;
+}
+
+/* Interactive 5-Step Process */
+.stepper-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-xs);
+  margin: var(--space-md) 0;
+}
+.step-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  padding: var(--space-sm);
+  min-height: 44px;
+  background: var(--surface-container);
+  border: var(--card-border);
+  border-radius: var(--rounded);
+  cursor: pointer;
+  color: var(--on-surface);
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+.step-btn:hover { background: var(--surface-container-high); }
+.step-btn.is-active {
+  background: var(--secondary);
+  color: var(--on-primary);
+  border-color: var(--secondary);
+}
+.step-btn.is-active .step-num { color: var(--primary-container); }
+.step-num {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  color: var(--secondary);
+}
+.step-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  margin-top: var(--space-xs);
+}
+.step-detail-panel {
+  background: var(--surface-container);
+  border-left: 4px solid var(--secondary);
+  padding: var(--space-md);
+  border-radius: var(--rounded);
+}
+
+/* Tables */
+.data-table-wrap {
+  overflow-x: auto;
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  background: var(--surface-container-low);
+}
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+.data-table th {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  text-align: left;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--surface-container);
+  border-bottom: var(--section-rule);
+  color: var(--on-surface);
+  white-space: nowrap;
+}
+.data-table td {
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: var(--card-border);
+  vertical-align: top;
+}
+.data-table tr:last-child td { border-bottom: none; }
+.mono-cell {
+  font-family: var(--font-label);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Copyright interactive checker */
+.copyright-item {
+  border: var(--card-border);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  background: var(--surface-container-low);
+  margin-bottom: var(--space-sm);
+}
+.copyright-item-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.copyright-verdict {
+  margin-top: var(--space-sm);
+  padding-top: var(--space-sm);
+  border-top: var(--card-border);
+  font-size: 0.9rem;
+}
+
+/* Lab Containers */
+.lab-panel {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-top: 3px solid var(--secondary);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  margin: var(--space-lg) 0;
+}
+.lab-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+  padding-bottom: var(--space-sm);
+  border-bottom: var(--card-border);
+}
+.lab-badge {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  color: var(--on-primary);
+  background: var(--secondary);
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--badge-radius);
+}
+
+/* RGB & CMY Visualizer */
+.color-lab-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+  gap: var(--space-lg);
+}
+.rgb-controls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+.channel-row {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr) 74px;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.channel-label {
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+.channel-bits {
+  font-family: var(--font-label);
+  font-size: 0.9rem;
+  background: var(--surface-container);
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--rounded);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.rgb-swatch-box {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+.rgb-swatch {
+  height: 140px;
+  border-radius: var(--rounded-lg);
+  border: var(--card-border);
+  display: flex;
+  align-items: flex-end;
+  padding: var(--space-md);
+  transition: background-color var(--dur-short) var(--ease-out);
+}
+.rgb-swatch-caption {
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--rounded);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  border: var(--card-border);
+}
+.cmy-stage {
+  background: var(--surface-container);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+}
+.cmy-result-pill {
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--rounded);
+  background: var(--surface-container-low);
+  border: var(--card-border);
+}
+
+/* 8-bit Binary Trainer */
+.bit-row {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: var(--space-xs);
+  margin: var(--space-md) 0;
+}
+.bit-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 76px;
+  padding: var(--space-xs);
+  background: var(--surface-container);
+  border: var(--card-border);
+  border-radius: var(--rounded);
+  cursor: pointer;
+  color: var(--on-surface);
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+.bit-tile.is-on {
+  background: var(--secondary);
+  color: var(--on-primary);
+  border-color: var(--secondary);
+}
+.bit-tile.is-sign {
+  border-top: 3px solid var(--tertiary);
+}
+.bit-weight {
+  font-family: var(--font-label);
+  font-size: 0.72rem;
+  opacity: 0.85;
+}
+.bit-val {
+  font-family: var(--font-label);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.bit-readout-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+.bit-readout-card {
+  background: var(--surface-container);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--rounded);
+}
+.bit-readout-label {
+  font-family: var(--font-label);
+  font-size: 0.72rem;
+  color: var(--on-surface-variant);
+}
+.bit-readout-val {
+  font-family: var(--font-label);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--on-surface);
+  margin-top: 2px;
+  word-break: break-all;
+}
+
+/* DPI & Data Calculator Model */
+.calc-controls-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+  align-items: end;
+}
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.field-label {
+  font-size: var(--label-size);
+  font-weight: 700;
+  color: var(--on-surface);
+}
+.field-input {
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-sm);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--rounded);
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  font-family: var(--font-label);
+  font-size: 0.95rem;
+}
+.formula-pipeline {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(165px, 100%), 1fr));
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+.formula-step {
+  background: var(--surface-container);
+  border-radius: var(--rounded);
+  padding: var(--space-sm) var(--space-md);
+  border-left: 3px solid var(--secondary);
+}
+.formula-step.is-result {
+  background: var(--warning-container);
+  border-left-color: var(--warning);
+}
+.formula-step-title {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--on-surface-variant);
+}
+.formula-step-math {
+  font-family: var(--font-label);
+  font-size: 0.92rem;
+  font-weight: 600;
+  margin-top: var(--space-xs);
+}
+.dpi-visual-box {
+  min-height: 190px;
+  background: var(--surface-container);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-around;
+  gap: var(--space-md);
+}
+
+/* 8x8 RLE Grid Simulator */
+.rle-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+.rle-grid-frame {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.rle-col-headers {
+  display: grid;
+  grid-template-columns: 24px repeat(8, minmax(0, 1fr));
+  gap: 3px;
+  text-align: center;
+  font-family: var(--font-label);
+  font-size: 0.72rem;
+  color: var(--on-surface-variant);
+}
+.rle-matrix-row {
+  display: grid;
+  grid-template-columns: 24px repeat(8, minmax(0, 1fr));
+  gap: 3px;
+  align-items: center;
+}
+.rle-row-num {
+  font-family: var(--font-label);
+  font-size: 0.72rem;
+  color: var(--on-surface-variant);
+  text-align: center;
+}
+.rle-cell {
+  aspect-ratio: 1 / 1;
+  min-width: 28px;
+  min-height: 28px;
+  border: 1px solid var(--outline-variant);
+  border-radius: 2px;
+  background: var(--rle-white);
+  color: var(--on-surface-variant);
+  font-family: var(--font-label);
+  font-size: 0.7rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: transform var(--dur-micro) var(--ease-out);
+}
+.rle-cell:hover { transform: scale(1.06); }
+.rle-cell.is-blue {
+  background: var(--rle-blue);
+  color: var(--on-primary);
+  border-color: var(--rle-blue);
+}
+.rle-row-summary {
+  margin-top: var(--space-sm);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.rle-row-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-xs) var(--space-sm);
+  background: var(--surface-container);
+  border-radius: var(--rounded);
+  font-family: var(--font-label);
+  font-size: 0.8rem;
+}
+.rle-stream-box {
+  background: var(--surface-container);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  font-family: var(--font-label);
+  font-size: 0.92rem;
+  word-break: break-all;
+  line-height: 1.8;
+}
+.rle-token {
+  display: inline-block;
+  padding: 1px 5px;
+  margin: 2px;
+  border-radius: 2px;
+  border: 1px solid var(--outline-variant);
+}
+.rle-token.is-w {
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+}
+.rle-token.is-b {
+  background: var(--secondary);
+  color: var(--on-primary);
+  border-color: var(--secondary);
+}
+
+/* Flashcards */
+.fc-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+.fc-stage {
+  perspective: 1100px;
+  max-width: 680px;
+  margin: 0 auto;
+}
+.fc-card {
+  width: 100%;
+  min-height: 270px;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform var(--dur-long) var(--ease-out);
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  text-align: left;
+}
+.fc-card.is-flipped {
+  transform: rotateY(180deg);
+}
+.fc-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-top: 4px solid var(--secondary);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-xl);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.fc-face-back {
+  transform: rotateY(180deg);
+  border-top-color: var(--primary-container);
+  background: var(--surface-container);
+}
+.fc-term {
+  font-family: var(--font-headline);
+  font-size: clamp(1.35rem, 1.1rem + 1vw, 1.85rem);
+  font-weight: 700;
+  color: var(--on-surface);
+  margin: var(--space-sm) 0;
+}
+.fc-hint {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+.fc-actions {
+  max-width: 680px;
+  margin: var(--space-md) auto 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+/* Quiz */
+.quiz-card {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  margin-bottom: var(--space-md);
+}
+.quiz-q-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-sm);
+}
+.quiz-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+.quiz-opt {
+  min-height: 48px;
+  padding: var(--space-sm) var(--space-md);
+  text-align: left;
+  border: var(--card-border);
+  border-radius: var(--rounded);
+  background: var(--surface-container);
+  color: var(--on-surface);
+  font-size: 0.94rem;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+.quiz-opt:hover:not(:disabled) {
+  background: var(--surface-container-high);
+  border-color: var(--outline);
+}
+.quiz-opt.is-correct {
+  background: var(--positive-container);
+  border-color: var(--positive);
+  color: var(--on-surface);
+  font-weight: 700;
+}
+.quiz-opt.is-wrong {
+  background: var(--error-container);
+  border-color: var(--error);
+  color: var(--on-surface);
+}
+.quiz-explain {
+  margin-top: var(--space-md);
+  padding: var(--space-md);
+  border-radius: var(--rounded);
+  background: var(--surface-container);
+  border-left: 4px solid var(--secondary);
+  font-size: 0.92rem;
+}
+.quiz-explain.is-ok { border-left-color: var(--positive); }
+.quiz-explain.is-ng { border-left-color: var(--error); }
+
+/* Footer */
+.site-footer {
+  margin-top: var(--space-2xl);
+  padding-top: var(--space-lg);
+  border-top: var(--section-rule);
+  color: var(--on-surface-variant);
+  font-size: var(--label-size);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+/* Responsive adjustments */
+@media (max-width: 960px) {
+  .page-layout { grid-template-columns: 1fr; }
+  .toc-aside { display: none; }
+  .mobile-jump-nav { display: flex; }
+  .rle-workspace { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  .page-shell { padding: var(--space-md) var(--space-sm) var(--space-2xl); }
+  .stepper-grid { grid-template-columns: 1fr 1fr; }
+  .bit-row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .channel-row { grid-template-columns: 1fr; }
+  .fc-face { padding: var(--space-lg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<div class="page-shell">
+  <!-- Hero Header (Static) -->
+  <header class="hero-header">
+    <div class="dossier-bar">
+      <div class="dossier-bar-left">
+        <span class="dossier-pill"><i data-lucide="book-open" width="14" height="14" aria-hidden="true"></i> 期末考査対策ガイド</span>
+        <span class="dossier-meta">令和8年度 第1学期期末考査 / 2年 情報Ⅰ</span>
+      </div>
+      <span class="dossier-meta">全7大問・100点構成</span>
+    </div>
+
+    <h1 class="hero-title">情報Ⅰ 1学期期末考査 学習・解説サイト</h1>
+    <p class="standfirst">情報の基本概念・著作権・デジタル表現・基数変換・データ量計算・ランレングス圧縮まで、出題範囲の全ポイントを視覚モデル・実験シミュレータ・用語カード・確認クイズで網羅。</p>
+
+    <div class="kpi-grid">
+      <div class="figure-card">
+        <div class="figure-card-label"><span>学習単元</span><i data-lucide="layers" width="15" height="15" aria-hidden="true"></i></div>
+        <div class="value">6単元</div>
+        <p class="figure-card-desc">大問【１】〜【７】を体系的に整理</p>
+      </div>
+      <div class="figure-card">
+        <div class="figure-card-label"><span>視覚ラボ</span><i data-lucide="sliders" width="15" height="15" aria-hidden="true"></i></div>
+        <div class="value">4種類</div>
+        <p class="figure-card-desc">RGB/CMY・8bit変換・DPI計算・8×8 RLE</p>
+      </div>
+      <div class="figure-card">
+        <div class="figure-card-label"><span>重要用語カード</span><i data-lucide="flip-horizontal" width="15" height="15" aria-hidden="true"></i></div>
+        <div class="value">20語</div>
+        <p class="figure-card-desc">クリックで裏返して習得チェック</p>
+      </div>
+      <div class="figure-card">
+        <div class="figure-card-label"><span>理解度クイズ</span><i data-lucide="check-circle" width="15" height="15" aria-hidden="true"></i></div>
+        <div class="value">15問</div>
+        <p class="figure-card-desc">即時採点・計算途中式の詳細解説付き</p>
+      </div>
+    </div>
+
+    <div class="progress-strip">
+      <div class="progress-metrics">
+        <div class="progress-item">
+          <span>用語カード習得</span>
+          <div class="progress-bar-track"><div id="fc-progress-fill" class="progress-bar-fill"></div></div>
+          <span id="fc-progress-text" class="mono-cell">0 / 20</span>
+        </div>
+        <div class="progress-item">
+          <span>クイズ正答</span>
+          <div class="progress-bar-track"><div id="quiz-progress-fill" class="progress-bar-fill is-positive"></div></div>
+          <span id="quiz-progress-text" class="mono-cell">0 / 15</span>
+        </div>
+      </div>
+      <div class="btn-row">
+        <a href="#sec-quiz" class="btn btn-sm"><i data-lucide="play" width="14" height="14" aria-hidden="true"></i> クイズに挑戦する</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile / Tablet Jump Navigation -->
+  <nav class="mobile-jump-nav" aria-label="単元ジャンプメニュー">
+    <a href="#sec-01" class="btn btn-secondary btn-sm">01 情報とモラル</a>
+    <a href="#sec-02" class="btn btn-secondary btn-sm">02 著作権</a>
+    <a href="#sec-03" class="btn btn-secondary btn-sm">03 デジタルと色</a>
+    <a href="#sec-04" class="btn btn-secondary btn-sm">04 基数変換</a>
+    <a href="#sec-05" class="btn btn-secondary btn-sm">05 データ量計算</a>
+    <a href="#sec-06" class="btn btn-secondary btn-sm">06 RLE圧縮</a>
+    <a href="#sec-flashcards" class="btn btn-secondary btn-sm">用語カード</a>
+    <a href="#sec-quiz" class="btn btn-gold btn-sm">確認クイズ</a>
+  </nav>
+
+  <div class="page-layout">
+    <!-- Desktop Sticky TOC -->
+    <aside class="toc-aside">
+      <h2 class="toc-heading">STUDY INDEX</h2>
+      <nav aria-label="セクション目次">
+        <ul class="toc-list">
+          <li><a href="#sec-01" class="toc-link is-active" data-toc="sec-01"><span class="index-num">01</span> 情報の基礎・モラル</a></li>
+          <li><a href="#sec-02" class="toc-link" data-toc="sec-02"><span class="index-num">02</span> 著作権・産業財産権</a></li>
+          <li><a href="#sec-03" class="toc-link" data-toc="sec-03"><span class="index-num">03</span> デジタル化・色・UI</a></li>
+          <li><a href="#sec-04" class="toc-link" data-toc="sec-04"><span class="index-num">04</span> 基数変換・補数・シフト</a></li>
+          <li><a href="#sec-05" class="toc-link" data-toc="sec-05"><span class="index-num">05</span> データ量・通信計算</a></li>
+          <li><a href="#sec-06" class="toc-link" data-toc="sec-06"><span class="index-num">06</span> ランレングス圧縮</a></li>
+          <li><a href="#sec-flashcards" class="toc-link" data-toc="sec-flashcards"><span class="index-num">07</span> 用語フラッシュカード</a></li>
+          <li><a href="#sec-quiz" class="toc-link" data-toc="sec-quiz"><span class="index-num">08</span> 理解度チェッククイズ</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- Main Scroll Content -->
+    <main>
+      <!-- SECTION 01 -->
+      <section id="sec-01" class="study-section">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">UNIT 01</span>
+            <span class="dossier-meta">出題対応：大問【１】・【３】問1, 5, 7・【４】問9</span>
+          </div>
+        </div>
+        <h2 class="section-title">情報の基礎・問題解決の手順・情報モラル</h2>
+        <p class="section-deck">単なる数値である「データ」と意味を持つ「情報」の区別、5段階の問題解決プロセス、発想法、ネット利用のリスクとモラルを押さえます。</p>
+
+        <div class="two-col-grid">
+          <article class="card">
+            <h3 class="card-title"><i data-lucide="database" width="18" height="18" aria-hidden="true"></i> 情報と「もの」の違い</h3>
+            <p>毎日の気温や湿度などの記録そのものは単なる数値の並び（データ）です。これを分類・並べ替え・集計し、<span class="keyword">受け手</span>にとって意味や価値がある<span class="keyword">知らせ</span>になったものが「情報」です。</p>
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr><th>比較項目</th><th>もの（物質）</th><th>情報</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>形</td><td><span class="keyword">形</span>がある</td><td>形がない</td></tr>
+                  <tr><td>伝達後</td><td>元の所有者の手元に残らない</td><td><span class="keyword">複製</span>され、双方に残る</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="card">
+            <h3 class="card-title"><i data-lucide="lightbulb" width="18" height="18" aria-hidden="true"></i> 発想法とコミュニケーション</h3>
+            <p>アイデア出し（ブレインストーミング）では、「関係ないかも」「つまらないかも」という考えは<span class="keyword">捨てる</span>ことが鉄則。言葉だけでなく絵や<span class="keyword">図</span>、<span class="keyword">箇条書き</span>やマップで表現します。</p>
+            <ul>
+              <li><strong>KJ法（親和図法）</strong>：1枚のカードに考えを1つずつ書き、似た内容をグループ化して名前を付け、関係を整理・視覚化する発想法。</li>
+              <li><strong>SNS</strong>：個人でも簡単に多くの人へ情報発信できる。</li>
+              <li><strong>直接会って話す</strong>：最も秘匿に情報伝達できる手段。</li>
+            </ul>
+          </article>
+        </div>
+
+        <article class="card">
+          <h3 class="card-title"><i data-lucide="git-commit" width="18" height="18" aria-hidden="true"></i> 問題解決の5ステップ（クリックして詳細確認）</h3>
+          <p>問題とは「現実と理想のギャップ」のこと。次の5ステップを意識して繰り返すことで問題解決の質が上がります。</p>
+          <div class="stepper-grid" role="tablist" aria-label="問題解決の5ステップ">
+            <button type="button" class="step-btn is-active" onclick="selectSolveStep(0)" id="solve-btn-0">
+              <span class="step-num">STEP 01</span>
+              <span class="step-label">問題の発見</span>
+            </button>
+            <button type="button" class="step-btn" onclick="selectSolveStep(1)" id="solve-btn-1">
+              <span class="step-num">STEP 02</span>
+              <span class="step-label">定義・方向性</span>
+            </button>
+            <button type="button" class="step-btn" onclick="selectSolveStep(2)" id="solve-btn-2">
+              <span class="step-num">STEP 03</span>
+              <span class="step-label">提案・立案</span>
+            </button>
+            <button type="button" class="step-btn" onclick="selectSolveStep(3)" id="solve-btn-3">
+              <span class="step-num">STEP 04</span>
+              <span class="step-label">予測・実行</span>
+            </button>
+            <button type="button" class="step-btn" onclick="selectSolveStep(4)" id="solve-btn-4">
+              <span class="step-num">STEP 05</span>
+              <span class="step-label">振り返り</span>
+            </button>
+          </div>
+          <div id="solve-detail-panel" class="step-detail-panel">
+            <strong>① 問題の「発見」</strong>：現実と理想のギャップに気づき、何を解決すべきかを見つける最初の段階です。
+          </div>
+        </article>
+
+        <div class="aside-box">
+          <h3 class="aside-box-title"><i data-lucide="shield-alert" width="16" height="16" aria-hidden="true"></i> 情報モラル・セキュリティ・社会問題</h3>
+          <p style="margin:0;">
+            情報社会で適正な活動を行う基になる考え方と態度を<span class="keyword">情報モラル</span>といいます。ネット上の情報は<span class="keyword">高速</span>で拡散しやすく、一度流れた情報は簡単には<span class="keyword">消えない</span>ため、<span class="keyword">訂正</span>や削除の指示も届かず<span class="keyword">永久</span>に残る（デジタルタトゥー）リスクがあります。また、友人のふりをした<span class="keyword">なりすまし</span>詐欺や偽サイトへ誘導して情報をだまし取る<span class="keyword">フィッシング</span>詐欺、PC作業に伴う強い不安・いらだちである<span class="keyword">テクノストレス</span>、情報技術を使える人と使えない人の格差である<span class="keyword">デジタルデバイド</span>も頻出用語です。
+          </p>
+        </div>
+      </section>
+
+      <!-- SECTION 02 -->
+      <section id="sec-02" class="study-section">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">UNIT 02</span>
+            <span class="dossier-meta">出題対応：大問【２】前半・【３】問3, 4, 8</span>
+          </div>
+        </div>
+        <h2 class="section-title">著作権法と産業財産権</h2>
+        <p class="section-deck">作品を生み出した瞬間に自動発生する著作権の構造（人格権と財産権）、保護期間70年、そして「許諾なしで使える例外」の判別がカギです。</p>
+
+        <div class="two-col-grid">
+          <article class="card">
+            <h3 class="card-title"><i data-lucide="scale" width="18" height="18" aria-hidden="true"></i> 著作権の基本と2つの柱</h3>
+            <p>著作権は作品と<span class="keyword">作者</span>を守る権利であり、著作物（思想または<span class="keyword">感情</span>を創作的に表現したもの）を創作した時点で届け出なしに自動発生します（無方式主義）。保護期間は原則、著作者の<span class="keyword">死後70年間</span>です。</p>
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr><th>区分</th><th>性質</th><th>主な権利（試験キーワード）</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>著作者人格権</strong></td>
+                    <td>作者の心を保護（譲渡不可）</td>
+                    <td>氏名表示権、<span class="keyword">同一性保持権</span>（無断改変の禁止）、公表権</td>
+                  </tr>
+                  <tr>
+                    <td><strong>著作権（財産権）</strong></td>
+                    <td>経済的利益を保護（譲渡可）</td>
+                    <td>複製権、<span class="keyword">公衆送信権</span>（ネット公開など）</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p style="margin-top:var(--space-sm); margin-bottom:0; font-size:0.9rem;">
+              <strong>産業財産権（商標権）</strong>：メーカーが製品に表示するロゴや商品名を登録し、登録から<span class="keyword">10年</span>保護される権利は「<strong>商標権</strong>」です（更新可能）。
+            </p>
+          </article>
+
+          <article class="card">
+            <h3 class="card-title"><i data-lucide="check-square" width="18" height="18" aria-hidden="true"></i> 【重要】許可なしで使えるか判定チェック（問4）</h3>
+            <p>著作権者の許可を得ずに利用できるのはどれか？項目をクリックして判定理由を確認しましょう。</p>
+
+            <div class="copyright-item">
+              <div class="copyright-item-head">
+                <span>① SNSアイコンに好きなアニメキャラの画像を設定</span>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="toggleCopyrightCheck('cp-1', this)">判定を見る</button>
+              </div>
+              <div id="cp-1" class="copyright-verdict" hidden>
+                <span class="tag is-ng">許可なしNG</span> 無断でネット上にアップロード・公開する行為は複製権・公衆送信権の侵害になります。
+              </div>
+            </div>
+
+            <div class="copyright-item">
+              <div class="copyright-item-head">
+                <span>② レンタル音楽CDを自分のスマホで聞くためにコピー</span>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="toggleCopyrightCheck('cp-2', this)">判定を見る</button>
+              </div>
+              <div id="cp-2" class="copyright-verdict" hidden>
+                <span class="tag is-ok">許可なしOK（正解）</span> 著作権法第30条の「<strong>私的使用のための複製</strong>」に該当するため、個人的・家庭内での視聴目的なら適法です。
+              </div>
+            </div>
+
+            <div class="copyright-item">
+              <div class="copyright-item-head">
+                <span>③ SNS上のイラストのデザインを真似て自作として発表</span>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="toggleCopyrightCheck('cp-3', this)">判定を見る</button>
+              </div>
+              <div id="cp-3" class="copyright-verdict" hidden>
+                <span class="tag is-ng">許可なしNG</span> 既存作品の表現を模倣・盗用して発表する行為は著作権侵害にあたります。
+              </div>
+            </div>
+
+            <div class="copyright-item" style="margin-bottom:0;">
+              <div class="copyright-item-head">
+                <span>④ 文化祭で発表するため歌詞をコピーして全員に配布</span>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="toggleCopyrightCheck('cp-4', this)">判定を見る</button>
+              </div>
+              <div id="cp-4" class="copyright-verdict" hidden>
+                <span class="tag is-ng">許可なしNG</span> 非営利の学校行事でも、歌詞カードをコピーして不特定多数・全員に大量配布する行為は私的使用の範囲を超えます。
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SECTION 03 -->
+      <section id="sec-03" class="study-section">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">UNIT 03</span>
+            <span class="dossier-meta">出題対応：大問【２】後半・【３】問2, 6, 10・【４】問1〜8, 10</span>
+          </div>
+        </div>
+        <h2 class="section-title">アナログとデジタル・色と三原色・情報デザイン</h2>
+        <p class="section-deck">連続データを段階的な数値へ変換するデジタル化、量子化段階と音質・容量の関係、そしてRGB/CMYの色表現と情報デザインの指標を理解します。</p>
+
+        <div class="two-col-grid">
+          <article class="card">
+            <h3 class="card-title"><i data-lucide="cpu" width="18" height="18" aria-hidden="true"></i> デジタル化・量子化・ハードと規格</h3>
+            <ul>
+              <li><strong>アナログとデジタル</strong>：時刻や自然界の音・色・温度は途切れのない<span class="keyword">連続</span>的（アナログ）データ。これを区切りのある<span class="keyword">段階</span>の値へ<span class="keyword">変換</span>するのが<span class="keyword">デジタル化</span>です。</li>
+              <li><strong>情報の単位</strong>：2進法1桁が最小単位<span class="keyword">ビット（b）</span>。<strong>8個</strong>まとめて<span class="keyword">バイト（B）</span>。1Bの 10<sup>12</sup> 倍（1兆倍）は<span class="keyword">テラバイト</span>。</li>
+              <li><strong>音の量子化（8段階 vs 16段階）</strong>：8段階（3bit）から16段階（4bit）に増やすと、波形再現度が上がり<strong>音質は良くなる</strong>一方、<strong>データ量は多くなる</strong>。</li>
+              <li><strong>白黒画像の量子化（4段階 vs 8段階）</strong>：100×100画素で4段階（2bit）と8段階（3bit）を比べると、データ比は 3 ÷ 2 = <span class="keyword">1.5倍</span>。</li>
+              <li><strong>動画のフレームレート</strong>：1秒間に表示する静止画（フレーム）数の単位は<span class="keyword">fps</span>。</li>
+              <li><strong>コンピュータ基礎</strong>：5大装置のうちCPUに内蔵されるのは「<span class="keyword">制御装置</span>」と「<span class="keyword">演算装置</span>」。特定作業用ソフトは「<span class="keyword">応用</span>ソフトウェア」。文字化け対策の国際規格は<span class="keyword">Unicode</span>（1993年）。</li>
+              <li><strong>QRコード</strong>：約<span class="keyword">30%</span>の汚れ・破損の誤り訂正機能、360度読取のための<span class="keyword">3か所</span>の切り出しシンボル。</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3 class="card-title"><i data-lucide="layout" width="18" height="18" aria-hidden="true"></i> 情報デザイン・UI・アクセシビリティ</h3>
+            <p>ネット通信は常に<span class="keyword">記録</span>が残り、一度<span class="keyword">公開</span>されると簡単に複製・<span class="keyword">検索</span>・蓄積されます。伝わりやすい情報整理には次の3視点があります。</p>
+            <ul>
+              <li><strong>構造化</strong>：関係がある情報をまとめ、わかりやすく整理。</li>
+              <li><strong>抽象化</strong>：アイコンやピクトグラムのように大事な部分だけを抜き出す。</li>
+              <li><strong>可視化</strong>：図・表・グラフなどで見えない状態を見えるようにする。</li>
+            </ul>
+            <div class="aside-box">
+              <h4 class="aside-box-title">混同注意！3つのU/A用語</h4>
+              <p style="margin:0; font-size:0.9rem;">
+                <strong>アクセシビリティ</strong>：年齢・障がい等を問わず幅広い人が利用できるか（使えない状態を使える状態にする）。<br>
+                <strong>ユーザビリティ</strong>：使える状態のものにおいて使いやすいか・分かりやすいか。<br>
+                <strong>ユーザインタフェース（UI）</strong>：音声入力など利用者とコンピュータの間の入出力の手段。
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <!-- Interactive Lab 1: RGB 12-bit & CMY -->
+        <div class="lab-panel" id="lab-color">
+          <div class="lab-header">
+            <div>
+              <span class="lab-badge">VISUAL LAB 01</span>
+              <strong style="margin-left:var(--space-sm);">カラーコード（RGB各4ビット）＆ 色の三原色（CMY）モデル</strong>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="setRgbPreset(0, 0, 15)">問1: 0000 0000 1111</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="setRgbPreset(15, 0, 0)">赤 (1111 0000 0000)</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="setRgbPreset(15, 15, 0)">黄 (1111 1111 0000)</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="setRgbPreset(15, 15, 15)">白 (1111 1111 1111)</button>
+            </div>
+          </div>
+
+          <div class="color-lab-grid">
+            <!-- RGB Additive -->
+            <div>
+              <h4 style="margin:0 0 var(--space-xs); font-family:var(--font-headline);">光の三原色（ディスプレイ：加法混色）</h4>
+              <p style="margin:0 0 var(--space-md); font-size:0.88rem; color:var(--on-surface-variant);">
+                各色4ビット（0〜15の16段階）×3色＝計12ビット。値が大きいほど光が強くなります。
+              </p>
+              <div class="rgb-controls">
+                <div class="channel-row">
+                  <label for="slider-r" class="channel-label" style="color:var(--rgb-red);">R（赤 4bit）</label>
+                  <input type="range" id="slider-r" min="0" max="15" value="0" oninput="updateRgbFromControls()">
+                  <span id="bits-r" class="channel-bits">0000 (0)</span>
+                </div>
+                <div class="channel-row">
+                  <label for="slider-g" class="channel-label" style="color:var(--rgb-green);">G（緑 4bit）</label>
+                  <input type="range" id="slider-g" min="0" max="15" value="0" oninput="updateRgbFromControls()">
+                  <span id="bits-g" class="channel-bits">0000 (0)</span>
+                </div>
+                <div class="channel-row">
+                  <label for="slider-b" class="channel-label" style="color:var(--rgb-blue);">B（青 4bit）</label>
+                  <input type="range" id="slider-b" min="0" max="15" value="15" oninput="updateRgbFromControls()">
+                  <span id="bits-b" class="channel-bits">1111 (15)</span>
+                </div>
+              </div>
+              <div class="rgb-swatch-box" style="margin-top:var(--space-md);">
+                <div id="rgb-swatch" class="rgb-swatch">
+                  <span id="rgb-swatch-caption" class="rgb-swatch-caption">12bit: 000000001111 → 青色</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- CMY Subtractive -->
+            <div>
+              <h4 style="margin:0 0 var(--space-xs); font-family:var(--font-headline);">色の三原色（印刷物：減法混色）</h4>
+              <p style="margin:0 0 var(--space-md); font-size:0.88rem; color:var(--on-surface-variant);">
+                シアン（C）・マゼンタ（M）・<span class="keyword">イエロー</span>（Y）のインクの反射光で色を表現します（問2：同じ割合で少しずつ重ねると？）。
+              </p>
+              <div class="cmy-stage">
+                <svg viewBox="0 0 240 160" width="240" height="160" style="min-height:150px;" aria-label="CMY減法混色モデル図">
+                  <circle cx="95" cy="65" r="46" fill="var(--cmy-cyan)" fill-opacity="0.65"></circle>
+                  <circle cx="145" cy="65" r="46" fill="var(--cmy-magenta)" fill-opacity="0.65"></circle>
+                  <circle cx="120" cy="105" r="46" fill="var(--cmy-yellow)" fill-opacity="0.72"></circle>
+                  <circle id="cmy-center-dot" cx="120" cy="80" r="18" fill="var(--cmy-mix-mid)"></circle>
+                  <text x="64" y="42" font-size="11" font-weight="700" fill="var(--on-surface)">C</text>
+                  <text x="168" y="42" font-size="11" font-weight="700" fill="var(--on-surface)">M</text>
+                  <text x="116" y="146" font-size="11" font-weight="700" fill="var(--on-surface)">Y</text>
+                </svg>
+                <div style="width:100%; display:flex; flex-direction:column; gap:var(--space-xs);">
+                  <label for="slider-cmy" class="field-label">CMY均等重ね量（インク濃度）</label>
+                  <input type="range" id="slider-cmy" min="1" max="3" step="1" value="1" oninput="updateCmyMix(this.value)">
+                </div>
+                <div id="cmy-result-pill" class="cmy-result-pill">少しずつ均等に重ねる → 灰色（グレー）</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 04 -->
+      <section id="sec-04" class="study-section">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">UNIT 04</span>
+            <span class="dossier-meta">出題対応：大問【３】問9・【５】全10問</span>
+          </div>
+        </div>
+        <h2 class="section-title">基数変換・2の補数表現・ビットシフト</h2>
+        <p class="section-deck">2進数・10進数・16進数・8進数・7進数の変換ルール、負の数を表す2の補数（NOT＋加算1）、そしてビットシフトによる乗除算をマスターします。</p>
+
+        <!-- Interactive Lab 2: 8-bit Trainer -->
+        <div class="lab-panel" id="lab-binary">
+          <div class="lab-header">
+            <div>
+              <span class="lab-badge">VISUAL LAB 02</span>
+              <strong style="margin-left:var(--space-sm);">8ビット基数変換・補数・ビットシフト実験室</strong>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="loadBinaryPreset(85)">問1: 01010101</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="loadBinaryPreset(20)">問2元: 00010100 (20)</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="loadBinaryPreset(165)">問3: 16進 A5</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="loadBinaryPreset(241)">問5: 11110001 (-15)</button>
+            </div>
+          </div>
+
+          <p style="margin:0 0 var(--space-xs); font-size:0.88rem; color:var(--on-surface-variant);">
+            各ビットのマスをクリックして 0 / 1 を切り替えられます（左端のオレンジ枠は符号付き2進数の符号ビット）。
+          </p>
+
+          <div id="bit-row" class="bit-row" role="group" aria-label="8ビット入力スイッチ"></div>
+
+          <div class="btn-row" style="margin-bottom:var(--space-md);">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="shiftBits('left', 1)"><i data-lucide="arrow-left" width="14" height="14" aria-hidden="true"></i> 左に1ビットシフト (×2)</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="shiftBits('left', 3)"><i data-lucide="chevrons-left" width="14" height="14" aria-hidden="true"></i> 左に3ビットシフト (×8)</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="shiftBits('right', 1)"><i data-lucide="arrow-right" width="14" height="14" aria-hidden="true"></i> 右に1ビットシフト (÷2・あふれ切り捨て)</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="applyNot()">NOT演算 (1の補数)</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="applyTwosComp()">2の補数へ変換 (反転+1)</button>
+          </div>
+
+          <div id="bit-formula-note" class="aside-box" style="margin-top:0; margin-bottom:var(--space-md);">
+            重み展開：64 + 16 + 4 + 1 = 85
+          </div>
+
+          <div class="bit-readout-grid">
+            <div class="bit-readout-card">
+              <div class="bit-readout-label">2進数 (8bit)</div>
+              <div id="out-bin" class="bit-readout-val">01010101</div>
+            </div>
+            <div class="bit-readout-card">
+              <div class="bit-readout-label">10進数（符号なし）</div>
+              <div id="out-dec" class="bit-readout-val">85</div>
+            </div>
+            <div class="bit-readout-card">
+              <div class="bit-readout-label">16進数 (上位4bit + 下位4bit)</div>
+              <div id="out-hex" class="bit-readout-val">55 (0101=5, 0101=5)</div>
+            </div>
+            <div class="bit-readout-card">
+              <div class="bit-readout-label">8bit符号付き（2の補数表現）</div>
+              <div id="out-signed" class="bit-readout-val">+85</div>
+            </div>
+            <div class="bit-readout-card">
+              <div class="bit-readout-label">1の補数 (NOT反転)</div>
+              <div id="out-ones" class="bit-readout-val">10101010</div>
+            </div>
+            <div class="bit-readout-card">
+              <div class="bit-readout-label">2の補数 (1の補数 + 1)</div>
+              <div id="out-twos" class="bit-readout-val">10101011 (-85)</div>
+            </div>
+          </div>
+        </div>
+
+        <article class="card">
+          <h3 class="card-title"><i data-lucide="table" width="18" height="18" aria-hidden="true"></i> 大問【５】全10問 解法・途中式まとめ</h3>
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th>番号</th><th>問題のポイント</th><th>計算プロセス・考え方</th><th>正解</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="mono-cell">問1</td><td>2進数 <span class="mono-cell">01010101</span> → 10進数</td><td class="mono-cell">64 + 16 + 4 + 1</td><td class="mono-cell"><strong>85</strong></td></tr>
+                <tr><td class="mono-cell">問2</td><td><span class="mono-cell">00010100 + 00010100</span></td><td class="mono-cell">20 + 20（左1ビットシフトと同義）</td><td class="mono-cell"><strong>40</strong></td></tr>
+                <tr><td class="mono-cell">問3</td><td>16進数 <span class="mono-cell">A5</span> → 10進数</td><td>A=10なので <span class="mono-cell">10 × 16 + 5</span>（※10進数の11は16進数で <strong>B</strong>）</td><td class="mono-cell"><strong>165</strong></td></tr>
+                <tr><td class="mono-cell">問4</td><td>16進数 <span class="mono-cell">20 + FF</span></td><td><span class="mono-cell">20<sub>(16)</sub> = 32</span>、<span class="mono-cell">FF<sub>(16)</sub> = 15 × 16 + 15 = 255</span> → <span class="mono-cell">32 + 255</span></td><td class="mono-cell"><strong>287</strong></td></tr>
+                <tr><td class="mono-cell">問5</td><td>符号付き <span class="mono-cell">00001111 + 11110001</span></td><td><span class="mono-cell">+15</span> と <span class="mono-cell">-15</span>（ビット反転+1すると15）の和</td><td class="mono-cell"><strong>0</strong></td></tr>
+                <tr><td class="mono-cell">問6</td><td>左に3ビットシフト</td><td>1ビット左シフトで2倍 → <span class="mono-cell">2<sup>3</sup></span></td><td class="mono-cell"><strong>8倍</strong></td></tr>
+                <tr><td class="mono-cell">問7</td><td>右シフトであふれたビット</td><td>最下位の外に出たビットはそのまま破棄</td><td class="mono-cell"><strong>切り捨てられる</strong></td></tr>
+                <tr><td class="mono-cell">問8</td><td>1の補数に変換する論理演算</td><td>0と1をすべて反転させる否定演算</td><td class="mono-cell"><strong>③ NOT</strong></td></tr>
+                <tr><td class="mono-cell">問9</td><td>1の補数 → 2の補数の演算</td><td>1の補数の最下位ビットに1を加える</td><td class="mono-cell"><strong>① 加算</strong></td></tr>
+                <tr><td class="mono-cell">問10</td><td>8進数 <span class="mono-cell">72</span> ＋ 7進数 <span class="mono-cell">55</span></td><td class="mono-cell">(7 × 8 + 2) + (5 × 7 + 5) = 58 + 40</td><td class="mono-cell"><strong>98</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <!-- SECTION 05 -->
+      <section id="sec-05" class="study-section">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">UNIT 05</span>
+            <span class="dossier-meta">出題対応：大問【６】全5問</span>
+          </div>
+        </div>
+        <h2 class="section-title">画像・動画のデータ量と通信時間の計算</h2>
+        <p class="section-deck">24ビットカラー＝3バイト、1インチ＝2.5cm、1GB＝1000MB、通信速度bps＝ビット毎秒（バイト×8でビット変換）の4ルールを厳守すれば確実に解けます。</p>
+
+        <!-- Interactive Lab 3: DPI & Data Calculator -->
+        <div class="lab-panel" id="lab-dpi">
+          <div class="lab-header">
+            <div>
+              <span class="lab-badge">VISUAL LAB 03</span>
+              <strong style="margin-left:var(--space-sm);">解像度（dpi）＆ データ量・通信時間 計算モデル図</strong>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="setCalcMode('q1')">問1: 800×600</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="setCalcMode('q2')">問2: 5×4in 250dpi</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="setCalcMode('q3')">問3: A4 30×20cm</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="setCalcMode('q4')">問4: 動画容量</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="setCalcMode('q5')">問5: 通信時間</button>
+            </div>
+          </div>
+
+          <!-- Image / DPI Controls -->
+          <div id="calc-image-panel">
+            <div class="calc-controls-grid">
+              <div class="field-group">
+                <label for="calc-unit" class="field-label">寸法の単位</label>
+                <select id="calc-unit" class="field-input" onchange="updateImageCalc()">
+                  <option value="px">ピクセル指定（画素数直接）</option>
+                  <option value="inch">インチ (inch)</option>
+                  <option value="cm">センチメートル (1in=2.5cm)</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="calc-w" class="field-label" id="calc-w-label">横サイズ</label>
+                <input type="number" id="calc-w" class="field-input" value="800" min="1" step="any" oninput="updateImageCalc()">
+              </div>
+              <div class="field-group">
+                <label for="calc-h" class="field-label" id="calc-h-label">縦サイズ</label>
+                <input type="number" id="calc-h" class="field-input" value="600" min="1" step="any" oninput="updateImageCalc()">
+              </div>
+              <div class="field-group">
+                <label for="calc-dpi" class="field-label">解像度 (dpi)</label>
+                <input type="number" id="calc-dpi" class="field-input" value="200" min="10" step="10" oninput="updateImageCalc()">
+              </div>
+              <div class="field-group">
+                <label for="calc-bpp" class="field-label">色深度 (bit/画素)</label>
+                <select id="calc-bpp" class="field-input" onchange="updateImageCalc()">
+                  <option value="24" selected>24ビットカラー (3バイト)</option>
+                  <option value="8">8ビット (1バイト)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="dpi-visual-box" id="dpi-svg-container">
+              <!-- SVG generated dynamically -->
+            </div>
+
+            <div class="formula-pipeline" id="image-pipeline"></div>
+          </div>
+
+          <!-- Video / Transfer Panel -->
+          <div id="calc-video-panel" hidden>
+            <div class="calc-controls-grid" id="video-inputs-row">
+              <div class="field-group">
+                <label for="vid-kb" class="field-label">1フレーム容量 (KB)</label>
+                <input type="number" id="vid-kb" class="field-input" value="800" min="1" oninput="updateVideoCalc()">
+              </div>
+              <div class="field-group">
+                <label for="vid-fps" class="field-label">フレームレート (fps)</label>
+                <input type="number" id="vid-fps" class="field-input" value="30" min="1" oninput="updateVideoCalc()">
+              </div>
+              <div class="field-group">
+                <label for="vid-sec" class="field-label">動画の長さ (秒)</label>
+                <input type="number" id="vid-sec" class="field-input" value="60" min="1" oninput="updateVideoCalc()">
+              </div>
+            </div>
+            <div class="calc-controls-grid" id="transfer-inputs-row" hidden>
+              <div class="field-group">
+                <label for="tr-gb" class="field-label">ファイル容量 (GB)</label>
+                <input type="number" id="tr-gb" class="field-input" value="1.5" min="0.1" step="0.1" oninput="updateTransferCalc()">
+              </div>
+              <div class="field-group">
+                <label for="tr-mbps" class="field-label">通信速度 (Mbps)</label>
+                <input type="number" id="tr-mbps" class="field-input" value="20" min="1" oninput="updateTransferCalc()">
+              </div>
+            </div>
+            <div class="formula-pipeline" id="video-pipeline"></div>
+          </div>
+        </div>
+
+        <article class="card">
+          <h3 class="card-title"><i data-lucide="calculator" width="18" height="18" aria-hidden="true"></i> 大問【６】全5問 途中式完全ガイド</h3>
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th>問題</th><th>途中式（考査基準：1GB=1000MB, 1MB=1000KB, 1in=2.5cm）</th><th>答え</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="mono-cell">問1</td>
+                  <td><span class="mono-cell">800 × 600 = 480,000</span> 画素。24bit＝3B より <span class="mono-cell">480,000 × 3 = 1,440,000 B ÷ 1,000,000</span></td>
+                  <td class="mono-cell"><strong>1.44 MB</strong></td>
+                </tr>
+                <tr>
+                  <td class="mono-cell">問2</td>
+                  <td>横 <span class="mono-cell">5 × 250 = 1,250</span> 画素、縦 <span class="mono-cell">4 × 250 = 1,000</span> 画素 → <span class="mono-cell">1,250,000 × 3 B = 3,750,000 B</span></td>
+                  <td class="mono-cell"><strong>3.75 MB</strong></td>
+                </tr>
+                <tr>
+                  <td class="mono-cell">問3</td>
+                  <td><span class="mono-cell">30 cm ÷ 2.5 = 12 in</span>、<span class="mono-cell">20 cm ÷ 2.5 = 8 in</span>。200dpiで <span class="mono-cell">2,400 × 1,600 = 3,840,000</span> 画素 <span class="mono-cell">× 3 B = 11,520,000 B</span></td>
+                  <td class="mono-cell"><strong>11.52 MB</strong></td>
+                </tr>
+                <tr>
+                  <td class="mono-cell">問4</td>
+                  <td>1秒：<span class="mono-cell">800 KB × 30 = 24,000 KB</span>。60秒：<span class="mono-cell">24,000 × 60 = 1,440,000 KB ÷ 1,000,000</span></td>
+                  <td class="mono-cell"><strong>1.44 GB</strong></td>
+                </tr>
+                <tr>
+                  <td class="mono-cell">問5</td>
+                  <td><span class="mono-cell">1.5 GB = 1,500 MB</span>。ビット換算 <span class="mono-cell">1,500 × 8 = 12,000 Mbit</span>。<span class="mono-cell">12,000 ÷ 20 Mbps</span></td>
+                  <td class="mono-cell"><strong>600秒</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <!-- SECTION 06 -->
+      <section id="sec-06" class="study-section">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">UNIT 06</span>
+            <span class="dossier-meta">出題対応：大問【４】問8・【７】全10問</span>
+          </div>
+        </div>
+        <h2 class="section-title">ランレングス圧縮と圧縮率の計算</h2>
+        <p class="section-deck">連続する同じデータを「連続数＋記号」に置き換える可逆圧縮の仕組みを、8×8マスのグリッドを動かしながら体感します。</p>
+
+        <div class="two-col-grid">
+          <article class="card">
+            <h3 class="card-title"><i data-lucide="minimize-2" width="18" height="18" aria-hidden="true"></i> 可逆圧縮と非可逆圧縮</h3>
+            <ul>
+              <li><strong>可逆圧縮（ランレングス圧縮など）</strong>：データの並び方に注目し繰り返し現れる構造を省略表現する。完全に元のデータへ復元できる。</li>
+              <li><strong>非可逆圧縮（【４】問8：イ）</strong>：人間が認識しにくい部分を削ってデータ量を削減し効率よく圧縮する（JPEG, MP3等）。</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3 class="card-title"><i data-lucide="percent" width="18" height="18" aria-hidden="true"></i> 圧縮率の計算と大問【７】の急所</h3>
+            <ul>
+              <li><strong>8×8マスの非圧縮容量（問1）</strong>：64マス × 2バイト ＝ <span class="keyword">128バイト</span>。</li>
+              <li><strong>圧縮率</strong>：圧縮後の文字数 ÷ 元のマス数（64文字）× 100（小数第1位まで）。</li>
+              <li><strong>連続化（問3）</strong>：行末と次行頭が同じ色なら合算（例：1行目<code>2W5B1W</code>＋2行目<code>1W7B</code>＝<code>2W5B2W7B</code> → 8文字÷16＝<strong>50%</strong>）。</li>
+              <li><strong>90度回転（問8）</strong>：横縞が縦縞になると連続が途切れ、データ量が<strong>8倍</strong>に膨張！</li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- Interactive Lab 4: 8x8 RLE Grid -->
+        <div class="lab-panel" id="lab-rle">
+          <div class="lab-header">
+            <div>
+              <span class="lab-badge">VISUAL LAB 04</span>
+              <strong style="margin-left:var(--space-sm);">8×8マス ランレングス圧縮シミュレータ</strong>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="loadRlePreset('fig1')">図1準拠モデル (35文字 / 54.7%)</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="loadRlePreset('allBlue')">問6: 全マス青 (3文字 / 4.7%)</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="loadRlePreset('stripes')">問8: 横縞 (16文字)</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="loadRlePreset('checker')">最悪例: 交互 (128文字 / 200%)</button>
+              <button type="button" class="btn btn-gold btn-sm" onclick="rotateRle90()"><i data-lucide="rotate-cw" width="14" height="14" aria-hidden="true"></i> 90度回転する</button>
+            </div>
+          </div>
+
+          <div class="rle-workspace">
+            <div>
+              <div class="rle-grid-frame" id="rle-grid-frame" aria-label="8行8列ランレングス圧縮グリッド"></div>
+              <p style="font-size:var(--label-size); color:var(--on-surface-variant); margin-top:var(--space-sm);">
+                各マスをクリックすると 白（W）⇔ 青（B）が切り替わります。図1準拠モデルでは1行目「2W5B1W」、1〜2行目連続「2W5B2W7B」、6行目単体「3B3W2B」、全体「35文字（54.7%）」を確認できます。
+              </p>
+            </div>
+
+            <div>
+              <div class="bit-readout-grid" style="margin-top:0; margin-bottom:var(--space-md);">
+                <div class="bit-readout-card">
+                  <div class="bit-readout-label">元のマス数 / データ量</div>
+                  <div class="bit-readout-val">64文字 (128バイト)</div>
+                </div>
+                <div class="bit-readout-card">
+                  <div class="bit-readout-label">連続圧縮後の文字数</div>
+                  <div id="rle-total-chars" class="bit-readout-val">35文字</div>
+                </div>
+                <div class="bit-readout-card">
+                  <div class="bit-readout-label">圧縮率 (圧縮後÷64×100)</div>
+                  <div id="rle-ratio" class="bit-readout-val">54.7%</div>
+                </div>
+              </div>
+
+              <div style="font-size:var(--label-size); font-weight:700; margin-bottom:var(--space-xs);">
+                1行目〜8行目を連続したデータとして圧縮した結果（数字も1文字）：
+              </div>
+              <div id="rle-stream-box" class="rle-stream-box"></div>
+
+              <div style="font-size:var(--label-size); font-weight:700; margin:var(--space-md) 0 var(--space-xs);">
+                各行単体のランレングス表記（問2：6行目単体の確認）：
+              </div>
+              <div id="rle-row-summary" class="rle-row-summary"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 07: FLASHCARDS -->
+      <section id="sec-flashcards" class="study-section">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">FLASHCARDS</span>
+            <span class="dossier-meta">重要用語 20語 / クリックまたはSpaceキーで裏返し</span>
+          </div>
+        </div>
+        <h2 class="section-title">インタラクティブ・フラッシュカード</h2>
+        <p class="section-deck">考査で頻出する重要用語20個をカードにしました。裏返して定義と出題ポイントを確認し、「覚えた」で進捗を記録できます。</p>
+
+        <div class="fc-toolbar">
+          <div class="btn-row" role="tablist" aria-label="フラッシュカードカテゴリ">
+            <button type="button" class="btn btn-secondary btn-sm is-selected" onclick="filterFlashcards('all', this)">すべて (20)</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="filterFlashcards('basic', this)">基礎・モラル</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="filterFlashcards('copyright', this)">著作権・権利</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="filterFlashcards('digital', this)">デジタル・デザイン</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="filterFlashcards('calc', this)">計算・圧縮</button>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-secondary btn-sm" id="fc-unmastered-btn" onclick="toggleUnmasteredOnly()">未習得のみ表示</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="shuffleFlashcards()"><i data-lucide="shuffle" width="14" height="14" aria-hidden="true"></i> シャッフル</button>
+          </div>
+        </div>
+
+        <div class="fc-stage">
+          <button type="button" class="fc-card" id="fc-card" onclick="flipFlashcard()" aria-label="フラッシュカードをめくる">
+            <div class="fc-face fc-face-front">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span id="fc-cat-tag" class="tag is-blue">基礎・モラル</span>
+                <span id="fc-counter" class="mono-cell" style="font-size:var(--label-size); color:var(--on-surface-variant);">1 / 20</span>
+              </div>
+              <div>
+                <div id="fc-term" class="fc-term">情報モラル</div>
+                <div id="fc-mastery-badge" class="tag is-ok" hidden>習得済み</div>
+              </div>
+              <div class="fc-hint"><i data-lucide="rotate-cw" width="14" height="14" aria-hidden="true"></i> クリックまたはタップで解説を表示</div>
+            </div>
+
+            <div class="fc-face fc-face-back">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span class="tag">意味・試験ポイント</span>
+                <span id="fc-counter-back" class="mono-cell" style="font-size:var(--label-size); color:var(--on-surface-variant);">1 / 20</span>
+              </div>
+              <div>
+                <p id="fc-def" style="font-weight:700; font-size:1.05rem; margin:0 0 var(--space-sm);"></p>
+                <p id="fc-exam-tip" style="margin:0; font-size:0.9rem; color:var(--secondary);"></p>
+              </div>
+              <div class="fc-hint"><i data-lucide="rotate-ccw" width="14" height="14" aria-hidden="true"></i> クリックで表に戻る</div>
+            </div>
+          </button>
+        </div>
+
+        <div class="fc-actions">
+          <div class="btn-row">
+            <button type="button" class="btn btn-secondary" onclick="moveFlashcard(-1)"><i data-lucide="chevron-left" width="16" height="16" aria-hidden="true"></i> 前へ</button>
+            <button type="button" class="btn btn-secondary" onclick="moveFlashcard(1)">次へ <i data-lucide="chevron-right" width="16" height="16" aria-hidden="true"></i></button>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-secondary" onclick="markFlashcard(false)">もう一度復習</button>
+            <button type="button" class="btn" onclick="markFlashcard(true)"><i data-lucide="check" width="16" height="16" aria-hidden="true"></i> 覚えた！</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 08: QUIZ -->
+      <section id="sec-quiz" class="study-section">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">PRACTICE QUIZ</span>
+            <span class="dossier-meta">即時採点・途中式解説付き / 全15問</span>
+          </div>
+        </div>
+        <h2 class="section-title">理解度チェッククイズ</h2>
+        <p class="section-deck">考査と同形式の計算問題・著作権判定・知識問題15問に挑戦。選択肢を選ぶと即座に採点し、考え方と途中式を表示します。</p>
+
+        <div class="fc-toolbar">
+          <div class="btn-row" role="tablist" aria-label="クイズカテゴリ">
+            <button type="button" class="btn btn-secondary btn-sm is-selected" onclick="filterQuiz('all', this)">全15問</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="filterQuiz('concept', this)">基礎・著作権・UI</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="filterQuiz('binary', this)">基数変換・補数</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="filterQuiz('calc', this)">データ量・RLE圧縮</button>
+          </div>
+          <div class="btn-row">
+            <span id="quiz-score-pill" class="tag is-blue">現在スコア：0 / 15（回答済 0問）</span>
+            <button type="button" id="quiz-reset-btn" class="btn btn-secondary btn-sm" onclick="resetQuiz(this)">解答をリセット</button>
+          </div>
+        </div>
+
+        <div id="quiz-list"></div>
+      </section>
+
+      <footer class="site-footer">
+        <span>出典：令和8年度 第1学期期末考査 2年情報Ⅰ 問題・模範解答・詳細解説</span>
+        <span>進捗データは自動保存されます</span>
+      </footer>
+    </main>
+  </div>
+</div>
+
+<api-shim></api-shim>
+<script>
+// ===========================
+// 1. DATA DEFINITIONS (Backticks for safety)
+// ===========================
+const SOLVE_STEPS = [
+  {
+    title: `① 問題の「発見」`,
+    desc: `現実と理想のギャップに気づき、何を解決すべき課題とするかを見つける最初の段階です。`
+  },
+  {
+    title: `② 問題の「定義」・解決の「方向性」の決定`,
+    desc: `発見した問題の原因や範囲を明確に定義し、どのような方向で解決を目指すかを定めます。`
+  },
+  {
+    title: `③ 解決方法の「提案」・計画の立案`,
+    desc: `方向性に沿って具体的な解決案を提案し、実行するための手順やスケジュールを計画します。`
+  },
+  {
+    title: `④ 結果の「予測」・計画の「実行」`,
+    desc: `計画を実行したらどうなるかを事前に予測したうえで、実際に計画を実行へ移します。`
+  },
+  {
+    title: `⑤ 振り返り`,
+    desc: `実行結果が理想に近づいたかを検証し、次の問題解決の質を高めるために改善点を整理します。`
+  }
+];
+
+const FLASHCARDS = [
+  { id: `fc1`, cat: `copyright`, catLabel: `著作権・権利`, term: `同一性保持権`, def: `著作物の内容や題号を、著作者の意に反して無断で改変されない権利。`, tip: `試験ポイント：氏名表示権・公表権と並ぶ「著作者人格権」の1つ。` },
+  { id: `fc2`, cat: `copyright`, catLabel: `著作権・権利`, term: `公衆送信権`, def: `著作物をインターネット送信や放送などで公衆に向けて送信・公開する権利。`, tip: `試験ポイント：複製権と並ぶ「著作権（財産権）」の1つ。` },
+  { id: `fc3`, cat: `copyright`, catLabel: `著作権・権利`, term: `私的使用のための複製`, def: `個人的または家庭内など限られた範囲で楽しむ目的であれば、許可なく複製できる規定（第30条）。`, tip: `試験ポイント：レンタルCDを自分のスマホへコピーするのは適法。SNSアイコン設定や全員配布は違法。` },
+  { id: `fc4`, cat: `copyright`, catLabel: `著作権・権利`, term: `著作権の保護期間`, def: `日本の著作権法では、原則として著作者の死後70年間保護される。`, tip: `試験ポイント：2018年に50年から「70年」へ延長された（大問【３】問3）。` },
+  { id: `fc5`, cat: `copyright`, catLabel: `著作権・権利`, term: `商標権`, def: `メーカーが製品に表示するロゴや商品名を登録し、登録から10年保護される産業財産権。`, tip: `試験ポイント：更新も可能。特許権・意匠権・実用新案権と区別する。` },
+  { id: `fc6`, cat: `basic`, catLabel: `基礎・モラル`, term: `情報モラル`, def: `情報社会で適正な活動を行うための基になる考え方と態度。`, tip: `試験ポイント：ネット情報は高速拡散し消えないため、訂正や削除も届かず永久に残る恐れがある。` },
+  { id: `fc7`, cat: `basic`, catLabel: `基礎・モラル`, term: `フィッシング詐欺`, def: `実在のサービス等を装ったメッセージから本物そっくりの偽サイトへ誘導し、IDやパスワードをだまし取る詐欺。`, tip: `試験ポイント：友人のふりをする「なりすまし」とセットで出題。` },
+  { id: `fc8`, cat: `basic`, catLabel: `基礎・モラル`, term: `KJ法（親和図法）`, def: `1枚のカードに考えを1つずつ書き、似た内容のカードをグループ化して名前を付け、関係を整理・視覚化する発想法。`, tip: `試験ポイント：川喜田二郎氏が考案。大問【３】問7。` },
+  { id: `fc9`, cat: `basic`, catLabel: `基礎・モラル`, term: `テクノストレス`, def: `コンピュータでの作業に伴い、いらだちや不安などを強く感じること。`, tip: `試験ポイント：目の疲れ等の身体的症状であるVDT障害と区別する。` },
+  { id: `fc10`, cat: `basic`, catLabel: `基礎・モラル`, term: `デジタルデバイド`, def: `インターネットやコンピュータなどの情報技術を利用できる人とできない人との間に生じる格差。`, tip: `試験ポイント：「情報格差」のこと。大問【４】問9はカタカナ解答。` },
+  { id: `fc11`, cat: `digital`, catLabel: `デジタル・デザイン`, term: `Unicode`, def: `多言語をコンピュータ上で共通に利用できるよう、1993年に開発された文字コードの国際規格。`, tip: `試験ポイント：文字コード体系の違いによる「文字化け」対策として誕生。` },
+  { id: `fc12`, cat: `digital`, catLabel: `デジタル・デザイン`, term: `色の三原色（CMY）`, def: `シアン・マゼンタ・イエローの3色。印刷物でインクに反射した光で色を表現する（減法混色）。`, tip: `試験ポイント：少しずつ同じ割合で重ねると「灰色」になる（大問【４】問2）。` },
+  { id: `fc13`, cat: `digital`, catLabel: `デジタル・デザイン`, term: `抽象化（情報デザイン）`, def: `アイコンやピクトグラムのように、大量の情報から大事な特徴だけを抜き出す考え方。`, tip: `試験ポイント：構造化・抽象化・可視化が情報デザインの3つの考え方。` },
+  { id: `fc14`, cat: `digital`, catLabel: `デジタル・デザイン`, term: `アクセシビリティ`, def: `年齢・性別・障がいの有無等に関わらず幅広い人々が利用できるかどうかの尺度。`, tip: `試験ポイント：「使えない状態を使える状態にする」のが目的。` },
+  { id: `fc15`, cat: `digital`, catLabel: `デジタル・デザイン`, term: `ユーザビリティ`, def: `使える状態のものにおいて、利用者にとって使いやすいか・分かりやすいかの尺度。`, tip: `試験ポイント：「使いにくい状態から使いやすい状態にする」のが目的。` },
+  { id: `fc16`, cat: `digital`, catLabel: `デジタル・デザイン`, term: `ユーザインタフェース（UI）`, def: `画面表示やキーボード、音声入力など、利用者とコンピュータの間の入出力の手段。`, tip: `試験ポイント：大問【３】問6「音声入力での情報検索」など。` },
+  { id: `fc17`, cat: `calc`, catLabel: `計算・圧縮`, term: `非可逆圧縮`, def: `人間が認識しにくい部分を削ってデータ量を削減し、効率よく圧縮する方式。`, tip: `試験ポイント：元通りに復元できる「可逆圧縮（ランレングス圧縮など）」と対比。` },
+  { id: `fc18`, cat: `calc`, catLabel: `計算・圧縮`, term: `ランレングス圧縮`, def: `データの並び方に注目し、同じ値の連続を「個数＋記号」で省略表現する可逆圧縮手法。`, tip: `試験ポイント：交互に並ぶと逆にデータ量が増える（1マス→2文字）。` },
+  { id: `fc19`, cat: `calc`, catLabel: `計算・圧縮`, term: `2の補数表現`, def: `負の数を表すため、1の補数（NOT演算で全ビット反転）に「1を加算」して求める表現法。`, tip: `試験ポイント：元の数と2の補数を足すと8bitなら溢れて0になる。` },
+  { id: `fc20`, cat: `calc`, catLabel: `計算・圧縮`, term: `fps / テラバイト`, def: `fpsは1秒間に表示するフレーム数。テラバイト（TB）は1バイトの1兆倍（10の12乗倍）。`, tip: `試験ポイント：大問【３】問10および【４】問5。` }
+];
+
+const QUIZ_QUESTIONS = [
+  {
+    id: `q1`, cat: `concept`, catLabel: `基礎・モラル`,
+    q: `次のうち、「最も秘匿に情報伝達できる手段」と「個人でも簡単に多くの人へ情報発信できる手段」の組み合わせとして正しいものはどれか。`,
+    opts: [`秘匿：電話 ／ 多数発信：新聞`, `秘匿：直接会って話す ／ 多数発信：SNS`, `秘匿：SNS ／ 多数発信：テレビ`, `秘匿：直接会って話す ／ 多数発信：電話`],
+    ans: 1,
+    exp: `正解は「秘匿：直接会って話す ／ 多数発信：SNS」（大問【３】問1）。対面は盗聴や流出のリスクが最も低く秘匿性最高、SNSは個人でも拡散性が高いメディアです。`
+  },
+  {
+    id: `q2`, cat: `concept`, catLabel: `著作権`,
+    q: `日本の著作権法において、著作者の権利は原則として著作者の死後何年間認められているか。また、許諾なしで適法に行える行為はどれか。`,
+    opts: [`50年間 ／ SNSのアイコンにアニメ画像を設定`, `70年間 ／ レンタルCDを自分のスマホへコピー`, `70年間 ／ 文化祭で歌詞をコピーして全員に配布`, `30年間 ／ 他人のイラストを模倣して自作として発表`],
+    ans: 1,
+    exp: `正解は「70年間 ／ レンタルCDを自分のスマホへコピー」（大問【３】問3・4）。保護期間は死後70年、個人的・家庭内で楽しむための複製は第30条（私的使用のための複製）で認められます。`
+  },
+  {
+    id: `q3`, cat: `concept`, catLabel: `著作権・権利`,
+    q: `メーカーが製品に表示しているロゴや商品名を登録し、登録から10年保護される産業財産権を何というか。`,
+    opts: [`特許権`, `意匠権`, `商標権`, `実用新案権`],
+    ans: 2,
+    exp: `正解は「商標権」（大問【３】問8）。ロゴやネーミング等の識別標識を保護し、登録から10年間（更新可能）独占使用できます。`
+  },
+  {
+    id: `q4`, cat: `concept`, catLabel: `デジタル・UI`,
+    q: `コンピュータの5大装置のうち、CPU（中央処理装置）に内蔵される「制御装置」ともう1つの装置はどれか。また、音声入力などの入出力手段を何というか。`,
+    opts: [`記憶装置 ／ ユーザビリティ`, `演算装置 ／ ユーザインタフェース`, `入力装置 ／ アクセシビリティ`, `出力装置 ／ ユーザエクスペリエンス`],
+    ans: 1,
+    exp: `正解は「演算装置 ／ ユーザインタフェース」（大問【４】問4・【３】問6）。CPUは制御装置と演算装置で構成され、利用者とコンピュータの接点・入出力手段をUIといいます。`
+  },
+  {
+    id: `q5`, cat: `concept`, catLabel: `色・量子化`,
+    q: `RGB各4ビット（計12ビット）のディスプレイで「000000001111」は何色になるか。また、カラープリンタでCMYを少しずつ均等に重ねると何色になるか。`,
+    opts: [`赤色 ／ 黒色`, `緑色 ／ 白色`, `青色 ／ 灰色`, `青色 ／ 黒色`],
+    ans: 2,
+    exp: `正解は「青色 ／ 灰色」（大問【４】問1・2）。R=0, G=0, B=15なので青色。CMYのインクを少しずつ同じ割合で重ねると光を均等に弱め合い灰色になります。`
+  },
+  {
+    id: `q6`, cat: `concept`, catLabel: `量子化`,
+    q: `縦100×横100の白黒画像を、(A)4段階の明るさで量子化した場合と、(B)8段階の明るさで量子化した場合を比べると、(B)は(A)の何倍のデータ量になるか。`,
+    opts: [`1.25倍`, `1.5倍`, `2倍`, `4倍`],
+    ans: 1,
+    exp: `正解は「1.5倍」（大問【４】問3）。4段階＝2の2乗＝2ビット/画素、8段階＝2の3乗＝3ビット/画素。画素数は同じなので 3 ÷ 2 = 1.5倍です。`
+  },
+  {
+    id: `q7`, cat: `binary`, catLabel: `基数変換`,
+    q: `2進数「01010101」を10進数で表すと幾つか。また、10進数の「11」を16進数で表すと何になるか。`,
+    opts: [`85 ／ B`, `85 ／ A`, `170 ／ B`, `84 ／ C`],
+    ans: 0,
+    exp: `正解は「85 ／ B」（大問【５】問1・【３】問9）。01010101 = 64+16+4+1 = 85。16進数では10=A、11=B、12=C…となります。`
+  },
+  {
+    id: `q8`, cat: `binary`, catLabel: `基数変換`,
+    q: `16進数「20」＋16進数「FF」の結果を10進数で答えると幾つか。`,
+    opts: [`275`, `287`, `295`, `319`],
+    ans: 1,
+    exp: `正解は「287」（大問【５】問4）。20(16) = 2×16 + 0 = 32、FF(16) = 15×16 + 15 = 255。32 + 255 = 287です。`
+  },
+  {
+    id: `q9`, cat: `binary`, catLabel: `補数・シフト`,
+    q: `8ビット符号付き2進数「00001111」＋「11110001」の結果（10進数）は幾つか。また、1の補数を求める際に用いる論理演算はどれか。`,
+    opts: [`0 ／ NOT`, `30 ／ AND`, `-1 ／ OR`, `0 ／ AND`],
+    ans: 0,
+    exp: `正解は「0 ／ NOT」（大問【５】問5・8）。00001111は+15、11110001はビット反転+1すると00001111(15)なので-15。和は0。1の補数は全ビット反転のNOT演算です。`
+  },
+  {
+    id: `q10`, cat: `binary`, catLabel: `シフト・N進数`,
+    q: `2進数を左に3ビットシフトすると元の何倍になるか。また、8進数「72」と7進数「55」の和（10進数）は幾つか。`,
+    opts: [`6倍 ／ 98`, `8倍 ／ 98`, `8倍 ／ 127`, `3倍 ／ 96`],
+    ans: 1,
+    exp: `正解は「8倍 ／ 98」（大問【５】問6・10）。左3ビットシフトは2の3乗＝8倍。72(8)=7×8+2=58、55(7)=5×7+5=40、58+40=98です。`
+  },
+  {
+    id: `q11`, cat: `calc`, catLabel: `画像データ量`,
+    q: `解像度が横800×縦600、24ビットカラーの画像のデータ量は何MBか。（1MB=1,000,000Bとする）`,
+    opts: [`0.48 MB`, `1.44 MB`, `1.92 MB`, `11.52 MB`],
+    ans: 1,
+    exp: `正解は「1.44 MB」（大問【６】問1）。800×600 = 480,000画素。24bit=3バイトなので 480,000×3 = 1,440,000バイト = 1.44MBです。`
+  },
+  {
+    id: `q12`, cat: `calc`, catLabel: `DPI計算`,
+    q: `ノート（約30cm×20cm）を200dpiの24ビットカラーでスキャンした時のデータ量は何MBか。（1インチ＝2.5cmとする）`,
+    opts: [`3.75 MB`, `7.68 MB`, `11.52 MB`, `23.04 MB`],
+    ans: 2,
+    exp: `正解は「11.52 MB」（大問【６】問3）。30÷2.5=12インチ、20÷2.5=8インチ。200dpiで横2400×縦1600=3,840,000画素。×3バイト = 11,520,000B = 11.52MBです。`
+  },
+  {
+    id: `q13`, cat: `calc`, catLabel: `動画・通信時間`,
+    q: `データ量1.5GBの動画を、通信速度20Mbpsの回線で送信するときにかかる時間は何秒か。（1GB＝1000MBとする）`,
+    opts: [`75秒`, `300秒`, `600秒`, `1200秒`],
+    ans: 2,
+    exp: `正解は「600秒」（大問【６】問5）。1.5GB = 1,500MB = 1,500×8 = 12,000Mbit。12,000Mbit ÷ 20Mbps = 600秒（10分）です。`
+  },
+  {
+    id: `q14`, cat: `calc`, catLabel: `ランレングス圧縮`,
+    q: `図1（縦8行×横8列）を1行目から8行目まで連続してランレングス圧縮すると35文字（数字も1文字）になった。圧縮率は何％か。（小数第1位まで）`,
+    opts: [`50.0%`, `54.7%`, `59.4%`, `4.7%`],
+    ans: 1,
+    exp: `正解は「54.7%」（大問【７】問5）。元のデータ（64マス＝64文字分）に対し35文字なので、35 ÷ 64 × 100 = 54.6875… → 54.7%です。`
+  },
+  {
+    id: `q15`, cat: `calc`, catLabel: `ランレングス圧縮`,
+    q: `1行×8列のデータでランレングス圧縮後の文字数が最大になる並びの例と、全64マスがすべて青「B」の場合の圧縮率の組み合わせはどれか。`,
+    opts: [`BBBBWWWW ／ 1.6%`, `WBWBWBWB ／ 4.7%`, `WWWWBBBB ／ 4.7%`, `WBWBWBWB ／ 6.4%`],
+    ans: 1,
+    exp: `正解は「WBWBWBWB ／ 4.7%」（大問【７】問6・7）。白青が1マスずつ交互だと圧縮後16文字で最大。全64マス青なら「64B」の3文字なので 3 ÷ 64 × 100 = 4.6875 → 4.7%です。`
+  }
+];
+
+// ===========================
+// 2. APPLICATION STATE
+// ===========================
+let appState = {
+  masteredCards: [],   // array of flashcard IDs
+  quizAnswers: {},     // { qId: chosenIndex }
+  fcFilter: `all`,
+  fcUnmasteredOnly: false,
+  fcOrder: FLASHCARDS.map((_, i) => i),
+  fcPointer: 0,
+  quizFilter: `all`,
+  bits: [0, 1, 0, 1, 0, 1, 0, 1], // default 85
+  rleGrid: []          // 8x8 array of 'W' or 'B'
+};
+
+const RLE_FIG1 = [
+  `WWBBBBBW`.split(``),
+  `WBBBBBBB`.split(``),
+  `BBBBWWWW`.split(``),
+  `WWBBBBWW`.split(``),
+  `WBBBBBWW`.split(``),
+  `BBBWWWBB`.split(``),
+  `BWWWWBBB`.split(``),
+  `WWBBBBWW`.split(``)
+];
+
+// ===========================
+// 3. STATE PERSISTENCE HELPERS
+// ===========================
+async function saveProgress() {
+  if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+    try {
+      await window.notebookAppApi.setAppState({
+        masteredCards: appState.masteredCards,
+        quizAnswers: appState.quizAnswers
+      });
+    } catch (e) {
+      // Ignore transient host persistence errors
+    }
+  }
+  updateProgressUI();
+}
+
+function updateProgressUI() {
+  const fcCount = appState.masteredCards.length;
+  const fcPct = Math.round((fcCount / FLASHCARDS.length) * 100);
+  const fcFill = document.getElementById(`fc-progress-fill`);
+  const fcText = document.getElementById(`fc-progress-text`);
+  if (fcFill) fcFill.style.width = `${fcPct}%`;
+  if (fcText) fcText.textContent = `${fcCount} / ${FLASHCARDS.length}`;
+
+  let correctCount = 0;
+  let answeredCount = 0;
+  for (let i = 0; i < QUIZ_QUESTIONS.length; i++) {
+    const q = QUIZ_QUESTIONS[i];
+    if (Object.prototype.hasOwnProperty.call(appState.quizAnswers, q.id)) {
+      answeredCount++;
+      if (appState.quizAnswers[q.id] === q.ans) correctCount++;
+    }
+  }
+  const qPct = Math.round((correctCount / QUIZ_QUESTIONS.length) * 100);
+  const qFill = document.getElementById(`quiz-progress-fill`);
+  const qText = document.getElementById(`quiz-progress-text`);
+  const qPill = document.getElementById(`quiz-score-pill`);
+  if (qFill) qFill.style.width = `${qPct}%`;
+  if (qText) qText.textContent = `${correctCount} / ${QUIZ_QUESTIONS.length}`;
+  if (qPill) qPill.textContent = `現在スコア：${correctCount} / ${QUIZ_QUESTIONS.length}（回答済 ${answeredCount}問）`;
+}
+
+// ===========================
+// 4. SECTION 01 & 02 HANDLERS
+// ===========================
+function selectSolveStep(idx) {
+  for (let i = 0; i < 5; i++) {
+    const btn = document.getElementById(`solve-btn-${i}`);
+    if (btn) btn.classList.toggle(`is-active`, i === idx);
+  }
+  const panel = document.getElementById(`solve-detail-panel`);
+  if (panel && SOLVE_STEPS[idx]) {
+    panel.innerHTML = `<strong>${SOLVE_STEPS[idx].title}</strong>：${SOLVE_STEPS[idx].desc}`;
+  }
+}
+
+function toggleCopyrightCheck(id, btn) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const isHidden = el.hasAttribute(`hidden`);
+  if (isHidden) {
+    el.removeAttribute(`hidden`);
+    if (btn) btn.textContent = `閉じる`;
+  } else {
+    el.setAttribute(`hidden`, ``);
+    if (btn) btn.textContent = `判定を見る`;
+  }
+}
+
+// ===========================
+// 5. VISUAL LAB 01: RGB & CMY
+// ===========================
+function to4Bit(n) {
+  return n.toString(2).padStart(4, `0`);
+}
+
+function describeRgbColor(r, g, b) {
+  if (r === 0 && g === 0 && b === 0) return `黒色`;
+  if (r === 15 && g === 15 && b === 15) return `白色`;
+  if (r >= 12 && g <= 3 && b <= 3) return `赤色`;
+  if (r <= 3 && g >= 12 && b <= 3) return `緑色`;
+  if (r <= 3 && g <= 3 && b >= 12) return `青色`;
+  if (r >= 12 && g >= 12 && b <= 3) return `黄色`;
+  if (r <= 3 && g >= 12 && b >= 12) return `シアン（水色）`;
+  if (r >= 12 && g <= 3 && b >= 12) return `マゼンタ（赤紫）`;
+  if (r === g && g === b) return `灰色（グレー）`;
+  return `混合色 (R=${r}, G=${g}, B=${b})`;
+}
+
+function updateRgbFromControls() {
+  const sr = document.getElementById(`slider-r`);
+  const sg = document.getElementById(`slider-g`);
+  const sb = document.getElementById(`slider-b`);
+  if (!sr || !sg || !sb) return;
+  const r4 = parseInt(sr.value, 10);
+  const g4 = parseInt(sg.value, 10);
+  const b4 = parseInt(sb.value, 10);
+
+  const br = document.getElementById(`bits-r`);
+  const bg = document.getElementById(`bits-g`);
+  const bb = document.getElementById(`bits-b`);
+  if (br) br.textContent = `${to4Bit(r4)} (${r4})`;
+  if (bg) bg.textContent = `${to4Bit(g4)} (${g4})`;
+  if (bb) bb.textContent = `${to4Bit(b4)} (${b4})`;
+
+  const r8 = r4 * 17;
+  const g8 = g4 * 17;
+  const b8 = b4 * 17;
+  const swatch = document.getElementById(`rgb-swatch`);
+  const cap = document.getElementById(`rgb-swatch-caption`);
+  if (swatch) swatch.style.backgroundColor = `rgb(${r8}, ${g8}, ${b8})`;
+  if (cap) {
+    const code12 = `${to4Bit(r4)}${to4Bit(g4)}${to4Bit(b4)}`;
+    cap.textContent = `12bit: ${code12} → ${describeRgbColor(r4, g4, b4)}`;
+  }
+}
+
+function setRgbPreset(r, g, b) {
+  const sr = document.getElementById(`slider-r`);
+  const sg = document.getElementById(`slider-g`);
+  const sb = document.getElementById(`slider-b`);
+  if (sr) sr.value = String(r);
+  if (sg) sg.value = String(g);
+  if (sb) sb.value = String(b);
+  updateRgbFromControls();
+}
+
+function updateCmyMix(level) {
+  const dot = document.getElementById(`cmy-center-dot`);
+  const pill = document.getElementById(`cmy-result-pill`);
+  const val = parseInt(level, 10);
+  if (val === 1) {
+    if (dot) dot.setAttribute(`fill`, `var(--cmy-mix-light)`);
+    if (pill) pill.textContent = `少しずつ均等に重ねる → 灰色（グレー）【問2正解】`;
+  } else if (val === 2) {
+    if (dot) dot.setAttribute(`fill`, `var(--cmy-mix-mid)`);
+    if (pill) pill.textContent = `中程度に重ねる → 濃い灰色`;
+  } else {
+    if (dot) dot.setAttribute(`fill`, `var(--cmy-mix-dark)`);
+    if (pill) pill.textContent = `最大量で重ねる → 黒色（光をほぼ吸収）`;
+  }
+}
+
+// ===========================
+// 6. VISUAL LAB 02: 8-BIT TRAINER
+// ===========================
+function renderBinaryTrainer() {
+  const row = document.getElementById(`bit-row`);
+  if (!row) return;
+  const weights = [128, 64, 32, 16, 8, 4, 2, 1];
+  let html = ``;
+  for (let i = 0; i < 8; i++) {
+    const bit = appState.bits[i];
+    const cls = `bit-tile${bit === 1 ? ` is-on` : ``}${i === 0 ? ` is-sign` : ``}`;
+    html += `<button type="button" class="${cls}" onclick="toggleBit(${i})" aria-label="${weights[i]}のビット（現在${bit}）">
+      <span class="bit-weight">${weights[i]}</span>
+      <span class="bit-val">${bit}</span>
+    </button>`;
+  }
+  row.innerHTML = html;
+
+  const binStr = appState.bits.join(``);
+  let dec = 0;
+  const activeWeights = [];
+  for (let i = 0; i < 8; i++) {
+    if (appState.bits[i] === 1) {
+      dec += weights[i];
+      activeWeights.push(weights[i]);
+    }
+  }
+  const signedVal = appState.bits[0] === 1 ? dec - 256 : dec;
+  const hi = parseInt(binStr.slice(0, 4), 2);
+  const lo = parseInt(binStr.slice(4, 8), 2);
+  const hexChars = `0123456789ABCDEF`;
+  const hexStr = `${hexChars[hi]}${hexChars[lo]}`;
+  const onesBits = appState.bits.map((b) => (b === 1 ? 0 : 1));
+  const onesStr = onesBits.join(``);
+  const twosVal = (256 - dec) % 256;
+  const twosStr = twosVal.toString(2).padStart(8, `0`);
+  const twosSigned = twosVal >= 128 ? twosVal - 256 : twosVal;
+
+  const setTxt = (id, txt) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = txt;
+  };
+  setTxt(`out-bin`, binStr);
+  setTxt(`out-dec`, `${dec}`);
+  setTxt(`out-hex`, `${hexStr} (${binStr.slice(0, 4)}=${hexChars[hi]}, ${binStr.slice(4, 8)}=${hexChars[lo]})`);
+  setTxt(`out-signed`, `${signedVal >= 0 ? `+` : ``}${signedVal}`);
+  setTxt(`out-ones`, onesStr);
+  setTxt(`out-twos`, `${twosStr} (${twosSigned >= 0 ? `+` : ``}${twosSigned})`);
+
+  const note = document.getElementById(`bit-formula-note`);
+  if (note) {
+    const expr = activeWeights.length > 0 ? activeWeights.join(` + `) : `0`;
+    note.innerHTML = `<strong>重み展開（符号なし）</strong>：${expr} = <strong>${dec}</strong> ／ <strong>符号付き解釈</strong>：最上位ビットが ${appState.bits[0]} のため <strong>${signedVal >= 0 ? `+` : ``}${signedVal}</strong>`;
+  }
+}
+
+function toggleBit(idx) {
+  appState.bits[idx] = appState.bits[idx] === 1 ? 0 : 1;
+  renderBinaryTrainer();
+}
+
+function loadBinaryPreset(val) {
+  const bin = val.toString(2).padStart(8, `0`);
+  appState.bits = bin.split(``).map((c) => parseInt(c, 10));
+  renderBinaryTrainer();
+}
+
+function shiftBits(dir, count) {
+  let arr = appState.bits.slice();
+  if (dir === `left`) {
+    for (let c = 0; c < count; c++) {
+      arr.shift();
+      arr.push(0);
+    }
+  } else {
+    for (let c = 0; c < count; c++) {
+      arr.pop();
+      arr.unshift(0);
+    }
+  }
+  appState.bits = arr;
+  renderBinaryTrainer();
+}
+
+function applyNot() {
+  appState.bits = appState.bits.map((b) => (b === 1 ? 0 : 1));
+  renderBinaryTrainer();
+}
+
+function applyTwosComp() {
+  let dec = parseInt(appState.bits.join(``), 2);
+  let twos = (256 - dec) % 256;
+  loadBinaryPreset(twos);
+}
+
+// ===========================
+// 7. VISUAL LAB 03: DPI & CALCULATOR
+// ===========================
+function setCalcMode(mode) {
+  const imgPanel = document.getElementById(`calc-image-panel`);
+  const vidPanel = document.getElementById(`calc-video-panel`);
+  const vidRow = document.getElementById(`video-inputs-row`);
+  const trRow = document.getElementById(`transfer-inputs-row`);
+  if (!imgPanel || !vidPanel || !vidRow || !trRow) return;
+
+  if (mode === `q1` || mode === `q2` || mode === `q3`) {
+    imgPanel.removeAttribute(`hidden`);
+    vidPanel.setAttribute(`hidden`, ``);
+    const u = document.getElementById(`calc-unit`);
+    const w = document.getElementById(`calc-w`);
+    const h = document.getElementById(`calc-h`);
+    const d = document.getElementById(`calc-dpi`);
+    const bpp = document.getElementById(`calc-bpp`);
+    if (bpp) bpp.value = `24`;
+    if (mode === `q1`) {
+      if (u) u.value = `px`;
+      if (w) w.value = `800`;
+      if (h) h.value = `600`;
+    } else if (mode === `q2`) {
+      if (u) u.value = `inch`;
+      if (w) w.value = `5`;
+      if (h) h.value = `4`;
+      if (d) d.value = `250`;
+    } else if (mode === `q3`) {
+      if (u) u.value = `cm`;
+      if (w) w.value = `30`;
+      if (h) h.value = `20`;
+      if (d) d.value = `200`;
+    }
+    updateImageCalc();
+  } else if (mode === `q4`) {
+    imgPanel.setAttribute(`hidden`, ``);
+    vidPanel.removeAttribute(`hidden`);
+    vidRow.removeAttribute(`hidden`);
+    trRow.setAttribute(`hidden`, ``);
+    const kb = document.getElementById(`vid-kb`);
+    const fps = document.getElementById(`vid-fps`);
+    const sec = document.getElementById(`vid-sec`);
+    if (kb) kb.value = `800`;
+    if (fps) fps.value = `30`;
+    if (sec) sec.value = `60`;
+    updateVideoCalc();
+  } else if (mode === `q5`) {
+    imgPanel.setAttribute(`hidden`, ``);
+    vidPanel.removeAttribute(`hidden`);
+    vidRow.setAttribute(`hidden`, ``);
+    trRow.removeAttribute(`hidden`);
+    const gb = document.getElementById(`tr-gb`);
+    const mbps = document.getElementById(`tr-mbps`);
+    if (gb) gb.value = `1.5`;
+    if (mbps) mbps.value = `20`;
+    updateTransferCalc();
+  }
+}
+
+function updateImageCalc() {
+  const uEl = document.getElementById(`calc-unit`);
+  const wEl = document.getElementById(`calc-w`);
+  const hEl = document.getElementById(`calc-h`);
+  const dEl = document.getElementById(`calc-dpi`);
+  const bEl = document.getElementById(`calc-bpp`);
+  if (!uEl || !wEl || !hEl || !dEl || !bEl) return;
+
+  const unit = uEl.value;
+  const wRaw = Math.max(0.1, parseFloat(wEl.value) || 1);
+  const hRaw = Math.max(0.1, parseFloat(hEl.value) || 1);
+  const dpi = Math.max(1, parseFloat(dEl.value) || 200);
+  const bpp = parseInt(bEl.value, 10) || 24;
+  const bytesPerPx = bpp / 8;
+
+  const wLabel = document.getElementById(`calc-w-label`);
+  const hLabel = document.getElementById(`calc-h-label`);
+  dEl.disabled = (unit === `px`);
+
+  let wIn = 0;
+  let hIn = 0;
+  let pxW = 0;
+  let pxH = 0;
+  let step1Title = `① サイズ確認`;
+  let step1Math = ``;
+
+  if (unit === `px`) {
+    if (wLabel) wLabel.textContent = `横画素数 (px)`;
+    if (hLabel) hLabel.textContent = `縦画素数 (px)`;
+    pxW = Math.round(wRaw);
+    pxH = Math.round(hRaw);
+    step1Math = `横 ${pxW.toLocaleString()} px × 縦 ${pxH.toLocaleString()} px`;
+  } else if (unit === `inch`) {
+    if (wLabel) wLabel.textContent = `横幅 (inch)`;
+    if (hLabel) hLabel.textContent = `縦幅 (inch)`;
+    wIn = wRaw;
+    hIn = hRaw;
+    pxW = Math.round(wIn * dpi);
+    pxH = Math.round(hIn * dpi);
+    step1Title = `① インチ × dpi → 画素数`;
+    step1Math = `${wIn}×${dpi}=${pxW.toLocaleString()} / ${hIn}×${dpi}=${pxH.toLocaleString()}`;
+  } else {
+    if (wLabel) wLabel.textContent = `横幅 (cm)`;
+    if (hLabel) hLabel.textContent = `縦幅 (cm)`;
+    wIn = +(wRaw / 2.5).toFixed(2);
+    hIn = +(hRaw / 2.5).toFixed(2);
+    pxW = Math.round(wIn * dpi);
+    pxH = Math.round(hIn * dpi);
+    step1Title = `① cm ÷ 2.5 → インチ換算`;
+    step1Math = `${wRaw}÷2.5=${wIn}in, ${hRaw}÷2.5=${hIn}in (${pxW}×${pxH}px)`;
+  }
+
+  const totalPx = pxW * pxH;
+  const totalBytes = totalPx * bytesPerPx;
+  const totalMB = +(totalBytes / 1000000).toFixed(4);
+
+  const pipe = document.getElementById(`image-pipeline`);
+  if (pipe) {
+    pipe.innerHTML = `
+      <div class="formula-step">
+        <div class="formula-step-title">${step1Title}</div>
+        <div class="formula-step-math">${step1Math}</div>
+      </div>
+      <div class="formula-step">
+        <div class="formula-step-title">② 総画素数の算出</div>
+        <div class="formula-step-math">${pxW.toLocaleString()} × ${pxH.toLocaleString()} = ${totalPx.toLocaleString()} 画素</div>
+      </div>
+      <div class="formula-step">
+        <div class="formula-step-title">③ 色深度 (${bpp}bit=${bytesPerPx}B) 乗算</div>
+        <div class="formula-step-math">${totalPx.toLocaleString()} × ${bytesPerPx}B = ${totalBytes.toLocaleString()} B</div>
+      </div>
+      <div class="formula-step is-result">
+        <div class="formula-step-title">④ MB換算 (÷1,000,000)</div>
+        <div class="formula-step-math">${totalMB} MB</div>
+      </div>
+    `;
+  }
+
+  // Render clean SVG model
+  const svgBox = document.getElementById(`dpi-svg-container`);
+  if (svgBox) {
+    const aspect = Math.min(2.2, Math.max(0.5, pxW / Math.max(1, pxH)));
+    const boxW = Math.round(110 * aspect);
+    const boxH = 110;
+    const densityDots = unit === `px` ? 6 : Math.min(12, Math.max(3, Math.round(dpi / 40)));
+    let dotsSvg = ``;
+    for (let dy = 0; dy < densityDots; dy++) {
+      for (let dx = 0; dx < densityDots; dx++) {
+        const cx = 18 + (dx + 0.5) * (80 / densityDots);
+        const cy = 22 + (dy + 0.5) * (80 / densityDots);
+        dotsSvg += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${Math.max(1.5, 14 / densityDots).toFixed(1)}" fill="var(--secondary)"></circle>`;
+      }
+    }
+    svgBox.innerHTML = `
+      <svg viewBox="0 0 260 150" width="260" height="150" style="min-height:140px;" aria-label="画像サイズとdpiの模式図">
+        <rect x="10" y="14" width="96" height="96" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"></rect>
+        ${dotsSvg}
+        <text x="58" y="128" text-anchor="middle" font-size="10" font-weight="700" fill="var(--on-surface)">1in四方 (${unit === `px` ? `画素グリッド` : `${dpi} dpi`})</text>
+        <rect x="132" y="18" width="${Math.min(115, boxW)}" height="${Math.min(95, boxH * 0.85)}" fill="var(--secondary-container)" stroke="var(--secondary)" stroke-width="1.5"></rect>
+        <text x="188" y="64" text-anchor="middle" font-size="10" font-weight="700" fill="var(--secondary)">${pxW.toLocaleString()} × ${pxH.toLocaleString()}</text>
+        <text x="188" y="80" text-anchor="middle" font-size="9" fill="var(--on-surface)">${bpp}bit (${bytesPerPx}B/画素)</text>
+        <text x="188" y="128" text-anchor="middle" font-size="10" font-weight="700" fill="var(--tertiary)">合計 ${totalMB} MB</text>
+      </svg>
+      <div style="max-width:34ch; font-size:0.88rem;">
+        <strong>モデルの見方：</strong>dpi（dots per inch）は「1インチあたりのドット数」です。縦横それぞれのインチ数にdpiを掛けると総画素数が求まり、24bitカラーなら3バイトを掛けます。
+      </div>
+    `;
+  }
+}
+
+function updateVideoCalc() {
+  const kbEl = document.getElementById(`vid-kb`);
+  const fpsEl = document.getElementById(`vid-fps`);
+  const secEl = document.getElementById(`vid-sec`);
+  if (!kbEl || !fpsEl || !secEl) return;
+  const kb = Math.max(1, parseFloat(kbEl.value) || 800);
+  const fps = Math.max(1, parseFloat(fpsEl.value) || 30);
+  const sec = Math.max(1, parseFloat(secEl.value) || 60);
+
+  const perSecKb = kb * fps;
+  const totalKb = perSecKb * sec;
+  const totalGb = +(totalKb / 1000000).toFixed(4);
+
+  const pipe = document.getElementById(`video-pipeline`);
+  if (pipe) {
+    pipe.innerHTML = `
+      <div class="formula-step">
+        <div class="formula-step-title">① 1秒間のデータ量</div>
+        <div class="formula-step-math">${kb} KB × ${fps} fps = ${perSecKb.toLocaleString()} KB/秒</div>
+      </div>
+      <div class="formula-step">
+        <div class="formula-step-title">② ${sec}秒間の総容量 (KB)</div>
+        <div class="formula-step-math">${perSecKb.toLocaleString()} × ${sec} = ${totalKb.toLocaleString()} KB</div>
+      </div>
+      <div class="formula-step is-result">
+        <div class="formula-step-title">③ GB換算 (÷1,000,000)</div>
+        <div class="formula-step-math">${totalGb} GB</div>
+      </div>
+    `;
+  }
+}
+
+function updateTransferCalc() {
+  const gbEl = document.getElementById(`tr-gb`);
+  const mbpsEl = document.getElementById(`tr-mbps`);
+  if (!gbEl || !mbpsEl) return;
+  const gb = Math.max(0.01, parseFloat(gbEl.value) || 1.5);
+  const mbps = Math.max(0.1, parseFloat(mbpsEl.value) || 20);
+
+  const mb = gb * 1000;
+  const mbit = mb * 8;
+  const sec = +(mbit / mbps).toFixed(1);
+
+  const pipe = document.getElementById(`video-pipeline`);
+  if (pipe) {
+    pipe.innerHTML = `
+      <div class="formula-step">
+        <div class="formula-step-title">① MB換算 (1GB=1000MB)</div>
+        <div class="formula-step-math">${gb} GB = ${mb.toLocaleString()} MB</div>
+      </div>
+      <div class="formula-step">
+        <div class="formula-step-title">② ビット換算 (×8bit)</div>
+        <div class="formula-step-math">${mb.toLocaleString()} × 8 = ${mbit.toLocaleString()} Mbit</div>
+      </div>
+      <div class="formula-step is-result">
+        <div class="formula-step-title">③ 送信時間 (÷ ${mbps} Mbps)</div>
+        <div class="formula-step-math">${sec} 秒（${(sec / 60).toFixed(1)} 分）</div>
+      </div>
+    `;
+  }
+}
+
+// ===========================
+// 8. VISUAL LAB 04: 8x8 RLE SIMULATOR
+// ===========================
+function rleEncodeArray(arr) {
+  if (arr.length === 0) return [];
+  const runs = [];
+  let cur = arr[0];
+  let count = 1;
+  for (let i = 1; i < arr.length; i++) {
+    if (arr[i] === cur) {
+      count++;
+    } else {
+      runs.push({ color: cur, count: count });
+      cur = arr[i];
+      count = 1;
+    }
+  }
+  runs.push({ color: cur, count: count });
+  return runs;
+}
+
+function loadRlePreset(name) {
+  const g = [];
+  if (name === `fig1`) {
+    for (let r = 0; r < 8; r++) g.push(RLE_FIG1[r].slice());
+  } else if (name === `allBlue`) {
+    for (let r = 0; r < 8; r++) g.push(new Array(8).fill(`B`));
+  } else if (name === `stripes`) {
+    for (let r = 0; r < 8; r++) g.push(new Array(8).fill(r % 2 === 0 ? `W` : `B`));
+  } else if (name === `checker`) {
+    for (let r = 0; r < 8; r++) {
+      const row = [];
+      for (let c = 0; c < 8; c++) row.push((r + c) % 2 === 0 ? `W` : `B`);
+      g.push(row);
+    }
+  }
+  appState.rleGrid = g;
+  renderRleLab();
+}
+
+function rotateRle90() {
+  const g = appState.rleGrid;
+  const next = Array.from({ length: 8 }, () => new Array(8).fill(`W`));
+  for (let r = 0; r < 8; r++) {
+    for (let c = 0; c < 8; c++) {
+      next[c][7 - r] = g[r][c];
+    }
+  }
+  appState.rleGrid = next;
+  renderRleLab();
+}
+
+function toggleRleCell(r, c) {
+  appState.rleGrid[r][c] = appState.rleGrid[r][c] === `W` ? `B` : `W`;
+  renderRleLab();
+}
+
+function renderRleLab() {
+  const frame = document.getElementById(`rle-grid-frame`);
+  if (!frame) return;
+
+  let gridHtml = `<div class="rle-col-headers"><span></span>`;
+  for (let c = 1; c <= 8; c++) gridHtml += `<span>${c}</span>`;
+  gridHtml += `</div>`;
+
+  for (let r = 0; r < 8; r++) {
+    gridHtml += `<div class="rle-matrix-row"><span class="rle-row-num">${r + 1}</span>`;
+    for (let c = 0; c < 8; c++) {
+      const val = appState.rleGrid[r][c];
+      gridHtml += `<button type="button" class="rle-cell${val === `B` ? ` is-blue` : ``}" onclick="toggleRleCell(${r},${c})" aria-label="${r + 1}行${c + 1}列：${val === `B` ? `青B` : `白W`}">${val}</button>`;
+    }
+    gridHtml += `</div>`;
+  }
+  frame.innerHTML = gridHtml;
+
+  // Flat continuous encode
+  const flat = [];
+  for (let r = 0; r < 8; r++) {
+    for (let c = 0; c < 8; c++) flat.push(appState.rleGrid[r][c]);
+  }
+  const runs = rleEncodeArray(flat);
+  let totalChars = 0;
+  let streamHtml = ``;
+  for (let i = 0; i < runs.length; i++) {
+    const token = `${runs[i].count}${runs[i].color}`;
+    totalChars += token.length;
+    streamHtml += `<span class="rle-token ${runs[i].color === `B` ? `is-b` : `is-w`}">${token}</span>`;
+  }
+  const ratio = ((totalChars / 64) * 100).toFixed(1);
+
+  const tcEl = document.getElementById(`rle-total-chars`);
+  const raEl = document.getElementById(`rle-ratio`);
+  const sbEl = document.getElementById(`rle-stream-box`);
+  if (tcEl) tcEl.textContent = `${totalChars}文字`;
+  if (raEl) raEl.textContent = `${ratio}%`;
+  if (sbEl) sbEl.innerHTML = streamHtml;
+
+  // Per-row summary
+  const rsEl = document.getElementById(`rle-row-summary`);
+  if (rsEl) {
+    let rowHtml = ``;
+    for (let r = 0; r < 8; r++) {
+      const rr = rleEncodeArray(appState.rleGrid[r]);
+      const str = rr.map((x) => `${x.count}${x.color}`).join(``);
+      rowHtml += `<div class="rle-row-line"><span>${r + 1}行目単体</span><strong>${str}（${str.length}文字）</strong></div>`;
+    }
+    rsEl.innerHTML = rowHtml;
+  }
+}
+
+// ===========================
+// 9. FLASHCARDS ENGINE
+// ===========================
+function getFilteredCardIndices() {
+  const result = [];
+  for (let i = 0; i < appState.fcOrder.length; i++) {
+    const card = FLASHCARDS[appState.fcOrder[i]];
+    const catMatch = appState.fcFilter === `all` || card.cat === appState.fcFilter;
+    const masteryMatch = !appState.fcUnmasteredOnly || appState.masteredCards.indexOf(card.id) === -1;
+    if (catMatch && masteryMatch) result.push(appState.fcOrder[i]);
+  }
+  return result;
+}
+
+function renderFlashcard() {
+  const list = getFilteredCardIndices();
+  const cardEl = document.getElementById(`fc-card`);
+  const catTag = document.getElementById(`fc-cat-tag`);
+  const counter = document.getElementById(`fc-counter`);
+  const counterBack = document.getElementById(`fc-counter-back`);
+  const termEl = document.getElementById(`fc-term`);
+  const defEl = document.getElementById(`fc-def`);
+  const tipEl = document.getElementById(`fc-exam-tip`);
+  const badge = document.getElementById(`fc-mastery-badge`);
+
+  if (cardEl) cardEl.classList.remove(`is-flipped`);
+
+  if (list.length === 0) {
+    if (catTag) catTag.textContent = `完了`;
+    if (counter) counter.textContent = `0 / 0`;
+    if (counterBack) counterBack.textContent = `0 / 0`;
+    if (termEl) termEl.textContent = `この条件の未習得カードはありません！`;
+    if (defEl) defEl.textContent = `すべての対象用語を習得済みです。「未習得のみ表示」をオフにすると再確認できます。`;
+    if (tipEl) tipEl.textContent = ``;
+    if (badge) badge.setAttribute(`hidden`, ``);
+    return;
+  }
+
+  if (appState.fcPointer >= list.length) appState.fcPointer = 0;
+  if (appState.fcPointer < 0) appState.fcPointer = list.length - 1;
+
+  const item = FLASHCARDS[list[appState.fcPointer]];
+  const isMastered = appState.masteredCards.indexOf(item.id) !== -1;
+
+  if (catTag) catTag.textContent = item.catLabel;
+  if (counter) counter.textContent = `${appState.fcPointer + 1} / ${list.length}`;
+  if (counterBack) counterBack.textContent = `${appState.fcPointer + 1} / ${list.length}`;
+  if (termEl) termEl.textContent = item.term;
+  if (defEl) defEl.textContent = item.def;
+  if (tipEl) tipEl.textContent = item.tip;
+  if (badge) {
+    if (isMastered) badge.removeAttribute(`hidden`);
+    else badge.setAttribute(`hidden`, ``);
+  }
+}
+
+function flipFlashcard() {
+  const cardEl = document.getElementById(`fc-card`);
+  if (cardEl) cardEl.classList.toggle(`is-flipped`);
+}
+
+function moveFlashcard(delta) {
+  const list = getFilteredCardIndices();
+  if (list.length === 0) return;
+  appState.fcPointer = (appState.fcPointer + delta + list.length) % list.length;
+  renderFlashcard();
+}
+
+function markFlashcard(mastered) {
+  const list = getFilteredCardIndices();
+  if (list.length === 0) return;
+  const item = FLASHCARDS[list[appState.fcPointer]];
+  const idx = appState.masteredCards.indexOf(item.id);
+  if (mastered && idx === -1) {
+    appState.masteredCards.push(item.id);
+  } else if (!mastered && idx !== -1) {
+    appState.masteredCards.splice(idx, 1);
+  }
+  saveProgress();
+  moveFlashcard(1);
+}
+
+function filterFlashcards(cat, btn) {
+  appState.fcFilter = cat;
+  appState.fcPointer = 0;
+  const parent = btn ? btn.parentElement : null;
+  if (parent) {
+    const btns = parent.querySelectorAll(`button`);
+    btns.forEach((b) => b.classList.remove(`is-selected`));
+  }
+  if (btn) btn.classList.add(`is-selected`);
+  renderFlashcard();
+}
+
+function toggleUnmasteredOnly() {
+  appState.fcUnmasteredOnly = !appState.fcUnmasteredOnly;
+  appState.fcPointer = 0;
+  const btn = document.getElementById(`fc-unmastered-btn`);
+  if (btn) btn.classList.toggle(`is-selected`, appState.fcUnmasteredOnly);
+  renderFlashcard();
+}
+
+function shuffleFlashcards() {
+  const arr = appState.fcOrder.slice();
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const tmp = arr[i];
+    arr[i] = arr[j];
+    arr[j] = tmp;
+  }
+  appState.fcOrder = arr;
+  appState.fcPointer = 0;
+  renderFlashcard();
+}
+
+// ===========================
+// 10. QUIZ ENGINE
+// ===========================
+function renderQuiz() {
+  const container = document.getElementById(`quiz-list`);
+  if (!container) return;
+
+  const filtered = QUIZ_QUESTIONS.filter((q) => appState.quizFilter === `all` || q.cat === appState.quizFilter);
+  const labels = [`ア`, `イ`, `ウ`, `エ`];
+  let html = ``;
+
+  for (let i = 0; i < filtered.length; i++) {
+    const q = filtered[i];
+    const hasAnswered = Object.prototype.hasOwnProperty.call(appState.quizAnswers, q.id);
+    const chosen = hasAnswered ? appState.quizAnswers[q.id] : -1;
+    const isCorrect = hasAnswered && chosen === q.ans;
+
+    let statusBadge = `<span class="tag is-blue">${q.catLabel}</span>`;
+    if (hasAnswered) {
+      statusBadge = isCorrect
+        ? `<span class="tag is-ok">正解</span>`
+        : `<span class="tag is-ng">不正解</span>`;
+    }
+
+    html += `<article class="quiz-card" id="card-${q.id}">
+      <div class="quiz-q-head">
+        <span class="index-num">Q${i + 1}</span>
+        ${statusBadge}
+      </div>
+      <div style="font-weight:700; margin-bottom:var(--space-sm);">${q.q}</div>
+      <div class="quiz-options">`;
+
+    for (let j = 0; j < q.opts.length; j++) {
+      let optCls = `quiz-opt`;
+      if (hasAnswered) {
+        if (j === q.ans) optCls += ` is-correct`;
+        else if (j === chosen) optCls += ` is-wrong`;
+      }
+      html += `<button type="button" class="${optCls}" ${hasAnswered ? `disabled` : ``} onclick="answerQuiz('${q.id}', ${j})">
+        <span class="index-num">${labels[j]}.</span>
+        <span>${q.opts[j]}</span>
+      </button>`;
+    }
+    html += `</div>`;
+
+    if (hasAnswered) {
+      html += `<div class="quiz-explain ${isCorrect ? `is-ok` : `is-ng`}">
+        <strong>${isCorrect ? `正解！` : `解説：`}</strong>${q.exp}
+      </div>`;
+    }
+    html += `</article>`;
+  }
+
+  container.innerHTML = html;
+}
+
+function answerQuiz(qId, optIdx) {
+  appState.quizAnswers[qId] = optIdx;
+  saveProgress();
+  renderQuiz();
+}
+
+function filterQuiz(cat, btn) {
+  appState.quizFilter = cat;
+  const parent = btn ? btn.parentElement : null;
+  if (parent) {
+    const btns = parent.querySelectorAll(`button`);
+    btns.forEach((b) => b.classList.remove(`is-selected`));
+  }
+  if (btn) btn.classList.add(`is-selected`);
+  renderQuiz();
+}
+
+function resetQuiz(btn) {
+  if (!btn) return;
+  if (btn.dataset.armed !== `true`) {
+    btn.dataset.armed = `true`;
+    btn.textContent = `もう一度押して確定リセット`;
+    return;
+  }
+  btn.dataset.armed = `false`;
+  btn.textContent = `解答をリセット`;
+  appState.quizAnswers = {};
+  saveProgress();
+  renderQuiz();
+}
+
+// ===========================
+// 11. TOC SCROLL SPY & INIT
+// ===========================
+function setupScrollSpy() {
+  const sections = document.querySelectorAll(`.study-section`);
+  const tocLinks = document.querySelectorAll(`.toc-link`);
+  if (!(`IntersectionObserver` in window) || sections.length === 0) return;
+
+  const observer = new IntersectionObserver((entries) => {
+    for (let i = 0; i < entries.length; i++) {
+      if (entries[i].isIntersecting) {
+        const id = entries[i].target.id;
+        tocLinks.forEach((link) => {
+          link.classList.toggle(`is-active`, link.dataset.toc === id);
+        });
+      }
+    }
+  }, { rootMargin: `-20% 0px -65% 0px`, threshold: 0.01 });
+
+  sections.forEach((sec) => observer.observe(sec));
+}
+
+async function initApp() {
+  // Load persisted state via notebookAppApi if available
+  if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+    try {
+      const saved = await window.notebookAppApi.getAppState();
+      if (saved) {
+        if (Array.isArray(saved.masteredCards)) appState.masteredCards = saved.masteredCards;
+        if (saved.quizAnswers && typeof saved.quizAnswers === `object`) appState.quizAnswers = saved.quizAnswers;
+      }
+    } catch (e) {
+      // Proceed with clean default state
+    }
+  }
+
+  // Initialize interactive modules
+  updateRgbFromControls();
+  updateCmyMix(1);
+  renderBinaryTrainer();
+  setCalcMode(`q1`);
+  loadRlePreset(`fig1`);
+  renderFlashcard();
+  renderQuiz();
+  updateProgressUI();
+  setupScrollSpy();
+
+  if (window.lucide && typeof window.lucide.createIcons === `function`) {
+    window.lucide.createIcons();
+  }
+
+  if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+    window.notebookAppApi.notifyAppReady();
+  }
+}
+
+document.addEventListener(`DOMContentLoaded`, initApp);
+</script>
+</body>
+</html>
