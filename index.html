@@ -1,152 +1,1977 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>情報Ⅰ学習用App - ポップなサンプルサイト</title>
-    <!-- Tailwind CSSの読み込み -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <style>
-        /* Interフォントを適用 */
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap');
-        :root {
-            font-family: 'Inter', sans-serif;
-        }
-    </style>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        'custom-pink': '#FF69B4', /* ホットピンク */
-                        'custom-blue': '#40BFFF', /* スカイブルー */
-                        'custom-yellow': '#FFD700', /* ゴールド */
-                    }
-                }
-            }
-        }
-    </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="sticker">
+  <title>情報Ⅰ 学習ポータル｜高校生のための教科書ナビ＆コンテンツハブ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Sticker) */
+      --background: #fef7ff;
+      --surface-container-low: #ffffff;
+      --surface-container: #f8eef8;
+      --surface-container-high: #f2e8f2;
+
+      /* Ink */
+      --on-surface: #2e1a28;
+      --on-surface-variant: #604868;
+
+      /* Rules */
+      --outline: #907898;
+      --outline-variant: #dcc8e0;
+
+      /* Accents */
+      --primary: #c2207f;
+      --on-primary: #ffffff;
+      --primary-container: #f080c0;
+      --on-primary-container: #2e1a28;
+      --secondary: #7c52aa;
+      --on-secondary: #ffffff;
+      --secondary-container: #ede4f7;
+      --tertiary: #0096cc;
+      --tertiary-container: #ddf3fc;
+      --error: #c53030;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #c2207f;
+      --data-2: #7c52aa;
+      --data-3: #0096cc;
+      --data-4: #d96a00;
+      --data-context: #c8b8d0;
+
+      /* Fonts */
+      --font-headline: 'Noto Sans JP', 'DM Sans', sans-serif;
+      --font-body: 'Noto Sans JP', 'DM Sans', sans-serif;
+      --font-label: 'Noto Sans JP', 'DM Sans', sans-serif;
+
+      /* Shape */
+      --rounded: 1rem;
+      --rounded-lg: 2rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --shadow-pink: 0 4px 16px rgb(224 64 160 / 0.2);
+      --shadow-pink-deep: 0 10px 28px rgb(224 64 160 / 0.32);
+      --shadow-grape: 0 4px 16px rgb(124 82 170 / 0.2);
+      --shadow-grape-deep: 0 10px 28px rgb(124 82 170 / 0.3);
+      --shadow-sky: 0 4px 16px rgb(0 150 204 / 0.2);
+      --shadow-sky-deep: 0 10px 28px rgb(0 150 204 / 0.28);
+      --pop-scale: scale(1.03);
+      --lift: translateY(-4px);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+      /* Shared semantic tokens */
+      --positive: #15803d;
+      --positive-container: #dcfce7;
+      --warning: #b45309;
+      --warning-container: #fef3c7;
+      --focus: var(--primary);
+
+      /* Dashboard / Explorer type scale */
+      --display-size: clamp(1.85rem, 1.35rem + 1.8vw, 2.75rem);
+      --headline-size: clamp(1.25rem, 1.08rem + 0.65vw, 1.625rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    a {
+      color: var(--primary);
+      font-weight: 700;
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 3px;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Navigation Bar */
+    .top-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--shadow-sky);
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      color: var(--on-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-pink);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--subhead-size);
+      line-height: 1.2;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .brand-sub {
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.875rem;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .nav-pill:hover {
+      transform: var(--pop-scale);
+      background: var(--secondary-container);
+      color: var(--secondary);
+      box-shadow: var(--shadow-grape);
+    }
+
+    /* Typography helpers */
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      letter-spacing: 0;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .display em {
+      font-style: normal;
+      color: var(--primary);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .section-desc {
+      margin: var(--space-xs) 0 0;
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+    }
+
+    .en-kicker {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Badges & Pills */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-size: var(--label-size);
+      font-weight: 700;
+      line-height: 1.4;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .badge-grape {
+      background: var(--secondary-container);
+      color: var(--secondary);
+    }
+
+    .badge-sky {
+      background: var(--tertiary-container);
+      color: var(--on-surface);
+    }
+
+    .badge-positive {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+
+    .tag-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-sm);
+      font-size: var(--label-size);
+      font-weight: 700;
+      border: 2px solid var(--secondary);
+      color: var(--secondary);
+      background: var(--surface-container-low);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: none;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: var(--body-size);
+      text-decoration: none;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn:hover { transform: var(--pop-scale); }
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .btn-primary:hover { box-shadow: var(--shadow-pink-deep); }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+    .btn-secondary:hover { box-shadow: var(--shadow-grape-deep); }
+
+    .btn-quiet {
+      background: var(--surface-container);
+      color: var(--primary);
+    }
+    .btn-quiet:hover {
+      background: var(--surface-container-high);
+      box-shadow: var(--shadow-pink);
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg);
+    }
+    .card.tint-sky { box-shadow: var(--shadow-sky); }
+    .card.tint-grape { box-shadow: var(--shadow-grape); }
+
+    .card-interactive {
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .card-interactive:hover {
+      transform: var(--lift);
+      box-shadow: var(--shadow-pink-deep);
+    }
+    .card-interactive.tint-sky:hover { box-shadow: var(--shadow-sky-deep); }
+    .card-interactive.tint-grape:hover { box-shadow: var(--shadow-grape-deep); }
+
+    /* Hero Section */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+
+    .hero-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--shadow-pink);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-lg);
+    }
+
+    .hero-lede {
+      color: var(--on-surface-variant);
+      max-width: 58ch;
+      margin: var(--space-md) 0 0;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .hero-stats-col {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-md);
+    }
+
+    .kpi-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-sky);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .kpi-card.kpi-grape { box-shadow: var(--shadow-grape); }
+
+    .kpi-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .kpi-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+    .kpi-value em {
+      font-style: normal;
+      color: var(--primary);
+    }
+
+    .kpi-caption {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-high);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    .progress-fill.fill-pink { background: var(--primary); }
+    .progress-fill.fill-grape { background: var(--secondary); }
+
+    /* Content Hub Grid (4 pillars) */
+    .hub-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .hub-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+      cursor: pointer;
+      text-align: left;
+      border: none;
+    }
+    .hub-card.is-selected {
+      box-shadow: var(--shadow-pink-deep);
+      background: var(--surface-container);
+    }
+
+    .hub-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .hub-icon-pill {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--rounded-full);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .hub-icon-pink { background: var(--primary-container); color: var(--on-primary-container); }
+    .hub-icon-sky { background: var(--tertiary-container); color: var(--on-surface); }
+    .hub-icon-grape { background: var(--secondary-container); color: var(--secondary); }
+
+    .hub-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--subhead-size);
+      margin: var(--space-sm) 0 var(--space-xs);
+      color: var(--on-surface);
+    }
+
+    .hub-text {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+    }
+
+    .hub-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-top: var(--space-xs);
+    }
+
+    /* Hub Link Preview Panel */
+    .hub-preview {
+      margin-top: var(--space-lg);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-grape);
+    }
+
+    .hub-preview-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    .hub-slots-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .slot-card {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      justify-content: space-between;
+    }
+
+    .slot-title {
+      font-weight: 800;
+      font-size: 0.95rem;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .slot-meta {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .slot-route {
+      display: inline-block;
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+      background: var(--surface-container-low);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      width: fit-content;
+    }
+
+    /* Chapter Cards Grid */
+    .chapters-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .chapter-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+      border-radius: var(--rounded-lg);
+    }
+
+    .chapter-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .chapter-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.35rem;
+      line-height: 1.3;
+      margin: var(--space-xs) 0 0;
+      color: var(--on-surface);
+    }
+
+    .chapter-counts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .chapter-preview-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .mini-unit-pill {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-sm);
+      font-size: var(--label-size);
+      font-weight: 500;
+    }
+
+    .chapter-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .chapter-resource-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .resource-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      border: none;
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .resource-chip:hover {
+      transform: var(--pop-scale);
+      background: var(--secondary-container);
+      color: var(--secondary);
+    }
+
+    /* Curriculum Balance Visualization */
+    .chart-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-sky);
+      padding: var(--space-xl);
+    }
+
+    .chart-rows {
+      display: grid;
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+
+    .chart-row {
+      display: grid;
+      grid-template-columns: minmax(140px, 210px) minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: center;
+    }
+
+    .chart-row-label {
+      font-weight: 700;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+
+    .lollipop-track {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--surface-container);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs);
+      height: 28px;
+      position: relative;
+    }
+
+    .lollipop-seg {
+      height: 20px;
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+      min-width: 12px;
+    }
+    .seg-core { background: var(--data-1); }
+    .seg-extra { background: var(--data-3); }
+
+    .chart-row-num {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      white-space: nowrap;
+    }
+
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .legend-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: var(--rounded-full);
+      display: inline-block;
+    }
+
+    /* TOC Explorer Controls */
+    .explorer-controls {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-grape);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: flex-end;
+      justify-content: space-between;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      flex: 1 1 260px;
+    }
+
+    .field-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    .pill-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      border: 2px solid var(--outline);
+      color: var(--on-surface);
+      transition: box-shadow var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .pill-input:focus {
+      outline: none;
+      background: var(--surface-container-low);
+      box-shadow: 0 0 0 3px var(--primary);
+    }
+
+    .segmented-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .chip-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: none;
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .chip-btn:hover { transform: var(--pop-scale); }
+    .chip-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .chip-btn.active-grape {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+
+    .explorer-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .result-count {
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* TOC Unit Card Grid */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .unit-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .unit-card:nth-child(3n+2) { box-shadow: var(--shadow-sky); }
+    .unit-card:nth-child(3n+3) { box-shadow: var(--shadow-grape); }
+    .unit-card.is-done {
+      background: var(--surface-container);
+    }
+
+    .unit-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      flex-wrap: wrap;
+    }
+
+    .unit-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--subhead-size);
+      line-height: 1.35;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .unit-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .check-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: none;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .check-btn:hover { transform: var(--pop-scale); }
+    .check-btn.checked {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+
+    .unit-link-hints {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+
+    /* Inline status toast */
+    .status-banner {
+      background: var(--secondary-container);
+      color: var(--secondary);
+      border-radius: var(--rounded-full);
+      padding: var(--space-sm) var(--space-lg);
+      font-weight: 700;
+      font-size: 0.875rem;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .status-banner.visible { display: flex; }
+
+    /* Empty state */
+    .empty-state {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-grape);
+      padding: var(--space-2xl) var(--space-lg);
+      text-align: center;
+      display: grid;
+      gap: var(--space-md);
+      justify-items: center;
+    }
+
+    /* Footer */
+    .portal-footer {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-xl);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-lg);
+    }
+
+    .footer-note {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      max-width: 65ch;
+    }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity var(--dur-long) var(--ease-out),
+                  transform var(--dur-long) var(--ease-bounce);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Container queries for component adaptation */
+    .chapter-wrapper { container-type: inline-size; }
+    @container (max-width: 460px) {
+      .chapter-top { flex-direction: column; }
+      .chapter-actions { flex-direction: column; align-items: stretch; }
+    }
+
+    /* Mobile page breakpoint */
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-panel {
+        padding: var(--space-lg);
+      }
+      .chapters-grid {
+        grid-template-columns: 1fr;
+      }
+      .chart-row {
+        grid-template-columns: 1fr;
+        gap: var(--space-xs);
+      }
+      .top-nav {
+        padding: var(--space-md);
+      }
+      .nav-links {
+        width: 100%;
+      }
+      .nav-pill {
+        flex: 1 1 auto;
+        justify-content: center;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
 </head>
-<!-- 背景は淡いイエローで明るく、全体を中央に配置 -->
-<body class="min-h-screen bg-yellow-50 flex flex-col items-center p-4 sm:p-8">
-    
-    <!-- メインコンテンツコンテナ：最大幅を設定し、中央に配置 -->
-    <div class="w-full max-w-6xl">
-        <!-- タイトルセクション -->
-        <header class="text-center mb-8 sm:mb-12 pt-4">
-            <!-- 鮮やかなピンクのタイトルで、ドロップシャドウを適用しポップに -->
-            <h1 class="text-5xl sm:text-6xl font-extrabold text-custom-pink drop-shadow-lg leading-tight">
-                ✨ 情報Ⅰ学習用App ✨
+<body>
+  <div class="page-grid">
+    <!-- Header Navigation -->
+    <header>
+      <nav class="top-nav" aria-label="メインナビゲーション">
+        <div class="brand-group">
+          <div class="brand-mark" aria-hidden="true">
+            <i data-lucide="sparkles"></i>
+          </div>
+          <div>
+            <p class="brand-title">情報Ⅰ 学習ポータル</p>
+            <span class="brand-sub">高校情報科・全4章ナビゲーション</span>
+          </div>
+        </div>
+        <div class="nav-links">
+          <a class="nav-pill" href="#content-hub">
+            <i data-lucide="layout-grid" aria-hidden="true" width="16" height="16"></i>
+            <span>学習コンテンツ</span>
+          </a>
+          <a class="nav-pill" href="#chapters">
+            <i data-lucide="book-open" aria-hidden="true" width="16" height="16"></i>
+            <span>章別マップ</span>
+          </a>
+          <a class="nav-pill" href="#curriculum-chart">
+            <i data-lucide="bar-chart-3" aria-hidden="true" width="16" height="16"></i>
+            <span>単元バランス</span>
+          </a>
+          <a class="nav-pill" href="#toc-explorer">
+            <i data-lucide="search" aria-hidden="true" width="16" height="16"></i>
+            <span>全単元リスト</span>
+          </a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Hero & KPI Summary -->
+    <section aria-labelledby="hero-heading">
+      <div class="hero-grid">
+        <div class="hero-panel">
+          <div>
+            <span class="badge">教科書目次ベース・学習スタートハブ</span>
+            <h1 id="hero-heading" class="display" style="margin-top: var(--space-md);">
+              情報Ⅰの学びを、もっと<em>ポップ</em>に。
             </h1>
-            <p class="text-gray-600 text-lg mt-2">楽しく学べるアプリへのリンク集です！</p>
-        </header>
+            <p class="hero-lede">
+              全4章・40の基本単元と24の「その他」発展トピックをすっきり整理した学習ポータルです。解説スライド、確認クイズ、ケーススタディ集、定期考査の解答解説まで、このトップページから迷わずアクセスできます。
+            </p>
+          </div>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#chapters">
+              <i data-lucide="compass" aria-hidden="true" width="18" height="18"></i>
+              <span>章別マップから探す</span>
+            </a>
+            <a class="btn btn-secondary" href="#toc-explorer">
+              <i data-lucide="check-square" aria-hidden="true" width="18" height="18"></i>
+              <span>単元をチェックする</span>
+            </a>
+          </div>
+        </div>
 
-        <!-- アプリケーションリンク リスト -->
-        <ul class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <!-- 各リンクをカラフルなカードとして表現 -->
-            
-            <!-- カード1: ランレングス圧縮 -->
-            <li class="container bg-pink-200 text-pink-800 p-5 rounded-2xl shadow-xl 
-                       hover:shadow-2xl hover:scale-[1.02] transition duration-300 ease-in-out cursor-pointer">
-                <a href="./RunLengthEncoding/index.html" class="block">
-                    <span class="text-2xl font-bold flex items-center">
-                        🔑 ピコピコ！ランレングス圧縮「RunLengthEncoding」
-                    </span>
-                </a>
-            </li>
+        <div class="hero-stats-col">
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">全体の学習チェック進捗</span>
+              <span class="badge badge-sky" id="hero-progress-pct">0%</span>
+            </div>
+            <div class="kpi-value"><em id="hero-checked-count">0</em> / 64 単元</div>
+            <div class="progress-track" aria-hidden="true">
+              <div class="progress-fill" id="hero-progress-bar"></div>
+            </div>
+            <p class="kpi-caption">基本40単元＋その他24項目の理解度チェック</p>
+          </div>
 
-            <!-- カード2: 色あてゲーム -->
-            <li class="container bg-green-200 text-green-800 p-5 rounded-2xl shadow-xl 
-                       hover:shadow-2xl hover:scale-[1.02] transition duration-300 ease-in-out cursor-pointer">
-                <a href="./colorMaster/index.html" class="block">
-                    <span class="text-2xl font-bold flex items-center">
-                        🎨 色あてゲーム「colorMaster」
-                    </span>
-                </a>
-            </li>
+          <div class="kpi-card kpi-grape">
+            <div class="kpi-top">
+              <span class="kpi-label">ポータル収録カテゴリ</span>
+              <span class="badge badge-grape">拡張設計</span>
+            </div>
+            <div class="kpi-value">4章 × 4コンテンツ</div>
+            <p class="kpi-caption">スライド・クイズ・事例・考査解説へリンク予定</p>
+          </div>
+        </div>
+      </div>
+    </section>
 
-            <!-- カード3: イメージ変換 -->
-            <li class="container bg-blue-200 text-blue-800 p-5 rounded-2xl shadow-xl 
-                       hover:shadow-2xl hover:scale-[1.02] transition duration-300 ease-in-out cursor-pointer">
-                <a href="./DigitalImage/index.html" class="block">
-                    <span class="text-2xl font-bold flex items-center">
-                        🖼️ イメージ変換「Digital Image」
-                    </span>
-                </a>
-            </li>
+    <!-- 4 Content Hubs (Future linkable architecture) -->
+    <section id="content-hub" aria-labelledby="hub-heading" class="reveal">
+      <div class="section-header">
+        <div>
+          <span class="en-kicker">CONTENT HUBS</span>
+          <h2 id="hub-heading" class="section-title">目的別コンテンツハブ</h2>
+          <p class="section-desc">
+            今後追加していく4つの学習コンテンツカテゴリです。カードを選ぶと、各章へのリンク構成マップを下に展開します。
+          </p>
+        </div>
+      </div>
 
-            <!-- カード4: 波形のデジタル化 -->
-            <li class="container bg-purple-200 text-purple-800 p-5 rounded-2xl shadow-xl 
-                       hover:shadow-2xl hover:scale-[1.02] transition duration-300 ease-in-out cursor-pointer">
-                <a href="./DigitalSound/index.html" class="block">
-                    <span class="text-2xl font-bold flex items-center">
-                        📢 音のデジタル化「DigitalSound」
-                    </span>
-                </a>
-            </li>
+      <div class="hub-grid">
+        <button type="button" class="card card-interactive hub-card is-selected" data-hub="slides" onclick="selectHub('slides')">
+          <div>
+            <div class="hub-card-head">
+              <span class="hub-icon-pill hub-icon-pink" aria-hidden="true">
+                <i data-lucide="presentation"></i>
+              </span>
+              <span class="badge">予習・復習</span>
+            </div>
+            <h3 class="hub-title">各章の解説スライド</h3>
+            <p class="hub-text">授業の要点や仕組みを図解でわかりやすく整理したスライド資料集。</p>
+          </div>
+          <div class="hub-footer">
+            <span class="tag-outline">全4章・40単元対応</span>
+            <span aria-hidden="true"><i data-lucide="arrow-down-right" width="18" height="18"></i></span>
+          </div>
+        </button>
 
-            <!-- カード5: 暗号化シミュレータ -->
-            <li class="container bg-pink-200 text-pink-800 p-5 rounded-2xl shadow-xl 
-                       hover:shadow-2xl hover:scale-[1.02] transition duration-300 ease-in-out cursor-pointer">
-                <a href="./scoreEnc/index.html" class="block">
-                    <span class="text-2xl font-bold flex items-center">
-                        🔒 暗号化シミュレータ「scoreEnc」
-                    </span>
-                </a>
-            </li>
+        <button type="button" class="card card-interactive tint-sky hub-card" data-hub="quiz" onclick="selectHub('quiz')">
+          <div>
+            <div class="hub-card-head">
+              <span class="hub-icon-pill hub-icon-sky" aria-hidden="true">
+                <i data-lucide="help-circle"></i>
+              </span>
+              <span class="badge badge-sky">定着チェック</span>
+            </div>
+            <h3 class="hub-title">確認クイズ</h3>
+            <p class="hub-text">重要キーワードや計算・アルゴリズムの理解をその場で試せる小テスト。</p>
+          </div>
+          <div class="hub-footer">
+            <span class="tag-outline">章別・単元別テスト</span>
+            <span aria-hidden="true"><i data-lucide="arrow-down-right" width="18" height="18"></i></span>
+          </div>
+        </button>
 
-            <!-- カード6: 生成AIレポート -->
-            <li class="container bg-red-200 text-red-800 p-5 rounded-2xl shadow-xl 
-                       hover:shadow-2xl hover:scale-[1.02] transition duration-300 ease-in-out cursor-pointer">
-                <a href="./HuffmanCoding/index.html" class="block">
-                    <span class="text-2xl font-bold flex items-center">
-                        🔤 ハフマン符号シミュレータ「Huffman Coding」
-                    </span>
-                </a>
-            </li>
+        <button type="button" class="card card-interactive tint-grape hub-card" data-hub="cases" onclick="selectHub('cases')">
+          <div>
+            <div class="hub-card-head">
+              <span class="hub-icon-pill hub-icon-grape" aria-hidden="true">
+                <i data-lucide="lightbulb"></i>
+              </span>
+              <span class="badge badge-grape">実社会トピック</span>
+            </div>
+            <h3 class="hub-title">ケーススタディ集</h3>
+            <p class="hub-text">「アラブの春」「完全自動運転」「予約システム」など「その他」の事例を深掘り。</p>
+          </div>
+          <div class="hub-footer">
+            <span class="tag-outline">発展24トピック連動</span>
+            <span aria-hidden="true"><i data-lucide="arrow-down-right" width="18" height="18"></i></span>
+          </div>
+        </button>
 
-            <!-- カード7: TCP/IP ネットワーク学習シミュレーター -->
-            <li class="container bg-yellow-300 text-yellow-800 p-5 rounded-2xl shadow-xl 
-                       hover:shadow-2xl hover:scale-[1.02] transition duration-300 ease-in-out cursor-pointer">
-                <a href="./tcpip_sim/index.html" class="block">
-                    <span class="text-2xl font-bold flex items-center">
-                         🌐TCP/IP ネットワーク学習シミュレーター
-                    </span>
-                </a>
-            </li>
+        <button type="button" class="card card-interactive hub-card" data-hub="exams" onclick="selectHub('exams')">
+          <div>
+            <div class="hub-card-head">
+              <span class="hub-icon-pill hub-icon-pink" aria-hidden="true">
+                <i data-lucide="file-check-2"></i>
+              </span>
+              <span class="badge">テスト対策</span>
+            </div>
+            <h3 class="hub-title">定期考査の解答解説</h3>
+            <p class="hub-text">中間・期末考査の出題ポイント、解答例、つまずきやすい設問の詳しい解説。</p>
+          </div>
+          <div class="hub-footer">
+            <span class="tag-outline">考査アーカイブ予定</span>
+            <span aria-hidden="true"><i data-lucide="arrow-down-right" width="18" height="18"></i></span>
+          </div>
+        </button>
+      </div>
 
-            <!-- カード8: HTTPSシミュレーター -->
-            <li class="container bg-indigo-200 text-indigo-800 p-5 rounded-2xl shadow-xl 
-                       hover:shadow-2xl hover:scale-[1.02] transition duration-300 ease-in-out cursor-pointer">
-                <a href="./https_simulation/index.html" class="block">
-                    <span class="text-2xl font-bold flex items-center">
-                        🔐 HTTPSシミュレーター「https_simulation」
-                    </span>
-                </a>
-            </li>
+      <!-- Dynamic Link Directory for Selected Hub -->
+      <div class="hub-preview" id="hub-preview-panel" aria-live="polite">
+        <div class="hub-preview-head">
+          <div>
+            <span class="badge badge-grape" id="hub-preview-badge">リンク構成プレビュー</span>
+            <h3 class="hub-title" id="hub-preview-title" style="margin-top: var(--space-xs);">各章の解説スライド｜リンク予定マップ</h3>
+            <p class="hub-text" id="hub-preview-desc">今後作成するスライドページの接続先スロットです。章ごとの単元一覧へそのまま絞り込めます。</p>
+          </div>
+          <button type="button" class="btn btn-quiet" id="hub-jump-btn" onclick="jumpFromHub()">
+            <i data-lucide="filter" aria-hidden="true" width="16" height="16"></i>
+            <span>関連単元を下で表示</span>
+          </button>
+        </div>
+        <div class="hub-slots-grid" id="hub-slots-grid"></div>
+        <div class="status-banner" id="hub-status-banner" role="status">
+          <span id="hub-status-text"></span>
+          <button type="button" class="btn btn-quiet" style="min-height: 36px; padding: var(--space-xs) var(--space-md);" onclick="closeStatusBanner('hub-status-banner')">閉じる</button>
+        </div>
+      </div>
+    </section>
 
-            <!-- カード9: 疑似相関ケーススタディ -->
-            <li class="container bg-teal-200 text-teal-800 p-5 rounded-2xl shadow-xl
-                       hover:shadow-2xl hover:scale-[1.02] transition duration-300 ease-in-out cursor-pointer">
-                <a href="https://script.google.com/macros/s/AKfycbxoKbwnKkTn6BtQiKN4InXowgZ7KR2t0agymObdC3zorbTsDV4y8aVQxGXUFgZzVBhu/exec" class="block">
-                    <span class="text-2xl font-bold flex items-center">
-                        📊 疑似相関ケーススタディ「Correlation Simulator」
-                    </span>
-                </a>
-            </li>
+    <!-- Chapter Roadmap Cards -->
+    <section id="chapters" aria-labelledby="chapters-heading" class="reveal">
+      <div class="section-header">
+        <div>
+          <span class="en-kicker">CHAPTER ROADMAP</span>
+          <h2 id="chapters-heading" class="section-title">章別カリキュラムマップ</h2>
+          <p class="section-desc">
+            教科書「情報Ⅰ」の4つの章ごとに、進捗状況と収録単元をまとめました。気になる章を選ぶと下の単元リストへジャンプします。
+          </p>
+        </div>
+      </div>
 
-            <!-- カード10 -->
-            <li class="container bg-orange-200 text-orange-800 p-5 rounded-2xl shadow-xl
-                       hover:shadow-2xl hover:scale-[1.02] transition duration-300 ease-in-out cursor-pointer">
-                <a href="https://script.google.com/macros/s/AKfycbxgeC8GEMvMD7kPOr_TAsZIzOFCiaT7At62xGTEfw2GSI7lvyxu6Elr5uT3JZ28BK9v2w/exec" class="block">
-                    <span class="text-2xl font-bold flex items-center">
-                        🍚 食卓データラボ<br/>「情報統計探偵」
-                    </span>
-                </a>
-            </li>
-        </ul>
-    </div>
+      <div class="chapters-grid" id="chapters-grid"></div>
+    </section>
+
+    <!-- Curriculum Volume & Progress Chart -->
+    <section id="curriculum-chart" aria-labelledby="chart-heading" class="reveal">
+      <div class="chart-card">
+        <div class="section-header" style="margin-bottom: var(--space-sm);">
+          <div>
+            <span class="en-kicker">CURRICULUM OVERVIEW</span>
+            <h2 id="chart-heading" class="section-title">章ごとの単元数と「その他」トピック構成</h2>
+            <p class="section-desc">
+              各章とも基本の10単元に加え、実社会の話題や発展知識を扱う「その他」トピック（5〜7項目）で構成されています。
+            </p>
+          </div>
+        </div>
+        <div class="chart-rows" id="chart-rows"></div>
+        <div class="chart-legend">
+          <span class="legend-item">
+            <span class="legend-dot" style="background: var(--data-1);" aria-hidden="true"></span>
+            基本単元（各章10単元）
+          </span>
+          <span class="legend-item">
+            <span class="legend-dot" style="background: var(--data-3);" aria-hidden="true"></span>
+            その他・発展トピック（5〜7項目）
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Searchable & Filterable TOC Explorer -->
+    <section id="toc-explorer" aria-labelledby="explorer-heading" class="reveal">
+      <div class="section-header">
+        <div>
+          <span class="en-kicker">TEXTBOOK CONTENTS</span>
+          <h2 id="explorer-heading" class="section-title">全単元・トピック一覧＆理解度チェック</h2>
+          <p class="section-desc">
+            キーワード検索や章・種別の絞り込みで、学びたいテーマをすぐに見つけられます。復習が終わった項目は「チェック済み」に切り替えられます。
+          </p>
+        </div>
+        <button type="button" class="btn btn-quiet" id="reset-progress-btn" onclick="handleResetProgress(this)">
+          <i data-lucide="rotate-ccw" aria-hidden="true" width="16" height="16"></i>
+          <span>チェックをリセット</span>
+        </button>
+      </div>
+
+      <div class="explorer-controls">
+        <div class="control-row">
+          <div class="field-group">
+            <label class="field-label" for="toc-search-input">単元名・キーワードで検索</label>
+            <input
+              id="toc-search-input"
+              class="pill-input"
+              type="search"
+              placeholder="例：アルゴリズム、著作権、IPアドレス、デザイン"
+              oninput="onSearchInput(this.value)"
+            >
+          </div>
+          <div class="field-group" style="flex: 0 1 auto;">
+            <span class="field-label">章で絞り込み</span>
+            <div class="segmented-row" role="group" aria-label="章フィルター">
+              <button type="button" class="chip-btn active" data-chapter-filter="all" onclick="setChapterFilter('all')">すべて</button>
+              <button type="button" class="chip-btn" data-chapter-filter="1" onclick="setChapterFilter('1')">1章</button>
+              <button type="button" class="chip-btn" data-chapter-filter="2" onclick="setChapterFilter('2')">2章</button>
+              <button type="button" class="chip-btn" data-chapter-filter="3" onclick="setChapterFilter('3')">3章</button>
+              <button type="button" class="chip-btn" data-chapter-filter="4" onclick="setChapterFilter('4')">4章</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="control-row">
+          <div class="field-group">
+            <span class="field-label">種別・ステータスで絞り込み</span>
+            <div class="segmented-row" role="group" aria-label="種別フィルター">
+              <button type="button" class="chip-btn active-grape" data-type-filter="all" onclick="setTypeFilter('all')">すべて (64)</button>
+              <button type="button" class="chip-btn" data-type-filter="core" onclick="setTypeFilter('core')">基本単元 (40)</button>
+              <button type="button" class="chip-btn" data-type-filter="extra" onclick="setTypeFilter('extra')">その他 (24)</button>
+              <button type="button" class="chip-btn" data-type-filter="unchecked" onclick="setTypeFilter('unchecked')">未チェックのみ</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="explorer-meta-bar">
+        <span class="result-count" id="explorer-result-count">表示中: 64 / 64 項目</span>
+        <span class="badge badge-positive" id="explorer-done-summary">チェック済み: 0 項目</span>
+      </div>
+
+      <div class="card-grid" id="toc-cards-grid"></div>
+      <div class="empty-state" id="toc-empty-state" style="display: none;">
+        <p class="hub-title" style="margin: 0;">条件に一致する単元が見つかりませんでした</p>
+        <p class="hub-text">検索キーワードを変えるか、章・種別のフィルターをリセットしてみてください。</p>
+        <button type="button" class="btn btn-primary" onclick="clearAllFilters()">フィルターをすべてリセット</button>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="portal-footer">
+      <div>
+        <p class="brand-title">情報Ⅰ 学習ポータル（トップページ）</p>
+        <p class="footer-note">
+          出典：情報Ⅰ教科書目次（1章 情報で問題を解決する／2章 情報を伝える／3章 コンピュータを活用する／4章 データを活用する）。各コンテンツカードおよび単元カードは、今後公開予定の解説スライド・確認クイズ・ケーススタディ集・定期考査解答解説へ拡張リンクできるよう構成されています。
+        </p>
+      </div>
+      <a class="btn btn-quiet" href="#hero-heading">
+        <i data-lucide="arrow-up" aria-hidden="true" width="16" height="16"></i>
+        <span>ページの先頭へ</span>
+      </a>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const CHAPTERS = [
+      {
+        id: '1',
+        code: `CHAPTER 01`,
+        title: `1章 情報で問題を解決する`,
+        summary: `情報とメディアの特性から問題解決・発想法、情報モラルや知的財産権、AI時代のリテラシーまでを学びます。`,
+        accent: `pink`
+      },
+      {
+        id: '2',
+        code: `CHAPTER 02`,
+        title: `2章 情報を伝える`,
+        summary: `コミュニケーションの変化とデジタル表現（数値・文字・音・画像・色）、情報デザインとユニバーサルデザインを扱います。`,
+        accent: `sky`
+      },
+      {
+        id: '3',
+        code: `CHAPTER 03`,
+        title: `3章 コンピュータを活用する`,
+        summary: `コンピュータとソフトウェアの仕組み、アルゴリズムとプログラムの基本構造、モデル化とシミュレーションを学びます。`,
+        accent: `grape`
+      },
+      {
+        id: '4',
+        code: `CHAPTER 04`,
+        title: `4章 データを活用する`,
+        summary: `インターネットやサーバの仕組み、情報セキュリティ、データベース、データ分析と相関関係までを体系的に学びます。`,
+        accent: `pink`
+      }
+    ];
+
+    const TOC_ITEMS = [
+      // 1章 基本 (10)
+      { id: `ch1-01`, chapter: '1', type: 'core', num: 1, title: `情報とメディアの特性` },
+      { id: `ch1-02`, chapter: '1', type: 'core', num: 2, title: `問題解決の流れ` },
+      { id: `ch1-03`, chapter: '1', type: 'core', num: 3, title: `発想法` },
+      { id: `ch1-04`, chapter: '1', type: 'core', num: 4, title: `情報モラル` },
+      { id: `ch1-05`, chapter: '1', type: 'core', num: 5, title: `個人情報の流出` },
+      { id: `ch1-06`, chapter: '1', type: 'core', num: 6, title: `傷つかない傷つけないために` },
+      { id: `ch1-07`, chapter: '1', type: 'core', num: 7, title: `知的財産権` },
+      { id: `ch1-08`, chapter: '1', type: 'core', num: 8, title: `情報技術の発展` },
+      { id: `ch1-09`, chapter: '1', type: 'core', num: 9, title: `情報化と私たちの生活の変化` },
+      { id: `ch1-10`, chapter: '1', type: 'core', num: 10, title: `よりよい情報社会へ` },
+      // 1章 その他 (6)
+      { id: `ch1-ex1`, chapter: '1', type: 'extra', num: 1, title: `著作権の例外規定` },
+      { id: `ch1-ex2`, chapter: '1', type: 'extra', num: 2, title: `引用のルール` },
+      { id: `ch1-ex3`, chapter: '1', type: 'extra', num: 3, title: `クリエイティブ・コモンズ` },
+      { id: `ch1-ex4`, chapter: '1', type: 'extra', num: 4, title: `インターネットと選挙` },
+      { id: `ch1-ex5`, chapter: '1', type: 'extra', num: 5, title: `情報セキュリティポリシー` },
+      { id: `ch1-ex6`, chapter: '1', type: 'extra', num: 6, title: `ディープラーニング（深層学習）` },
+
+      // 2章 基本 (10)
+      { id: `ch2-01`, chapter: '2', type: 'core', num: 1, title: `コミュニケーション手段の変化` },
+      { id: `ch2-02`, chapter: '2', type: 'core', num: 2, title: `ネットコミュニケーションの特徴` },
+      { id: `ch2-03`, chapter: '2', type: 'core', num: 3, title: `デジタルの世界へ` },
+      { id: `ch2-04`, chapter: '2', type: 'core', num: 4, title: `数値と文字のデジタル表現` },
+      { id: `ch2-05`, chapter: '2', type: 'core', num: 5, title: `音と画像のデジタル表現` },
+      { id: `ch2-06`, chapter: '2', type: 'core', num: 6, title: `色と画像のデジタル表現` },
+      { id: `ch2-07`, chapter: '2', type: 'core', num: 7, title: `目的に応じたデジタル化` },
+      { id: `ch2-08`, chapter: '2', type: 'core', num: 8, title: `情報デザイン` },
+      { id: `ch2-09`, chapter: '2', type: 'core', num: 9, title: `ユニバーサルデザイン` },
+      { id: `ch2-10`, chapter: '2', type: 'core', num: 10, title: `情報デザインの流れ` },
+      // 2章 その他 (7)
+      { id: `ch2-ex1`, chapter: '2', type: 'extra', num: 1, title: `アラブの春` },
+      { id: `ch2-ex2`, chapter: '2', type: 'extra', num: 2, title: `クラウドファンディング` },
+      { id: `ch2-ex3`, chapter: '2', type: 'extra', num: 3, title: `集団による情報の創造` },
+      { id: `ch2-ex4`, chapter: '2', type: 'extra', num: 4, title: `QRコード` },
+      { id: `ch2-ex5`, chapter: '2', type: 'extra', num: 5, title: `データの計算` },
+      { id: `ch2-ex6`, chapter: '2', type: 'extra', num: 6, title: `文字コードの世界をつなぐ` },
+      { id: `ch2-ex7`, chapter: '2', type: 'extra', num: 7, title: `ペルソナ手法` },
+
+      // 3章 基本 (10)
+      { id: `ch3-01`, chapter: '3', type: 'core', num: 1, title: `コンピュータとは何か` },
+      { id: `ch3-02`, chapter: '3', type: 'core', num: 2, title: `ソフトウェアの仕組み` },
+      { id: `ch3-03`, chapter: '3', type: 'core', num: 3, title: `演算の仕組みとコンピュータの限界` },
+      { id: `ch3-04`, chapter: '3', type: 'core', num: 4, title: `アルゴリズムの表現` },
+      { id: `ch3-05`, chapter: '3', type: 'core', num: 5, title: `プログラムの基本構造1` },
+      { id: `ch3-06`, chapter: '3', type: 'core', num: 6, title: `プログラムの基本構造2` },
+      { id: `ch3-07`, chapter: '3', type: 'core', num: 7, title: `プログラミングの工夫` },
+      { id: `ch3-08`, chapter: '3', type: 'core', num: 8, title: `発展的なプログラム` },
+      { id: `ch3-09`, chapter: '3', type: 'core', num: 9, title: `モデル化とシミュレーション` },
+      { id: `ch3-10`, chapter: '3', type: 'core', num: 10, title: `シミュレーションの活用` },
+      // 3章 その他 (5)
+      { id: `ch3-ex1`, chapter: '3', type: 'extra', num: 1, title: `CPUとメモリ` },
+      { id: `ch3-ex2`, chapter: '3', type: 'extra', num: 2, title: `CPUの処理能力` },
+      { id: `ch3-ex3`, chapter: '3', type: 'extra', num: 3, title: `2進法の足し算回路` },
+      { id: `ch3-ex4`, chapter: '3', type: 'extra', num: 4, title: `チューリングテスト` },
+      { id: `ch3-ex5`, chapter: '3', type: 'extra', num: 5, title: `完全自動運転を目指して` },
+
+      // 4章 基本 (10)
+      { id: `ch4-01`, chapter: '4', type: 'core', num: 1, title: `ネットワークとインターネット` },
+      { id: `ch4-02`, chapter: '4', type: 'core', num: 2, title: `インターネットの仕組み` },
+      { id: `ch4-03`, chapter: '4', type: 'core', num: 3, title: `サーバとクライアント` },
+      { id: `ch4-04`, chapter: '4', type: 'core', num: 4, title: `インターネット上のサービス` },
+      { id: `ch4-05`, chapter: '4', type: 'core', num: 5, title: `情報セキュリティ` },
+      { id: `ch4-06`, chapter: '4', type: 'core', num: 6, title: `データの活用とデータベース` },
+      { id: `ch4-07`, chapter: '4', type: 'core', num: 7, title: `さまざまなデータモデル` },
+      { id: `ch4-08`, chapter: '4', type: 'core', num: 8, title: `データの形式` },
+      { id: `ch4-09`, chapter: '4', type: 'core', num: 9, title: `データ分析の流れ` },
+      { id: `ch4-10`, chapter: '4', type: 'core', num: 10, title: `2つの事柄の関係` },
+      // 4章 その他 (6)
+      { id: `ch4-ex1`, chapter: '4', type: 'extra', num: 1, title: `IPアドレスの種類` },
+      { id: `ch4-ex2`, chapter: '4', type: 'extra', num: 2, title: `ルートDNSサーバ` },
+      { id: `ch4-ex3`, chapter: '4', type: 'extra', num: 3, title: `多要素認証` },
+      { id: `ch4-ex4`, chapter: '4', type: 'extra', num: 4, title: `IoTでつながる世界` },
+      { id: `ch4-ex5`, chapter: '4', type: 'extra', num: 5, title: `フェイルセーフとフールプルーフ` },
+      { id: `ch4-ex6`, chapter: '4', type: 'extra', num: 6, title: `予約システム` }
+    ];
+
+    const HUB_DATA = {
+      slides: {
+        title: `各章の解説スライド｜リンク予定マップ`,
+        desc: `今後作成する解説スライドページの接続先スロットです。各章の授業スライドへリンクできます。`,
+        filterType: `core`,
+        slots: [
+          { ch: `1`, label: `1章 解説スライド`, detail: `問題解決・発想法・情報モラル・知的財産権（10単元）`, route: `slides/chapter-1` },
+          { ch: `2`, label: `2章 解説スライド`, detail: `デジタル表現・音と画像・情報デザイン（10単元）`, route: `slides/chapter-2` },
+          { ch: `3`, label: `3章 解説スライド`, detail: `コンピュータ・アルゴリズム・シミュレーション（10単元）`, route: `slides/chapter-3` },
+          { ch: `4`, label: `4章 解説スライド`, detail: `ネットワーク・データベース・データ分析（10単元）`, route: `slides/chapter-4` }
+        ]
+      },
+      quiz: {
+        title: `確認クイズ｜リンク予定マップ`,
+        desc: `授業後や定期考査前の定着度チェック用クイズの接続先スロットです。`,
+        filterType: `all`,
+        slots: [
+          { ch: `1`, label: `1章 確認クイズ`, detail: `情報モラル・著作権・問題解決の基本チェック`, route: `quiz/chapter-1` },
+          { ch: `2`, label: `2章 確認クイズ`, detail: `2進法・文字コード・配色・情報デザイン問題`, route: `quiz/chapter-2` },
+          { ch: `3`, label: `3章 確認クイズ`, detail: `プログラム構造1・2とトレース演習クイズ`, route: `quiz/chapter-3` },
+          { ch: `4`, label: `4章 確認クイズ`, detail: `IP・DNS・DBモデル・相関分析の確認テスト`, route: `quiz/chapter-4` }
+        ]
+      },
+      cases: {
+        title: `ケーススタディ集｜リンク予定マップ`,
+        desc: `教科書の「その他」トピックを中心に、実社会とのつながりを掘り下げる事例集です。`,
+        filterType: `extra`,
+        slots: [
+          { ch: `1`, label: `1章 事例：ルールとAI`, detail: `著作権の例外規定・引用・ディープラーニング等（6項目）`, route: `cases/chapter-1` },
+          { ch: `2`, label: `2章 事例：情報と社会`, detail: `アラブの春・クラウドファンディング・QRコード等（7項目）`, route: `cases/chapter-2` },
+          { ch: `3`, label: `3章 事例：計算と未来`, detail: `CPUとメモリ・チューリングテスト・完全自動運転等（5項目）`, route: `cases/chapter-3` },
+          { ch: `4`, label: `4章 事例：つながる世界`, detail: `多要素認証・IoT・フェイルセーフ・予約システム等（6項目）`, route: `cases/chapter-4` }
+        ]
+      },
+      exams: {
+        title: `定期考査の解答解説｜リンク予定マップ`,
+        desc: `年間4回〜5回の定期考査（1学期・2学期・学年末）の解答と解説をまとめるアーカイブ枠です。`,
+        filterType: `all`,
+        slots: [
+          { ch: `1`, label: `1学期中間考査 解説`, detail: `1章「情報で問題を解決する」中心の出題対策`, route: `exams/term1-mid` },
+          { ch: `2`, label: `1学期期末考査 解説`, detail: `2章「情報を伝える・デジタル表現」中心の出題対策`, route: `exams/term1-final` },
+          { ch: `3`, label: `2学期中間・期末 解説`, detail: `3章「アルゴリズム・プログラム・モデル化」対策`, route: `exams/term2` },
+          { ch: `4`, label: `学年末考査 解説`, detail: `4章「ネットワーク・セキュリティ・データ分析」総まとめ`, route: `exams/term3-final` }
+        ]
+      }
+    };
+
+    let appState = {
+      checkedIds: [],
+      selectedHub: `slides`,
+      chapterFilter: `all`,
+      typeFilter: `all`,
+      searchQuery: ``
+    };
+
+    function getCheckedSet() {
+      return new Set(appState.checkedIds);
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState({
+            checkedIds: appState.checkedIds,
+            selectedHub: appState.selectedHub,
+            chapterFilter: appState.chapterFilter,
+            typeFilter: appState.typeFilter,
+            searchQuery: appState.searchQuery
+          });
+        } catch (err) {
+          // Ignore transient host errors safely
+        }
+      }
+    }
+
+    function renderHeroStats() {
+      const checkedCount = appState.checkedIds.length;
+      const total = TOC_ITEMS.length;
+      const pct = Math.round((checkedCount / total) * 100);
+
+      const countEl = document.getElementById('hero-checked-count');
+      const pctEl = document.getElementById('hero-progress-pct');
+      const barEl = document.getElementById('hero-progress-bar');
+
+      if (countEl) countEl.textContent = String(checkedCount);
+      if (pctEl) pctEl.textContent = `${pct}%`;
+      if (barEl) barEl.style.width = `${pct}%`;
+    }
+
+    function renderHubPreview() {
+      const hub = HUB_DATA[appState.selectedHub] || HUB_DATA.slides;
+      const titleEl = document.getElementById('hub-preview-title');
+      const descEl = document.getElementById('hub-preview-desc');
+      const slotsEl = document.getElementById('hub-slots-grid');
+
+      document.querySelectorAll('.hub-card').forEach((card) => {
+        if (card.dataset.hub === appState.selectedHub) {
+          card.classList.add('is-selected');
+        } else {
+          card.classList.remove('is-selected');
+        }
+      });
+
+      if (titleEl) titleEl.textContent = hub.title;
+      if (descEl) descEl.textContent = hub.desc;
+      if (!slotsEl) return;
+
+      slotsEl.innerHTML = hub.slots.map((slot) => `
+        <div class="slot-card">
+          <div>
+            <span class="slot-route">リンク枠：/${slot.route}</span>
+            <h4 class="slot-title" style="margin-top: var(--space-sm);">${slot.label}</h4>
+            <p class="slot-meta" style="margin-top: var(--space-xs);">${slot.detail}</p>
+          </div>
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: var(--space-xs); margin-top: var(--space-xs);">
+            <span class="badge badge-sky">準備中</span>
+            <button type="button" class="resource-chip" onclick="filterToChapter('${slot.ch}', '${hub.filterType}')">
+              <span>${slot.ch}章の単元へ</span>
+              <i data-lucide="arrow-right" aria-hidden="true" width="14" height="14"></i>
+            </button>
+          </div>
+        </div>
+      `).join('');
+
+      refreshIcons();
+    }
+
+    function renderChaptersGrid() {
+      const grid = document.getElementById('chapters-grid');
+      if (!grid) return;
+
+      const checkedSet = getCheckedSet();
+      grid.innerHTML = CHAPTERS.map((ch) => {
+        const items = TOC_ITEMS.filter((item) => item.chapter === ch.id);
+        const coreItems = items.filter((item) => item.type === 'core');
+        const extraItems = items.filter((item) => item.type === 'extra');
+        const doneCount = items.filter((item) => checkedSet.has(item.id)).length;
+        const pct = Math.round((doneCount / items.length) * 100);
+        const tintClass = ch.accent === 'sky' ? 'tint-sky' : (ch.accent === 'grape' ? 'tint-grape' : '');
+        const fillClass = ch.accent === 'pink' ? 'fill-pink' : (ch.accent === 'grape' ? 'fill-grape' : '');
+        const previewPills = coreItems.slice(0, 3).map((u) => `<span class="mini-unit-pill">${u.num}. ${u.title}</span>`).join('');
+
+        return `
+          <div class="chapter-wrapper">
+            <article class="card chapter-card ${tintClass}">
+              <div>
+                <div class="chapter-top">
+                  <div>
+                    <span class="en-kicker">${ch.code}</span>
+                    <h3 class="chapter-title">${ch.title}</h3>
+                  </div>
+                  <span class="badge ${doneCount === items.length ? 'badge-positive' : 'badge-sky'}">${doneCount} / ${items.length} 完了</span>
+                </div>
+                <p class="hub-text" style="margin-top: var(--space-sm);">${ch.summary}</p>
+                <div class="progress-track" style="margin-top: var(--space-md);" aria-hidden="true">
+                  <div class="progress-fill ${fillClass}" style="width: ${pct}%;"></div>
+                </div>
+              </div>
+
+              <div class="chapter-counts">
+                <span class="badge">基本 ${coreItems.length}単元</span>
+                <span class="badge badge-grape">その他 ${extraItems.length}項目</span>
+              </div>
+
+              <div class="chapter-preview-list" aria-label="主な単元">
+                ${previewPills}
+                <span class="mini-unit-pill">ほか ${items.length - 3}項目</span>
+              </div>
+
+              <div class="chapter-actions">
+                <div class="chapter-resource-pills">
+                  <button type="button" class="resource-chip" onclick="announceSlot('${ch.id}', '解説スライド')">スライド</button>
+                  <button type="button" class="resource-chip" onclick="announceSlot('${ch.id}', '確認クイズ')">クイズ</button>
+                  <button type="button" class="resource-chip" onclick="filterToChapter('${ch.id}', 'extra')">事例(${extraItems.length})</button>
+                  <button type="button" class="resource-chip" onclick="announceSlot('${ch.id}', '定期考査解説')">考査</button>
+                </div>
+                <button type="button" class="btn btn-primary" onclick="filterToChapter('${ch.id}', 'all')">
+                  <span>単元を見る</span>
+                  <i data-lucide="arrow-down" aria-hidden="true" width="16" height="16"></i>
+                </button>
+              </div>
+            </article>
+          </div>
+        `;
+      }).join('');
+
+      refreshIcons();
+    }
+
+    function renderCurriculumChart() {
+      const rowsEl = document.getElementById('chart-rows');
+      if (!rowsEl) return;
+
+      const maxItems = 17;
+      rowsEl.innerHTML = CHAPTERS.map((ch) => {
+        const items = TOC_ITEMS.filter((item) => item.chapter === ch.id);
+        const coreCount = items.filter((item) => item.type === 'core').length;
+        const extraCount = items.filter((item) => item.type === 'extra').length;
+        const coreWidth = Math.round((coreCount / maxItems) * 100);
+        const extraWidth = Math.round((extraCount / maxItems) * 100);
+
+        return `
+          <div class="chart-row">
+            <span class="chart-row-label">${ch.title}</span>
+            <div class="lollipop-track" aria-label="${ch.title} 基本${coreCount}単元、その他${extraCount}項目">
+              <div class="lollipop-seg seg-core" style="width: ${coreWidth}%;" title="基本単元: ${coreCount}"></div>
+              <div class="lollipop-seg seg-extra" style="width: ${extraWidth}%;" title="その他: ${extraCount}"></div>
+            </div>
+            <span class="chart-row-num">${coreCount} ＋ ${extraCount} ＝ ${items.length}項目</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function getFilteredItems() {
+      const checkedSet = getCheckedSet();
+      const q = appState.searchQuery.trim().toLowerCase();
+
+      return TOC_ITEMS.filter((item) => {
+        if (appState.chapterFilter !== 'all' && item.chapter !== appState.chapterFilter) {
+          return false;
+        }
+        if (appState.typeFilter === 'core' && item.type !== 'core') {
+          return false;
+        }
+        if (appState.typeFilter === 'extra' && item.type !== 'extra') {
+          return false;
+        }
+        if (appState.typeFilter === 'unchecked' && checkedSet.has(item.id)) {
+          return false;
+        }
+        if (q) {
+          const chTitle = `${item.chapter}章`;
+          const haystack = `${item.title} ${chTitle}`.toLowerCase();
+          if (!haystack.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderFilterButtons() {
+      document.querySelectorAll('[data-chapter-filter]').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.chapterFilter === appState.chapterFilter);
+      });
+      document.querySelectorAll('[data-type-filter]').forEach((btn) => {
+        btn.classList.toggle('active-grape', btn.dataset.typeFilter === appState.typeFilter);
+      });
+      const searchInput = document.getElementById('toc-search-input');
+      if (searchInput && searchInput.value !== appState.searchQuery) {
+        searchInput.value = appState.searchQuery;
+      }
+    }
+
+    function renderTocExplorer() {
+      const grid = document.getElementById('toc-cards-grid');
+      const empty = document.getElementById('toc-empty-state');
+      const countEl = document.getElementById('explorer-result-count');
+      const doneEl = document.getElementById('explorer-done-summary');
+      if (!grid || !empty) return;
+
+      const filtered = getFilteredItems();
+      const checkedSet = getCheckedSet();
+
+      if (countEl) countEl.textContent = `表示中: ${filtered.length} / ${TOC_ITEMS.length} 項目`;
+      if (doneEl) doneEl.textContent = `チェック済み: ${appState.checkedIds.length} 項目`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.style.display = 'grid';
+        return;
+      }
+
+      empty.style.display = 'none';
+      grid.innerHTML = filtered.map((item) => {
+        const isDone = checkedSet.has(item.id);
+        const typeLabel = item.type === 'core' ? `単元 ${item.num}` : `その他 ${item.num}`;
+        const typeBadgeClass = item.type === 'core' ? 'badge-sky' : 'badge-grape';
+
+        return `
+          <article class="unit-card ${isDone ? 'is-done' : ''}">
+            <div>
+              <div class="unit-card-top">
+                <span class="badge">${item.chapter}章</span>
+                <span class="badge ${typeBadgeClass}">${typeLabel}</span>
+              </div>
+              <h3 class="unit-title" style="margin-top: var(--space-sm);">${item.title}</h3>
+            </div>
+
+            <div class="unit-footer">
+              <button
+                type="button"
+                class="check-btn ${isDone ? 'checked' : ''}"
+                aria-pressed="${isDone ? 'true' : 'false'}"
+                onclick="toggleUnitCheck('${item.id}')"
+              >
+                <i data-lucide="${isDone ? 'check-circle-2' : 'circle'}" aria-hidden="true" width="16" height="16"></i>
+                <span>${isDone ? 'チェック済み' : '未チェック'}</span>
+              </button>
+              <span class="unit-link-hints">ID: ${item.id}</span>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      refreshIcons();
+    }
+
+    function selectHub(hubKey) {
+      appState.selectedHub = hubKey;
+      renderHubPreview();
+      persistState();
+    }
+
+    function jumpFromHub() {
+      const hub = HUB_DATA[appState.selectedHub] || HUB_DATA.slides;
+      appState.typeFilter = hub.filterType;
+      renderFilterButtons();
+      renderTocExplorer();
+      const el = document.getElementById('toc-explorer');
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+      persistState();
+    }
+
+    function filterToChapter(chapterId, typeFilter) {
+      appState.chapterFilter = chapterId;
+      if (typeFilter) {
+        appState.typeFilter = typeFilter;
+      }
+      renderFilterButtons();
+      renderTocExplorer();
+      const el = document.getElementById('toc-explorer');
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+      persistState();
+    }
+
+    function announceSlot(chapterId, kind) {
+      const banner = document.getElementById('hub-status-banner');
+      const text = document.getElementById('hub-status-text');
+      if (banner && text) {
+        text.textContent = `${chapterId}章の「${kind}」コンテンツは今後リンクを追加する拡張枠です（下の単元一覧から該当項目を確認できます）。`;
+        banner.classList.add('visible');
+        banner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+
+    function closeStatusBanner(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.remove('visible');
+    }
+
+    function setChapterFilter(val) {
+      appState.chapterFilter = val;
+      renderFilterButtons();
+      renderTocExplorer();
+      persistState();
+    }
+
+    function setTypeFilter(val) {
+      appState.typeFilter = val;
+      renderFilterButtons();
+      renderTocExplorer();
+      persistState();
+    }
+
+    function onSearchInput(val) {
+      appState.searchQuery = val;
+      renderTocExplorer();
+      persistState();
+    }
+
+    function clearAllFilters() {
+      appState.chapterFilter = 'all';
+      appState.typeFilter = 'all';
+      appState.searchQuery = '';
+      renderFilterButtons();
+      renderTocExplorer();
+      persistState();
+    }
+
+    function toggleUnitCheck(unitId) {
+      const set = getCheckedSet();
+      if (set.has(unitId)) {
+        set.delete(unitId);
+      } else {
+        set.add(unitId);
+      }
+      appState.checkedIds = Array.from(set);
+      renderHeroStats();
+      renderChaptersGrid();
+      renderTocExplorer();
+      persistState();
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.innerHTML = `<span>もう一度押してリセット</span>`;
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true" width="16" height="16"></i><span>チェックをリセット</span>`;
+      appState.checkedIds = [];
+      renderHeroStats();
+      renderChaptersGrid();
+      renderTocExplorer();
+      refreshIcons();
+      persistState();
+    }
+
+    function refreshIcons() {
+      if (typeof lucide !== 'undefined' && typeof lucide.createIcons === 'function') {
+        lucide.createIcons();
+      }
+    }
+
+    function setupRevealObserver() {
+      const items = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        items.forEach((el) => el.classList.add('is-visible'));
+        return;
+      }
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+
+      items.forEach((el) => observer.observe(el));
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (Array.isArray(saved.checkedIds)) {
+              const validIds = new Set(TOC_ITEMS.map((i) => i.id));
+              appState.checkedIds = saved.checkedIds.filter((id) => validIds.has(id));
+            }
+            if (typeof saved.selectedHub === 'string' && HUB_DATA[saved.selectedHub]) {
+              appState.selectedHub = saved.selectedHub;
+            }
+            if (typeof saved.chapterFilter === 'string') {
+              appState.chapterFilter = saved.chapterFilter;
+            }
+            if (typeof saved.typeFilter === 'string') {
+              appState.typeFilter = saved.typeFilter;
+            }
+            if (typeof saved.searchQuery === 'string') {
+              appState.searchQuery = saved.searchQuery;
+            }
+          }
+        } catch (err) {
+          // Proceed cleanly with default state
+        }
+      }
+
+      renderHeroStats();
+      renderHubPreview();
+      renderChaptersGrid();
+      renderCurriculumChart();
+      renderFilterButtons();
+      renderTocExplorer();
+      setupRevealObserver();
+      refreshIcons();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
 </body>
 </html>
-
-
