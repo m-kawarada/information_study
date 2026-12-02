@@ -1,0 +1,1962 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="sticker">
+  <title>22. ソフトウェアの仕組み｜情報Ⅰ 第3章 コンピュータを活用する</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..900;1,9..40,400..900&family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js" defer></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Pop & Refreshing Sticker adaptation) */
+      --background: #f2f8ff;
+      --surface-container-low: #ffffff;
+      --surface-container: #e6f1ff;
+      --surface-container-high: #d7e8ff;
+
+      /* Ink */
+      --on-surface: #182338;
+      --on-surface-variant: #465775;
+
+      /* Rules */
+      --outline: #7c92b3;
+      --outline-variant: #c9dbf2;
+
+      /* Accents */
+      --primary: #006cc7;
+      --on-primary: #ffffff;
+      --primary-container: #bae0ff;
+      --on-primary-container: #122847;
+      --secondary: #d42674;
+      --on-secondary: #ffffff;
+      --secondary-container: #ffd8eb;
+      --on-secondary-container: #5c1032;
+      --tertiary: #00a896;
+      --tertiary-container: #ccf5ee;
+      --on-tertiary-container: #064e44;
+      --grape: #6d48b5;
+      --grape-container: #ebe3ff;
+      --on-grape-container: #311b63;
+      --error: #c53030;
+      --on-error: #ffffff;
+      --binary-byte-bg: rgb(255 255 255 / 0.12);
+
+      /* Data series */
+      --data-1: #006cc7;
+      --data-2: #d42674;
+      --data-3: #00a896;
+      --data-4: #6d48b5;
+      --data-context: #b9cde8;
+
+      /* Semantic & Focus */
+      --positive: #137a52;
+      --positive-container: #d1fae5;
+      --warning: #b45309;
+      --warning-container: #fef3c7;
+      --error-container: #fee2e2;
+      --focus: #006cc7;
+
+      /* Fonts */
+      --font-headline: 'Noto Sans JP', 'DM Sans', sans-serif;
+      --font-body: 'Noto Sans JP', 'DM Sans', sans-serif;
+      --font-label: 'Noto Sans JP', 'DM Sans', sans-serif;
+      --font-mono: 'JetBrains Mono', 'Noto Sans JP', monospace;
+
+      /* Type scale (Narrative) */
+      --display-size:  clamp(1.85rem, 1.25rem + 2.4vw, 3rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.3vw, 2.125rem);
+      --subhead-size:  clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+      --body-size:     clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size:    clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Shape */
+      --rounded: 1.25rem;
+      --rounded-sm: 0.875rem;
+      --rounded-lg: 2rem;
+      --rounded-full: 9999px;
+
+      /* Style effects (Tinted Sticker Shadows & Bounce) */
+      --shadow-sky: 0 6px 20px rgb(0 108 199 / 0.14);
+      --shadow-sky-deep: 0 12px 28px rgb(0 108 199 / 0.24);
+      --shadow-pink: 0 6px 20px rgb(212 38 116 / 0.14);
+      --shadow-pink-deep: 0 12px 28px rgb(212 38 116 / 0.24);
+      --shadow-mint: 0 6px 20px rgb(0 168 150 / 0.15);
+      --shadow-grape: 0 6px 20px rgb(109 72 181 / 0.14);
+      --pop-scale: scale(1.03);
+      --lift: translateY(-4px);
+
+      /* Motion */
+      --ease-out:    cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.7;
+      color: var(--on-surface);
+      background-color: var(--background);
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Portal Top Navigation Strip */
+    .portal-bar {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-full);
+      box-shadow: var(--shadow-sky);
+      padding: var(--space-sm) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .portal-brand {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .portal-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 900;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+    }
+    .portal-crumb {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .portal-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: var(--label-size);
+      font-weight: 700;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out);
+    }
+    .nav-pill:hover {
+      background: var(--primary);
+      color: var(--on-primary);
+      transform: var(--pop-scale);
+    }
+
+    /* Hero Panel */
+    .hero-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-sky);
+      padding: var(--space-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+    .hero-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-size: var(--label-size);
+      font-weight: 700;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .badge-pink {
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+    }
+    .badge-mint {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .badge-grape {
+      background: var(--grape-container);
+      color: var(--on-grape-container);
+    }
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      line-height: 1.18;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface);
+    }
+    .display em {
+      font-style: normal;
+      color: var(--secondary);
+    }
+    .hero-lede {
+      margin: 0 0 var(--space-lg) 0;
+      color: var(--on-surface-variant);
+      max-width: 60ch;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .hero-roadmap {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .roadmap-title {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .roadmap-item {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-sm);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      text-decoration: none;
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      box-shadow: var(--shadow-sky);
+      transition: transform var(--dur-short) var(--ease-bounce);
+    }
+    .roadmap-item:nth-child(3) { box-shadow: var(--shadow-pink); }
+    .roadmap-item:nth-child(4) { box-shadow: var(--shadow-mint); }
+    .roadmap-item:hover {
+      transform: var(--lift);
+    }
+    .roadmap-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      flex-shrink: 0;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .roadmap-item:nth-child(3) .roadmap-num { background: var(--secondary); }
+    .roadmap-item:nth-child(4) .roadmap-num { background: var(--grape); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: 0;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.9375rem;
+      text-decoration: none;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+    .btn:hover { transform: var(--pop-scale); }
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-sky);
+    }
+    .btn-primary:hover:not(:disabled) { box-shadow: var(--shadow-sky-deep); }
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-pink);
+    }
+    .btn-secondary:hover:not(:disabled) { box-shadow: var(--shadow-pink-deep); }
+    .btn-soft {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .btn-soft:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+
+    /* Sections */
+    .lesson-section {
+      display: grid;
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+    }
+    .section-header {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      gap: var(--space-xs);
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-container);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+    }
+    .section-kicker.pink {
+      color: var(--on-secondary-container);
+      background: var(--secondary-container);
+    }
+    .section-kicker.grape {
+      color: var(--on-grape-container);
+      background: var(--grape-container);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .section-title em {
+      font-style: normal;
+      color: var(--primary);
+    }
+    .section-title em.pink {
+      color: var(--secondary);
+    }
+    .section-lede {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+    }
+
+    /* Cards & Grids */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-sky);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .card:nth-child(3n+2) { box-shadow: var(--shadow-pink); }
+    .card:nth-child(3n+3) { box-shadow: var(--shadow-mint); }
+    .card-title {
+      font-size: var(--subhead-size);
+      font-weight: 800;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      color: var(--on-surface);
+    }
+    .card p {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: 0.975rem;
+    }
+    .key-term {
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .key-term-pink {
+      font-weight: 700;
+      color: var(--secondary);
+    }
+
+    /* Interactive Lab Panel */
+    .lab-card {
+      container-type: inline-size;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-sky);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    @container (max-width: 520px) {
+      .memory-table {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .translator-controls {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    .lab-card.pink-shadow { box-shadow: var(--shadow-pink); }
+    .lab-card.grape-shadow { box-shadow: var(--shadow-grape); }
+
+    .lab-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .lab-title-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .lab-title {
+      font-size: var(--subhead-size);
+      font-weight: 900;
+      margin: 0;
+    }
+    .lab-desc {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+    }
+
+    /* Segmented Controls & Preset Chips */
+    .segmented {
+      display: inline-flex;
+      flex-wrap: wrap;
+      background: var(--surface-container);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs);
+      gap: var(--space-xs);
+    }
+    .seg-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: 0;
+      border-radius: var(--rounded-full);
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-weight: 700;
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out);
+    }
+    .seg-btn:hover { transform: var(--pop-scale); }
+    .seg-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-sky);
+    }
+    .seg-btn.active.pink {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-pink);
+    }
+
+    /* Translator Lab (Section 1) */
+    .translator-controls {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .pill-input {
+      min-height: 44px;
+      width: 100%;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      transition: border-color var(--dur-short) var(--ease-out);
+    }
+    .pill-input:focus {
+      border-color: var(--primary);
+    }
+    .translator-stage {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.15fr);
+      gap: var(--space-md);
+      align-items: stretch;
+    }
+    .code-well {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .code-well.binary-well {
+      background: var(--on-surface);
+      color: var(--surface-container-low);
+    }
+    .well-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .well-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .mono-block {
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      line-height: 1.65;
+      margin: 0;
+      word-break: break-all;
+    }
+    .binary-byte {
+      display: inline-block;
+      background: var(--binary-byte-bg);
+      border-radius: var(--rounded-sm);
+      padding: var(--space-xs) var(--space-sm);
+      margin: var(--space-xs);
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+    }
+    .binary-byte.highlight {
+      background: var(--secondary);
+      color: var(--on-secondary);
+    }
+    .bridge-column {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+    }
+    .bridge-pill {
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+      font-weight: 900;
+      font-size: var(--label-size);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      white-space: nowrap;
+    }
+    .translator-insight {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Cycle Simulator (Section 2) */
+    .cycle-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .diagram-box {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-height: 320px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .cycle-svg {
+      width: 100%;
+      height: auto;
+      max-width: 560px;
+      display: block;
+    }
+    .svg-node {
+      fill: var(--surface-container-low);
+      stroke: var(--outline-variant);
+      stroke-width: 2.5;
+      transition: stroke var(--dur-short) var(--ease-out),
+                  fill var(--dur-short) var(--ease-out);
+    }
+    .svg-node.active {
+      stroke: var(--primary);
+      stroke-width: 4;
+      fill: var(--surface-container-low);
+    }
+    .svg-node.active-pink {
+      stroke: var(--secondary);
+      stroke-width: 4;
+    }
+    .svg-node.active-mint {
+      stroke: var(--tertiary);
+      stroke-width: 4;
+    }
+    .svg-wire {
+      stroke: var(--outline-variant);
+      stroke-width: 4;
+      stroke-linecap: round;
+      fill: none;
+      transition: stroke var(--dur-short) var(--ease-out);
+    }
+    .svg-wire.active {
+      stroke: var(--secondary);
+      stroke-width: 5.5;
+    }
+    .svg-wire.active-blue {
+      stroke: var(--primary);
+      stroke-width: 5.5;
+    }
+    .svg-label {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 13px;
+      fill: var(--on-surface);
+    }
+    .svg-sub {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 10.5px;
+      fill: var(--on-surface-variant);
+    }
+    .svg-pill-bg {
+      fill: var(--surface-container-high);
+    }
+    .svg-pill-bg.active {
+      fill: var(--secondary);
+    }
+    .svg-pill-text {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      fill: var(--on-surface);
+    }
+    .svg-pill-text.active {
+      fill: var(--on-secondary);
+    }
+
+    .cycle-inspector {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .step-indicator-row {
+      display: flex;
+      gap: var(--space-xs);
+      flex-wrap: wrap;
+    }
+    .step-dot {
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: var(--rounded-full);
+      border: 0;
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+    .step-dot:hover { transform: var(--pop-scale); }
+    .step-dot.active {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-pink);
+    }
+    .step-detail-box {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .step-detail-title {
+      font-size: var(--subhead-size);
+      font-weight: 900;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .step-detail-text {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: 0.95rem;
+    }
+    .memory-table {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-xs);
+      margin-top: var(--space-xs);
+    }
+    .mem-slot {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-sm);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .mem-slot.highlight {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 700;
+    }
+    .cycle-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Column: CPU / Memory / Storage (Section 3) */
+    .metaphor-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .metaphor-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-sky);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+    .metaphor-card:nth-child(2) { box-shadow: var(--shadow-pink); }
+    .metaphor-card:nth-child(3) { box-shadow: var(--shadow-grape); }
+    .metaphor-visual {
+      background: var(--surface-container);
+      border-radius: var(--rounded-sm);
+      padding: var(--space-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .metaphor-tag {
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      width: fit-content;
+    }
+    .metaphor-heading {
+      margin: 0;
+      font-size: var(--subhead-size);
+      font-weight: 900;
+    }
+    .metaphor-point {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+    }
+    .caution-note {
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+      border-radius: var(--rounded-sm);
+      padding: var(--space-xs) var(--space-sm);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+
+    /* Desk Capacity Lab */
+    .desk-controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: end;
+      gap: var(--space-lg);
+    }
+    .desk-stage {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .desk-surface {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      min-height: 150px;
+    }
+    .desk-surface-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .desk-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .task-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 0;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: var(--label-size);
+      box-shadow: var(--shadow-sky);
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce);
+    }
+    .task-chip:hover { transform: var(--pop-scale); }
+    .task-chip.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .task-chip.is-overflow {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-pink);
+    }
+    .drawer-surface {
+      background: var(--grape-container);
+      color: var(--on-grape-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .speed-meter-wrap {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .speed-meter-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-weight: 700;
+      font-size: 0.9375rem;
+    }
+    .progress-track {
+      height: 16px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      border-radius: var(--rounded-full);
+      background: var(--tertiary);
+      transition: width var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+    .progress-fill.warn { background: var(--secondary); }
+    .speed-status-ok { color: var(--positive); }
+    .speed-status-warn { color: var(--secondary); }
+
+    /* Quiz Section (Section 4) */
+    .quiz-list {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .quiz-item {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-sky);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .quiz-item:nth-child(even) { box-shadow: var(--shadow-pink); }
+    .quiz-q {
+      margin: 0;
+      font-weight: 800;
+      font-size: 1.0625rem;
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .quiz-opt {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out);
+    }
+    .quiz-opt:hover:not(:disabled) {
+      transform: var(--pop-scale);
+      border-color: var(--primary);
+    }
+    .quiz-opt.correct {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--on-surface);
+    }
+    .quiz-opt.wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+    .quiz-feedback {
+      border-radius: var(--rounded-sm);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      display: none;
+    }
+    .quiz-feedback.show { display: block; }
+    .quiz-feedback.ok {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+    .quiz-feedback.ng {
+      background: var(--error-container);
+      color: var(--error);
+    }
+    .quiz-summary-bar {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-grape);
+      padding: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .score-num {
+      font-family: var(--font-mono);
+      font-size: var(--headline-size);
+      font-weight: 900;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Footer */
+    .portal-footer {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 900px) {
+      .hero-panel {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .translator-stage {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .cycle-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-lg);
+      }
+      .hero-panel,
+      .lab-card {
+        padding: var(--space-lg);
+      }
+      .translator-controls {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .portal-bar {
+        border-radius: var(--rounded);
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration:  0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior:     auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- Top Portal Bar -->
+    <header class="portal-bar">
+      <div class="portal-brand">
+        <span class="portal-logo">
+          <i data-lucide="sparkles" aria-hidden="true"></i>
+          情報Ⅰ 学習ポータル
+        </span>
+        <span class="portal-crumb">第3章 コンピュータを活用する › 22. ソフトウェアの仕組み</span>
+      </div>
+      <nav class="portal-nav" aria-label="ページ内セクション移動">
+        <a class="nav-pill" href="#sec-language">1. 言語と機械語</a>
+        <a class="nav-pill" href="#sec-cycle">2. 動作サイクル</a>
+        <a class="nav-pill" href="#sec-column">3. 頭脳・机・引き出し</a>
+        <a class="nav-pill" href="#sec-quiz">確認クイズ</a>
+      </nav>
+    </header>
+
+    <!-- Hero Panel -->
+    <section class="hero-panel" aria-labelledby="hero-heading">
+      <div>
+        <div class="hero-meta-row">
+          <span class="badge">第3章 コンピュータを活用する</span>
+          <span class="badge badge-pink">Unit 22</span>
+          <span class="badge badge-mint">体験ラボつき</span>
+        </div>
+        <h1 class="display" id="hero-heading">ソフトウェアは<em>「0と1の会話」</em>と繰り返しで動く</h1>
+        <p class="hero-lede">
+          アプリやゲームの裏側では、人間が書いたわかりやすい命令が「0と1」の言葉に翻訳され、CPUと記憶装置が高速でキャッチボールを続けています。3つのポイントと体験ラボでスッキリ理解しよう！
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#sec-language">
+            <i data-lucide="play" aria-hidden="true"></i>
+            学習をスタート
+          </a>
+          <a class="btn btn-soft" href="#sec-quiz">
+            理解度クイズへ
+          </a>
+        </div>
+      </div>
+
+      <aside class="hero-roadmap" aria-label="この単元の学習マップ">
+        <p class="roadmap-title">この単元でわかる3つのこと</p>
+        <a class="roadmap-item" href="#sec-language">
+          <span class="roadmap-num">01</span>
+          <span>プログラムでコンピュータと会話する</span>
+        </a>
+        <a class="roadmap-item" href="#sec-cycle">
+          <span class="roadmap-num">02</span>
+          <span>記憶装置とCPUの動作サイクル</span>
+        </a>
+        <a class="roadmap-item" href="#sec-column">
+          <span class="roadmap-num">03</span>
+          <span>頭脳・机の天板・引き出しのたとえ</span>
+        </a>
+      </aside>
+    </section>
+
+    <!-- Section 1: プログラムでコンピュータと会話する -->
+    <section class="lesson-section" id="sec-language" aria-labelledby="sec1-heading">
+      <div class="section-header">
+        <span class="section-kicker">SECTION 01 / プログラムと機械語</span>
+        <h2 class="section-title" id="sec1-heading">1. プログラムでコンピュータと<em>会話</em>する</h2>
+        <p class="section-lede">
+          私たちが日本語や英語で会話するように、人間とコンピュータが意思疎通するためにも専用の言葉が必要です。でも、コンピュータがそのまま理解できるのは実は「0と1」だけ！
+        </p>
+      </div>
+
+      <div class="card-grid">
+        <article class="card">
+          <h3 class="card-title">
+            <i data-lucide="puzzle" aria-hidden="true"></i>
+            プログラムとソフトウェア
+          </h3>
+          <p>
+            コンピュータに指示する命令の集まりを<span class="key-term">プログラム</span>、その作成に使う言語を<span class="key-term">プログラミング言語</span>と呼びます。プログラムという部品が集まってソフトウェアが動作します。
+          </p>
+        </article>
+        <article class="card">
+          <h3 class="card-title">
+            <i data-lucide="binary" aria-hidden="true"></i>
+            0と1だけの「機械語」
+          </h3>
+          <p>
+            コンピュータは、0と1の組み合わせでできている<span class="key-term-pink">機械語</span>以外は直接解釈・実行できません。人間が機械語を直接書くのはとても困難です。
+          </p>
+        </article>
+        <article class="card">
+          <h3 class="card-title">
+            <i data-lucide="code-2" aria-hidden="true"></i>
+            ソースコードを書いて変換！
+          </h3>
+          <p>
+            そこで人間にも分かりやすいプログラミング言語で命令を書いた<span class="key-term">ソースコード</span>を作り、それを機械語に変換してからコンピュータに動作させています。
+          </p>
+        </article>
+      </div>
+
+      <!-- Interactive Lab 1: Source Code to Machine Language -->
+      <div class="lab-card" role="region" aria-labelledby="lab1-title">
+        <div class="lab-header">
+          <div class="lab-title-group">
+            <h3 class="lab-title" id="lab1-title">体験ラボ：ソースコード → 機械語（0と1）翻訳機</h3>
+            <p class="lab-desc">プリセットの命令を選ぶか文字を入力して、人間用の言葉とコンピュータ用の「0と1」を見比べてみよう。</p>
+          </div>
+          <div class="segmented" role="group" aria-label="サンプル命令の選択">
+            <button type="button" class="seg-btn active" onclick="selectCodePreset(0, this)">あいさつ表示</button>
+            <button type="button" class="seg-btn" onclick="selectCodePreset(1, this)">たし算の計算</button>
+            <button type="button" class="seg-btn" onclick="selectCodePreset(2, this)">条件で判定</button>
+          </div>
+        </div>
+
+        <div class="translator-controls">
+          <div class="field-group">
+            <label class="field-label" for="custom-code-input">ソースコードを編集して試す（半角英数字・記号）</label>
+            <input id="custom-code-input" class="pill-input" type="text" value="print('Hello')" maxlength="24" oninput="renderBinaryTranslation(this.value)">
+          </div>
+          <button type="button" class="btn btn-secondary" onclick="toggleBinaryHighlight()">
+            <i data-lucide="scan-eye" aria-hidden="true"></i>
+            最初の1文字を強調
+          </button>
+        </div>
+
+        <div class="translator-stage">
+          <div class="code-well">
+            <div class="well-head">
+              <span class="badge">人間が書く言葉</span>
+              <span class="well-label">ソースコード</span>
+            </div>
+            <p class="mono-block" id="source-preview">print('Hello')</p>
+            <p class="lab-desc" id="source-meaning">意味：画面に「Hello」と表示する命令。英語に近いので人間が読んで意味がすぐ分かる！</p>
+          </div>
+
+          <div class="bridge-column" aria-hidden="true">
+            <span class="bridge-pill">変換（翻訳） →</span>
+          </div>
+
+          <div class="code-well binary-well">
+            <div class="well-head">
+              <span class="badge badge-pink">コンピュータが読む言葉</span>
+              <span class="well-label" id="byte-count-label">14文字 = 112ビット</span>
+            </div>
+            <div id="binary-preview" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <div class="translator-insight">
+          <i data-lucide="lightbulb" aria-hidden="true"></i>
+          <span id="translator-note">たった1行のソースコードでも、0と1の並びになるとこんなに長くなります。だから人間はソースコードで書いてコンピュータに翻訳してもらうのです！</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: プログラムの動作の仕組み -->
+    <section class="lesson-section" id="sec-cycle" aria-labelledby="sec2-heading">
+      <div class="section-header">
+        <span class="section-kicker pink">SECTION 02 / CPUと記憶装置のサイクル</span>
+        <h2 class="section-title" id="sec2-heading">2. プログラムの<em class="pink">動作の仕組み</em></h2>
+        <p class="section-lede">
+          現代のコンピュータは、記憶装置に「命令」と「データ」の両方をしまっています。CPUがそれらを順番に読み込んで計算し、結果を戻すサイクルを繰り返すことでプログラムが動きます。
+        </p>
+      </div>
+
+      <!-- Interactive Lab 2: Fetch-Execute Cycle Simulator -->
+      <div class="lab-card pink-shadow" role="region" aria-labelledby="lab2-title">
+        <div class="lab-header">
+          <div class="lab-title-group">
+            <h3 class="lab-title" id="lab2-title">体験ラボ：CPUと記憶装置のキャッチボールを追ってみよう</h3>
+            <p class="lab-desc">例題「キーボードから数を受け取り、10 + 5 を計算して画面に出す」までの5ステップを動かしてみよう。</p>
+          </div>
+          <div class="cycle-controls">
+            <button type="button" class="btn btn-primary" id="btn-cycle-next" onclick="nextCycleStep()">
+              <i data-lucide="skip-forward" aria-hidden="true"></i>
+              次のステップへ
+            </button>
+            <button type="button" class="btn btn-secondary" id="btn-cycle-auto" onclick="toggleCycleAuto()">
+              <i data-lucide="play" aria-hidden="true"></i>
+              自動再生
+            </button>
+            <button type="button" class="btn btn-soft" onclick="resetCycleStep()">
+              <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+              最初に戻す
+            </button>
+          </div>
+        </div>
+
+        <div class="cycle-layout">
+          <div class="diagram-box">
+            <svg class="cycle-svg" viewBox="0 0 560 320" role="img" aria-label="入力装置、記憶装置、CPU、出力装置のデータと命令の流れ図">
+              <!-- Connecting Wires -->
+              <path id="wire-in-mem" class="svg-wire" d="M 120 82 L 195 82" />
+              <path id="wire-mem-cpu" class="svg-wire" d="M 355 72 L 415 72" />
+              <path id="wire-cpu-mem" class="svg-wire" d="M 415 112 L 355 112" />
+              <path id="wire-mem-out" class="svg-wire" d="M 275 155 L 275 215" />
+
+              <!-- Input Device -->
+              <rect id="node-input" class="svg-node" x="14" y="42" width="106" height="80" rx="18" />
+              <text class="svg-label" x="67" y="76" text-anchor="middle">入力装置</text>
+              <text class="svg-sub" x="67" y="96" text-anchor="middle">新しいデータ受取</text>
+
+              <!-- Memory (Storage of Instructions & Data) -->
+              <rect id="node-memory" class="svg-node" x="195" y="24" width="160" height="130" rx="20" />
+              <text class="svg-label" x="275" y="50" text-anchor="middle">記憶装置</text>
+              <text class="svg-sub" x="275" y="68" text-anchor="middle">命令とデータの両方を格納</text>
+              <rect id="pill-inst" class="svg-pill-bg" x="210" y="80" width="130" height="24" rx="12" />
+              <text id="pill-inst-txt" class="svg-pill-text" x="275" y="96" text-anchor="middle">命令：+5して出力</text>
+              <rect id="pill-data" class="svg-pill-bg" x="210" y="112" width="130" height="24" rx="12" />
+              <text id="pill-data-txt" class="svg-pill-text" x="275" y="128" text-anchor="middle">データ：10 / 結果:?</text>
+
+              <!-- CPU (Control + ALU) -->
+              <rect id="node-cpu" class="svg-node" x="415" y="24" width="132" height="130" rx="20" />
+              <text class="svg-label" x="481" y="50" text-anchor="middle">CPU</text>
+              <text class="svg-sub" x="481" y="68" text-anchor="middle">中央処理装置</text>
+              <rect id="pill-ctrl" class="svg-pill-bg" x="427" y="80" width="108" height="24" rx="12" />
+              <text id="pill-ctrl-txt" class="svg-pill-text" x="481" y="96" text-anchor="middle">制御：全装置へ指示</text>
+              <rect id="pill-alu" class="svg-pill-bg" x="427" y="112" width="108" height="24" rx="12" />
+              <text id="pill-alu-txt" class="svg-pill-text" x="481" y="128" text-anchor="middle">演算：計算を実行</text>
+
+              <!-- Output Device -->
+              <rect id="node-output" class="svg-node" x="195" y="216" width="160" height="76" rx="18" />
+              <text class="svg-label" x="275" y="250" text-anchor="middle">出力装置</text>
+              <text class="svg-sub" id="output-screen-txt" x="275" y="272" text-anchor="middle">結果を表示：待機中</text>
+            </svg>
+          </div>
+
+          <div class="cycle-inspector">
+            <div class="step-indicator-row" role="group" aria-label="ステップ選択">
+              <button type="button" class="step-dot active" onclick="setCycleStep(0)">Step 1</button>
+              <button type="button" class="step-dot" onclick="setCycleStep(1)">Step 2</button>
+              <button type="button" class="step-dot" onclick="setCycleStep(2)">Step 3</button>
+              <button type="button" class="step-dot" onclick="setCycleStep(3)">Step 4</button>
+              <button type="button" class="step-dot" onclick="setCycleStep(4)">Step 5</button>
+            </div>
+
+            <div class="step-detail-box" aria-live="polite">
+              <span class="badge badge-pink" id="cycle-step-badge">STEP 1 / 5</span>
+              <h4 class="step-detail-title" id="cycle-step-title">入力装置からデータを受け取る</h4>
+              <p class="step-detail-text" id="cycle-step-desc">
+                まず、入力装置から新しいデータ（例：数値 10）を受け取り、記憶装置へ保存します。記憶装置にはあらかじめ「5を足す」という命令も格納されています。
+              </p>
+              <div class="memory-table" id="memory-slots">
+                <div class="mem-slot highlight"><span>入力データ</span><span>10</span></div>
+                <div class="mem-slot"><span>保存された命令</span><span>+5</span></div>
+                <div class="mem-slot"><span>CPU計算中</span><span>--</span></div>
+                <div class="mem-slot"><span>画面の出力</span><span>--</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: コラム CPU・メモリ・ストレージの関係 -->
+    <section class="lesson-section" id="sec-column" aria-labelledby="sec3-heading">
+      <div class="section-header">
+        <span class="section-kicker grape">COLUMN / 身近なたとえで整理</span>
+        <h2 class="section-title" id="sec3-heading">3. コラム：<em>CPU・メモリ・ストレージ</em>の関係</h2>
+        <p class="section-lede">
+          コンピュータの速さや快適さを決める3つのパーツ。それぞれの役割は、私たちの勉強机での作業にたとえると一発でイメージできます。
+        </p>
+      </div>
+
+      <div class="metaphor-grid">
+        <article class="metaphor-card">
+          <div class="metaphor-visual">
+            <span class="badge">CPU</span>
+            <i data-lucide="cpu" aria-hidden="true"></i>
+          </div>
+          <h3 class="metaphor-heading">私たちの「頭脳」</h3>
+          <p class="metaphor-point">
+            命令を読み取って計算（演算）を行ったり、すべての装置に指示（制御）を送ったりする主役です。頭脳の回転が速いほど、たくさんの計算を素早くこなせます。
+          </p>
+        </article>
+
+        <article class="metaphor-card">
+          <div class="metaphor-visual">
+            <span class="badge badge-pink">メモリ（主記憶装置）</span>
+            <i data-lucide="layout-grid" aria-hidden="true"></i>
+          </div>
+          <h3 class="metaphor-heading">「机の天板の広さ（作業場）」</h3>
+          <p class="metaphor-point">
+            頭脳（CPU）が今まさに作業するために、命令やデータを広げておく場所です。
+          </p>
+          <div class="caution-note">
+            ポイント：メモリの容量が小さいと机が狭くなり、コンピュータ全体の処理速度が落ちてしまいます。
+          </div>
+        </article>
+
+        <article class="metaphor-card">
+          <div class="metaphor-visual">
+            <span class="badge badge-grape">ストレージ（補助記憶装置）</span>
+            <i data-lucide="archive" aria-hidden="true"></i>
+          </div>
+          <h3 class="metaphor-heading">情報を保管する「引き出し」</h3>
+          <p class="metaphor-point">
+            ハードディスクやSSDなどのことです。大容量の情報をしっかり保管できますが、使うときに机の上へ取り出すのに時間がかかります。
+          </p>
+        </article>
+      </div>
+
+      <!-- Interactive Lab 3: Desk Space (Memory) vs Drawer (Storage) Simulator -->
+      <div class="lab-card grape-shadow" role="region" aria-labelledby="lab3-title">
+        <div class="lab-header">
+          <div class="lab-title-group">
+            <h3 class="lab-title" id="lab3-title">体験ラボ：「机の広さ（メモリ）」が処理速度にどう影響する？</h3>
+            <p class="lab-desc">机の広さ（メモリ容量）と、開きたい作業（アプリ）の数を変えて、作業スピードの変化を見てみよう。</p>
+          </div>
+        </div>
+
+        <div class="desk-controls-row">
+          <div class="field-group">
+            <span class="field-label">1. 机の天板の広さ（メモリ容量）を選ぶ</span>
+            <div class="segmented" role="group" aria-label="メモリ容量の選択">
+              <button type="button" class="seg-btn pink" onclick="setDeskCapacity(2, this)">狭い机（小容量：2枠）</button>
+              <button type="button" class="seg-btn active pink" onclick="setDeskCapacity(4, this)">ふつうの机（中容量：4枠）</button>
+              <button type="button" class="seg-btn pink" onclick="setDeskCapacity(6, this)">広い机（大容量：6枠）</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <span class="field-label">2. 同時に開く作業をクリックしてオン／オフ</span>
+            <div class="desk-items" id="task-toggle-list">
+              <button type="button" class="task-chip is-active" onclick="toggleTask('browser', this)">調べものブラウザ (1枠)</button>
+              <button type="button" class="task-chip is-active" onclick="toggleTask('slides', this)">発表スライド作成 (1枠)</button>
+              <button type="button" class="task-chip" onclick="toggleTask('photo', this)">写真編集アプリ (2枠)</button>
+              <button type="button" class="task-chip" onclick="toggleTask('video', this)">動画の書き出し (2枠)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="desk-stage">
+          <div class="desk-surface">
+            <div class="desk-surface-head">
+              <span class="badge">作業場：机の天板（メモリ）</span>
+              <span class="well-label" id="desk-usage-label">使用中：2 / 4 枠</span>
+            </div>
+            <div class="desk-items" id="desk-active-items" aria-live="polite"></div>
+          </div>
+
+          <div class="drawer-surface" id="drawer-box">
+            <div class="desk-surface-head">
+              <span class="badge badge-grape">保管場所：引き出し（ストレージ）</span>
+              <span class="well-label" id="drawer-status-label">待機中のファイルだけ保管中</span>
+            </div>
+            <p class="lab-desc" id="drawer-desc">
+              机に十分余裕があるため、引き出しとの出し入れが発生せず快適に処理できています。
+            </p>
+          </div>
+
+          <div class="speed-meter-wrap">
+            <div class="speed-meter-head">
+              <span>コンピュータ全体の処理速度</span>
+              <span id="speed-status-text" class="speed-status-ok">サクサク快適（100%）</span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" id="speed-progressbar">
+              <div class="progress-fill" id="speed-fill" style="width: 100%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: 理解度チェック！ミニ確認クイズ -->
+    <section class="lesson-section" id="sec-quiz" aria-labelledby="sec4-heading">
+      <div class="section-header">
+        <span class="section-kicker">CHECK / まとめクイズ</span>
+        <h2 class="section-title" id="sec4-heading">4. 理解度チェック！ミニ確認クイズ</h2>
+        <p class="section-lede">
+          今日のポイントを4問で確認しよう。選んだその場で答え合わせと解説が出ます。
+        </p>
+      </div>
+
+      <div class="quiz-list" id="quiz-container"></div>
+
+      <div class="quiz-summary-bar">
+        <div>
+          <span class="badge badge-grape">現在のスコア</span>
+          <div class="score-num" id="quiz-score-display">0 / 4 問正解</div>
+        </div>
+        <button type="button" class="btn btn-soft" onclick="resetQuiz()">
+          <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+          クイズをリセット
+        </button>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="portal-footer">
+      <span>情報Ⅰ 学習ポータル｜第3章 コンピュータを活用する「22. ソフトウェアの仕組み」</span>
+      <span>出典：新編情報Ⅰ 第3章テキスト文字起こしデータ</span>
+    </footer>
+  </div>
+
+  <script>
+    // =========================================================================
+    // Lab 1: Source Code to Machine Language (0 and 1)
+    // =========================================================================
+    var codePresets = [
+      {
+        code: `print('Hello')`,
+        meaning: `意味：画面に「Hello」と表示する命令。英語に近いので人間が読んで意味がすぐ分かる！`,
+        note: `たった1行のソースコードでも、0と1の並びになるとこんなに長くなります。だから人間はソースコードで書いてコンピュータに翻訳してもらうのです！`
+      },
+      {
+        code: `x = 10 + 5`,
+        meaning: `意味：変数 x に 10 と 5 を足した結果を代入する命令。算数や数学の式と同じ感覚で書けます。`,
+        note: `コンピュータの内部では、数字や「+」「=」の記号もすべて0と1の機械語に置き換えて計算されています。`
+      },
+      {
+        code: `if x == 15: print('OK')`,
+        meaning: `意味：「もし x が 15 と等しいなら OK と表示する」という条件分岐の命令です。`,
+        note: `複雑なルールも、プログラミング言語なら短い文で表現できますが、機械語で直接書くのは至難の業です。`
+      }
+    ];
+
+    var highlightFirstByte = false;
+
+    function selectCodePreset(index, btnEl) {
+      var preset = codePresets[index];
+      if (!preset) return;
+
+      var btns = document.querySelectorAll('#sec-language .seg-btn');
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].classList.remove('active');
+      }
+      if (btnEl) btnEl.classList.add('active');
+
+      var inputEl = document.getElementById('custom-code-input');
+      if (inputEl) inputEl.value = preset.code;
+
+      var meaningEl = document.getElementById('source-meaning');
+      if (meaningEl) meaningEl.textContent = preset.meaning;
+
+      var noteEl = document.getElementById('translator-note');
+      if (noteEl) noteEl.textContent = preset.note;
+
+      renderBinaryTranslation(preset.code);
+    }
+
+    function toggleBinaryHighlight() {
+      highlightFirstByte = !highlightFirstByte;
+      var inputEl = document.getElementById('custom-code-input');
+      renderBinaryTranslation(inputEl ? inputEl.value : `print('Hello')`);
+    }
+
+    function renderBinaryTranslation(rawText) {
+      var text = (rawText || '').trim();
+      var previewEl = document.getElementById('source-preview');
+      var binaryEl = document.getElementById('binary-preview');
+      var countEl = document.getElementById('byte-count-label');
+
+      if (!previewEl || !binaryEl || !countEl) return;
+
+      if (text.length === 0) {
+        previewEl.textContent = `(未入力)`;
+        binaryEl.innerHTML = `<span class="binary-byte">00000000</span>`;
+        countEl.textContent = `0文字 = 0ビット`;
+        return;
+      }
+
+      previewEl.textContent = text;
+      var bytesHtml = '';
+      var totalBits = 0;
+
+      for (var i = 0; i < text.length; i++) {
+        var codePoint = text.charCodeAt(i);
+        var bin = codePoint.toString(2);
+        while (bin.length < 8) {
+          bin = '0' + bin;
+        }
+        if (bin.length > 8) {
+          bin = bin.slice(-8);
+        }
+        totalBits += 8;
+        var cls = (highlightFirstByte && i === 0) ? 'binary-byte highlight' : 'binary-byte';
+        bytesHtml += '<span class="' + cls + '">' + bin + '</span>';
+      }
+
+      binaryEl.innerHTML = bytesHtml;
+      countEl.textContent = text.length + '文字 = ' + totalBits + 'ビット';
+    }
+
+    // =========================================================================
+    // Lab 2: CPU & Memory Execution Cycle
+    // =========================================================================
+    var cycleSteps = [
+      {
+        badge: `STEP 1 / 5`,
+        title: `入力装置から新しいデータを受け取る`,
+        desc: `キーボードなどの入力装置から新しいデータ（10）を受け取り、記憶装置に格納します。記憶装置にはあらかじめ命令も保存されています。`,
+        activeNodes: ['node-input', 'node-memory'],
+        activeWires: ['wire-in-mem'],
+        activePills: [],
+        outputText: `結果を表示：待機中`,
+        slots: [
+          { label: `入力データ`, val: `10 (格納済)`, hi: true },
+          { label: `記憶内の命令`, val: `+5して出力`, hi: false },
+          { label: `CPU演算中`, val: `待機中`, hi: false },
+          { label: `画面の出力`, val: `--`, hi: false }
+        ]
+      },
+      {
+        badge: `STEP 2 / 5`,
+        title: `記憶装置からCPUへ「命令とデータ」を読み込む`,
+        desc: `記憶装置に格納されていた命令（+5する）とデータ（10）が、順番にCPU（中央処理装置）へと読み込まれます。`,
+        activeNodes: ['node-memory', 'node-cpu'],
+        activeWires: ['wire-mem-cpu'],
+        activePills: ['pill-inst', 'pill-data'],
+        outputText: `結果を表示：待機中`,
+        slots: [
+          { label: `送った命令`, val: `+5する`, hi: true },
+          { label: `送ったデータ`, val: `10`, hi: true },
+          { label: `CPU受信`, val: `読み込み中`, hi: true },
+          { label: `画面の出力`, val: `--`, hi: false }
+        ]
+      },
+      {
+        badge: `STEP 3 / 5`,
+        title: `CPUが「制御」と「演算」を行う`,
+        desc: `CPUは計算（演算装置：10 + 5 = 15）を行うだけでなく、すべての装置に指示を送る制御装置の役割も担っています。`,
+        activeNodes: ['node-cpu'],
+        activeWires: [],
+        activePills: ['pill-ctrl', 'pill-alu'],
+        outputText: `結果を表示：計算中…`,
+        slots: [
+          { label: `制御装置`, val: `各装置へ指示`, hi: true },
+          { label: `演算装置`, val: `10 + 5 = 15`, hi: true },
+          { label: `記憶装置`, val: `次の指示待ち`, hi: false },
+          { label: `画面の出力`, val: `--`, hi: false }
+        ]
+      },
+      {
+        badge: `STEP 4 / 5`,
+        title: `計算結果を再び記憶装置に格納する`,
+        desc: `CPUが演算した答え（15）は、いったん記憶装置に送られて保存されます。この「読み込み→演算→格納」が基本の流れです。`,
+        activeNodes: ['node-cpu', 'node-memory'],
+        activeWires: ['wire-cpu-mem'],
+        activePills: ['pill-data'],
+        outputText: `結果を表示：準備中`,
+        slots: [
+          { label: `CPUの答え`, val: `15 を送信`, hi: false },
+          { label: `記憶に保存`, val: `結果 = 15`, hi: true },
+          { label: `次の命令`, val: `結果を出力`, hi: true },
+          { label: `画面の出力`, val: `--`, hi: false }
+        ]
+      },
+      {
+        badge: `STEP 5 / 5`,
+        title: `出力装置へ結果を送り、次の命令を繰り返す`,
+        desc: `記憶装置の結果（15）がディスプレイなどの出力装置へ出力されます。コンピュータはこのサイクルを高速で繰り返して動いています！`,
+        activeNodes: ['node-memory', 'node-output'],
+        activeWires: ['wire-mem-out'],
+        activePills: [],
+        outputText: `結果を表示：15`,
+        slots: [
+          { label: `記憶装置`, val: `15 を送信`, hi: false },
+          { label: `出力装置`, val: `「15」を表示!`, hi: true },
+          { label: `CPU制御`, val: `次の命令へ`, hi: true },
+          { label: `状態`, val: `サイクル完了`, hi: true }
+        ]
+      }
+    ];
+
+    var currentCycleIdx = 0;
+    var cycleTimer = null;
+
+    function setCycleStep(idx) {
+      if (idx < 0 || idx >= cycleSteps.length) return;
+      currentCycleIdx = idx;
+      var step = cycleSteps[idx];
+
+      // Update step indicator dots
+      var dots = document.querySelectorAll('#sec-cycle .step-dot');
+      for (var i = 0; i < dots.length; i++) {
+        if (i === idx) dots[i].classList.add('active');
+        else dots[i].classList.remove('active');
+      }
+
+      // Reset all SVG highlights
+      var allNodes = ['node-input', 'node-memory', 'node-cpu', 'node-output'];
+      for (var n = 0; n < allNodes.length; n++) {
+        var nEl = document.getElementById(allNodes[n]);
+        if (nEl) nEl.classList.remove('active', 'active-pink', 'active-mint');
+      }
+      var allWires = ['wire-in-mem', 'wire-mem-cpu', 'wire-cpu-mem', 'wire-mem-out'];
+      for (var w = 0; w < allWires.length; w++) {
+        var wEl = document.getElementById(allWires[w]);
+        if (wEl) wEl.classList.remove('active', 'active-blue');
+      }
+      var allPills = ['pill-inst', 'pill-data', 'pill-ctrl', 'pill-alu'];
+      for (var p = 0; p < allPills.length; p++) {
+        var pBg = document.getElementById(allPills[p]);
+        var pTx = document.getElementById(allPills[p] + '-txt');
+        if (pBg) pBg.classList.remove('active');
+        if (pTx) pTx.classList.remove('active');
+      }
+
+      // Apply current highlights
+      for (var a = 0; a < step.activeNodes.length; a++) {
+        var an = document.getElementById(step.activeNodes[a]);
+        if (an) an.classList.add(step.activeNodes[a] === 'node-cpu' ? 'active-pink' : 'active');
+      }
+      for (var b = 0; b < step.activeWires.length; b++) {
+        var aw = document.getElementById(step.activeWires[b]);
+        if (aw) aw.classList.add(step.activeWires[b] === 'wire-cpu-mem' ? 'active-blue' : 'active');
+      }
+      for (var c = 0; c < step.activePills.length; c++) {
+        var bgEl = document.getElementById(step.activePills[c]);
+        var txEl = document.getElementById(step.activePills[c] + '-txt');
+        if (bgEl) bgEl.classList.add('active');
+        if (txEl) txEl.classList.add('active');
+      }
+
+      var outTxt = document.getElementById('output-screen-txt');
+      if (outTxt) outTxt.textContent = step.outputText;
+
+      var badgeEl = document.getElementById('cycle-step-badge');
+      var titleEl = document.getElementById('cycle-step-title');
+      var descEl = document.getElementById('cycle-step-desc');
+      var slotsEl = document.getElementById('memory-slots');
+
+      if (badgeEl) badgeEl.textContent = step.badge;
+      if (titleEl) titleEl.textContent = step.title;
+      if (descEl) descEl.textContent = step.desc;
+      if (slotsEl) {
+        var html = '';
+        for (var s = 0; s < step.slots.length; s++) {
+          var sl = step.slots[s];
+          var cls = sl.hi ? 'mem-slot highlight' : 'mem-slot';
+          html += '<div class="' + cls + '"><span>' + sl.label + '</span><span>' + sl.val + '</span></div>';
+        }
+        slotsEl.innerHTML = html;
+      }
+    }
+
+    function nextCycleStep() {
+      var next = (currentCycleIdx + 1) % cycleSteps.length;
+      setCycleStep(next);
+    }
+
+    function resetCycleStep() {
+      stopCycleAuto();
+      setCycleStep(0);
+    }
+
+    function stopCycleAuto() {
+      if (cycleTimer !== null) {
+        clearInterval(cycleTimer);
+        cycleTimer = null;
+      }
+      var autoBtn = document.getElementById('btn-cycle-auto');
+      if (autoBtn) {
+        autoBtn.innerHTML = '<i data-lucide="play" aria-hidden="true"></i>自動再生';
+        if (window.lucide) window.lucide.createIcons();
+      }
+    }
+
+    function toggleCycleAuto() {
+      if (cycleTimer !== null) {
+        stopCycleAuto();
+        return;
+      }
+      cycleTimer = setInterval(nextCycleStep, 1800);
+      var autoBtn = document.getElementById('btn-cycle-auto');
+      if (autoBtn) {
+        autoBtn.innerHTML = '<i data-lucide="pause" aria-hidden="true"></i>一時停止';
+        if (window.lucide) window.lucide.createIcons();
+      }
+    }
+
+    // =========================================================================
+    // Lab 3: Desk Space (Memory) vs Drawer (Storage)
+    // =========================================================================
+    var deskCapacity = 4;
+    var deskTasks = {
+      browser: { name: `調べものブラウザ`, cost: 1, active: true },
+      slides:  { name: `発表スライド作成`, cost: 1, active: true },
+      photo:   { name: `写真編集アプリ`,   cost: 2, active: false },
+      video:   { name: `動画の書き出し`,   cost: 2, active: false }
+    };
+
+    function setDeskCapacity(cap, btnEl) {
+      deskCapacity = cap;
+      var btns = document.querySelectorAll('#sec-column .seg-btn');
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].classList.remove('active');
+      }
+      if (btnEl) btnEl.classList.add('active');
+      renderDeskSimulation();
+    }
+
+    function toggleTask(key, btnEl) {
+      if (!deskTasks[key]) return;
+      deskTasks[key].active = !deskTasks[key].active;
+      if (btnEl) {
+        if (deskTasks[key].active) btnEl.classList.add('is-active');
+        else btnEl.classList.remove('is-active');
+      }
+      renderDeskSimulation();
+    }
+
+    function renderDeskSimulation() {
+      var activeWrap = document.getElementById('desk-active-items');
+      var usageLabel = document.getElementById('desk-usage-label');
+      var drawerStatus = document.getElementById('drawer-status-label');
+      var drawerDesc = document.getElementById('drawer-desc');
+      var speedText = document.getElementById('speed-status-text');
+      var speedFill = document.getElementById('speed-fill');
+      var speedBar = document.getElementById('speed-progressbar');
+
+      if (!activeWrap || !usageLabel || !drawerStatus || !drawerDesc || !speedText || !speedFill || !speedBar) return;
+
+      var totalCost = 0;
+      var keys = ['browser', 'slides', 'photo', 'video'];
+      var chipsHtml = '';
+
+      for (var i = 0; i < keys.length; i++) {
+        var t = deskTasks[keys[i]];
+        if (!t.active) continue;
+        totalCost += t.cost;
+        var isOver = totalCost > deskCapacity;
+        var chipCls = isOver ? 'task-chip is-overflow' : 'task-chip is-active';
+        var suffix = isOver ? ' (机からはみ出し!)' : ' (' + t.cost + '枠)';
+        chipsHtml += '<span class="' + chipCls + '">' + t.name + suffix + '</span>';
+      }
+
+      if (chipsHtml === '') {
+        chipsHtml = '<span class="lab-desc">開いている作業はありません。上のボタンから作業を選んでみよう！</span>';
+      }
+
+      activeWrap.innerHTML = chipsHtml;
+      usageLabel.textContent = '必要スペース：' + totalCost + ' / 机の広さ ' + deskCapacity + ' 枠';
+
+      var overflow = Math.max(0, totalCost - deskCapacity);
+      var speedPercent = 100;
+
+      if (overflow === 0) {
+        speedPercent = 100;
+        speedFill.classList.remove('warn');
+        speedText.className = 'speed-status-ok';
+        speedText.textContent = 'サクサク快適（100%）';
+        drawerStatus.textContent = '待機中のファイルだけ保管中';
+        drawerDesc.textContent = `机の天板（メモリ）に余裕があるため、引き出し（ストレージ）と出し入れせずに素早く作業できています。`;
+      } else {
+        speedPercent = Math.max(25, 100 - overflow * 25);
+        speedFill.classList.add('warn');
+        speedText.className = 'speed-status-warn';
+        speedText.textContent = '処理速度が低下！（' + speedPercent + '%）';
+        drawerStatus.textContent = '引き出しとの往復が頻繁に発生中！';
+        drawerDesc.textContent = `机の容量が足りず、あふれたデータを「引き出し（ストレージ）」へしまったり取り出したりする待ち時間が発生しています。`;
+      }
+
+      speedFill.style.width = speedPercent + '%';
+      speedBar.setAttribute('aria-valuenow', String(speedPercent));
+    }
+
+    // =========================================================================
+    // Section 4: Mini Quiz
+    // =========================================================================
+    var quizQuestions = [
+      {
+        q: `Q1. コンピュータが直接解釈・実行できる「0と1の組み合わせ」の言語を何と呼ぶ？`,
+        options: [`プログラミング言語`, `機械語`, `ソースコード`, `日本語`],
+        answer: 1,
+        explain: `正解は「機械語」です！コンピュータは0と1の機械語しか直接理解できないため、ソースコードを変換して動かします。`
+      },
+      {
+        q: `Q2. 人間にも分かりやすいプログラミング言語で命令を書いたものを何と呼ぶ？`,
+        options: [`ソースコード`, `ハードウェア`, `ストレージ`, `クロック信号`],
+        answer: 0,
+        explain: `正解は「ソースコード」です。人間はソースコードを書き、それを機械語に変換してコンピュータに実行させます。`
+      },
+      {
+        q: `Q3. プログラムの動作において、記憶装置に格納されているものはどれ？`,
+        options: [`データだけ`, `命令だけ`, `命令とデータの両方`, `電気信号だけ`],
+        answer: 2,
+        explain: `正解は「命令とデータの両方」です。CPUは記憶装置から命令とデータを読み込んで演算を行い、結果を再び記憶装置へ格納します。`
+      },
+      {
+        q: `Q4. コラムのたとえで、「机の天板の広さ（作業場）」に相当し、容量が小さいと処理速度が落ちてしまうのはどれ？`,
+        options: [`CPU`, `メモリ（主記憶装置）`, `ストレージ（補助記憶装置）`, `出力装置`],
+        answer: 1,
+        explain: `正解は「メモリ（主記憶装置）」です。CPUは「頭脳」、ストレージは「引き出し」に相当します。`
+      }
+    ];
+
+    var quizState = {};
+
+    function renderQuiz() {
+      var container = document.getElementById('quiz-container');
+      if (!container) return;
+
+      var html = '';
+      for (var qIdx = 0; qIdx < quizQuestions.length; qIdx++) {
+        var item = quizQuestions[qIdx];
+        html += '<article class="quiz-item">';
+        html += '<p class="quiz-q">' + item.q + '</p>';
+        html += '<div class="quiz-options">';
+        for (var oIdx = 0; oIdx < item.options.length; oIdx++) {
+          html += '<button type="button" class="quiz-opt" id="q-' + qIdx + '-opt-' + oIdx + '" onclick="answerQuiz(' + qIdx + ', ' + oIdx + ')">' + item.options[oIdx] + '</button>';
+        }
+        html += '</div>';
+        html += '<div class="quiz-feedback" id="q-' + qIdx + '-fb" aria-live="polite"></div>';
+        html += '</article>';
+      }
+      container.innerHTML = html;
+      updateQuizScore();
+    }
+
+    function answerQuiz(qIdx, optIdx) {
+      var item = quizQuestions[qIdx];
+      if (!item) return;
+
+      var isCorrect = (optIdx === item.answer);
+      quizState[qIdx] = isCorrect;
+
+      for (var i = 0; i < item.options.length; i++) {
+        var btn = document.getElementById('q-' + qIdx + '-opt-' + i);
+        if (!btn) continue;
+        btn.classList.remove('correct', 'wrong');
+        if (i === item.answer) {
+          btn.classList.add('correct');
+        } else if (i === optIdx && !isCorrect) {
+          btn.classList.add('wrong');
+        }
+      }
+
+      var fb = document.getElementById('q-' + qIdx + '-fb');
+      if (fb) {
+        fb.className = 'quiz-feedback show ' + (isCorrect ? 'ok' : 'ng');
+        fb.textContent = (isCorrect ? '◎ 正解！ ' : '× おしい！ ') + item.explain;
+      }
+
+      updateQuizScore();
+    }
+
+    function updateQuizScore() {
+      var scoreEl = document.getElementById('quiz-score-display');
+      if (!scoreEl) return;
+
+      var correctCount = 0;
+      for (var i = 0; i < quizQuestions.length; i++) {
+        if (quizState[i] === true) correctCount++;
+      }
+      scoreEl.textContent = correctCount + ' / ' + quizQuestions.length + ' 問正解';
+    }
+
+    function resetQuiz() {
+      quizState = {};
+      renderQuiz();
+    }
+
+    // =========================================================================
+    // Initialize on load
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', function() {
+      renderBinaryTranslation(`print('Hello')`);
+      setCycleStep(0);
+      renderDeskSimulation();
+      renderQuiz();
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+    });
+  </script>
+</body>
+</html>

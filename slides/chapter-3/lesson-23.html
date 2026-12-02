@@ -1,0 +1,2824 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="sticker">
+  <title>第3章 23. 演算の仕組みとコンピュータの限界｜情報Ⅰ 学習ポータル</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..900;1,9..40,400..900&family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Pop & Refreshing Sky/Mint adaptation of Sticker) */
+      --background: #f2f8ff;
+      --surface-container-low: #ffffff;
+      --surface-container: #e8f3ff;
+      --surface-container-high: #d9ebff;
+
+      /* Ink */
+      --on-surface: #15233b;
+      --on-surface-variant: #465b78;
+
+      /* Rules */
+      --outline: #7b93b2;
+      --outline-variant: #cde0f5;
+
+      /* Accents */
+      --primary: #006fb9;
+      --on-primary: #ffffff;
+      --primary-container: #cbe9ff;
+      --on-primary-container: #0b3c68;
+      --secondary: #0f766e;
+      --on-secondary: #ffffff;
+      --secondary-container: #ccf4ee;
+      --on-secondary-container: #0c4f49;
+      --tertiary: #c2207f;
+      --tertiary-container: #fce0f0;
+      --on-tertiary-container: #691044;
+      --accent-sky: #0096cc;
+      --accent-mint: #14b8a6;
+      --accent-sun: #f59e0b;
+      --error: #c53030;
+      --on-error: #ffffff;
+      --error-container: #fde8e8;
+
+      /* Data series */
+      --data-1: #006fb9;
+      --data-2: #0f766e;
+      --data-3: #c2207f;
+      --data-4: #d96a00;
+      --data-context: #b8cde3;
+
+      /* Fonts (Japanese first per design_foundation) */
+      --font-headline: 'Noto Sans JP', 'DM Sans', sans-serif;
+      --font-body: 'Noto Sans JP', 'DM Sans', sans-serif;
+      --font-label: 'Noto Sans JP', 'JetBrains Mono', monospace;
+      --font-mono: 'JetBrains Mono', 'Noto Sans JP', monospace;
+
+      /* Shape */
+      --rounded: 1.125rem;
+      --rounded-lg: 2rem;
+      --rounded-full: 9999px;
+
+      /* Style effects (Sticker tinted shadows & bounce) */
+      --shadow-sky: 0 6px 20px rgb(0 111 185 / 0.16);
+      --shadow-sky-deep: 0 12px 30px rgb(0 111 185 / 0.28);
+      --shadow-grape: 0 6px 20px rgb(15 118 110 / 0.15);
+      --shadow-mint-deep: 0 12px 30px rgb(15 118 110 / 0.26);
+      --shadow-pink: 0 6px 20px rgb(194 32 127 / 0.14);
+      --shadow-pink-deep: 0 12px 30px rgb(194 32 127 / 0.26);
+      --pop-scale: scale(1.03);
+      --lift: translateY(-4px);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+      /* Shared tokens */
+      --positive: #0f766e;
+      --warning: #b45309;
+      --focus: #006fb9;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(1.875rem, 1.3rem + 2.4vw, 3rem);
+      --headline-size: clamp(1.45rem, 1.15rem + 1.2vw, 2.05rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.09375rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Page layout */
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Portal Top Header */
+    .portal-header {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-sky);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .portal-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .portal-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--body-size);
+      color: var(--on-surface);
+    }
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      color: var(--on-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-sky);
+      flex-shrink: 0;
+    }
+    .chapter-trail {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+    .trail-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+    .trail-pill.is-current {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 700;
+    }
+
+    /* Section jump navigation */
+    .toc-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: 2px solid var(--surface-container);
+    }
+    .toc-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: var(--label-size);
+      font-weight: 700;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .toc-link:hover {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      transform: var(--pop-scale);
+      box-shadow: var(--shadow-sky);
+    }
+    .toc-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    /* Hero Panel */
+    .hero-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-sky);
+      padding: var(--space-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+      font-size: var(--label-size);
+      font-weight: 700;
+      margin-bottom: var(--space-md);
+    }
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      line-height: 1.18;
+      letter-spacing: 0;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md) 0;
+    }
+    .display em {
+      font-style: normal;
+      color: var(--tertiary);
+    }
+    .hero-lede {
+      font-size: clamp(1rem, 0.95rem + 0.3vw, 1.15rem);
+      color: var(--on-surface-variant);
+      max-width: 60ch;
+      margin: 0 0 var(--space-lg) 0;
+    }
+    .hero-goals {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .goal-pill {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .goal-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      flex-shrink: 0;
+    }
+    .goal-pill:nth-child(2) .goal-dot { background: var(--secondary); }
+    .goal-pill:nth-child(3) .goal-dot { background: var(--tertiary); }
+
+    .hero-visual {
+      background: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+    }
+    .hero-visual svg {
+      width: 100%;
+      max-width: 340px;
+      height: auto;
+      display: block;
+    }
+    .visual-caption {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      text-align: center;
+      margin: 0;
+    }
+
+    /* Section Headings & Narrative Flow */
+    .lesson-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      padding-top: var(--space-sm);
+    }
+    .section-header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .section-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      align-self: flex-start;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .section-badge.is-mint {
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+    }
+    .section-badge.is-pink {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      letter-spacing: 0;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .section-title em {
+      font-style: normal;
+      color: var(--primary);
+    }
+    .section-title em.is-pink {
+      color: var(--tertiary);
+    }
+    .section-intro {
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: 0;
+    }
+
+    /* Floating Sticker Cards */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-sky);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .card:nth-child(3n+2) { box-shadow: var(--shadow-grape); }
+    .card:nth-child(3n+3) { box-shadow: var(--shadow-pink); }
+
+    .card-tag {
+      display: inline-flex;
+      align-items: center;
+      align-self: flex-start;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .card:nth-child(3n+2) .card-tag {
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+    }
+    .card:nth-child(3n+3) .card-tag {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .card-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--subhead-size);
+      line-height: 1.3;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .card p {
+      margin: 0;
+      color: var(--on-surface-variant);
+    }
+
+    .formula-box {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .formula-note {
+      font-family: var(--font-body);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--primary);
+    }
+    .formula-note.is-mint { color: var(--secondary); }
+    .formula-note.is-pink { color: var(--tertiary); }
+
+    /* Callout Banner */
+    .callout-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-grape);
+      padding: var(--space-lg);
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: start;
+    }
+    .callout-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--rounded-full);
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .callout-title {
+      font-weight: 800;
+      font-size: var(--subhead-size);
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+    .callout-card p {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+    }
+
+    /* Interactive Lab Containers */
+    .lab-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-sky);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      container-type: inline-size;
+    }
+    .lab-panel.is-mint { box-shadow: var(--shadow-grape); }
+    .lab-panel.is-pink { box-shadow: var(--shadow-pink); }
+
+    .lab-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .lab-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .lab-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      align-self: flex-start;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .lab-kicker.is-mint { background: var(--secondary); color: var(--on-secondary); }
+    .lab-kicker.is-pink { background: var(--tertiary); color: var(--on-primary); }
+    .lab-heading {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--subhead-size);
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    /* Buttons & Pills */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: 2px solid transparent;
+      font-weight: 700;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+    .btn:hover { transform: var(--pop-scale); }
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-sky);
+    }
+    .btn-primary:hover { box-shadow: var(--shadow-sky-deep); }
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+    .btn-secondary:hover { box-shadow: var(--shadow-mint-deep); }
+    .btn-soft {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .btn-soft:hover {
+      background: var(--surface-container-high);
+      box-shadow: var(--shadow-sky);
+    }
+    .btn-soft.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-sky);
+    }
+
+    /* Form Controls */
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .pill-input, .pill-select {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-size: 1rem;
+      font-weight: 700;
+      width: 100%;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .pill-select { padding-right: 2.25rem; }
+    .pill-input:focus, .pill-select:focus {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+      background: var(--surface-container-low);
+    }
+
+    /* Segmented Control */
+    .segmented {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      padding: var(--space-xs);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-high);
+    }
+    .seg-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 0;
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out);
+    }
+    .seg-btn:hover { color: var(--on-surface); }
+    .seg-btn.is-active {
+      background: var(--surface-container-low);
+      color: var(--primary);
+      box-shadow: var(--shadow-sky);
+    }
+
+    /* Lab 1 Stage */
+    .arith-stage {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-md);
+    }
+    .arith-summary-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .arith-equation {
+      font-family: var(--font-mono);
+      font-size: clamp(1.35rem, 1.1rem + 1vw, 1.9rem);
+      font-weight: 700;
+      color: var(--on-surface);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .eq-chip {
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      box-shadow: var(--shadow-sky);
+    }
+    .eq-chip.is-result {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .step-timeline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .step-token {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.95rem;
+      box-shadow: var(--shadow-sky);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  opacity var(--dur-short) var(--ease-out);
+    }
+    .step-token.is-highlight {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      transform: var(--pop-scale);
+    }
+    .step-token.is-carry-drop {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .crossed-digit {
+      text-decoration: line-through;
+      color: var(--tertiary);
+      margin-right: 2px;
+    }
+    .arith-explain {
+      margin: 0;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    /* Lab 2: Two's Complement Binary Subtraction */
+    .twos-steps-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-sm);
+    }
+    .twos-step-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border: 2px solid transparent;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      opacity: 0.45;
+      transition: opacity var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  transform var(--dur-short) var(--ease-bounce);
+    }
+    .twos-step-card.is-done {
+      opacity: 1;
+    }
+    .twos-step-card.is-current {
+      opacity: 1;
+      border-color: var(--primary);
+      box-shadow: var(--shadow-sky);
+    }
+    .twos-step-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+    .twos-step-title {
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .twos-step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 10px;
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .twos-step-card.is-current .twos-step-badge {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .twos-rows {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .twos-bit-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .twos-line-label {
+      min-width: 120px;
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .bit-group-wrap {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .bit-nibble {
+      display: inline-flex;
+      gap: 3px;
+    }
+    .bit-box {
+      width: 28px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-variant-numeric: tabular-nums;
+    }
+    .bit-box.is-one {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .bit-box.is-flip {
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+    }
+    .bit-box.is-carry {
+      background: var(--tertiary-container);
+      color: var(--tertiary);
+      text-decoration: line-through;
+      border: 2px dashed var(--tertiary);
+    }
+    .bit-box.is-spacer {
+      visibility: hidden;
+      border: 2px solid transparent;
+    }
+    .bit-box.is-sign-neg {
+      background: var(--tertiary-container);
+      color: var(--tertiary);
+    }
+    .twos-dec-tag {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      padding: 2px 10px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+    }
+    .twos-dec-tag.is-result {
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+    }
+    .twos-dec-tag.is-neg {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+
+    /* Lab 3: Logic Gates */
+    .switch-bar {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .switch-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: center;
+    }
+    .bit-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 48px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .bit-toggle:hover { transform: var(--pop-scale); }
+    .bit-toggle[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-sky);
+    }
+    .bit-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      font-family: var(--font-mono);
+      font-weight: 700;
+    }
+    .bit-toggle[aria-pressed="true"] .bit-pill {
+      background: var(--surface-container-low);
+      color: var(--primary);
+    }
+
+    .gates-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .gate-card {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .gate-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .gate-name {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--subhead-size);
+      margin: 0;
+    }
+    .gate-out-badge {
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.9rem;
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+    }
+    .gate-out-badge.is-on {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+    .gate-svg-box {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .gate-svg-box svg {
+      width: 100%;
+      max-width: 240px;
+      height: 110px;
+      display: block;
+    }
+    .truth-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .truth-table th, .truth-table td {
+      padding: var(--space-xs) var(--space-sm);
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+    .truth-table thead th {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      font-weight: 700;
+    }
+    .truth-table tbody tr {
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .truth-table tbody tr.is-active-row {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 700;
+    }
+
+    /* Half Adder Mini Demo */
+    .half-adder-box {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+    .ha-readout {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      box-shadow: var(--shadow-grape);
+    }
+    .ha-binary-sum {
+      font-family: var(--font-mono);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Lab 4: Limits & Precision */
+    .float-compare-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .figure-card {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .figure-card.is-warn {
+      background: var(--tertiary-container);
+    }
+    .figure-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .figure-card.is-warn .figure-label {
+      color: var(--on-tertiary-container);
+    }
+    .figure-value {
+      font-family: var(--font-mono);
+      font-size: clamp(1.15rem, 1rem + 0.6vw, 1.45rem);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      word-break: break-all;
+    }
+    .figure-card.is-warn .figure-value {
+      color: var(--tertiary);
+    }
+    .figure-caption {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .bit-slider-box {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .slider-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .slider-control {
+      flex: 1 1 240px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .range-pill {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 12px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      cursor: pointer;
+    }
+    .range-pill::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 28px;
+      height: 28px;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      box-shadow: var(--shadow-sky);
+      cursor: pointer;
+    }
+    .range-pill::-moz-range-thumb {
+      width: 28px;
+      height: 28px;
+      border: 0;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      box-shadow: var(--shadow-sky);
+      cursor: pointer;
+    }
+    .bit-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .stat-well {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      box-shadow: var(--shadow-sky);
+    }
+    .stat-well .figure-value {
+      font-size: 1.15rem;
+    }
+    .chart-wrap {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-pink);
+    }
+    .chart-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1rem;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+    .chart-svg {
+      width: 100%;
+      height: auto;
+      min-height: 210px;
+      display: block;
+    }
+
+    /* Quiz Section */
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+    .quiz-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-sky);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .quiz-card:nth-child(2) { box-shadow: var(--shadow-grape); }
+    .quiz-card:nth-child(3) { box-shadow: var(--shadow-pink); }
+    .quiz-q {
+      font-weight: 800;
+      font-size: var(--subhead-size);
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .quiz-opt {
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out);
+    }
+    .quiz-opt:hover {
+      transform: var(--pop-scale);
+      border-color: var(--primary);
+    }
+    .quiz-opt.is-correct {
+      background: var(--secondary-container);
+      border-color: var(--secondary);
+      color: var(--on-secondary-container);
+    }
+    .quiz-opt.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .quiz-feedback {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      display: none;
+    }
+    .quiz-feedback.is-visible { display: block; }
+    .quiz-feedback.is-ok {
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+    }
+    .quiz-feedback.is-ng {
+      background: var(--error-container);
+      color: var(--error);
+    }
+
+    /* Footer / Summary */
+    .portal-footer {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-sky);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .summary-points {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .summary-point {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .summary-point strong {
+      color: var(--primary);
+      font-size: var(--body-size);
+    }
+    .footer-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: 2px solid var(--surface-container);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity var(--dur-long) var(--ease-out),
+                  transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.is-shown {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Container & Responsive Breakpoints */
+    @container (max-width: 680px) {
+      .half-adder-box {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 820px) {
+      .hero-panel {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: minmax(0, 1fr);
+        padding: var(--space-sm);
+        gap: var(--space-lg);
+      }
+      .portal-header, .hero-panel, .lab-panel, .portal-footer {
+        padding: var(--space-md);
+        border-radius: var(--rounded);
+      }
+      .callout-card {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .half-adder-box {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- Portal Top Navigation -->
+    <header class="portal-header">
+      <div class="portal-top-row">
+        <div class="portal-brand">
+          <span class="brand-mark" aria-hidden="true">
+            <i data-lucide="cpu" style="width:20px;height:20px;"></i>
+          </span>
+          <span>情報Ⅰ 学習ポータル</span>
+        </div>
+        <nav class="chapter-trail" aria-label="単元の位置">
+          <span class="trail-pill">第3章 コンピュータを活用する</span>
+          <span aria-hidden="true">/</span>
+          <span class="trail-pill">22. ソフトウェアの仕組み</span>
+          <span aria-hidden="true">→</span>
+          <span class="trail-pill is-current">23. 演算の仕組みとコンピュータの限界</span>
+          <span aria-hidden="true">→</span>
+          <span class="trail-pill">24. アルゴリズムの表現</span>
+        </nav>
+      </div>
+      <nav class="toc-row" aria-label="ページ内目次">
+        <a class="toc-link" href="#sec-1">
+          <span class="toc-num">1</span>
+          <span>足し算だけの仕組み</span>
+        </a>
+        <a class="toc-link" href="#sec-2">
+          <span class="toc-num">2</span>
+          <span>3つの論理回路</span>
+        </a>
+        <a class="toc-link" href="#sec-3">
+          <span class="toc-num">3</span>
+          <span>ビット数と限界</span>
+        </a>
+        <a class="toc-link" href="#sec-quiz">
+          <span class="toc-num">Q</span>
+          <span>確認チェック</span>
+        </a>
+      </nav>
+    </header>
+
+    <main id="main-content" style="display:flex;flex-direction:column;gap:var(--space-2xl);">
+
+      <!-- Hero Section -->
+      <section class="hero-panel" aria-labelledby="hero-title">
+        <div>
+          <div class="hero-kicker">
+            <i data-lucide="sparkles" style="width:16px;height:16px;" aria-hidden="true"></i>
+            <span>第3章 23 ｜ コンピュータの基礎をマスター</span>
+          </div>
+          <h1 id="hero-title" class="display">
+            コンピュータの計算は、ぜんぶ<em>足し算</em>でできている！
+          </h1>
+          <p class="hero-lede">
+            複雑なアプリやゲームを瞬時に動かすコンピュータも、頭の中をのぞけば驚くほどシンプル。すべての計算を「足し算」と「0・1の3つのスイッチ」に分解する工夫と、そこから生まれる「限界」を動かしながら体感しよう。
+          </p>
+          <div class="hero-goals">
+            <div class="goal-pill">
+              <span class="goal-dot" aria-hidden="true"></span>
+              <span>四則演算 → 足し算に変換</span>
+            </div>
+            <div class="goal-pill">
+              <span class="goal-dot" aria-hidden="true"></span>
+              <span>AND・OR・NOTの3回路</span>
+            </div>
+            <div class="goal-pill">
+              <span class="goal-dot" aria-hidden="true"></span>
+              <span>ビット数と小数の誤差</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <svg viewBox="0 0 340 240" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <!-- Soft background blobs -->
+            <rect x="16" y="18" width="308" height="204" rx="28" fill="var(--surface-container-low)"/>
+            <!-- Left side: Four operations -->
+            <circle cx="62" cy="64" r="24" fill="var(--primary-container)"/>
+            <text x="62" y="71" text-anchor="middle" fill="var(--on-primary-container)" font-family="JetBrains Mono, monospace" font-weight="700" font-size="22">×</text>
+            <circle cx="62" cy="120" r="24" fill="var(--secondary-container)"/>
+            <text x="62" y="127" text-anchor="middle" fill="var(--on-secondary-container)" font-family="JetBrains Mono, monospace" font-weight="700" font-size="22">−</text>
+            <circle cx="62" cy="176" r="24" fill="var(--tertiary-container)"/>
+            <text x="62" y="183" text-anchor="middle" fill="var(--on-tertiary-container)" font-family="JetBrains Mono, monospace" font-weight="700" font-size="22">÷</text>
+
+            <!-- Connecting curved paths -->
+            <path d="M90 64 C132 64, 130 120, 160 120" stroke="var(--primary)" stroke-width="4" stroke-linecap="round"/>
+            <path d="M90 120 L160 120" stroke="var(--secondary)" stroke-width="4" stroke-linecap="round"/>
+            <path d="M90 176 C132 176, 130 120, 160 120" stroke="var(--tertiary)" stroke-width="4" stroke-linecap="round"/>
+
+            <!-- Center CPU Plus Core -->
+            <rect x="160" y="76" width="88" height="88" rx="24" fill="var(--primary)"/>
+            <circle cx="204" cy="114" r="22" fill="var(--surface-container-low)"/>
+            <text x="204" y="123" text-anchor="middle" fill="var(--primary)" font-family="JetBrains Mono, monospace" font-weight="700" font-size="28">+</text>
+            <text x="204" y="153" text-anchor="middle" fill="var(--on-primary)" font-family="Noto Sans JP, sans-serif" font-weight="700" font-size="11">足し算コア</text>
+
+            <!-- Output binary stream -->
+            <path d="M250 120 L276 120" stroke="var(--accent-sky)" stroke-width="4" stroke-linecap="round"/>
+            <rect x="274" y="54" width="38" height="132" rx="19" fill="var(--surface-container)"/>
+            <text x="293" y="84" text-anchor="middle" fill="var(--primary)" font-family="JetBrains Mono, monospace" font-weight="700" font-size="15">0</text>
+            <text x="293" y="110" text-anchor="middle" fill="var(--secondary)" font-family="JetBrains Mono, monospace" font-weight="700" font-size="15">1</text>
+            <text x="293" y="136" text-anchor="middle" fill="var(--tertiary)" font-family="JetBrains Mono, monospace" font-weight="700" font-size="15">1</text>
+            <text x="293" y="162" text-anchor="middle" fill="var(--primary)" font-family="JetBrains Mono, monospace" font-weight="700" font-size="15">0</text>
+          </svg>
+          <p class="visual-caption">どんな四則演算も「足し算」と「0・1」に整理される</p>
+        </div>
+      </section>
+
+      <!-- Section 1: Addition Only -->
+      <section id="sec-1" class="lesson-section reveal">
+        <div class="section-header">
+          <span class="section-badge">パート 01 ｜ 四則演算の正体</span>
+          <h2 class="section-title">
+            掛け算・引き算・割り算も、中身はすべて<em>「足し算」</em>に変身する
+          </h2>
+          <p class="section-intro">
+            プログラムは基本的に計算の連続で動いています。しかしコンピュータの回路をシンプルに保つため、コンピュータは引き算や掛け算・割り算の専用回路をいくつも作るのではなく、<strong>すべての計算を「足し算」に変換して</strong>処理しています。
+          </p>
+        </div>
+
+        <div class="card-grid">
+          <article class="card">
+            <span class="card-tag">掛け算（×）</span>
+            <h3 class="card-title">同じ数をくり返し足す</h3>
+            <p>
+              掛け算は「同じ数を指定した回数だけ足し合わせること」にそのまま置き換えられます。
+            </p>
+            <div class="formula-box">
+              <span>2 × 4 = 8</span>
+              <span>→ 2 + 2 + 2 + 2 = 8</span>
+              <span class="formula-note">2を4回足せば答えが出る！</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <span class="card-tag">引き算（−）</span>
+            <h3 class="card-title">補数を使って足し算にする</h3>
+            <p>
+              引く数を「足すと桁が繰り上がる数（<strong>補数</strong>）」に書き換えて足し算し、あふれた一番上の桁を無視すると引き算の答えになります。
+            </p>
+            <div class="formula-box">
+              <span>8 − 6 = 2</span>
+              <span>→ −6 を +4（10の補数）に変換</span>
+              <span>→ 8 + 4 = 12 → 桁上がりの1を無視 → 2</span>
+              <span class="formula-note is-mint">「−6」を「+4」にするのがカギ！</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <span class="card-tag">割り算（÷）</span>
+            <h3 class="card-title">0になるまで引いた回数</h3>
+            <p>
+              割り算は「もとの数から割る数をくり返し引き算し、何回引けたかを数える」ことで計算できます（内部の引き算も補数の足し算！）。
+            </p>
+            <div class="formula-box">
+              <span>6 ÷ 2 = 3</span>
+              <span>→ 6 − 2 − 2 − 2 = 0</span>
+              <span class="formula-note is-pink">引いた回数は「3回」→ 答えは3！</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="callout-card">
+          <span class="callout-icon" aria-hidden="true">
+            <i data-lucide="lightbulb" style="width:22px;height:22px;"></i>
+          </span>
+          <div>
+            <h3 class="callout-title">ちょっと深掘り：「補数（ほすう）」ってなに？</h3>
+            <p>
+              時計の針をイメージすると分かりやすいです。12時間時計で「6時間戻る（−6）」ことと「6時間進む（+6）」ことは同じ場所に着きますよね。1桁の10進数なら「6と4で10になる」という関係を使い、<strong>−6 のかわりに +4 を足して十の位の「1」を捨てる</strong>ことで引き算を実現しています。実際のコンピュータは2進数で同じ仕組み（2の補数）を使っています。
+            </p>
+          </div>
+        </div>
+
+        <!-- Interactive Lab 1 -->
+        <div class="lab-panel" aria-labelledby="lab1-title">
+          <div class="lab-header">
+            <div class="lab-title-wrap">
+              <span class="lab-kicker">体験ラボ 01</span>
+              <h3 id="lab1-title" class="lab-heading">足し算マシン：計算の変換ステップを見てみよう</h3>
+            </div>
+            <div class="btn-row" role="group" aria-label="教科書プリセット">
+              <button type="button" class="btn btn-soft is-active" id="preset-mul" onclick="loadArithPreset('mul', 2, 4, this)">例：2 × 4</button>
+              <button type="button" class="btn btn-soft" id="preset-sub" onclick="loadArithPreset('sub', 8, 6, this)">例：8 − 6</button>
+              <button type="button" class="btn btn-soft" id="preset-div" onclick="loadArithPreset('div', 6, 2, this)">例：6 ÷ 2</button>
+            </div>
+          </div>
+
+          <div class="controls-grid">
+            <div class="field-group">
+              <label class="field-label" for="arith-a">左の数 (A: 1〜9)</label>
+              <input id="arith-a" class="pill-input" type="number" min="1" max="9" value="2" oninput="updateArithFromInputs()">
+            </div>
+            <div class="field-group">
+              <span class="field-label">演算の種類</span>
+              <div class="segmented" role="group" aria-label="演算の種類">
+                <button type="button" class="seg-btn is-active" id="op-mul" onclick="setArithOp('mul')">掛け算 (×)</button>
+                <button type="button" class="seg-btn" id="op-sub" onclick="setArithOp('sub')">引き算 (−)</button>
+                <button type="button" class="seg-btn" id="op-div" onclick="setArithOp('div')">割り算 (÷)</button>
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="arith-b">右の数 (B: 1〜9)</label>
+              <input id="arith-b" class="pill-input" type="number" min="1" max="9" value="4" oninput="updateArithFromInputs()">
+            </div>
+          </div>
+
+          <div class="arith-stage" aria-live="polite">
+            <div class="arith-summary-row">
+              <div class="arith-equation" id="arith-eq-display">
+                <span class="eq-chip">2 × 4</span>
+                <span>=</span>
+                <span class="eq-chip is-result">8</span>
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn btn-primary" id="btn-step-arith" onclick="advanceArithStep()">
+                  <i data-lucide="play" style="width:16px;height:16px;" aria-hidden="true"></i>
+                  <span>1ステップ進める</span>
+                </button>
+                <button type="button" class="btn btn-soft" onclick="resetArithSteps()">
+                  <i data-lucide="rotate-ccw" style="width:16px;height:16px;" aria-hidden="true"></i>
+                  <span>最初から</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="step-timeline" id="arith-steps-visual"></div>
+            <p class="arith-explain" id="arith-explain-text"></p>
+          </div>
+        </div>
+        <!-- Interactive Lab 2: Two's Complement -->
+        <div class="lab-panel" aria-labelledby="lab3-title">
+          <div class="lab-header">
+            <div class="lab-title-wrap">
+              <span class="lab-kicker">体験ラボ 02</span>
+              <h3 id="lab3-title" class="lab-heading">2の補数マシン：コンピュータ内部の「0と1」での引き算を見てみよう</h3>
+            </div>
+            <div class="btn-row" role="group" aria-label="2の補数の計算プリセット">
+              <button type="button" class="btn btn-soft is-active" id="twos-preset-0" onclick="loadTwosPreset(8, 6, this)">例：8 − 6</button>
+              <button type="button" class="btn btn-soft" id="twos-preset-1" onclick="loadTwosPreset(6, 2, this)">例：6 − 2</button>
+              <button type="button" class="btn btn-soft" id="twos-preset-2" onclick="loadTwosPreset(3, 5, this)">例：3 − 5（答えが負）</button>
+            </div>
+          </div>
+
+          <p style="margin:0;color:var(--on-surface-variant);">
+            体験ラボ 01 の10進数と同じ仕組みを、実際のコンピュータが使う <strong>8ビット（0と1の8桁）の2進数</strong> で動かしてみよう。引く数 B を「<strong>ビット反転（0と1を入れ替え）＋ 1</strong>」することで、引き算を「2の補数の足し算」に変身させます。
+          </p>
+
+          <div class="controls-grid">
+            <div class="field-group">
+              <label class="field-label" for="twos-a">左の数 (A: 0〜15)</label>
+              <input id="twos-a" class="pill-input" type="number" min="0" max="15" value="8" oninput="updateTwosFromInputs()">
+            </div>
+            <div class="field-group" style="align-items:center;justify-content:center;">
+              <span class="field-label">演算</span>
+              <div class="eq-chip" style="text-align:center;font-family:var(--font-mono);font-weight:800;">引き算 ( A − B )</div>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="twos-b">引く数 (B: 1〜15)</label>
+              <input id="twos-b" class="pill-input" type="number" min="1" max="15" value="6" oninput="updateTwosFromInputs()">
+            </div>
+          </div>
+
+          <div class="arith-stage" aria-live="polite">
+            <div class="arith-summary-row">
+              <div class="arith-equation" id="twos-eq-display">
+                <span class="eq-chip">8 − 6</span>
+                <span>=</span>
+                <span class="eq-chip is-result">2</span>
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn btn-primary" id="btn-step-twos" onclick="advanceTwosStep()">
+                  <i data-lucide="play" style="width:16px;height:16px;" aria-hidden="true"></i>
+                  <span>1ステップ進める</span>
+                </button>
+                <button type="button" class="btn btn-soft" onclick="resetTwosSteps()">
+                  <i data-lucide="rotate-ccw" style="width:16px;height:16px;" aria-hidden="true"></i>
+                  <span>最初から</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="twos-steps-grid" id="twos-steps-container"></div>
+            <p class="arith-explain" id="twos-explain-text"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: 3 Basic Logic Circuits -->
+      <section id="sec-2" class="lesson-section reveal">
+        <div class="section-header">
+          <span class="section-badge is-mint">パート 02 ｜ 0と1の電子回路</span>
+          <h2 class="section-title">
+            あらゆる計算は<em>3つの基本回路</em>（AND・OR・NOT）で実現できる
+          </h2>
+          <p class="section-intro">
+            コンピュータの内部では、電気のオン・オフに対応する <strong>「1」と「0」だけの2進法</strong> で計算が行われています。0と1の2つの値だけを使った計算を <strong>論理演算</strong>、それを実行する電子回路を <strong>論理回路</strong> と呼びます。実は、どんなに複雑な処理も <strong>AND・OR・NOTのたった3種類</strong> の組み合わせで作られています。
+          </p>
+        </div>
+
+        <!-- Interactive Lab 3 -->
+        <div class="lab-panel is-mint" aria-labelledby="lab2-title">
+          <div class="lab-header">
+            <div class="lab-title-wrap">
+              <span class="lab-kicker is-mint">体験ラボ 03</span>
+              <h3 id="lab2-title" class="lab-heading">AND・OR・NOT 論理回路リアルタイム実験室</h3>
+            </div>
+            <div class="btn-row" role="group" aria-label="入力パターン一括切替">
+              <button type="button" class="btn btn-soft" onclick="setGateInputs(0, 0)">A=0, B=0</button>
+              <button type="button" class="btn btn-soft" onclick="setGateInputs(1, 0)">A=1, B=0</button>
+              <button type="button" class="btn btn-soft" onclick="setGateInputs(0, 1)">A=0, B=1</button>
+              <button type="button" class="btn btn-soft" onclick="setGateInputs(1, 1)">A=1, B=1</button>
+            </div>
+          </div>
+
+          <div class="switch-bar">
+            <div class="switch-controls">
+              <button type="button" class="bit-toggle" id="toggle-a" aria-pressed="true" onclick="toggleGateInput('A')">
+                <span>入力 A</span>
+                <span class="bit-pill" id="val-a">1</span>
+              </button>
+              <button type="button" class="bit-toggle" id="toggle-b" aria-pressed="false" onclick="toggleGateInput('B')">
+                <span>入力 B</span>
+                <span class="bit-pill" id="val-b">0</span>
+              </button>
+            </div>
+            <p style="margin:0;font-size:var(--label-size);font-weight:700;color:var(--on-surface-variant);">
+              スイッチを押して「0」と「1」を切り替えると、下の3つの回路と真理値表が同時に反応します
+            </p>
+          </div>
+
+          <div class="gates-grid">
+            <!-- AND Gate -->
+            <article class="gate-card">
+              <div class="gate-top">
+                <h4 class="gate-name">AND回路（論理積）</h4>
+                <span class="gate-out-badge" id="out-badge-and">出力: 0</span>
+              </div>
+              <p style="margin:0;font-size:0.9375rem;color:var(--on-surface-variant);">
+                入力が<strong>両方「1」のときだけ</strong>「1」を出力する。
+              </p>
+              <div class="gate-svg-box">
+                <svg viewBox="0 0 240 110" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <line id="wire-and-a" x1="20" y1="36" x2="78" y2="36" stroke="var(--primary)" stroke-width="5" stroke-linecap="round"/>
+                  <line id="wire-and-b" x1="20" y1="74" x2="78" y2="74" stroke="var(--data-context)" stroke-width="5" stroke-linecap="round"/>
+                  <line id="wire-and-out" x1="158" y1="55" x2="218" y2="55" stroke="var(--data-context)" stroke-width="5" stroke-linecap="round"/>
+                  <path d="M78 22 H118 A33 33 0 0 1 118 88 H78 Z" fill="var(--surface-container)" stroke="var(--on-surface)" stroke-width="3.5" stroke-linejoin="round"/>
+                  <text x="112" y="60" text-anchor="middle" fill="var(--on-surface)" font-family="JetBrains Mono, monospace" font-weight="700" font-size="14">AND</text>
+                  <text id="lbl-and-a" x="12" y="41" text-anchor="middle" fill="var(--on-surface)" font-family="JetBrains Mono, monospace" font-weight="700" font-size="14">1</text>
+                  <text id="lbl-and-b" x="12" y="79" text-anchor="middle" fill="var(--on-surface)" font-family="JetBrains Mono, monospace" font-weight="700" font-size="14">0</text>
+                  <text id="lbl-and-out" x="228" y="60" text-anchor="middle" fill="var(--on-surface)" font-family="JetBrains Mono, monospace" font-weight="700" font-size="14">0</text>
+                </svg>
+              </div>
+              <table class="truth-table" aria-label="AND回路の真理値表">
+                <thead>
+                  <tr><th>入力 A</th><th>入力 B</th><th>出力</th></tr>
+                </thead>
+                <tbody id="tbody-and">
+                  <tr data-a="0" data-b="0"><td>0</td><td>0</td><td>0</td></tr>
+                  <tr data-a="0" data-b="1"><td>0</td><td>1</td><td>0</td></tr>
+                  <tr data-a="1" data-b="0"><td>1</td><td>0</td><td>0</td></tr>
+                  <tr data-a="1" data-b="1"><td>1</td><td>1</td><td>1</td></tr>
+                </tbody>
+              </table>
+            </article>
+
+            <!-- OR Gate -->
+            <article class="gate-card">
+              <div class="gate-top">
+                <h4 class="gate-name">OR回路（論理和）</h4>
+                <span class="gate-out-badge is-on" id="out-badge-or">出力: 1</span>
+              </div>
+              <p style="margin:0;font-size:0.9375rem;color:var(--on-surface-variant);">
+                入力が<strong>どちらか一方でも「1」なら</strong>「1」を出力する。
+              </p>
+              <div class="gate-svg-box">
+                <svg viewBox="0 0 240 110" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <line id="wire-or-a" x1="20" y1="36" x2="86" y2="36" stroke="var(--primary)" stroke-width="5" stroke-linecap="round"/>
+                  <line id="wire-or-b" x1="20" y1="74" x2="86" y2="74" stroke="var(--data-context)" stroke-width="5" stroke-linecap="round"/>
+                  <line id="wire-or-out" x1="160" y1="55" x2="218" y2="55" stroke="var(--secondary)" stroke-width="5" stroke-linecap="round"/>
+                  <path d="M74 22 Q94 55 74 88 H114 Q146 86 160 55 Q146 24 114 22 Z" fill="var(--surface-container)" stroke="var(--on-surface)" stroke-width="3.5" stroke-linejoin="round"/>
+                  <text x="118" y="60" text-anchor="middle" fill="var(--on-surface)" font-family="JetBrains Mono, monospace" font-weight="700" font-size="14">OR</text>
+                  <text id="lbl-or-a" x="12" y="41" text-anchor="middle" fill="var(--on-surface)" font-family="JetBrains Mono, monospace" font-weight="700" font-size="14">1</text>
+                  <text id="lbl-or-b" x="12" y="79" text-anchor="middle" fill="var(--on-surface)" font-family="JetBrains Mono, monospace" font-weight="700" font-size="14">0</text>
+                  <text id="lbl-or-out" x="228" y="60" text-anchor="middle" fill="var(--secondary)" font-family="JetBrains Mono, monospace" font-weight="700" font-size="14">1</text>
+                </svg>
+              </div>
+              <table class="truth-table" aria-label="OR回路の真理値表">
+                <thead>
+                  <tr><th>入力 A</th><th>入力 B</th><th>出力</th></tr>
+                </thead>
+                <tbody id="tbody-or">
+                  <tr data-a="0" data-b="0"><td>0</td><td>0</td><td>0</td></tr>
+                  <tr data-a="0" data-b="1"><td>0</td><td>1</td><td>1</td></tr>
+                  <tr data-a="1" data-b="0"><td>1</td><td>0</td><td>1</td></tr>
+                  <tr data-a="1" data-b="1"><td>1</td><td>1</td><td>1</td></tr>
+                </tbody>
+              </table>
+            </article>
+
+            <!-- NOT Gate -->
+            <article class="gate-card">
+              <div class="gate-top">
+                <h4 class="gate-name">NOT回路（否定）</h4>
+                <span class="gate-out-badge" id="out-badge-not">出力: 0</span>
+              </div>
+              <p style="margin:0;font-size:0.9375rem;color:var(--on-surface-variant);">
+                入力 A が「1」なら「0」、「0」なら「1」に<strong>反転して</strong>出力する。
+              </p>
+              <div class="gate-svg-box">
+                <svg viewBox="0 0 240 110" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <line id="wire-not-a" x1="20" y1="55" x2="82" y2="55" stroke="var(--primary)" stroke-width="5" stroke-linecap="round"/>
+                  <line id="wire-not-out" x1="158" y1="55" x2="218" y2="55" stroke="var(--data-context)" stroke-width="5" stroke-linecap="round"/>
+                  <path d="M82 24 L142 55 L82 86 Z" fill="var(--surface-container)" stroke="var(--on-surface)" stroke-width="3.5" stroke-linejoin="round"/>
+                  <circle cx="150" cy="55" r="7" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="3.5"/>
+                  <text x="106" y="60" text-anchor="middle" fill="var(--on-surface)" font-family="JetBrains Mono, monospace" font-weight="700" font-size="13">NOT</text>
+                  <text id="lbl-not-a" x="12" y="60" text-anchor="middle" fill="var(--on-surface)" font-family="JetBrains Mono, monospace" font-weight="700" font-size="14">1</text>
+                  <text id="lbl-not-out" x="228" y="60" text-anchor="middle" fill="var(--on-surface)" font-family="JetBrains Mono, monospace" font-weight="700" font-size="14">0</text>
+                </svg>
+              </div>
+              <table class="truth-table" aria-label="NOT回路の真理値表">
+                <thead>
+                  <tr><th>入力 A</th><th>出力</th></tr>
+                </thead>
+                <tbody id="tbody-not">
+                  <tr data-a="0"><td>0</td><td>1</td></tr>
+                  <tr data-a="1"><td>1</td><td>0</td></tr>
+                </tbody>
+              </table>
+            </article>
+          </div>
+
+          <!-- Connecting Section 1 & Section 2: Half Adder -->
+          <div class="half-adder-box">
+            <div>
+              <span class="card-tag" style="margin-bottom:var(--space-xs);">つながりコラム：加算回路</span>
+              <h4 class="card-title" style="margin-bottom:var(--space-xs);">
+                3つの回路を組み合わせると「足し算」になる！
+              </h4>
+              <p style="margin:0;color:var(--on-surface-variant);font-size:0.9375rem;">
+                2進数の1桁どうしを足す回路を<strong>半加算器</strong>といいます。実は「桁上がり（C）」はそのまま <strong>AND回路</strong> の出力と同じ！これと「1の位（S）」を作る回路を合わせ、さらに下の桁からの桁上がりも足せる<strong>全加算器</strong>をつなげることで、何桁もの足し算が実現します。
+              </p>
+            </div>
+            <div class="ha-readout" aria-live="polite">
+              <span class="field-label">現在の入力 (A・B) での2進数足し算</span>
+              <div class="ha-binary-sum" id="ha-sum-display">
+                <span>1</span>
+                <span>+</span>
+                <span>0</span>
+                <span>=</span>
+                <span class="eq-chip is-result">01₂</span>
+              </div>
+              <span id="ha-detail-text" style="font-size:var(--label-size);font-weight:700;color:var(--secondary);">
+                桁上がり(C = A AND B): 0 ／ 1の位(S): 1
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Limits of Computers -->
+      <section id="sec-3" class="lesson-section reveal">
+        <div class="section-header">
+          <span class="section-badge is-pink">パート 03 ｜ コンピュータの限界</span>
+          <h2 class="section-title">
+            万能に見えるコンピュータが<em class="is-pink">「小数の計算」</em>でズレる理由
+          </h2>
+          <p class="section-intro">
+            1秒間に何十億回も計算できるコンピュータですが、実は完璧ではありません。たとえばコンピュータ上で小数の引き算（例：<code>4.2 − 4.3</code> や <code>0.1 + 0.2</code>）をすると、末尾に思いがけない数字がくっついて <strong>誤差</strong> が生じることがあります。
+          </p>
+        </div>
+
+        <div class="card-grid">
+          <article class="card">
+            <span class="card-tag">限界 1：箱のサイズ</span>
+            <h3 class="card-title">定められた「ビット数」で扱う</h3>
+            <p>
+              コンピュータはデータを <strong>定められたビット数</strong>（0と1を入れる箱の数）に収めて扱います。そのため、表現できる <strong>値の範囲</strong> や細かさ（<strong>精度</strong>）には必ず上限があります。
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="card-tag">限界 2：2進数の小数</span>
+            <h3 class="card-title">10進数の「0.1」が割り切れない</h3>
+            <p>
+              私たちが使う10進数で <code>1÷3 = 0.3333…</code> と無限に続くように、10進数の <code>0.1</code> は2進数に直すと <code>0.0001100110011…₂</code> と無限に続いてしまい、途中で切り捨てられるため <strong>誤差</strong> が生まれます。
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="card-tag">解決の考え方</span>
+            <h3 class="card-title">ビット数を増やして精度を上げる</h3>
+            <p>
+              誤差を小さくするためには、データを記録する <strong>ビット数を多く確保する</strong>（例：32ビットより64ビットを使う）必要があります。ただしメモリや処理時間もそのぶん消費します。
+            </p>
+          </article>
+        </div>
+
+        <!-- Interactive Lab 4 -->
+        <div class="lab-panel is-pink" aria-labelledby="lab4-title">
+          <div class="lab-header">
+            <div class="lab-title-wrap">
+              <span class="lab-kicker is-pink">体験ラボ 04</span>
+              <h3 id="lab4-title" class="lab-heading">小数のリアル誤差 ＆ ビット数と精度の実験</h3>
+            </div>
+            <div class="btn-row" role="group" aria-label="小数計算のテスト式">
+              <button type="button" class="btn btn-soft is-active" id="flt-btn-0" onclick="selectFloatCase(0, this)">4.2 − 4.3</button>
+              <button type="button" class="btn btn-soft" id="flt-btn-1" onclick="selectFloatCase(1, this)">0.1 + 0.2</button>
+              <button type="button" class="btn btn-soft" id="flt-btn-2" onclick="selectFloatCase(2, this)">1.0 − 0.9</button>
+              <button type="button" class="btn btn-soft" id="flt-btn-3" onclick="selectFloatCase(3, this)">0.3 − 0.1</button>
+            </div>
+          </div>
+
+          <!-- Part A: Real JavaScript IEEE-754 output -->
+          <div class="float-compare-grid" aria-live="polite">
+            <div class="figure-card">
+              <span class="figure-label">数学としての正しい答え</span>
+              <span class="figure-value" id="flt-math">-0.1</span>
+              <p class="figure-caption">紙とペンで計算した本来の値</p>
+            </div>
+            <div class="figure-card is-warn">
+              <span class="figure-label">コンピュータ（64bit浮動小数点）の実際の答え</span>
+              <span class="figure-value" id="flt-js">-0.09999999999999964</span>
+              <p class="figure-caption" id="flt-note">このブラウザのJavaScriptが実際に計算した生の結果</p>
+            </div>
+            <div class="figure-card">
+              <span class="figure-label">生じた誤差（差の大きさ）</span>
+              <span class="figure-value" id="flt-diff">3.608e-16</span>
+              <p class="figure-caption">2進数で小数を丸めたぶんの微小なズレ</p>
+            </div>
+          </div>
+
+          <!-- Part B: Bit count slider & Lollipop chart -->
+          <div class="bit-slider-box">
+            <div class="slider-row">
+              <div class="slider-control">
+                <label class="field-label" for="bit-slider">
+                  小数点以下に使うビット数を変えてみよう（現在：<strong id="bit-count-label">8 bit</strong>）
+                </label>
+                <input id="bit-slider" class="range-pill" type="range" min="4" max="32" step="4" value="8" oninput="updateBitPrecision(this.value)">
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn btn-soft" onclick="setBitPreset(4)">4 bit</button>
+                <button type="button" class="btn btn-soft" onclick="setBitPreset(8)">8 bit</button>
+                <button type="button" class="btn btn-soft" onclick="setBitPreset(16)">16 bit</button>
+                <button type="button" class="btn btn-soft" onclick="setBitPreset(32)">32 bit</button>
+              </div>
+            </div>
+
+            <div class="bit-stats-grid" aria-live="polite">
+              <div class="stat-well">
+                <span class="figure-label">表現できるパターン数（2ⁿ通り）</span>
+                <div class="figure-value" id="bit-patterns">256 通り</div>
+              </div>
+              <div class="stat-well">
+                <span class="figure-label">2進数で表した「0.1」</span>
+                <div class="figure-value" id="bit-binary">0.00011001₂</div>
+              </div>
+              <div class="stat-well">
+                <span class="figure-label">10進数に戻した近似値</span>
+                <div class="figure-value" id="bit-approx">0.09765625</div>
+              </div>
+              <div class="stat-well">
+                <span class="figure-label">本来の「0.1」との誤差</span>
+                <div class="figure-value" id="bit-error" style="color:var(--tertiary);">0.00234375</div>
+              </div>
+            </div>
+
+            <div class="chart-wrap">
+              <h4 class="chart-title">ビット数を増やすと「0.1」の誤差はどう縮む？（対数スケール比較）</h4>
+              <svg id="precision-chart" class="chart-svg" viewBox="0 0 640 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ビット数ごとの0.1表現の誤差比較チャート"></svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: Quick Check Quiz -->
+      <section id="sec-quiz" class="lesson-section reveal">
+        <div class="section-header">
+          <span class="section-badge">パート 04 ｜ 確認チェック</span>
+          <h2 class="section-title">
+            理解できたかな？<em>3問ミニチェック</em>
+          </h2>
+          <p class="section-intro">
+            ここまで学んだ3つのポイントを、クイズでサクッと確認しよう。選んだ瞬間に解説が表示されます。
+          </p>
+        </div>
+
+        <div class="quiz-grid">
+          <article class="quiz-card" id="quiz-1">
+            <h3 class="quiz-q">Q1. コンピュータが「8 − 6」のような引き算を足し算で行うとき、どう計算する？</h3>
+            <div class="quiz-options">
+              <button type="button" class="quiz-opt" onclick="answerQuiz(1, 0, false, this)">A. 8から1を6回引いて数える</button>
+              <button type="button" class="quiz-opt" onclick="answerQuiz(1, 1, true, this)">B. −6を+4に変換して足し、桁上がりを無視する</button>
+              <button type="button" class="quiz-opt" onclick="answerQuiz(1, 2, false, this)">C. 8と6をそのまま掛けてから2で割る</button>
+            </div>
+            <div class="quiz-feedback" id="quiz-fb-1" aria-live="polite"></div>
+          </article>
+
+          <article class="quiz-card" id="quiz-2">
+            <h3 class="quiz-q">Q2. 入力 A=1, B=0 のとき、出力が「1」になる基本回路はどれ？（すべて当てはまる組み合わせ）</h3>
+            <div class="quiz-options">
+              <button type="button" class="quiz-opt" onclick="answerQuiz(2, 0, false, this)">A. AND回路のみ</button>
+              <button type="button" class="quiz-opt" onclick="answerQuiz(2, 1, true, this)">B. OR回路のみ</button>
+              <button type="button" class="quiz-opt" onclick="answerQuiz(2, 2, false, this)">C. AND回路とNOT回路</button>
+            </div>
+            <div class="quiz-feedback" id="quiz-fb-2" aria-live="polite"></div>
+          </article>
+
+          <article class="quiz-card" id="quiz-3">
+            <h3 class="quiz-q">Q3. 小数の計算で生じる「誤差」を減らすために必要なことは？</h3>
+            <div class="quiz-options">
+              <button type="button" class="quiz-opt" onclick="answerQuiz(3, 0, false, this)">A. 割り算をすべて掛け算に直す</button>
+              <button type="button" class="quiz-opt" onclick="answerQuiz(3, 1, false, this)">B. 論理回路からNOT回路を取り除く</button>
+              <button type="button" class="quiz-opt" onclick="answerQuiz(3, 2, true, this)">C. データを扱うビット数を多く確保する</button>
+            </div>
+            <div class="quiz-feedback" id="quiz-fb-3" aria-live="polite"></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Footer Summary & Portal Continuity -->
+      <footer class="portal-footer reveal">
+        <div>
+          <span class="section-badge is-mint" style="margin-bottom:var(--space-sm);">23. まとめ</span>
+          <h2 class="section-title" style="font-size:var(--subhead-size);">今日おさえるべき3つのキーワード</h2>
+        </div>
+        <ul class="summary-points">
+          <li class="summary-point">
+            <strong>01. すべては足し算</strong>
+            <span>掛け算はくり返しの足し算、引き算は補数の足し算、割り算は引けた回数で計算できる。</span>
+          </li>
+          <li class="summary-point">
+            <strong>02. 3つの論理回路</strong>
+            <span>0と1の論理演算を行う AND・OR・NOT 回路の組み合わせで、あらゆる計算が実現できる。</span>
+          </li>
+          <li class="summary-point">
+            <strong>03. ビット数と誤差</strong>
+            <span>定められたビット数には限界があり、小数の計算では誤差が生じる。ビット数を増やすと精度が上がる。</span>
+          </li>
+        </ul>
+        <div class="footer-meta">
+          <span>出典：高等学校「情報Ⅰ」（第3章 コンピュータを活用する／23 演算の仕組みとコンピュータの限界）学習内容をもとに作成</span>
+          <span class="trail-pill is-current">次の単元：24. アルゴリズムの表現 →</span>
+        </div>
+      </footer>
+
+    </main>
+  </div>
+
+  <script>
+    /* =========================================
+       1. Arithmetic -> Addition Simulator
+       ========================================= */
+    var arithState = {
+      op: 'mul',
+      a: 2,
+      b: 4,
+      step: 4
+    };
+
+    function getArithPlan() {
+      var a = arithState.a;
+      var b = arithState.b;
+      var op = arithState.op;
+
+      if (op === 'mul') {
+        var terms = [];
+        for (var i = 0; i < b; i++) {
+          terms.push(a);
+        }
+        return {
+          titleEq: a + ' × ' + b,
+          result: a * b,
+          steps: terms,
+          maxSteps: terms.length,
+          explain: function(currStep) {
+            var partial = a * currStep;
+            return a + ' を ' + currStep + ' 回足した合計 = ' + partial + '（全部で ' + b + ' 回足すと ' + (a * b) + '）';
+          }
+        };
+      }
+
+      if (op === 'sub') {
+        var comp = 10 - b;
+        var rawSum = a + comp;
+        var finalAns = a - b;
+        var stepList = [
+          { label: '1. 引く数 −' + b + ' を補数 +' + comp + ' に変換', type: 'normal' },
+          { label: '2. 足し算: ' + a + ' + ' + comp + ' = ' + rawSum, type: 'normal' },
+          { label: '3. 桁上がりを無視 → ' + finalAns, type: rawSum >= 10 ? 'carry' : 'normal', rawSum: rawSum, finalAns: finalAns }
+        ];
+        return {
+          titleEq: a + ' − ' + b,
+          result: finalAns,
+          steps: stepList,
+          maxSteps: 3,
+          explain: function(currStep) {
+            if (currStep <= 1) {
+              return '1桁の10の補数を使うと、−' + b + ' は +' + comp + '（10 − ' + b + '）に置き換えられます。';
+            }
+            if (currStep === 2) {
+              return '足し算だけを実行：' + a + ' + ' + comp + ' = ' + rawSum + ' になります。';
+            }
+            if (rawSum >= 10) {
+              return '答えの十の位「1」を無視すると、引き算の答え「' + finalAns + '」が出てきます！';
+            }
+            return 'a < b の負の数の例（' + rawSum + ' − 10 = ' + finalAns + '）。補数を使うと負の数も表現できます。';
+          }
+        };
+      }
+
+      // Division
+      var rem = a;
+      var count = 0;
+      var divSteps = [];
+      while (rem >= b && count < 12) {
+        rem = rem - b;
+        count++;
+        divSteps.push({ num: count, rem: rem, b: b });
+      }
+      if (divSteps.length === 0) {
+        divSteps.push({ num: 0, rem: a, b: b });
+      }
+      return {
+        titleEq: a + ' ÷ ' + b,
+        result: Math.floor(a / b) + (a % b !== 0 ? ' (余り' + (a % b) + ')' : ''),
+        steps: divSteps,
+        maxSteps: divSteps.length,
+        explain: function(currStep) {
+          var q = Math.floor(a / b);
+          if (q === 0) {
+            return a + ' は ' + b + ' より小さいので、1回も引けません（商 0、余り ' + a + '）。';
+          }
+          var last = divSteps[Math.min(currStep, divSteps.length) - 1];
+          return currStep + ' 回目：−' + b + '（補数の足し算）→ 残り ' + last.rem + '。合計 ' + q + ' 回引けたので商は ' + q + '！';
+        }
+      };
+    }
+
+    function renderArith() {
+      var plan = getArithPlan();
+      if (arithState.step > plan.maxSteps) arithState.step = plan.maxSteps;
+      if (arithState.step < 1) arithState.step = 1;
+
+      var eqEl = document.getElementById('arith-eq-display');
+      var stepsEl = document.getElementById('arith-steps-visual');
+      var expEl = document.getElementById('arith-explain-text');
+      var stepBtn = document.getElementById('btn-step-arith');
+      if (!eqEl || !stepsEl || !expEl) return;
+
+      eqEl.innerHTML =
+        '<span class="eq-chip">' + plan.titleEq + '</span>' +
+        '<span>=</span>' +
+        '<span class="eq-chip is-result">' + plan.result + '</span>';
+
+      var html = '';
+      if (arithState.op === 'mul') {
+        for (var i = 0; i < arithState.step; i++) {
+          if (i > 0) html += '<span style="font-weight:900;color:var(--primary);">+</span>';
+          var cls = (i === arithState.step - 1) ? 'step-token is-highlight' : 'step-token';
+          html += '<span class="' + cls + '">' + plan.steps[i] + '</span>';
+        }
+        html += '<span style="font-weight:900;color:var(--on-surface-variant);">= ' + (arithState.a * arithState.step) + '</span>';
+      } else if (arithState.op === 'sub') {
+        for (var j = 0; j < arithState.step; j++) {
+          var st = plan.steps[j];
+          var clsSub = 'step-token';
+          if (j === arithState.step - 1) {
+            clsSub += (st.type === 'carry') ? ' is-carry-drop' : ' is-highlight';
+          }
+          if (st.type === 'carry' && st.rawSum >= 10) {
+            html += '<span class="' + clsSub + '">3. <span class="crossed-digit">1</span>' + st.finalAns + ' → 答え ' + st.finalAns + '</span>';
+          } else {
+            html += '<span class="' + clsSub + '">' + st.label + '</span>';
+          }
+        }
+      } else {
+        html += '<span class="step-token">' + arithState.a + '</span>';
+        for (var k = 0; k < arithState.step; k++) {
+          var ds = plan.steps[k];
+          if (ds.num === 0) {
+            html += '<span class="step-token is-highlight">0回（引けない）</span>';
+          } else {
+            var clsDiv = (k === arithState.step - 1) ? 'step-token is-highlight' : 'step-token';
+            html += '<span class="' + clsDiv + '">−' + ds.b + '（残り ' + ds.rem + '）[' + ds.num + '回目]</span>';
+          }
+        }
+      }
+
+      stepsEl.innerHTML = html;
+      expEl.textContent = plan.explain(arithState.step);
+      if (stepBtn) {
+        stepBtn.disabled = arithState.step >= plan.maxSteps;
+      }
+    }
+
+    function setArithOp(op) {
+      arithState.op = op;
+      var ids = ['op-mul', 'op-sub', 'op-div'];
+      for (var i = 0; i < ids.length; i++) {
+        var el = document.getElementById(ids[i]);
+        if (el) el.classList.toggle('is-active', ids[i] === 'op-' + op);
+      }
+      var plan = getArithPlan();
+      arithState.step = plan.maxSteps;
+      renderArith();
+    }
+
+    function loadArithPreset(op, a, b, btn) {
+      var aEl = document.getElementById('arith-a');
+      var bEl = document.getElementById('arith-b');
+      if (aEl) aEl.value = a;
+      if (bEl) bEl.value = b;
+      arithState.a = a;
+      arithState.b = b;
+      var presetIds = ['preset-mul', 'preset-sub', 'preset-div'];
+      for (var i = 0; i < presetIds.length; i++) {
+        var p = document.getElementById(presetIds[i]);
+        if (p) p.classList.remove('is-active');
+      }
+      if (btn) btn.classList.add('is-active');
+      setArithOp(op);
+    }
+
+    function updateArithFromInputs() {
+      var aEl = document.getElementById('arith-a');
+      var bEl = document.getElementById('arith-b');
+      var a = aEl ? parseInt(aEl.value, 10) : 2;
+      var b = bEl ? parseInt(bEl.value, 10) : 4;
+      if (isNaN(a) || a < 1) a = 1;
+      if (a > 9) a = 9;
+      if (isNaN(b) || b < 1) b = 1;
+      if (b > 9) b = 9;
+      arithState.a = a;
+      arithState.b = b;
+      var presetIds = ['preset-mul', 'preset-sub', 'preset-div'];
+      for (var i = 0; i < presetIds.length; i++) {
+        var p = document.getElementById(presetIds[i]);
+        if (p) p.classList.remove('is-active');
+      }
+      var plan = getArithPlan();
+      arithState.step = plan.maxSteps;
+      renderArith();
+    }
+
+    function advanceArithStep() {
+      var plan = getArithPlan();
+      if (arithState.step < plan.maxSteps) {
+        arithState.step++;
+      }
+      renderArith();
+    }
+
+    function resetArithSteps() {
+      arithState.step = 1;
+      renderArith();
+    }
+
+    /* =========================================
+       2. Two's Complement Binary Subtraction Simulator
+       ========================================= */
+    var twosState = {
+      a: 8,
+      b: 6,
+      step: 4
+    };
+
+    function to8BitString(num) {
+      var v = ((num % 256) + 256) % 256;
+      var bin = v.toString(2);
+      while (bin.length < 8) bin = '0' + bin;
+      return bin;
+    }
+
+    function renderBitBoxesHtml(binStr, mode, carryType) {
+      var html = '<span class="bit-group-wrap">';
+      if (carryType === 'carry') {
+        html += '<span class="bit-box is-carry" title="あふれた桁上がり（無視する）">1</span>';
+      } else if (carryType === 'spacer') {
+        html += '<span class="bit-box is-spacer" aria-hidden="true">0</span>';
+      }
+      html += '<span class="bit-nibble">';
+      for (var i = 0; i < 4; i++) {
+        var ch = binStr.charAt(i);
+        var cls = 'bit-box';
+        if (mode === 'flip') {
+          cls += ' is-flip';
+        } else if (mode === 'neg-result' && i === 0 && ch === '1') {
+          cls += ' is-sign-neg';
+        } else if (ch === '1') {
+          cls += ' is-one';
+        }
+        html += '<span class="' + cls + '">' + ch + '</span>';
+      }
+      html += '</span><span class="bit-nibble">';
+      for (var j = 4; j < 8; j++) {
+        var ch2 = binStr.charAt(j);
+        var cls2 = 'bit-box';
+        if (mode === 'flip') {
+          cls2 += ' is-flip';
+        } else if (ch2 === '1') {
+          cls2 += ' is-one';
+        }
+        html += '<span class="' + cls2 + '">' + ch2 + '</span>';
+      }
+      html += '</span></span>';
+      return html;
+    }
+
+    function renderTwos() {
+      var a = twosState.a;
+      var b = twosState.b;
+      var step = twosState.step;
+      var diff = a - b;
+
+      var binA = to8BitString(a);
+      var binB = to8BitString(b);
+      var binBInv = to8BitString((~b) & 0xff);
+      var twosB = ((~b) + 1) & 0xff;
+      var binTwosB = to8BitString(twosB);
+
+      var rawSum = a + twosB;
+      var hasCarry = rawSum >= 256;
+      var res8 = rawSum & 0xff;
+      var binRes = to8BitString(res8);
+      var isNegResult = (res8 & 0x80) !== 0;
+
+      var eqEl = document.getElementById('twos-eq-display');
+      var containerEl = document.getElementById('twos-steps-container');
+      var expEl = document.getElementById('twos-explain-text');
+      var stepBtn = document.getElementById('btn-step-twos');
+      if (!eqEl || !containerEl || !expEl) return;
+
+      eqEl.innerHTML =
+        '<span class="eq-chip">' + a + ' − ' + b + '</span>' +
+        '<span>=</span>' +
+        '<span class="eq-chip is-result">' + diff + '</span>';
+
+      var stepData = [
+        {
+          num: 1,
+          title: 'ステップ 1：A と B を8ビットの2進数で表す',
+          badge: '2進数変換',
+          body:
+            '<div class="twos-rows">' +
+              '<div class="twos-bit-line">' +
+                '<span class="twos-line-label">A（引かれる数）</span>' +
+                renderBitBoxesHtml(binA, 'normal', false) +
+                '<span class="twos-dec-tag">= ' + a + '</span>' +
+              '</div>' +
+              '<div class="twos-bit-line">' +
+                '<span class="twos-line-label">B（引く数）</span>' +
+                renderBitBoxesHtml(binB, 'normal', false) +
+                '<span class="twos-dec-tag">= ' + b + '</span>' +
+              '</div>' +
+            '</div>'
+        },
+        {
+          num: 2,
+          title: 'ステップ 2：B のビットをすべて反転する（0↔1）',
+          badge: '1の補数（NOT）',
+          body:
+            '<div class="twos-rows">' +
+              '<div class="twos-bit-line">' +
+                '<span class="twos-line-label">もとの B</span>' +
+                renderBitBoxesHtml(binB, 'normal', false) +
+                '<span class="twos-dec-tag">' + b + '</span>' +
+              '</div>' +
+              '<div class="twos-bit-line">' +
+                '<span class="twos-line-label">全ビット反転</span>' +
+                renderBitBoxesHtml(binBInv, 'flip', false) +
+                '<span class="twos-dec-tag">NOT回路で反転</span>' +
+              '</div>' +
+            '</div>'
+        },
+        {
+          num: 3,
+          title: 'ステップ 3：反転した数に「1」を足す（−' + b + ' が完成）',
+          badge: '2の補数',
+          body:
+            '<div class="twos-rows">' +
+              '<div class="twos-bit-line">' +
+                '<span class="twos-line-label">反転 ＋ 1</span>' +
+                renderBitBoxesHtml(binTwosB, 'normal', false) +
+                '<span class="twos-dec-tag is-neg">= −' + b + ' の2の補数</span>' +
+              '</div>' +
+            '</div>'
+        },
+        {
+          num: 4,
+          title: 'ステップ 4：A と「−' + b + '（2の補数）」を足し算する',
+          badge: hasCarry ? '桁上がりを無視' : '符号ビットを確認',
+          body:
+            '<div class="twos-rows">' +
+              '<div class="twos-bit-line">' +
+                '<span class="twos-line-label">A（' + a + '）</span>' +
+                renderBitBoxesHtml(binA, 'normal', hasCarry ? 'spacer' : 'none') +
+              '</div>' +
+              '<div class="twos-bit-line">' +
+                '<span class="twos-line-label">＋（−' + b + '）</span>' +
+                renderBitBoxesHtml(binTwosB, 'normal', hasCarry ? 'spacer' : 'none') +
+              '</div>' +
+              '<div class="twos-bit-line">' +
+                '<span class="twos-line-label">足し算の結果</span>' +
+                renderBitBoxesHtml(binRes, isNegResult ? 'neg-result' : 'normal', hasCarry ? 'carry' : 'none') +
+                '<span class="twos-dec-tag ' + (isNegResult ? 'is-neg' : 'is-result') + '">= ' + diff + (isNegResult ? '（先頭が1＝負の数）' : '') + '</span>' +
+              '</div>' +
+            '</div>'
+        }
+      ];
+
+      var html = '';
+      for (var i = 0; i < stepData.length; i++) {
+        var st = stepData[i];
+        var cls = 'twos-step-card';
+        if (st.num < step) cls += ' is-done';
+        if (st.num === step) cls += ' is-current';
+        html +=
+          '<div class="' + cls + '">' +
+            '<div class="twos-step-head">' +
+              '<span class="twos-step-title">' + st.title + '</span>' +
+              '<span class="twos-step-badge">' + st.badge + '</span>' +
+            '</div>' +
+            st.body +
+          '</div>';
+      }
+      containerEl.innerHTML = html;
+
+      if (step === 1) {
+        expEl.textContent = 'まずは8ビット（0と1の8桁）の箱に、A=' + a + ' と B=' + b + ' を入れます。';
+      } else if (step === 2) {
+        expEl.textContent = '引く数 B（' + binB + '）の0と1をすべて反転します（パート02の NOT回路 を使います）。';
+      } else if (step === 3) {
+        expEl.textContent = '反転した ' + binBInv + ' に 1 を足すと、コンピュータ内部での「−' + b + '（' + binTwosB + '）」が完成します。';
+      } else if (hasCarry) {
+        expEl.textContent = 'A + (−' + b + ') を足すと9桁目（左端の赤枠 1）があふれます。8ビットに入らない桁上がりを無視すると、残りの ' + binRes + ' がそのまま答え「' + diff + '」になります！';
+      } else if (isNegResult) {
+        expEl.textContent = '桁上がりは起きず、先頭（左端）が「1」になりました。これは負の数を表し、再びビット反転＋1をすると ' + to8BitString(Math.abs(diff)) + '（' + Math.abs(diff) + '）→ つまり「' + diff + '」だと分かります！';
+      } else {
+        expEl.textContent = 'A + (−' + b + ') の計算結果は ' + binRes + '（10進数の ' + diff + '）になりました。';
+      }
+
+      if (stepBtn) {
+        stepBtn.disabled = step >= 4;
+      }
+    }
+
+    function loadTwosPreset(a, b, btn) {
+      var aEl = document.getElementById('twos-a');
+      var bEl = document.getElementById('twos-b');
+      if (aEl) aEl.value = a;
+      if (bEl) bEl.value = b;
+      twosState.a = a;
+      twosState.b = b;
+      twosState.step = 4;
+
+      var presetIds = ['twos-preset-0', 'twos-preset-1', 'twos-preset-2'];
+      for (var i = 0; i < presetIds.length; i++) {
+        var p = document.getElementById(presetIds[i]);
+        if (p) p.classList.remove('is-active');
+      }
+      if (btn) btn.classList.add('is-active');
+      renderTwos();
+    }
+
+    function updateTwosFromInputs() {
+      var aEl = document.getElementById('twos-a');
+      var bEl = document.getElementById('twos-b');
+      var a = aEl ? parseInt(aEl.value, 10) : 8;
+      var b = bEl ? parseInt(bEl.value, 10) : 6;
+      if (isNaN(a) || a < 0) a = 0;
+      if (a > 15) a = 15;
+      if (isNaN(b) || b < 1) b = 1;
+      if (b > 15) b = 15;
+      twosState.a = a;
+      twosState.b = b;
+      twosState.step = 4;
+
+      var presetIds = ['twos-preset-0', 'twos-preset-1', 'twos-preset-2'];
+      for (var i = 0; i < presetIds.length; i++) {
+        var p = document.getElementById(presetIds[i]);
+        if (p) p.classList.remove('is-active');
+      }
+      renderTwos();
+    }
+
+    function advanceTwosStep() {
+      if (twosState.step < 4) {
+        twosState.step++;
+      }
+      renderTwos();
+    }
+
+    function resetTwosSteps() {
+      twosState.step = 1;
+      renderTwos();
+    }
+
+    /* =========================================
+       3. Logic Gates Simulator (AND / OR / NOT)
+       ========================================= */
+    var gateState = { a: 1, b: 0 };
+
+    function renderGates() {
+      var a = gateState.a;
+      var b = gateState.b;
+      var outAnd = (a === 1 && b === 1) ? 1 : 0;
+      var outOr = (a === 1 || b === 1) ? 1 : 0;
+      var outNot = (a === 1) ? 0 : 1;
+
+      // Toggles
+      var btnA = document.getElementById('toggle-a');
+      var btnB = document.getElementById('toggle-b');
+      var valA = document.getElementById('val-a');
+      var valB = document.getElementById('val-b');
+      if (btnA) btnA.setAttribute('aria-pressed', a === 1 ? 'true' : 'false');
+      if (btnB) btnB.setAttribute('aria-pressed', b === 1 ? 'true' : 'false');
+      if (valA) valA.textContent = String(a);
+      if (valB) valB.textContent = String(b);
+
+      // Output badges
+      updateGateBadge('out-badge-and', outAnd);
+      updateGateBadge('out-badge-or', outOr);
+      updateGateBadge('out-badge-not', outNot);
+
+      // SVG Wires & Labels
+      var onStroke = 'var(--primary)';
+      var outStroke = 'var(--secondary)';
+      var offStroke = 'var(--data-context)';
+
+      setWire('wire-and-a', a ? onStroke : offStroke);
+      setWire('wire-and-b', b ? onStroke : offStroke);
+      setWire('wire-and-out', outAnd ? outStroke : offStroke);
+      setText('lbl-and-a', a);
+      setText('lbl-and-b', b);
+      setText('lbl-and-out', outAnd, outAnd === 1);
+
+      setWire('wire-or-a', a ? onStroke : offStroke);
+      setWire('wire-or-b', b ? onStroke : offStroke);
+      setWire('wire-or-out', outOr ? outStroke : offStroke);
+      setText('lbl-or-a', a);
+      setText('lbl-or-b', b);
+      setText('lbl-or-out', outOr, outOr === 1);
+
+      setWire('wire-not-a', a ? onStroke : offStroke);
+      setWire('wire-not-out', outNot ? outStroke : offStroke);
+      setText('lbl-not-a', a);
+      setText('lbl-not-out', outNot, outNot === 1);
+
+      // Truth Table highlights
+      highlightTable('tbody-and', a, b);
+      highlightTable('tbody-or', a, b);
+      highlightNotTable('tbody-not', a);
+
+      // Half Adder demo
+      var carry = outAnd;
+      var sumBit = (a ^ b);
+      var haDisplay = document.getElementById('ha-sum-display');
+      var haDetail = document.getElementById('ha-detail-text');
+      if (haDisplay) {
+        haDisplay.innerHTML =
+          '<span>' + a + '</span>' +
+          '<span>+</span>' +
+          '<span>' + b + '</span>' +
+          '<span>=</span>' +
+          '<span class="eq-chip is-result">' + carry + '' + sumBit + '₂</span>' +
+          '<span style="font-size:0.95rem;color:var(--on-surface-variant);">（10進数の ' + (a + b) + '）</span>';
+      }
+      if (haDetail) {
+        haDetail.textContent = '桁上がり (C = A AND B): ' + carry + ' ／ 1の位 (S = A XOR B): ' + sumBit;
+      }
+    }
+
+    function updateGateBadge(id, val) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      el.textContent = '出力: ' + val;
+      el.classList.toggle('is-on', val === 1);
+    }
+
+    function setWire(id, stroke) {
+      var el = document.getElementById(id);
+      if (el) el.setAttribute('stroke', stroke);
+    }
+
+    function setText(id, val, isActiveOut) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      el.textContent = String(val);
+      if (typeof isActiveOut === 'boolean') {
+        el.setAttribute('fill', isActiveOut ? 'var(--secondary)' : 'var(--on-surface)');
+      }
+    }
+
+    function highlightTable(tbodyId, a, b) {
+      var tbody = document.getElementById(tbodyId);
+      if (!tbody) return;
+      var rows = tbody.querySelectorAll('tr');
+      for (var i = 0; i < rows.length; i++) {
+        var r = rows[i];
+        var ra = parseInt(r.getAttribute('data-a'), 10);
+        var rb = parseInt(r.getAttribute('data-b'), 10);
+        r.classList.toggle('is-active-row', ra === a && rb === b);
+      }
+    }
+
+    function highlightNotTable(tbodyId, a) {
+      var tbody = document.getElementById(tbodyId);
+      if (!tbody) return;
+      var rows = tbody.querySelectorAll('tr');
+      for (var i = 0; i < rows.length; i++) {
+        var r = rows[i];
+        var ra = parseInt(r.getAttribute('data-a'), 10);
+        r.classList.toggle('is-active-row', ra === a);
+      }
+    }
+
+    function toggleGateInput(which) {
+      if (which === 'A') {
+        gateState.a = gateState.a === 1 ? 0 : 1;
+      } else {
+        gateState.b = gateState.b === 1 ? 0 : 1;
+      }
+      renderGates();
+    }
+
+    function setGateInputs(a, b) {
+      gateState.a = a;
+      gateState.b = b;
+      renderGates();
+    }
+
+    /* =========================================
+       4. Floating-Point Error & Bit Precision
+       ========================================= */
+    var floatCases = [
+      {
+        mathStr: '-0.1',
+        mathVal: -0.1,
+        compute: function() { return 4.2 - 4.3; },
+        note: `4.2 と 4.3 は2進数で無限小数になるため、末尾に「...999964」のズレが生じます`
+      },
+      {
+        mathStr: '0.3',
+        mathVal: 0.3,
+        compute: function() { return 0.1 + 0.2; },
+        note: `世界中で有名な例！0.1 も 0.2 も2進数で切り捨てられるため、少しだけ大きくなります`
+      },
+      {
+        mathStr: '0.1',
+        mathVal: 0.1,
+        compute: function() { return 1.0 - 0.9; },
+        note: `0.9 が2進数でぴったりの数にならないため、引き算の答えが 0.1 よりわずかに小さくなります`
+      },
+      {
+        mathStr: '0.2',
+        mathVal: 0.2,
+        compute: function() { return 0.3 - 0.1; },
+        note: `0.3 と 0.1 のそれぞれの丸め誤差が重なり、「...99998」になります`
+      }
+    ];
+
+    function selectFloatCase(idx, btn) {
+      var item = floatCases[idx];
+      if (!item) return;
+
+      for (var i = 0; i < floatCases.length; i++) {
+        var b = document.getElementById('flt-btn-' + i);
+        if (b) b.classList.remove('is-active');
+      }
+      if (btn) btn.classList.add('is-active');
+
+      var jsResult = item.compute();
+      var diff = Math.abs(jsResult - item.mathVal);
+
+      var mathEl = document.getElementById('flt-math');
+      var jsEl = document.getElementById('flt-js');
+      var diffEl = document.getElementById('flt-diff');
+      var noteEl = document.getElementById('flt-note');
+
+      if (mathEl) mathEl.textContent = item.mathStr;
+      if (jsEl) jsEl.textContent = String(jsResult);
+      if (diffEl) diffEl.textContent = diff.toExponential(3);
+      if (noteEl) noteEl.textContent = item.note;
+    }
+
+    function approximateOneTenthBinary(bits) {
+      // Represent 0.1 using fixed-point `bits` fractional bits: floor(0.1 * 2^bits) / 2^bits
+      var binaryStr = '0.';
+      var rem = 0.1;
+      var approx = 0;
+      var weight = 0.5;
+      for (var i = 0; i < bits; i++) {
+        if (rem >= weight) {
+          binaryStr += '1';
+          rem -= weight;
+          approx += weight;
+        } else {
+          binaryStr += '0';
+        }
+        weight *= 0.5;
+      }
+      return {
+        binaryStr: binaryStr,
+        approx: approx,
+        error: Math.abs(0.1 - approx)
+      };
+    }
+
+    function updateBitPrecision(val) {
+      var bits = parseInt(val, 10);
+      if (isNaN(bits)) bits = 8;
+
+      var lbl = document.getElementById('bit-count-label');
+      var patEl = document.getElementById('bit-patterns');
+      var binEl = document.getElementById('bit-binary');
+      var appEl = document.getElementById('bit-approx');
+      var errEl = document.getElementById('bit-error');
+
+      var res = approximateOneTenthBinary(bits);
+      var patterns = Math.pow(2, bits);
+
+      if (lbl) lbl.textContent = bits + ' bit';
+      if (patEl) patEl.textContent = patterns.toLocaleString('ja-JP') + ' 通り';
+      if (binEl) {
+        binEl.textContent = (bits > 16 ? res.binaryStr.slice(0, 18) + '…' : res.binaryStr) + '₂';
+      }
+      if (appEl) appEl.textContent = res.approx.toPrecision(10).replace(/0+$/, '');
+      if (errEl) {
+        errEl.textContent = res.error < 1e-5 ? res.error.toExponential(2) : res.error.toFixed(8).replace(/0+$/, '');
+      }
+
+      drawPrecisionChart(bits);
+    }
+
+    function setBitPreset(bits) {
+      var slider = document.getElementById('bit-slider');
+      if (slider) slider.value = bits;
+      updateBitPrecision(bits);
+    }
+
+    function drawPrecisionChart(activeBits) {
+      var svg = document.getElementById('precision-chart');
+      if (!svg) return;
+
+      var bitSteps = [4, 8, 12, 16, 20, 24, 28, 32];
+      var W = 640;
+      var H = 220;
+      var padL = 62;
+      var padR = 26;
+      var padT = 26;
+      var padB = 40;
+      var plotW = W - padL - padR;
+      var plotH = H - padT - padB;
+
+      // Map error on log10 scale from 1e-11 to 1e-1
+      var minLog = -11;
+      var maxLog = -1;
+
+      var out = '';
+      // Gridlines (dashed)
+      var ticks = [-1, -3, -5, -7, -9, -11];
+      for (var t = 0; t < ticks.length; t++) {
+        var lg = ticks[t];
+        var y = padT + ((maxLog - lg) / (maxLog - minLog)) * plotH;
+        out += '<line x1="' + padL + '" y1="' + y + '" x2="' + (W - padR) + '" y2="' + y + '" stroke="var(--outline-variant)" stroke-dasharray="4 4" stroke-width="1.2"/>';
+        out += '<text x="' + (padL - 8) + '" y="' + (y + 4) + '" text-anchor="end" fill="var(--on-surface-variant)" font-family="JetBrains Mono, monospace" font-size="11">10^' + lg + '</text>';
+      }
+
+      // Lollipop stems & dots
+      var stepX = plotW / bitSteps.length;
+      var baseLineY = padT + plotH;
+
+      for (var i = 0; i < bitSteps.length; i++) {
+        var b = bitSteps[i];
+        var info = approximateOneTenthBinary(b);
+        var errLog = Math.log10(Math.max(info.error, 1e-11));
+        var clampedLog = Math.max(minLog, Math.min(maxLog, errLog));
+        var dotY = padT + ((maxLog - clampedLog) / (maxLog - minLog)) * plotH;
+        var cx = padL + stepX * (i + 0.5);
+        var isActive = (b === activeBits);
+        var color = isActive ? 'var(--tertiary)' : 'var(--primary)';
+        var stemW = isActive ? 12 : 8;
+
+        // Lollipop stem (rounded pill)
+        var stemHeight = Math.max(8, baseLineY - dotY);
+        out += '<rect x="' + (cx - stemW / 2) + '" y="' + dotY + '" width="' + stemW + '" height="' + stemHeight + '" rx="999" fill="' + color + '" opacity="' + (isActive ? '0.95' : '0.38') + '"/>';
+        // Lollipop dot
+        out += '<circle cx="' + cx + '" cy="' + dotY + '" r="' + (isActive ? 9 : 6.5) + '" fill="' + color + '"/>';
+
+        // Direct label above dot
+        var errStr = info.error < 1e-4 ? info.error.toExponential(1) : info.error.toFixed(4);
+        out += '<text x="' + cx + '" y="' + (dotY - 12) + '" text-anchor="middle" fill="' + (isActive ? 'var(--tertiary)' : 'var(--on-surface)') + '" font-family="JetBrains Mono, monospace" font-weight="' + (isActive ? '700' : '600') + '" font-size="11">' + errStr + '</text>';
+
+        // X axis label
+        out += '<text x="' + cx + '" y="' + (H - 12) + '" text-anchor="middle" fill="' + (isActive ? 'var(--tertiary)' : 'var(--on-surface-variant)') + '" font-family="JetBrains Mono, monospace" font-weight="' + (isActive ? '700' : '600') + '" font-size="12">' + b + ' bit</text>';
+      }
+
+      svg.innerHTML = out;
+    }
+
+    /* =========================================
+       5. Quiz Interaction
+       ========================================= */
+    var quizFeedbackTexts = {
+      1: {
+        ok: `正解！引く数 −6 を10の補数 +4 に変えて足し算（8 + 4 = 12）し、桁上がりの1を無視して答えの 2 を出します。`,
+        ng: `おしい！引き算は「補数（−6なら+4）」を使って足し算に変換し、あふれた桁上がりを無視して計算します。`
+      },
+      2: {
+        ok: `正解！A=1, B=0 のとき、ANDは0、NOTは1を反転して0、ORだけは「どちらか一方が1なら1」なので 1 を出力します。`,
+        ng: `おしい！上の実験ラボで「A=1, B=0」を押して確かめてみよう。OR回路だけが出力 1 になります。`
+      },
+      3: {
+        ok: `正解！定められたビット数には限界があるため、誤差を減らすにはビット数を多く確保して精度を上げる必要があります。`,
+        ng: `おしい！誤差は2進数の小数を途中で切り捨てることで起きます。減らすには「ビット数を多く確保する」ことが必要です。`
+      }
+    };
+
+    function answerQuiz(qNum, optIdx, isCorrect, btnEl) {
+      var card = document.getElementById('quiz-' + qNum);
+      var fb = document.getElementById('quiz-fb-' + qNum);
+      if (!card || !fb) return;
+
+      var buttons = card.querySelectorAll('.quiz-opt');
+      for (var i = 0; i < buttons.length; i++) {
+        buttons[i].classList.remove('is-correct', 'is-wrong');
+      }
+
+      btnEl.classList.add(isCorrect ? 'is-correct' : 'is-wrong');
+      fb.classList.remove('is-ok', 'is-ng');
+      fb.classList.add('is-visible', isCorrect ? 'is-ok' : 'is-ng');
+      fb.textContent = isCorrect ? quizFeedbackTexts[qNum].ok : quizFeedbackTexts[qNum].ng;
+    }
+
+    /* =========================================
+       6. Scroll Reveal & Init
+       ========================================= */
+    function initReveal() {
+      var els = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        for (var i = 0; i < els.length; i++) els[i].classList.add('is-shown');
+        return;
+      }
+      var observer = new IntersectionObserver(function(entries) {
+        for (var j = 0; j < entries.length; j++) {
+          if (entries[j].isIntersecting) {
+            entries[j].target.classList.add('is-shown');
+            observer.unobserve(entries[j].target);
+          }
+        }
+      }, { threshold: 0.08 });
+
+      for (var k = 0; k < els.length; k++) {
+        observer.observe(els[k]);
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+      renderArith();
+      renderTwos();
+      renderGates();
+      selectFloatCase(0, document.getElementById('flt-btn-0'));
+      updateBitPrecision(8);
+      initReveal();
+    });
+  </script>
+</body>
+</html>
