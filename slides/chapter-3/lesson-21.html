@@ -1,0 +1,1972 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="sticker">
+  <title>コンピュータとは何か｜情報Ⅰ 単元学習ページ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..900;1,9..40,400..900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Sticker style base & 2. Refreshing sky-mint pop palette requested by user */
+      --background: #f3faff;
+      --surface-container-low: #ffffff;
+      --surface-container: #e6f4fe;
+      --surface-container-high: #d5ecfc;
+
+      /* Ink */
+      --on-surface: #132a46;
+      --on-surface-variant: #395879;
+
+      /* Rules (borders for controls only) */
+      --outline: #7fa6c9;
+      --outline-variant: #c8e1f5;
+
+      /* Accents */
+      --primary: #0277bd;
+      --on-primary: #ffffff;
+      --primary-container: #bae6fd;
+      --on-primary-container: #0b3954;
+
+      --secondary: #00796b;
+      --on-secondary: #ffffff;
+      --secondary-container: #c2f0e8;
+      --on-secondary-container: #00423a;
+
+      --tertiary: #18b5d9;            /* bright cyan: fills & progress bars only, never text */
+      --pop: #d81b60;                 /* vibrant berry-pink: pop emphasis word & highlights */
+      --on-pop: #ffffff;
+      --pop-container: #ffd6e5;
+      --on-pop-container: #6e0b31;
+
+      --error: #c62828;
+      --on-error: #ffffff;
+      --error-container: #fde8e8;
+
+      /* Data series */
+      --data-1: #0277bd;
+      --data-2: #00796b;
+      --data-3: #18b5d9;
+      --data-4: #d81b60;
+      --data-context: #b6d2ea;
+
+      /* Fonts (Noto Sans JP first for Japanese text, DM Sans for Latin/numerals) */
+      --font-headline: 'Noto Sans JP', 'DM Sans', sans-serif;
+      --font-body: 'Noto Sans JP', 'DM Sans', sans-serif;
+      --font-label: 'Noto Sans JP', 'DM Sans', sans-serif;
+
+      /* Shape */
+      --rounded: 1.25rem;
+      --rounded-lg: 2rem;
+      --rounded-full: 9999px;
+
+      /* Tinted colorful shadows */
+      --shadow-sky: 0 6px 20px rgb(2 119 189 / 0.15);
+      --shadow-sky-deep: 0 12px 30px rgb(2 119 189 / 0.26);
+      --shadow-mint: 0 6px 20px rgb(0 121 107 / 0.14);
+      --shadow-mint-deep: 0 12px 30px rgb(0 121 107 / 0.24);
+      --shadow-pop: 0 6px 20px rgb(216 27 96 / 0.14);
+      --shadow-pop-deep: 0 12px 30px rgb(216 27 96 / 0.24);
+
+      --pop-scale: scale(1.03);
+      --lift: translateY(-4px);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+      /* 3. Shared tokens */
+      --positive: #0e7c55;
+      --positive-container: #d3f4e7;
+      --warning: #b45309;
+      --warning-container: #fef0d3;
+      --focus: var(--primary);
+
+      /* Narrative type scale */
+      --display-size: clamp(2.125rem, 1.4rem + 2.8vw, 3.35rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.15rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.5vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.09375rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus ring */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4, p { margin: 0; }
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      color: var(--on-surface);
+      letter-spacing: 0;
+    }
+    .display em, .section-title em {
+      font-style: normal;
+      color: var(--pop);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      color: var(--on-surface);
+      letter-spacing: 0;
+    }
+    .subhead {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.35;
+      color: var(--on-surface);
+    }
+    .prose {
+      max-width: 65ch;
+      color: var(--on-surface);
+      line-height: 1.7;
+    }
+    .prose-muted {
+      max-width: 65ch;
+      color: var(--on-surface-variant);
+      line-height: 1.7;
+    }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0;
+      text-transform: none;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .kicker--mint {
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+    }
+    .kicker--pop {
+      background: var(--pop-container);
+      color: var(--on-pop-container);
+    }
+
+    /* Buttons & Interactive Pills */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: none;
+      font-weight: 700;
+      font-size: var(--body-size);
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+    .btn:hover { transform: var(--pop-scale); }
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-sky);
+    }
+    .btn-primary:hover { box-shadow: var(--shadow-sky-deep); }
+
+    .btn-secondary {
+      background-color: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-mint);
+    }
+    .btn-secondary:hover { box-shadow: var(--shadow-mint-deep); }
+
+    .btn-soft {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .btn-soft:hover { background-color: var(--surface-container-high); }
+
+    /* Cards & Surfaces */
+    .card {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-sky);
+      padding: var(--space-lg);
+    }
+    .card--mint { box-shadow: var(--shadow-mint); }
+    .card--pop { box-shadow: var(--shadow-pop); }
+
+    .card-interactive {
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .card-interactive:hover { transform: var(--lift); }
+
+    /* Top Header / Unit Navigation */
+    .site-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-top: var(--space-xs);
+    }
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background-color: var(--surface-container-low);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      box-shadow: var(--shadow-sky);
+      font-weight: 800;
+      font-size: var(--label-size);
+      color: var(--primary);
+    }
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: var(--label-size);
+      font-weight: 700;
+      box-shadow: var(--shadow-sky);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out);
+    }
+    .nav-pill:hover {
+      transform: var(--pop-scale);
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Hero Section */
+    .hero-panel {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-sky);
+      padding: var(--space-2xl) var(--space-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-xs);
+    }
+    .hero-functions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .fn-sticker {
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      transition: transform var(--dur-short) var(--ease-bounce);
+    }
+    .fn-sticker:hover { transform: var(--lift); }
+    .fn-sticker:nth-child(2) { background-color: var(--secondary-container); }
+    .fn-sticker:nth-child(3) { background-color: var(--primary-container); }
+    .fn-sticker:nth-child(4) { background-color: var(--pop-container); }
+    .fn-sticker-head {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-weight: 800;
+      color: var(--on-surface);
+    }
+    .fn-icon-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--rounded-full);
+      background-color: var(--surface-container-low);
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .fn-sticker:nth-child(2) .fn-icon-badge { color: var(--secondary); }
+    .fn-sticker:nth-child(4) .fn-icon-badge { color: var(--pop); }
+    .fn-sticker p {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      line-height: 1.5;
+    }
+
+    /* Section Header Block */
+    .section-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .section-header {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+
+    /* Section 1.1: Human vs Autonomous Car Interactive Stepper */
+    .sim-card {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-sky);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .sim-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .signal-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background-color: var(--pop-container);
+      color: var(--on-pop-container);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-weight: 800;
+      font-size: var(--label-size);
+    }
+    .signal-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: var(--rounded-full);
+      background-color: var(--pop);
+      box-shadow: var(--shadow-pop);
+    }
+    .stepper-bar {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .step-btn {
+      min-height: 52px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: var(--label-size);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .step-btn:hover { transform: var(--pop-scale); }
+    .step-btn.is-active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-sky);
+    }
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+    .compare-panel {
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .compare-panel--auto {
+      background-color: var(--secondary-container);
+    }
+    .compare-role {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .compare-role-title {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-weight: 800;
+      font-size: var(--subhead-size);
+    }
+    .compare-action-box {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      box-shadow: var(--shadow-sky);
+    }
+    .compare-panel--auto .compare-action-box {
+      box-shadow: var(--shadow-mint);
+    }
+    .unit-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background-color: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+      margin-bottom: var(--space-xs);
+    }
+    .compare-panel--auto .unit-tag {
+      background-color: var(--secondary);
+    }
+    .sim-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .sim-progress-track {
+      flex: 1 1 200px;
+      height: 12px;
+      border-radius: var(--rounded-full);
+      background-color: var(--surface-container-high);
+      overflow: hidden;
+    }
+    .sim-progress-fill {
+      height: 100%;
+      width: 25%;
+      border-radius: var(--rounded-full);
+      background-color: var(--tertiary);
+      transition: width var(--dur-long) var(--ease-bounce);
+    }
+
+    /* Section 1.2: Five Major Units Interactive Diagram */
+    .units-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .diagram-card {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-sky);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .diagram-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .legend-line-data {
+      display: inline-block;
+      width: 24px;
+      height: 4px;
+      border-radius: var(--rounded-full);
+      background-color: var(--primary);
+    }
+    .legend-line-ctrl {
+      display: inline-block;
+      width: 24px;
+      height: 0;
+      border-top: 3px dashed var(--pop);
+    }
+    .svg-schematic {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .svg-node {
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce), opacity var(--dur-short) var(--ease-out);
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .svg-node:hover { transform: scale(1.03); }
+    .svg-node-box {
+      fill: var(--surface-container);
+      stroke: var(--primary);
+      stroke-width: 2.5;
+      transition: fill var(--dur-short) var(--ease-out), stroke var(--dur-short) var(--ease-out);
+    }
+    .svg-node.is-selected .svg-node-box {
+      fill: var(--primary);
+      stroke: var(--on-surface);
+      stroke-width: 3;
+    }
+    .svg-node--ctrl .svg-node-box { stroke: var(--pop); fill: var(--pop-container); }
+    .svg-node--ctrl.is-selected .svg-node-box { fill: var(--pop); }
+    .svg-node--alu .svg-node-box { stroke: var(--secondary); fill: var(--secondary-container); }
+    .svg-node--alu.is-selected .svg-node-box { fill: var(--secondary); }
+    .svg-node-title {
+      fill: var(--on-surface);
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 16px;
+      text-anchor: middle;
+    }
+    .svg-node-sub {
+      fill: var(--on-surface-variant);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 12px;
+      text-anchor: middle;
+    }
+    .svg-node.is-selected .svg-node-title,
+    .svg-node.is-selected .svg-node-sub {
+      fill: var(--on-primary);
+    }
+
+    .unit-detail-panel {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-mint);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .unit-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .unit-pill-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out);
+    }
+    .unit-pill-btn:hover { transform: var(--pop-scale); }
+    .unit-pill-btn.is-active {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-sky);
+    }
+    .unit-info-well {
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .example-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-top: var(--space-xs);
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background-color: var(--surface-container-low);
+      color: var(--secondary);
+      border: 2px solid var(--secondary);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+
+    /* Section 1.3: Peripherals & UI */
+    .asymmetric-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: var(--space-lg);
+    }
+    .ui-bridge {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      align-items: center;
+      gap: var(--space-sm);
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      margin-top: var(--space-xs);
+    }
+    .ui-node {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      text-align: center;
+      font-weight: 700;
+      font-size: var(--label-size);
+      box-shadow: var(--shadow-sky);
+    }
+    .ui-center-badge {
+      background-color: var(--pop);
+      color: var(--on-pop);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-weight: 800;
+      font-size: var(--label-size);
+      box-shadow: var(--shadow-pop);
+      white-space: nowrap;
+    }
+
+    /* Section 2: Hardware vs Software + Interactive Power Toggle */
+    .hwsw-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+    .power-lab {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pop);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .power-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .segmented-track {
+      display: inline-flex;
+      padding: var(--space-xs);
+      border-radius: var(--rounded-full);
+      background-color: var(--surface-container-high);
+      gap: var(--space-xs);
+    }
+    .seg-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: none;
+      background-color: transparent;
+      color: var(--on-surface-variant);
+      font-weight: 800;
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out);
+    }
+    .seg-btn:hover { transform: var(--pop-scale); }
+    .seg-btn.is-active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-sky);
+    }
+    .seg-btn.is-active--pop {
+      background-color: var(--pop);
+      color: var(--on-pop);
+      box-shadow: var(--shadow-pop);
+    }
+    .device-trio {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .device-card {
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-short) var(--ease-out),
+                  transform var(--dur-short) var(--ease-bounce);
+    }
+    .device-card.is-alive {
+      background-color: var(--primary-container);
+    }
+    .device-card.is-alive:nth-child(2) { background-color: var(--secondary-container); }
+    .device-card.is-alive:nth-child(3) { background-color: var(--pop-container); }
+
+    /* Section 3: Software Layers (App / OS / Hardware) */
+    .os-lab {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-sky);
+      padding: var(--space-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+    .layer-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .layer-box {
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      transition: transform var(--dur-short) var(--ease-bounce);
+    }
+    .layer-box--app {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .layer-box--os {
+      background-color: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-mint);
+    }
+    .layer-box--hw {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .layer-arrow {
+      display: flex;
+      justify-content: center;
+      color: var(--primary);
+    }
+    .os-controls {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .control-label {
+      font-size: var(--label-size);
+      font-weight: 800;
+      color: var(--on-surface-variant);
+    }
+
+    /* Comparison Table */
+    .table-card {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-mint);
+      padding: var(--space-lg);
+      overflow-x: auto;
+    }
+    .sticker-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: var(--body-size);
+    }
+    .sticker-table th {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      font-weight: 800;
+      padding: var(--space-md);
+    }
+    .sticker-table th:first-child { border-radius: var(--rounded) 0 0 var(--rounded); }
+    .sticker-table th:last-child { border-radius: 0 var(--rounded) var(--rounded) 0; }
+    .sticker-table td {
+      padding: var(--space-md);
+      color: var(--on-surface);
+      vertical-align: top;
+    }
+    .sticker-table tbody tr:nth-child(even) td {
+      background-color: var(--background);
+    }
+
+    /* Section 4: Interactive Quiz */
+    .quiz-card {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-sky);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .quiz-progress-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .quiz-track {
+      flex: 1 1 240px;
+      height: 14px;
+      border-radius: var(--rounded-full);
+      background-color: var(--surface-container-high);
+      overflow: hidden;
+    }
+    .quiz-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: var(--rounded-full);
+      background-color: var(--tertiary);
+      transition: width var(--dur-long) var(--ease-bounce);
+    }
+    .quiz-item {
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .quiz-opt-btn {
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: var(--body-size);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out);
+    }
+    .quiz-opt-btn:hover:not(:disabled) {
+      transform: var(--pop-scale);
+      border-color: var(--primary);
+    }
+    .quiz-opt-btn.is-correct {
+      background-color: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--on-surface);
+    }
+    .quiz-opt-btn.is-wrong {
+      background-color: var(--error-container);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+    .quiz-feedback {
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-size: var(--label-size);
+      font-weight: 600;
+      line-height: 1.6;
+      display: none;
+    }
+    .quiz-feedback.is-visible { display: block; }
+    .quiz-feedback--ok {
+      background-color: var(--positive-container);
+      color: var(--on-surface);
+    }
+    .quiz-feedback--ng {
+      background-color: var(--warning-container);
+      color: var(--on-surface);
+    }
+    .quiz-summary {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Footer */
+    .site-footer {
+      padding: var(--space-lg) 0 var(--space-xl);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity var(--dur-long) var(--ease-out),
+                  transform var(--dur-long) var(--ease-bounce);
+    }
+    .reveal.is-in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Container queries for adaptive cards */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 440px) {
+      .ui-bridge { grid-template-columns: minmax(0, 1fr); }
+      .ui-center-badge { justify-self: center; }
+    }
+
+    /* Mobile layout breakpoint */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .hero-panel {
+        grid-template-columns: minmax(0, 1fr);
+        padding: var(--space-lg);
+      }
+      .hero-functions,
+      .compare-grid,
+      .units-layout,
+      .asymmetric-grid,
+      .hwsw-grid,
+      .device-trio,
+      .os-lab,
+      .quiz-options {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .stepper-bar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .sim-card,
+      .power-lab,
+      .os-lab,
+      .quiz-card {
+        padding: var(--space-lg);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- Header Navigation (static, non-sticky) -->
+    <header class="site-header">
+      <div class="brand-pill">
+        <i data-lucide="cpu" aria-hidden="true"></i>
+        <span>情報Ⅰ｜第3章 21</span>
+      </div>
+      <nav class="nav-pills" aria-label="単元セクション移動">
+        <a class="nav-pill" href="#sec-processing">1. 情報処理と五大装置</a>
+        <a class="nav-pill" href="#sec-hwsw">2. ハードとソフト</a>
+        <a class="nav-pill" href="#sec-os">3. アプリとOS</a>
+        <a class="nav-pill" href="#sec-quiz">理解度チェック</a>
+      </nav>
+    </header>
+
+    <!-- Hero Panel -->
+    <section class="hero-panel" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <span class="kicker">単元学習ガイド｜コンピュータを活用する</span>
+        <h1 id="hero-title" class="display">コンピュータとは<em>何か</em></h1>
+        <p class="prose">
+          スマートフォンもパソコンも自動運転の車も、実は「人間によく似た情報処理の仕組み」で動いています。4つの基本機能と五大装置、そしてハードウェアとソフトウェアの関係を、動かしながら楽しく整理しよう。
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#sec-processing">
+            <i data-lucide="play" aria-hidden="true"></i>
+            <span>仕組みを体験する</span>
+          </a>
+          <a class="btn btn-soft" href="#sec-quiz">
+            <i data-lucide="check-circle-2" aria-hidden="true"></i>
+            <span>5問クイズに挑戦</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 4 Core Functions Stickers -->
+      <div class="hero-functions" aria-label="コンピュータの4つの基本機能">
+        <div class="fn-sticker">
+          <div class="fn-sticker-head">
+            <span class="fn-icon-badge"><i data-lucide="database" aria-hidden="true"></i></span>
+            <span>数値の記憶</span>
+          </div>
+          <p>文字や画像もすべて数値に置き換えて覚えておく。</p>
+        </div>
+        <div class="fn-sticker">
+          <div class="fn-sticker-head">
+            <span class="fn-icon-badge"><i data-lucide="calculator" aria-hidden="true"></i></span>
+            <span>演算</span>
+          </div>
+          <p>取り込んだデータをもとに計算や大小比較を行う。</p>
+        </div>
+        <div class="fn-sticker">
+          <div class="fn-sticker-head">
+            <span class="fn-icon-badge"><i data-lucide="sliders-horizontal" aria-hidden="true"></i></span>
+            <span>制御</span>
+          </div>
+          <p>手順に従ってすべての装置へ適切な指示を送る。</p>
+        </div>
+        <div class="fn-sticker">
+          <div class="fn-sticker-head">
+            <span class="fn-icon-badge"><i data-lucide="arrow-left-right" aria-hidden="true"></i></span>
+            <span>外部との入出力</span>
+          </div>
+          <p>外から情報を受け取り、処理結果を人間へ届ける。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: Computer Information Processing -->
+    <section id="sec-processing" class="section-block reveal" aria-labelledby="sec1-title">
+      <div class="section-header">
+        <span class="kicker">01｜コンピュータの情報処理</span>
+        <h2 id="sec1-title" class="section-title">赤信号で止まる仕組みは、人間もコンピュータも<em>同じ流れ</em></h2>
+        <p class="prose-muted">
+          「自動車の運転中、赤信号を見てスピードを落とす」という場面を想像してみよう。人間の脳と体が行う判断と、自動運転システムが行う処理は、驚くほど同じステップで進みます。
+        </p>
+      </div>
+
+      <!-- Interactive Comparison Stepper -->
+      <div class="sim-card" aria-label="人間と自動運転システムの比較シミュレータ">
+        <div class="sim-top">
+          <div class="signal-pill">
+            <span class="signal-dot" aria-hidden="true"></span>
+            <span>シチュエーション：走行中に「赤信号」を発見！</span>
+          </div>
+          <div class="sim-progress-track" aria-hidden="true">
+            <div id="sim-progress-fill" class="sim-progress-fill"></div>
+          </div>
+        </div>
+
+        <div class="stepper-bar" role="tablist" aria-label="情報処理の4ステップ">
+          <button type="button" class="step-btn is-active" data-step="0" onclick="selectSimStep(0)">STEP 1｜受け取る</button>
+          <button type="button" class="step-btn" data-step="1" onclick="selectSimStep(1)">STEP 2｜思い出す</button>
+          <button type="button" class="step-btn" data-step="2" onclick="selectSimStep(2)">STEP 3｜判断・指示</button>
+          <button type="button" class="step-btn" data-step="3" onclick="selectSimStep(3)">STEP 4｜実行する</button>
+        </div>
+
+        <div class="compare-grid">
+          <div class="compare-panel">
+            <div class="compare-role">
+              <span class="compare-role-title">
+                <i data-lucide="user" aria-hidden="true"></i>
+                <span>人間のドライバー</span>
+              </span>
+              <span id="sim-step-badge-human" class="kicker">STEP 1</span>
+            </div>
+            <div class="compare-action-box">
+              <span id="sim-human-part" class="unit-tag">目（感覚器官）</span>
+              <p id="sim-human-text" class="prose">前方の信号機が「赤」に変わったことを視覚情報として捉える。</p>
+            </div>
+          </div>
+
+          <div class="compare-panel compare-panel--auto">
+            <div class="compare-role">
+              <span class="compare-role-title">
+                <i data-lucide="car-front" aria-hidden="true"></i>
+                <span>自動運転システム</span>
+              </span>
+              <span id="sim-step-badge-auto" class="kicker kicker--mint">STEP 1</span>
+            </div>
+            <div class="compare-action-box">
+              <span id="sim-auto-unit" class="unit-tag">入力装置</span>
+              <p id="sim-auto-text" class="prose">車載カメラやセンサーが赤信号の映像・データを外部から取り込む。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="sim-controls">
+          <p id="sim-summary-note" class="prose-muted">対応する装置：外部からデータを取り込む「入力装置」の働きです。</p>
+          <div style="display:flex; gap: var(--space-sm); flex-wrap: wrap;">
+            <button type="button" class="btn btn-soft" onclick="prevSimStep()">
+              <i data-lucide="chevron-left" aria-hidden="true"></i>
+              <span>前のステップ</span>
+            </button>
+            <button type="button" class="btn btn-primary" onclick="nextSimStep()">
+              <span>次のステップ</span>
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Five Major Units Interactive Diagram -->
+      <div class="section-header" style="margin-top: var(--space-md);">
+        <h3 class="subhead">コンピュータを動かす「五大装置」の役割とつながり</h3>
+        <p class="prose-muted">
+          コンピュータを構成する装置は大きく5つに分類されます。図の中の装置やボタンをクリックして、データと制御のやり取りを確認してみよう。
+        </p>
+      </div>
+
+      <div class="units-layout">
+        <div class="diagram-card">
+          <div class="diagram-legend">
+            <span class="legend-item"><span class="legend-line-data" aria-hidden="true"></span><span>データの流れ</span></span>
+            <span class="legend-item"><span class="legend-line-ctrl" aria-hidden="true"></span><span>制御の流れ（指示）</span></span>
+          </div>
+
+          <svg class="svg-schematic" viewBox="0 0 640 340" role="img" aria-label="五大装置の構成とデータ・制御の流れ図">
+            <defs>
+              <marker id="arrow-data" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 1 L 9 5 L 0 9 z" fill="var(--primary)" />
+              </marker>
+              <marker id="arrow-ctrl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 1 L 9 5 L 0 9 z" fill="var(--pop)" />
+              </marker>
+            </defs>
+
+            <!-- Data flow lines -->
+            <path d="M 135 125 L 222 125" stroke="var(--primary)" stroke-width="3.5" stroke-linecap="round" fill="none" marker-end="url(#arrow-data)" />
+            <path d="M 380 125 L 492 125" stroke="var(--primary)" stroke-width="3.5" stroke-linecap="round" fill="none" marker-end="url(#arrow-data)" />
+            <path d="M 285 170 L 285 222" stroke="var(--primary)" stroke-width="3.5" stroke-linecap="round" fill="none" marker-end="url(#arrow-data)" />
+            <path d="M 320 225 L 320 173" stroke="var(--primary)" stroke-width="3.5" stroke-linecap="round" fill="none" marker-end="url(#arrow-data)" />
+
+            <!-- Control flow dashed lines -->
+            <path d="M 178 265 L 82 265 L 82 173" stroke="var(--pop)" stroke-width="2.5" stroke-dasharray="6 5" fill="none" marker-end="url(#arrow-ctrl)" />
+            <path d="M 225 225 L 258 173" stroke="var(--pop)" stroke-width="2.5" stroke-dasharray="6 5" fill="none" marker-end="url(#arrow-ctrl)" />
+            <path d="M 380 265 L 418 265" stroke="var(--pop)" stroke-width="2.5" stroke-dasharray="6 5" fill="none" marker-end="url(#arrow-ctrl)" />
+            <path d="M 480 225 L 550 173" stroke="var(--pop)" stroke-width="2.5" stroke-dasharray="6 5" fill="none" marker-end="url(#arrow-ctrl)" />
+
+            <!-- 1. Input -->
+            <g id="svg-unit-input" class="svg-node is-selected" onclick="selectUnit('input')" tabindex="0" role="button" aria-label="入力装置を選択">
+              <rect class="svg-node-box" x="18" y="80" width="118" height="88" rx="18" />
+              <text class="svg-node-title" x="77" y="118">入力装置</text>
+              <text class="svg-node-sub" x="77" y="142">データを取り込む</text>
+            </g>
+
+            <!-- 2. Memory -->
+            <g id="svg-unit-memory" class="svg-node" onclick="selectUnit('memory')" tabindex="0" role="button" aria-label="記憶装置を選択">
+              <rect class="svg-node-box" x="228" y="80" width="150" height="88" rx="18" />
+              <text class="svg-node-title" x="303" y="118">記憶装置</text>
+              <text class="svg-node-sub" x="303" y="142">データと命令を保存</text>
+            </g>
+
+            <!-- 3. Output -->
+            <g id="svg-unit-output" class="svg-node" onclick="selectUnit('output')" tabindex="0" role="button" aria-label="出力装置を選択">
+              <rect class="svg-node-box" x="498" y="80" width="124" height="88" rx="18" />
+              <text class="svg-node-title" x="560" y="118">出力装置</text>
+              <text class="svg-node-sub" x="560" y="142">結果を届ける</text>
+            </g>
+
+            <!-- 4. Control -->
+            <g id="svg-unit-control" class="svg-node svg-node--ctrl" onclick="selectUnit('control')" tabindex="0" role="button" aria-label="制御装置を選択">
+              <rect class="svg-node-box" x="180" y="226" width="200" height="84" rx="18" />
+              <text class="svg-node-title" x="280" y="263">制御装置</text>
+              <text class="svg-node-sub" x="280" y="287">すべての装置に指示</text>
+            </g>
+
+            <!-- 5. ALU -->
+            <g id="svg-unit-alu" class="svg-node svg-node--alu" onclick="selectUnit('alu')" tabindex="0" role="button" aria-label="演算装置を選択">
+              <rect class="svg-node-box" x="424" y="226" width="190" height="84" rx="18" />
+              <text class="svg-node-title" x="519" y="263">演算装置</text>
+              <text class="svg-node-sub" x="519" y="287">計算・判断を行う</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Unit Detail Panel -->
+        <div class="unit-detail-panel" aria-live="polite">
+          <div class="unit-pills" role="group" aria-label="五大装置を切り替える">
+            <button type="button" class="unit-pill-btn is-active" data-unit="input" onclick="selectUnit('input')">入力装置</button>
+            <button type="button" class="unit-pill-btn" data-unit="memory" onclick="selectUnit('memory')">記憶装置</button>
+            <button type="button" class="unit-pill-btn" data-unit="alu" onclick="selectUnit('alu')">演算装置</button>
+            <button type="button" class="unit-pill-btn" data-unit="control" onclick="selectUnit('control')">制御装置</button>
+            <button type="button" class="unit-pill-btn" data-unit="output" onclick="selectUnit('output')">出力装置</button>
+          </div>
+
+          <div class="unit-info-well">
+            <span id="unit-badge" class="kicker">5大装置｜INPUT</span>
+            <h4 id="unit-title" class="subhead">入力装置</h4>
+            <p id="unit-desc" class="prose">外部からデータを取り込む装置です。人間の「目」や「耳」のように、外の情報をコンピュータが扱える数値データへ変換して送り込みます。</p>
+            <p id="unit-flow" class="prose-muted">データの流れ：入力装置 → 記憶装置へ送られる。</p>
+            <div id="unit-examples" class="example-chips"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Peripherals & User Interface (UI) -->
+      <div class="asymmetric-grid">
+        <article class="card card--mint card-interactive">
+          <span class="kicker kicker--mint">用語ポイント 1</span>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">周辺装置とは？</h3>
+          <p class="prose-muted" style="margin-top: var(--space-sm);">
+            コンピュータ本体に接続して使う機器を総称して<strong>周辺装置</strong>と呼びます。キーボードやマウス（入力）、ディスプレイやプリンタ（出力）などが代表例です。
+          </p>
+          <div class="example-chips" style="margin-top: var(--space-md);">
+            <span class="chip">キーボード</span>
+            <span class="chip">マウス</span>
+            <span class="chip">ディスプレイ</span>
+            <span class="chip">プリンタ</span>
+          </div>
+        </article>
+
+        <article class="card card--pop card-wrapper">
+          <span class="kicker kicker--pop">用語ポイント 2</span>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">ユーザインタフェース（UI）</h3>
+          <p class="prose-muted" style="margin-top: var(--space-sm);">
+            ハードウェアどうしを結ぶための規格や概念を<strong>インタフェース</strong>と呼び、特に<strong>人と機械をつなぐ接点</strong>のことを<strong>ユーザインタフェース（UI）</strong>と呼びます。
+          </p>
+          <div class="ui-bridge" aria-label="人と機械をつなぐUIの図解">
+            <div class="ui-node">人間（操作・見る）</div>
+            <div class="ui-center-badge">UI（接点）</div>
+            <div class="ui-node">機械・コンピュータ</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 2: Hardware & Software -->
+    <section id="sec-hwsw" class="section-block reveal" aria-labelledby="sec2-title">
+      <div class="section-header">
+        <span class="kicker kicker--mint">02｜ハードウェアとソフトウェア</span>
+        <h2 id="sec2-title" class="section-title">触れる「器」と、触れない「<em>仕組み</em>」が出会って意味が生まれる</h2>
+        <p class="prose-muted">
+          コンピュータは、物理的な部品だけでは動きません。触れることができる「ハードウェア」と、触ることができない「ソフトウェア」の2つがそろって初めて力を発揮します。
+        </p>
+      </div>
+
+      <div class="hwsw-grid">
+        <article class="card">
+          <span class="kicker">PHYSICAL｜物理的に存在するもの</span>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">ハードウェア（Hardware）</h3>
+          <p class="prose-muted" style="margin-top: var(--space-sm);">
+            ディスプレイやマウス、キーボード、コンピュータ内部の電子部品のように、<strong>物理的に存在し、手で触れることができるもの</strong>を指します。
+          </p>
+        </article>
+
+        <article class="card card--mint">
+          <span class="kicker kicker--mint">NON-PHYSICAL｜触ることができないもの</span>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">ソフトウェア（Software）</h3>
+          <p class="prose-muted" style="margin-top: var(--space-sm);">
+            プログラムやデータのように、<strong>形がなく物理的に触ることができないもの</strong>を指します。ハードウェアに働きかけて処理を実行させます。
+          </p>
+        </article>
+      </div>
+
+      <!-- Interactive Hardware x Software Switch -->
+      <div class="power-lab" aria-label="ソフトウェアによる相互作用の実験">
+        <div class="power-header">
+          <div>
+            <h3 class="subhead">実験：ソフトウェアが働きかけるとどう変わる？</h3>
+            <p class="prose-muted">ボタンを切り替えて、ハードウェア単体の状態とソフトウェアが動いた状態を見比べてみよう。</p>
+          </div>
+          <div class="segmented-track" role="group" aria-label="状態切り替えスイッチ">
+            <button type="button" id="btn-hw-only" class="seg-btn is-active" onclick="setPowerState(false)">ハードウェアだけ</button>
+            <button type="button" id="btn-sw-on" class="seg-btn" onclick="setPowerState(true)">ソフトウェアを起動！</button>
+          </div>
+        </div>
+
+        <div class="device-trio">
+          <div id="dev-card-1" class="device-card">
+            <div style="display:flex; align-items:center; gap:var(--space-sm); font-weight:800;">
+              <i data-lucide="monitor" aria-hidden="true"></i>
+              <span>ディスプレイ</span>
+            </div>
+            <p id="dev-desc-1" class="prose-muted">電気を通さない限り、ただのガラスとプラスチックの板にすぎない。</p>
+          </div>
+          <div id="dev-card-2" class="device-card">
+            <div style="display:flex; align-items:center; gap:var(--space-sm); font-weight:800;">
+              <i data-lucide="mouse-pointer-click" aria-hidden="true"></i>
+              <span>マウス・入力機器</span>
+            </div>
+            <p id="dev-desc-2" class="prose-muted">ボタンを押しても、動かす対象がなければただのプラスチックの塊。</p>
+          </div>
+          <div id="dev-card-3" class="device-card">
+            <div style="display:flex; align-items:center; gap:var(--space-sm); font-weight:800;">
+              <i data-lucide="cpu" aria-hidden="true"></i>
+              <span>コンピュータ本体</span>
+            </div>
+            <p id="dev-desc-3" class="prose-muted">内部の精密部品も、命令がなければ何ひとつ仕事をしない状態。</p>
+          </div>
+        </div>
+
+        <p id="power-caption" class="prose" style="font-weight:700; color:var(--on-surface-variant);">
+          現在の状態：ハードウェアは、そのままでは単なる金属やプラスチックの塊にすぎません。
+        </p>
+      </div>
+    </section>
+
+    <!-- Section 3: Various Software (Apps & OS) -->
+    <section id="sec-os" class="section-block reveal" aria-labelledby="sec3-title">
+      <div class="section-header">
+        <span class="kicker kicker--pop">03｜さまざまなソフトウェア</span>
+        <h2 id="sec3-title" class="section-title">異なる機器でも同じアプリが動くのは「<em>OS</em>」のおかげ</h2>
+        <p class="prose-muted">
+          コンピュータ上で動くソフトウェアは大きく2種類に分かれます。私たちが普段使う「応用ソフトウェア（アプリ）」と、裏方としてハードウェアの違いを吸収してくれる「基本ソフトウェア（OS）」です。
+        </p>
+      </div>
+
+      <!-- Interactive OS Abstraction Demo -->
+      <div class="os-lab" aria-label="OSの仲介と違いの吸収シミュレータ">
+        <div class="layer-stack">
+          <div class="layer-box layer-box--app">
+            <div>
+              <span style="font-size:var(--label-size); font-weight:800; display:block;">上層｜応用ソフトウェア（アプリ）</span>
+              <strong id="os-app-name" class="subhead">文書処理ソフトウェア</strong>
+            </div>
+            <i data-lucide="file-text" aria-hidden="true"></i>
+          </div>
+
+          <div class="layer-arrow" aria-hidden="true">
+            <i data-lucide="arrow-up-down" aria-hidden="true"></i>
+          </div>
+
+          <div class="layer-box layer-box--os">
+            <div>
+              <span style="font-size:var(--label-size); font-weight:800; display:block;">中層｜基本ソフトウェア（OS）</span>
+              <strong>仲介・管理し、ハードウェアの違いを吸収</strong>
+            </div>
+            <i data-lucide="layers" aria-hidden="true"></i>
+          </div>
+
+          <div class="layer-arrow" aria-hidden="true">
+            <i data-lucide="arrow-up-down" aria-hidden="true"></i>
+          </div>
+
+          <div class="layer-box layer-box--hw">
+            <div>
+              <span style="font-size:var(--label-size); font-weight:800; color:var(--on-surface-variant); display:block;">下層｜ハードウェア</span>
+              <strong id="os-hw-name" class="subhead">ノートPC（A社製部品）</strong>
+            </div>
+            <i data-lucide="laptop" aria-hidden="true"></i>
+          </div>
+        </div>
+
+        <div class="os-controls">
+          <div class="control-group">
+            <span class="control-label">1. 使う応用ソフトウェア（アプリ）を選ぶ</span>
+            <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm);">
+              <button type="button" class="unit-pill-btn is-active" data-app="doc" onclick="selectOsApp('doc')">文書処理ソフト</button>
+              <button type="button" class="unit-pill-btn" data-app="img" onclick="selectOsApp('img')">画像編集ソフト</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <span class="control-label">2. 下層のハードウェアを切り替える</span>
+            <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm);">
+              <button type="button" class="unit-pill-btn is-active" data-hw="pcA" onclick="selectOsHw('pcA')">ノートPC（A社）</button>
+              <button type="button" class="unit-pill-btn" data-hw="pcB" onclick="selectOsHw('pcB')">デスクトップ（B社）</button>
+              <button type="button" class="unit-pill-btn" data-hw="tab" onclick="selectOsHw('tab')">タブレット端末</button>
+            </div>
+          </div>
+
+          <div class="unit-info-well">
+            <span class="kicker kicker--mint">OSの仲介レポート</span>
+            <p id="os-report-text" class="prose">
+              「文書処理ソフトウェア」は「ノートPC（A社製部品）」の細かな違いを意識しなくてOK！OSが仲介役として命令を翻訳し、機器を正しく動かしています。
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Comparison Table -->
+      <div class="table-card">
+        <table class="sticker-table">
+          <thead>
+            <tr>
+              <th>分類</th>
+              <th>役割と特徴</th>
+              <th>具体例・ポイント</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>応用ソフトウェア（アプリ）</strong></td>
+              <td>特有の作業を行うために用いるソフトウェアの総称。</td>
+              <td>文書処理ソフトウェア、画像編集ソフトウェアなど多様な種類がある。</td>
+            </tr>
+            <tr>
+              <td><strong>基本ソフトウェア（OS）</strong></td>
+              <td>ハードウェアと応用ソフトウェアの仲介役として動作し、機器を管理する。</td>
+              <td>個々のハードウェアの違いを吸収するため、アプリがさまざまな機器で動作できる。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 4: Understanding Check Quiz -->
+    <section id="sec-quiz" class="section-block reveal" aria-labelledby="sec4-title">
+      <div class="section-header">
+        <span class="kicker">04｜単元の理解度チェック</span>
+        <h2 id="sec4-title" class="section-title">5問クイズで重要ポイントを仕上げよう</h2>
+        <p class="prose-muted">学習した内容から5問出題します。選択肢をクリックするとすぐに解説が表示されます。</p>
+      </div>
+
+      <div class="quiz-card">
+        <div class="quiz-progress-row">
+          <span id="quiz-score-label" class="kicker">回答進捗：0 / 5 問</span>
+          <div class="quiz-track" aria-hidden="true">
+            <div id="quiz-fill" class="quiz-fill"></div>
+          </div>
+          <button type="button" class="btn btn-soft" onclick="resetQuiz()">
+            <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+            <span>やり直す</span>
+          </button>
+        </div>
+
+        <div id="quiz-list" style="display:flex; flex-direction:column; gap:var(--space-md);"></div>
+
+        <div id="quiz-summary" class="quiz-summary" style="display:none;" aria-live="polite">
+          <div>
+            <strong id="quiz-summary-title" class="subhead">全問チャレンジ完了！</strong>
+            <p id="quiz-summary-text" class="prose"></p>
+          </div>
+          <button type="button" class="btn btn-primary" onclick="resetQuiz()">もう一度挑戦する</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <span>出典：高等学校 情報Ⅰ「コンピュータを活用する」第3章 21 コンピュータとは何か</span>
+      <span>PC・スマートフォン対応 レスポンシブ学習コンテンツ</span>
+    </footer>
+  </div>
+
+  <script>
+    // 1. Human vs Autonomous Driving Simulator Data (backtick literals for safety)
+    const simSteps = [
+      {
+        badge: `STEP 1｜受け取る`,
+        humanPart: `目（感覚器官）`,
+        humanText: `前方の信号機が「赤」に変わったことを視覚情報として捉える。`,
+        autoUnit: `入力装置`,
+        autoText: `車載カメラやセンサーが赤信号の映像・データを外部から取り込む。`,
+        note: `対応する装置：外部からデータを取り込む「入力装置」の働きです。`
+      },
+      {
+        badge: `STEP 2｜思い出す`,
+        humanPart: `記憶（知識の保存）`,
+        humanText: `過去に覚えた「赤信号は止まれ」という交通ルールの記憶を思い出す。`,
+        autoUnit: `記憶装置`,
+        autoText: `記憶装置に保存されている「赤信号＝停止」のデータやプログラムを読み出す。`,
+        note: `対応する装置：必要なデータや手順を保持する「記憶装置」の働きです。`
+      },
+      {
+        badge: `STEP 3｜判断・指示`,
+        humanPart: `脳（判断と指令）`,
+        humanText: `「ブレーキを踏んで減速しよう」と判断し、体の各部へ指令を出す。`,
+        autoUnit: `演算装置・制御装置`,
+        autoText: `減速に必要な計算（演算）を行い、各装置へブレーキ作動の指示（制御）を送る。`,
+        note: `対応する装置：計算する「演算装置」と、全体に指示を出す「制御装置」の働きです。`
+      },
+      {
+        badge: `STEP 4｜実行する`,
+        humanPart: `足（運動器官）`,
+        humanText: `脳からの指令を受けて、右足でブレーキペダルを踏み込み減速する。`,
+        autoUnit: `出力装置`,
+        autoText: `制御の指示を受け、ブレーキ機構などの装置を作動させて車を減速させる。`,
+        note: `対応する装置：処理の結果を外部へ反映する「出力装置」の働きです。`
+      }
+    ];
+
+    function selectSimStep(index) {
+      const data = simSteps[index];
+      if (!data) return;
+
+      const btns = document.querySelectorAll('.step-btn');
+      btns.forEach(function (btn, idx) {
+        btn.classList.toggle('is-active', idx === index);
+      });
+
+      const hBadge = document.getElementById('sim-step-badge-human');
+      const aBadge = document.getElementById('sim-step-badge-auto');
+      const hPart = document.getElementById('sim-human-part');
+      const hText = document.getElementById('sim-human-text');
+      const aUnit = document.getElementById('sim-auto-unit');
+      const aText = document.getElementById('sim-auto-text');
+      const note = document.getElementById('sim-summary-note');
+      const fill = document.getElementById('sim-progress-fill');
+
+      if (hBadge) hBadge.textContent = data.badge;
+      if (aBadge) aBadge.textContent = data.badge;
+      if (hPart) hPart.textContent = data.humanPart;
+      if (hText) hText.textContent = data.humanText;
+      if (aUnit) aUnit.textContent = data.autoUnit;
+      if (aText) aText.textContent = data.autoText;
+      if (note) note.textContent = data.note;
+      if (fill) fill.style.width = ((index + 1) * 25) + '%';
+
+      window.currentSimStep = index;
+    }
+
+    function prevSimStep() {
+      const cur = typeof window.currentSimStep === 'number' ? window.currentSimStep : 0;
+      const next = (cur - 1 + simSteps.length) % simSteps.length;
+      selectSimStep(next);
+    }
+
+    function nextSimStep() {
+      const cur = typeof window.currentSimStep === 'number' ? window.currentSimStep : 0;
+      const next = (cur + 1) % simSteps.length;
+      selectSimStep(next);
+    }
+
+    // 2. Five Major Units Data
+    const unitsData = {
+      input: {
+        badge: `五大装置｜INPUT`,
+        title: `入力装置`,
+        desc: `外部からデータを取り込む装置です。人間の「目」や「耳」のように、外の情報をコンピュータが扱えるデータへ変換して送り込みます。`,
+        flow: `流れ：入力装置から取り込んだデータは「記憶装置」へ送られます。`,
+        examples: [`キーボード`, `マウス`, `カメラ・センサー`, `マイク`]
+      },
+      memory: {
+        badge: `五大装置｜MEMORY`,
+        title: `記憶装置`,
+        desc: `データを記憶する装置です。入力されたデータや計算途中の結果、処理を行うためのプログラムなどを保存します。`,
+        flow: `流れ：入力装置から受け取り、演算装置・制御装置とデータをやり取りします。`,
+        examples: [`主記憶装置（メモリ）`, `補助記憶装置（SSD/HDD）`]
+      },
+      alu: {
+        badge: `五大装置｜ARITHMETIC & LOGIC`,
+        title: `演算装置`,
+        desc: `データの計算を行う装置です。記憶装置にある数値データを取り出して、四則演算や大小の比較などを高速に実行します。`,
+        flow: `流れ：記憶装置からデータを受け取り、計算結果を記憶装置へ戻します。`,
+        examples: [`CPU内の演算回路`]
+      },
+      control: {
+        badge: `五大装置｜CONTROL`,
+        title: `制御装置`,
+        desc: `他のすべての装置を制御する司令塔の装置です。プログラムの命令を読み取り、どの装置がいつ動くべきかを指示します。`,
+        flow: `流れ：入力・記憶・演算・出力のすべての装置へ制御信号を送ります。`,
+        examples: [`CPU内の制御回路`]
+      },
+      output: {
+        badge: `五大装置｜OUTPUT`,
+        title: `出力装置`,
+        desc: `データを出力する装置です。計算や処理の結果を、人間が見たり聞いたり、受け取ったりできる形にして外へ届けます。`,
+        flow: `流れ：記憶装置からデータを受け取り、画面や音として外部へ出力します。`,
+        examples: [`ディスプレイ`, `スピーカー`, `プリンタ`]
+      }
+    };
+
+    function selectUnit(key) {
+      const info = unitsData[key];
+      if (!info) return;
+
+      document.querySelectorAll('.unit-pill-btn[data-unit]').forEach(function (btn) {
+        btn.classList.toggle('is-active', btn.dataset.unit === key);
+      });
+      document.querySelectorAll('.svg-node').forEach(function (node) {
+        node.classList.toggle('is-selected', node.id === 'svg-unit-' + key);
+      });
+
+      const badgeEl = document.getElementById('unit-badge');
+      const titleEl = document.getElementById('unit-title');
+      const descEl = document.getElementById('unit-desc');
+      const flowEl = document.getElementById('unit-flow');
+      const exEl = document.getElementById('unit-examples');
+
+      if (badgeEl) badgeEl.textContent = info.badge;
+      if (titleEl) titleEl.textContent = info.title;
+      if (descEl) descEl.textContent = info.desc;
+      if (flowEl) flowEl.textContent = info.flow;
+      if (exEl) {
+        exEl.innerHTML = '';
+        info.examples.forEach(function (item) {
+          const span = document.createElement('span');
+          span.className = 'chip';
+          span.textContent = item;
+          exEl.appendChild(span);
+        });
+      }
+    }
+
+    // 3. Hardware vs Software Interaction Switch
+    function setPowerState(isSwOn) {
+      const btnOff = document.getElementById('btn-hw-only');
+      const btnOn = document.getElementById('btn-sw-on');
+      const c1 = document.getElementById('dev-card-1');
+      const c2 = document.getElementById('dev-card-2');
+      const c3 = document.getElementById('dev-card-3');
+      const d1 = document.getElementById('dev-desc-1');
+      const d2 = document.getElementById('dev-desc-2');
+      const d3 = document.getElementById('dev-desc-3');
+      const cap = document.getElementById('power-caption');
+
+      if (btnOff) btnOff.classList.toggle('is-active', !isSwOn);
+      if (btnOn) {
+        btnOn.classList.toggle('is-active', isSwOn);
+        btnOn.classList.toggle('is-active--pop', isSwOn);
+      }
+
+      [c1, c2, c3].forEach(function (c) {
+        if (c) c.classList.toggle('is-alive', isSwOn);
+      });
+
+      if (isSwOn) {
+        if (d1) d1.textContent = `ソフトウェアからの信号を受け、鮮やかな映像や文字を映し出す！`;
+        if (d2) d2.textContent = `クリックやカーソル移動が意味を持ち、アプリを自在に操作できる！`;
+        if (d3) d3.textContent = `OSやアプリがハードウェアに働きかけ、計算や通信が動き出す！`;
+        if (cap) cap.textContent = `現在の状態：ソフトウェアがハードウェアの仕組みに働きかけることで、初めてハードウェアに意味が生まれました！`;
+      } else {
+        if (d1) d1.textContent = `電気や命令が届かない限り、ただのガラスとプラスチックの板にすぎない。`;
+        if (d2) d2.textContent = `ボタンを押しても、動かす対象がなければただのプラスチックの塊。`;
+        if (d3) d3.textContent = `内部の精密部品も、命令がなければ何ひとつ仕事をしない状態。`;
+        if (cap) cap.textContent = `現在の状態：ハードウェアは、そのままでは単なる金属やプラスチックの塊にすぎません。`;
+      }
+    }
+
+    // 4. OS Abstraction Lab
+    const osState = { app: 'doc', hw: 'pcA' };
+    const osApps = {
+      doc: `文書処理ソフトウェア`,
+      img: `画像編集ソフトウェア`
+    };
+    const osHws = {
+      pcA: `ノートPC（A社製部品）`,
+      pcB: `デスクトップPC（B社製部品）`,
+      tab: `タブレット端末（専用部品）`
+    };
+
+    function updateOsView() {
+      const appName = osApps[osState.app] || osApps.doc;
+      const hwName = osHws[osState.hw] || osHws.pcA;
+
+      const appEl = document.getElementById('os-app-name');
+      const hwEl = document.getElementById('os-hw-name');
+      const repEl = document.getElementById('os-report-text');
+
+      if (appEl) appEl.textContent = appName;
+      if (hwEl) hwEl.textContent = hwName;
+      if (repEl) {
+        repEl.textContent = `「${appName}」は「${hwName}」の細かな構造の違いを意識せずに動作しています。基本ソフトウェア（OS）が仲介役となってハードウェアの違いを吸収しているからです。`;
+      }
+    }
+
+    function selectOsApp(appKey) {
+      osState.app = appKey;
+      document.querySelectorAll('.unit-pill-btn[data-app]').forEach(function (btn) {
+        btn.classList.toggle('is-active', btn.dataset.app === appKey);
+      });
+      updateOsView();
+    }
+
+    function selectOsHw(hwKey) {
+      osState.hw = hwKey;
+      document.querySelectorAll('.unit-pill-btn[data-hw]').forEach(function (btn) {
+        btn.classList.toggle('is-active', btn.dataset.hw === hwKey);
+      });
+      updateOsView();
+    }
+
+    // 5. Quiz Data & Logic
+    const quizQuestions = [
+      {
+        q: `コンピュータの五大装置のうち、他のすべての装置を制御して指示を送る役割をもつ装置はどれ？`,
+        options: [`入力装置`, `記憶装置`, `制御装置`, `出力装置`],
+        answer: 2,
+        explain: `正解は「制御装置」です。五大装置（入力・記憶・演算・制御・出力）の中で、プログラムに従って全体に指示を出す司令塔の役割を担います。`
+      },
+      {
+        q: `ハードウェアどうしを結ぶ規格や概念をインタフェースと呼びますが、特に「人と機械をつなぐ接点」のことを何と呼ぶ？`,
+        options: [`基本ソフトウェア（OS）`, `周辺装置`, `ユーザインタフェース（UI）`, `応用ソフトウェア`],
+        answer: 2,
+        explain: `正解は「ユーザインタフェース（UI）」です。画面表示や操作ボタンなど、人間と機械がやり取りするための接点を指します。`
+      },
+      {
+        q: `自動運転システムで「赤信号をカメラやセンサーで読み取る」処理は、五大装置のどれにあたる？`,
+        options: [`入力装置`, `演算装置`, `制御装置`, `出力装置`],
+        answer: 0,
+        explain: `正解は「入力装置」です。外部からデータを取り込む働きをするのが入力装置です。`
+      },
+      {
+        q: `ハードウェアとソフトウェアの関係として、最も適切な説明はどれ？`,
+        options: [
+          `プログラムやデータのように触れるものがハードウェアである`,
+          `ハードウェア単体でも常に固有の意味をもって動作する`,
+          `ソフトウェアがハードウェアに働きかけることで意味が生まれる`,
+          `マウスやディスプレイは触れないのでソフトウェアである`
+        ],
+        answer: 2,
+        explain: `正解は「ソフトウェアがハードウェアに働きかけることで意味が生まれる」です。物理的なハードウェアは単なる金属やプラスチックの塊であり、触れないソフトウェアの働きかけによって初めて役目を果たします。`
+      },
+      {
+        q: `基本ソフトウェア（OS）が果たす大切な役割はどれ？`,
+        options: [
+          `文書作成や画像編集など、特定の作業だけを直接行う`,
+          `ハードウェアと応用ソフトウェアの仲介をし、機器の違いを吸収する`,
+          `コンピュータ本体に接続する外部機器のこと`,
+          `人間の代わりに赤信号だけを専門に撮影する`
+        ],
+        answer: 1,
+        explain: `正解は「ハードウェアと応用ソフトウェアの仲介をし、機器の違いを吸収する」です。OSがあるおかげで、応用ソフトウェア（アプリ）はさまざまな機器の上で動作できます。`
+      }
+    ];
+
+    const quizAnswers = new Array(quizQuestions.length).fill(null);
+
+    function renderQuiz() {
+      const list = document.getElementById('quiz-list');
+      if (!list) return;
+      list.innerHTML = '';
+
+      quizQuestions.forEach(function (item, qIdx) {
+        const card = document.createElement('div');
+        card.className = 'quiz-item';
+
+        const qTitle = document.createElement('p');
+        qTitle.className = 'prose';
+        qTitle.style.fontWeight = '800';
+        qTitle.textContent = `Q${qIdx + 1}. ${item.q}`;
+        card.appendChild(qTitle);
+
+        const optsWrap = document.createElement('div');
+        optsWrap.className = 'quiz-options';
+
+        item.options.forEach(function (optText, oIdx) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'quiz-opt-btn';
+          btn.textContent = optText;
+          btn.onclick = function () { answerQuiz(qIdx, oIdx); };
+          optsWrap.appendChild(btn);
+        });
+        card.appendChild(optsWrap);
+
+        const fb = document.createElement('div');
+        fb.id = `quiz-fb-${qIdx}`;
+        fb.className = 'quiz-feedback';
+        card.appendChild(fb);
+
+        list.appendChild(card);
+      });
+
+      updateQuizStatus();
+    }
+
+    function answerQuiz(qIdx, oIdx) {
+      if (quizAnswers[qIdx] !== null) return;
+      const item = quizQuestions[qIdx];
+      if (!item) return;
+
+      quizAnswers[qIdx] = oIdx === item.answer;
+      const list = document.getElementById('quiz-list');
+      if (!list) return;
+
+      const qCard = list.children[qIdx];
+      if (!qCard) return;
+
+      const btns = qCard.querySelectorAll('.quiz-opt-btn');
+      btns.forEach(function (btn, idx) {
+        btn.disabled = true;
+        if (idx === item.answer) {
+          btn.classList.add('is-correct');
+        } else if (idx === oIdx && oIdx !== item.answer) {
+          btn.classList.add('is-wrong');
+        }
+      });
+
+      const fb = document.getElementById(`quiz-fb-${qIdx}`);
+      if (fb) {
+        fb.textContent = (oIdx === item.answer ? `◯ ` : `△ 惜しい！ `) + item.explain;
+        fb.classList.add('is-visible');
+        fb.classList.add(oIdx === item.answer ? 'quiz-feedback--ok' : 'quiz-feedback--ng');
+      }
+
+      updateQuizStatus();
+    }
+
+    function updateQuizStatus() {
+      const answeredCount = quizAnswers.filter(function (v) { return v !== null; }).length;
+      const correctCount = quizAnswers.filter(function (v) { return v === true; }).length;
+
+      const labelEl = document.getElementById('quiz-score-label');
+      const fillEl = document.getElementById('quiz-fill');
+      const summaryEl = document.getElementById('quiz-summary');
+      const summaryTitleEl = document.getElementById('quiz-summary-title');
+      const summaryTextEl = document.getElementById('quiz-summary-text');
+
+      if (labelEl) labelEl.textContent = `回答進捗：${answeredCount} / ${quizQuestions.length} 問（正解 ${correctCount}問）`;
+      if (fillEl) fillEl.style.width = ((answeredCount / quizQuestions.length) * 100) + '%';
+
+      if (summaryEl) {
+        if (answeredCount === quizQuestions.length) {
+          summaryEl.style.display = 'flex';
+          if (summaryTitleEl) {
+            summaryTitleEl.textContent = correctCount === quizQuestions.length
+              ? `パーフェクト！5問全問正解！`
+              : `全問チャレンジ完了！（${correctCount} / ${quizQuestions.length} 問正解）`;
+          }
+          if (summaryTextEl) {
+            summaryTextEl.textContent = correctCount >= 4
+              ? `「コンピュータとは何か」の基本機能・五大装置・UI・OSの役割をしっかり理解できています！`
+              : `解説をもう一度見直して、五大装置とOSの役割を整理してから再挑戦してみよう！`;
+          }
+        } else {
+          summaryEl.style.display = 'none';
+        }
+      }
+    }
+
+    function resetQuiz() {
+      for (let i = 0; i < quizAnswers.length; i++) {
+        quizAnswers[i] = null;
+      }
+      renderQuiz();
+    }
+
+    // 6. Initialize on DOMContentLoaded
+    document.addEventListener('DOMContentLoaded', function () {
+      window.currentSimStep = 0;
+      selectSimStep(0);
+      selectUnit('input');
+      setPowerState(false);
+      updateOsView();
+      renderQuiz();
+
+      // Keyboard support for SVG diagram nodes
+      document.querySelectorAll('.svg-node').forEach(function (node) {
+        node.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            const key = node.id.replace('svg-unit-', '');
+            selectUnit(key);
+          }
+        });
+      });
+
+      // Scroll-triggered reveals (trigger once)
+      const reveals = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-in');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1 });
+        reveals.forEach(function (el) { observer.observe(el); });
+      } else {
+        reveals.forEach(function (el) { el.classList.add('is-in'); });
+      }
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    });
+  </script>
+</body>
+</html>
