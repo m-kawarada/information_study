@@ -1,0 +1,2530 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="narrative">
+<meta name="design-style" content="briefing">
+<title>令和8年度 第2学期期末考査 2年情報Ⅰ 完全解説ガイド</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+<style>
+:root {
+  color-scheme: light;
+
+  /* 1. Briefing Style Tokens */
+  --background: #faf9f5;
+  --surface-container-low: #ffffff;
+  --surface-container: #f1efe8;
+  --surface-container-high: #e6e2d6;
+
+  --on-surface: #17181a;
+  --on-surface-variant: #56585c;
+
+  --outline: #17181a;
+  --outline-variant: #dedad0;
+
+  --primary: #17181a;
+  --on-primary: #faf9f5;
+  --primary-container: #f2b705;
+  --on-primary-container: #17181a;
+  --secondary: #1f4e5f;
+  --tertiary: #785008;
+  --error: #b42318;
+  --on-error: #ffffff;
+
+  --data-1: #1f4e5f;
+  --data-2: #d99000;
+  --data-3: #2b6e52;
+  --data-4: #b84a39;
+  --data-context: #c4bfb2;
+
+  /* Fonts (Japanese-first pairing with Briefing typography) */
+  --font-headline: 'Noto Serif JP', 'Source Serif 4', serif;
+  --font-body: 'Noto Sans JP', 'Plus Jakarta Sans', sans-serif;
+  --font-label: 'Geist Mono', 'Noto Sans JP', monospace;
+
+  /* Shape */
+  --rounded: 0.25rem;
+  --rounded-lg: 0.375rem;
+  --rounded-full: 0.25rem;
+
+  /* Style effects */
+  --section-rule: 1.5px solid var(--outline);
+  --card-border: 1px solid var(--outline-variant);
+  --badge-radius: 2px;
+  --heading-tracking: -0.02em;
+  --label-tracking: 0.08em;
+
+  /* 3. Shared Foundation Tokens & Semantic Extensions */
+  --positive: #2b6e52;
+  --positive-bg: #e8f3ee;
+  --warning: #8a5600;
+  --warning-bg: #fdf2db;
+  --error-bg: #fbeceb;
+  --gold-soft: #f5e6c4;
+  --secondary-soft: #e6eff2;
+  --border-subtle: #c8c4b8;
+  --code-bg: #1e2126;
+  --code-surface: #282c33;
+  --code-text: #f3f1eb;
+  --code-muted: #9ea4ad;
+  --code-accent: #f2b705;
+  --code-ok: #7cd4a6;
+  --focus: #1f4e5f;
+
+  /* Narrative Type Scale */
+  --display-size: clamp(2rem, 1.4rem + 2.8vw, 3.25rem);
+  --headline-size: clamp(1.5rem, 1.2rem + 1.3vw, 2.05rem);
+  --subhead-size: clamp(1.125rem, 1.05rem + 0.4vw, 1.35rem);
+  --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+  --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+  /* Spacing scale (4pt base) */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+}
+
+/* Base reset */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+html, body { overflow-x: clip; margin: 0; padding: 0; }
+header { position: static !important; }
+
+body {
+  background: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.page-shell {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+  display: grid;
+  gap: var(--space-2xl);
+}
+.page-shell * { min-width: 0; }
+
+/* Dossier Treatments */
+.dossier-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  border-bottom: var(--section-rule);
+  padding-bottom: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+.dossier-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.dossier-pill {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 0.72rem;
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--badge-radius);
+  display: inline-block;
+}
+.dossier-meta {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.hero-title {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: var(--display-size);
+  line-height: 1.15;
+  letter-spacing: 0;
+  margin: 0;
+  color: var(--on-surface);
+}
+.hero-standfirst {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: var(--subhead-size);
+  color: var(--secondary);
+  margin: var(--space-sm) 0 0;
+  max-width: 65ch;
+}
+.hero-lede {
+  margin: var(--space-md) 0 0;
+  color: var(--on-surface-variant);
+  max-width: 65ch;
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: var(--space-md);
+  margin-top: var(--space-lg);
+}
+.figure-card {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md) var(--space-lg);
+}
+.figure-card .index-num {
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: var(--label-size);
+  color: var(--secondary);
+  display: block;
+  margin-bottom: var(--space-xs);
+}
+.figure-card .kpi-value {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: 1.5rem;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+  color: var(--on-surface);
+}
+.figure-card .kpi-desc {
+  margin-top: var(--space-xs);
+  font-size: 0.875rem;
+  color: var(--on-surface-variant);
+}
+
+/* TOC Index Bar */
+.toc-nav {
+  background: var(--surface-container);
+  border-top: var(--section-rule);
+  border-bottom: 1px solid var(--outline-variant);
+  padding: var(--space-md);
+  border-radius: var(--rounded);
+}
+.toc-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  color: var(--on-surface-variant);
+  margin-bottom: var(--space-sm);
+  display: block;
+}
+.toc-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+.toc-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0.4rem 0.75rem;
+  background: var(--surface-container-low);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--rounded);
+  color: var(--on-surface);
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+.toc-link:hover {
+  background: var(--surface-container-high);
+  border-color: var(--outline);
+}
+.toc-num {
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  color: var(--secondary);
+}
+
+/* Section Layout */
+.exam-section {
+  display: grid;
+  gap: var(--space-lg);
+}
+.section-heading {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: var(--headline-size);
+  line-height: 1.25;
+  margin: 0;
+  color: var(--on-surface);
+}
+.section-standfirst {
+  font-weight: 600;
+  color: var(--secondary);
+  margin: var(--space-xs) 0 0;
+  max-width: 65ch;
+}
+.prose {
+  max-width: 65ch;
+  margin: 0;
+}
+.two-col {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+.equal-two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+.aside-box {
+  background: var(--surface-container);
+  border-top: var(--section-rule);
+  padding: var(--space-md) var(--space-lg);
+  border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+}
+.aside-title {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--on-surface);
+  margin: 0 0 var(--space-sm);
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+/* Buttons & Controls */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  border-radius: var(--rounded);
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  border: 1px solid var(--primary);
+  background: var(--primary);
+  color: var(--on-primary);
+  transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+.btn:hover { background: var(--secondary); border-color: var(--secondary); }
+.btn:active { transform: translateY(1px); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.btn-secondary {
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  border: 1px solid var(--border-subtle);
+}
+.btn-secondary:hover {
+  background: var(--surface-container-high);
+  border-color: var(--outline);
+}
+.btn-secondary.is-active {
+  background: var(--secondary);
+  color: var(--on-primary);
+  border-color: var(--secondary);
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+.tag-chip {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  background: var(--gold-soft);
+  color: var(--tertiary);
+  font-size: 0.78rem;
+  font-weight: 700;
+  border-radius: var(--rounded);
+}
+.tag-chip--blue {
+  background: var(--secondary-soft);
+  color: var(--secondary);
+}
+.tag-chip--green {
+  background: var(--positive-bg);
+  color: var(--positive);
+}
+.tag-chip--red {
+  background: var(--error-bg);
+  color: var(--error);
+}
+
+/* Form Controls */
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.field-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--on-surface);
+}
+.field-input {
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--rounded);
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  font-family: var(--font-label);
+}
+.controls-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--space-md);
+}
+
+/* Interactive Diagrams & Code */
+.interactive-stage {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  display: grid;
+  gap: var(--space-md);
+}
+.stage-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  border-bottom: 1px solid var(--outline-variant);
+  padding-bottom: var(--space-sm);
+}
+.stage-title {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: 1.15rem;
+  margin: 0;
+}
+.svg-frame {
+  width: 100%;
+  background: var(--background);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  overflow-x: auto;
+}
+.svg-frame svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.code-block {
+  background: var(--code-bg);
+  color: var(--code-text);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  font-family: var(--font-label);
+  font-size: 0.84rem;
+  line-height: 1.6;
+  overflow-x: auto;
+  margin: 0;
+}
+.code-line {
+  display: flex;
+  gap: var(--space-md);
+  padding: 0.1rem 0.4rem;
+  border-radius: 2px;
+}
+.code-line.is-highlight {
+  background: var(--code-surface);
+  border-left: 3px solid var(--code-accent);
+}
+.code-ln {
+  color: var(--code-muted);
+  user-select: none;
+  min-width: 1.6rem;
+}
+
+/* Tables */
+.data-table-wrap {
+  overflow-x: auto;
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+}
+table.brief-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+table.brief-table thead th {
+  text-align: left;
+  padding: 0.65rem 0.9rem;
+  border-bottom: var(--section-rule);
+  background: var(--surface-container);
+  font-family: var(--font-label);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--on-surface);
+}
+table.brief-table tbody td {
+  padding: 0.6rem 0.9rem;
+  border-bottom: 1px solid var(--outline-variant);
+  vertical-align: top;
+}
+table.brief-table tbody tr:last-child td {
+  border-bottom: none;
+}
+table.brief-table tbody tr.is-active-row {
+  background: var(--gold-soft);
+  font-weight: 600;
+}
+.num-cell {
+  font-family: var(--font-label);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+/* Question Accordion List */
+.qa-grid {
+  display: grid;
+  gap: var(--space-sm);
+}
+.qa-item {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  overflow: hidden;
+}
+.qa-trigger {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.75rem var(--space-md);
+  background: transparent;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  cursor: pointer;
+  text-align: left;
+  color: var(--on-surface);
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+.qa-trigger:hover {
+  background: var(--surface-container);
+}
+.qa-trigger-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.qa-qnum {
+  font-family: var(--font-label);
+  font-weight: 700;
+  color: var(--secondary);
+  min-width: 3rem;
+}
+.qa-ans-badge {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 0.8rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: var(--badge-radius);
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+}
+.qa-pts {
+  font-family: var(--font-label);
+  font-size: 0.78rem;
+  color: var(--on-surface-variant);
+}
+.qa-body {
+  padding: 0 var(--space-md) var(--space-md);
+  border-top: 1px solid var(--outline-variant);
+  background: var(--background);
+  display: none;
+}
+.qa-item.is-open .qa-body {
+  display: block;
+}
+.qa-body p {
+  margin: var(--space-sm) 0 0;
+  font-size: 0.94rem;
+}
+
+/* Logic Gate Toggle Buttons */
+.switch-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+  gap: var(--space-sm);
+}
+.toggle-btn {
+  min-height: 52px;
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--rounded);
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  font-weight: 600;
+  text-align: left;
+}
+.toggle-btn.is-on {
+  background: var(--secondary-soft);
+  border-color: var(--secondary);
+}
+.toggle-state {
+  font-family: var(--font-label);
+  font-size: 0.78rem;
+  padding: 0.15rem 0.45rem;
+  border-radius: var(--badge-radius);
+  background: var(--surface-container-high);
+  color: var(--on-surface);
+}
+.toggle-btn.is-on .toggle-state {
+  background: var(--secondary);
+  color: var(--on-primary);
+}
+
+/* Status Banner */
+.status-banner {
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--rounded);
+  font-size: 0.92rem;
+  border-left: 4px solid var(--secondary);
+  background: var(--secondary-soft);
+  color: var(--on-surface);
+}
+.status-banner.is-positive {
+  border-left-color: var(--positive);
+  background: var(--positive-bg);
+}
+.status-banner.is-error {
+  border-left-color: var(--error);
+  background: var(--error-bg);
+}
+.status-banner.is-warning {
+  border-left-color: var(--warning);
+  background: var(--warning-bg);
+}
+
+/* Flashcards */
+.flashcard-scene {
+  perspective: 1100px;
+}
+.flashcard-btn {
+  width: 100%;
+  min-height: 250px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  position: relative;
+}
+.flashcard-inner {
+  display: grid;
+  width: 100%;
+  min-height: 250px;
+  transform-style: preserve-3d;
+  transition: transform var(--dur-long) var(--ease-out);
+}
+.flashcard-btn.is-flipped .flashcard-inner {
+  transform: rotateY(180deg);
+}
+.flashcard-face {
+  grid-area: 1 / 1;
+  backface-visibility: hidden;
+  background: var(--surface-container-low);
+  border: 1.5px solid var(--outline);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-xl);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+.flashcard-face--back {
+  transform: rotateY(180deg);
+  background: var(--surface-container);
+  border-color: var(--secondary);
+}
+.flashcard-term {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: clamp(1.35rem, 1.1rem + 1vw, 1.75rem);
+  color: var(--on-surface);
+  margin: 0;
+}
+.flashcard-answer {
+  font-size: 1rem;
+  color: var(--on-surface);
+  margin: 0;
+}
+.progress-track {
+  width: 100%;
+  height: 8px;
+  background: var(--surface-container-high);
+  border-radius: var(--rounded);
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: var(--positive);
+  transition: width var(--dur-short) var(--ease-out);
+}
+
+/* Quiz */
+.quiz-options {
+  display: grid;
+  gap: var(--space-sm);
+}
+.quiz-option {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.75rem var(--space-md);
+  background: var(--surface-container-low);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--rounded);
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  color: var(--on-surface);
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+.quiz-option:hover:not(:disabled) {
+  background: var(--surface-container);
+  border-color: var(--outline);
+}
+.quiz-option.is-correct {
+  background: var(--positive-bg);
+  border-color: var(--positive);
+  font-weight: 600;
+}
+.quiz-option.is-wrong {
+  background: var(--error-bg);
+  border-color: var(--error);
+}
+.quiz-opt-key {
+  font-family: var(--font-label);
+  font-weight: 700;
+  color: var(--secondary);
+  min-width: 1.5rem;
+}
+
+/* Scroll reveal */
+.reveal-block {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+}
+.reveal-block.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Responsive */
+@media (max-width: 820px) {
+  .two-col, .equal-two-col {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 640px) {
+  .page-shell {
+    padding: var(--space-md) var(--space-md) var(--space-2xl);
+    gap: var(--space-xl);
+  }
+  .interactive-stage {
+    padding: var(--space-md);
+  }
+  .flashcard-face {
+    padding: var(--space-lg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal-block { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+<div class="page-shell">
+
+  <!-- HERO HEADER -->
+  <header>
+    <div class="dossier-bar">
+      <div class="dossier-left">
+        <span class="dossier-pill">EXAM BRIEFING</span>
+        <span class="dossier-meta">令和8年度 第2学期期末考査 ・ 2年 情報Ⅰ</span>
+      </div>
+      <span class="dossier-meta">TOTAL 100 PTS ・ 40 QUESTIONS</span>
+    </div>
+    <h1 class="hero-title">情報Ⅰ 期末考査 完全解説ガイド</h1>
+    <p class="hero-standfirst">全6大問（計40問・100点満点）の解法ロジックを、動かせる図解・プログラム実行・フラッシュカードで体系的に理解する。</p>
+    <p class="hero-lede">暗記で止まりやすい「知識・技能（30点）」と、考査の得点源である「思考・判断・表現（70点）」を、設問のストーリーに沿った具体的イメージとセットで解説します。読み終えたら、巻末のフラッシュカードと確認クイズで定着度をチェックしましょう。</p>
+
+    <div class="kpi-grid">
+      <div class="figure-card">
+        <span class="index-num">01 / 配点構成</span>
+        <div class="kpi-value">知識 30点 ／ 思考 70点</div>
+        <div class="kpi-desc">第3〜6問の思考・判断問題が全体の7割を占める構成。</div>
+      </div>
+      <div class="figure-card">
+        <span class="index-num">02 / ハード・論理・誤差</span>
+        <div class="kpi-value">第1問（6）＋ 第2問（7）</div>
+        <div class="kpi-desc">五大装置・OS・メモリ、論理回路と2進数の丸め誤差。</div>
+      </div>
+      <div class="figure-card">
+        <span class="index-num">03 / プログラミング・NW</span>
+        <div class="kpi-value">第3問（22）＋ 第4問（23）</div>
+        <div class="kpi-desc">Python分岐/反復/関数と、通信プロトコル・セキュリティ。</div>
+      </div>
+      <div class="figure-card">
+        <span class="index-num">04 / DB・データ分析</span>
+        <div class="kpi-value">第5問（21）＋ 第6問（21）</div>
+        <div class="kpi-desc">関係データモデル・排他制御と、箱ひげ図・相関係数。</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- SECTION INDEX -->
+  <nav class="toc-nav" aria-label="大問別ナビゲーション">
+    <span class="toc-label">INDEX / セクションへ移動</span>
+    <div class="toc-links">
+      <a class="toc-link" href="#sec-1"><span class="toc-num">01</span>五大装置とOS</a>
+      <a class="toc-link" href="#sec-2"><span class="toc-num">02</span>論理回路と誤差</a>
+      <a class="toc-link" href="#sec-3"><span class="toc-num">03</span>Pythonプログラミング</a>
+      <a class="toc-link" href="#sec-4"><span class="toc-num">04</span>ネットワークと安全</a>
+      <a class="toc-link" href="#sec-5"><span class="toc-num">05</span>データベース</a>
+      <a class="toc-link" href="#sec-6"><span class="toc-num">06</span>データ分析（ポケモン）</a>
+      <a class="toc-link" href="#flashcards"><span class="toc-num">07</span>フラッシュカード</a>
+      <a class="toc-link" href="#quiz"><span class="toc-num">08</span>理解度確認クイズ</a>
+    </div>
+  </nav>
+
+  <!-- SECTION 1 -->
+  <section id="sec-1" class="exam-section reveal-block">
+    <div>
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">SECTION 01</span>
+          <span class="dossier-meta">第1問（計6点：問1〜問3 各2点）・ 知識・技能</span>
+        </div>
+        <span class="dossier-meta">コンピュータの基本構造</span>
+      </div>
+      <h2 class="section-heading">スマホが重くなる理由から学ぶ「五大装置」と「OS・メモリ」の役割</h2>
+      <p class="section-standfirst">タカヒロさんのスマホ体験：カメラ入力・OSの仲介・作業机（メモリ）の広さが処理速度を決める。</p>
+    </div>
+
+    <div class="two-col">
+      <div class="interactive-stage">
+        <div class="stage-header">
+          <h3 class="stage-title">具体的イメージ：スマホ内部の五大装置シミュレーター</h3>
+          <span class="tag-chip">シナリオ切替で動作を確認</span>
+        </div>
+        <div class="chip-row" role="group" aria-label="スマホ動作シナリオ">
+          <button type="button" class="btn btn-secondary is-active" id="hw-btn-io" onclick="setHwScenario('io')">1. 入力・出力の流れ</button>
+          <button type="button" class="btn btn-secondary" id="hw-btn-os" onclick="setHwScenario('os')">2. OSの仲介役</button>
+          <button type="button" class="btn btn-secondary" id="hw-btn-mem" onclick="setHwScenario('mem')">3. メモリ不足（動作低下）</button>
+        </div>
+
+        <div class="svg-frame">
+          <svg viewBox="0 0 680 260" aria-label="コンピュータの五大装置とOSのデータフロー図">
+            <!-- OS Band -->
+            <rect x="195" y="16" width="290" height="34" rx="4" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.5"/>
+            <text x="340" y="38" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-primary-container)">OS（基本ソフトウェア）：ハードとアプリの仲介</text>
+
+            <!-- Input -->
+            <rect id="hw-node-in" x="16" y="88" width="140" height="86" rx="6" fill="var(--secondary-soft)" stroke="var(--secondary)" stroke-width="2"/>
+            <text x="86" y="114" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">入力装置</text>
+            <text x="86" y="136" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">カメラ・マイク</text>
+            <text x="86" y="154" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">タッチパネル</text>
+
+            <!-- Memory -->
+            <rect id="hw-node-mem" x="195" y="74" width="140" height="100" rx="6" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+            <text x="265" y="98" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">主記憶装置</text>
+            <text x="265" y="116" text-anchor="middle" font-size="11" fill="var(--secondary)">（メモリ / RAM）</text>
+            <text id="hw-mem-note" x="265" y="142" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">作業机の広さに相当</text>
+            <rect x="212" y="152" width="106" height="10" rx="2" fill="var(--surface-container-high)"/>
+            <rect id="hw-mem-bar" x="212" y="152" width="46" height="10" rx="2" fill="var(--data-1)"/>
+
+            <!-- CPU -->
+            <rect id="hw-node-cpu" x="355" y="74" width="130" height="100" rx="6" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+            <text x="420" y="102" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">CPU</text>
+            <text x="420" y="122" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">制御装置＋演算装置</text>
+            <text x="420" y="145" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">人間の「頭脳」</text>
+
+            <!-- Storage -->
+            <rect id="hw-node-ssd" x="195" y="196" width="290" height="50" rx="6" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+            <text x="340" y="218" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">補助記憶装置（SSD・HDD）</text>
+            <text id="hw-ssd-note" x="340" y="236" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">長期保管する「引き出し」（電源オフでも消えない）</text>
+
+            <!-- Output -->
+            <rect id="hw-node-out" x="524" y="88" width="140" height="86" rx="6" fill="var(--secondary-soft)" stroke="var(--secondary)" stroke-width="2"/>
+            <text x="594" y="114" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">出力装置</text>
+            <text x="594" y="136" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">ディスプレイ</text>
+            <text x="594" y="154" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">スピーカー</text>
+
+            <!-- Arrows -->
+            <line x1="156" y1="131" x2="195" y2="131" stroke="var(--data-1)" stroke-width="2.5"/>
+            <line x1="335" y1="124" x2="355" y2="124" stroke="var(--data-1)" stroke-width="2.5"/>
+            <line x1="485" y1="131" x2="524" y2="131" stroke="var(--data-1)" stroke-width="2.5"/>
+            <line x1="265" y1="174" x2="265" y2="196" stroke="var(--on-surface-variant)" stroke-width="2" stroke-dasharray="4 3"/>
+          </svg>
+        </div>
+
+        <div id="hw-status" class="status-banner">
+          <strong>入力→処理→出力：</strong>カメラやマイク（入力装置）で取り込んだデータをメモリ経由でCPUが処理し、ディスプレイやスピーカー（出力装置）へ送り出します（問1）。
+        </div>
+      </div>
+
+      <div class="aside-box">
+        <h3 class="aside-title"><i data-lucide="cpu" aria-hidden="true"></i> 五大装置と周辺用語の整理</h3>
+        <div class="data-table-wrap">
+          <table class="brief-table">
+            <thead>
+              <tr><th>分類・名称</th><th>試験での例え・具体例</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>入力装置</strong></td><td>カメラ・マイク・タッチパネル・キーボード</td></tr>
+              <tr><td><strong>出力装置</strong></td><td>ディスプレイ・スピーカー・プリンタ</td></tr>
+              <tr><td><strong>主記憶装置</strong></td><td>メモリ（作業机の天板）。小さいと複数アプリで遅延</td></tr>
+              <tr><td><strong>制御・演算</strong></td><td>CPU（頭脳）。命令の解読・計算・全体制御</td></tr>
+              <tr><td><strong>補助記憶</strong></td><td>SSD・HDD（引き出し）。大容量・長期保存</td></tr>
+              <tr><td><strong>OS</strong></td><td>機種差を吸収し、応用ソフトを動かす仲介役</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="qa-grid">
+      <div class="qa-item is-open">
+        <button type="button" class="qa-trigger" onclick="toggleQa(this)" aria-expanded="true">
+          <span class="qa-trigger-left">
+            <span class="qa-qnum">問1</span>
+            <span class="qa-ans-badge">正解：ア</span>
+            <span>入力装置と出力装置の組み合わせ</span>
+          </span>
+          <span class="qa-pts">2点（知識・技能）</span>
+        </button>
+        <div class="qa-body">
+          <p><strong>カメラやマイク</strong>は光や音を内部データとして取り込む「入力装置」、<strong>ディスプレイやスピーカー</strong>は結果を映像や音で外部へ出す「出力装置」です。イのCPUは制御・演算装置、メモリは記憶装置、ウのコンパイラ・アプリはソフトウェア、エのSSDは補助記憶装置・キーボードは入力装置なので誤りです。</p>
+        </div>
+      </div>
+      <div class="qa-item">
+        <button type="button" class="qa-trigger" onclick="toggleQa(this)" aria-expanded="false">
+          <span class="qa-trigger-left">
+            <span class="qa-qnum">問2</span>
+            <span class="qa-ans-badge">正解：ウ</span>
+            <span>基本ソフトウェア（OS）の名称と役割</span>
+          </span>
+          <span class="qa-pts">2点（知識・技能）</span>
+        </button>
+        <div class="qa-body">
+          <p><strong>OS（オペレーティングシステム）</strong>は、端末メーカーや型番ごとのハードウェアの違いを吸収（抽象化）し、どの機種でもアプリ（応用ソフトウェア）が同じ手順で動作できるように仲介・管理します。</p>
+        </div>
+      </div>
+      <div class="qa-item">
+        <button type="button" class="qa-trigger" onclick="toggleQa(this)" aria-expanded="false">
+          <span class="qa-trigger-left">
+            <span class="qa-qnum">問3</span>
+            <span class="qa-ans-badge">正解：エ</span>
+            <span>メモリ（主記憶装置）の役割</span>
+          </span>
+          <span class="qa-pts">2点（知識・技能）</span>
+        </button>
+        <div class="qa-body">
+          <p>メモリは実行中のアプリやデータを一時的に広げる<strong>「作業机の天板」</strong>です。複数アプリ同時起動で机が足りなくなると、補助記憶装置（SSD）を一時退避に使うため処理速度が大きく落ちます（アはCPU、イはSSDの説明）。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2 -->
+  <section id="sec-2" class="exam-section reveal-block">
+    <div>
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">SECTION 02</span>
+          <span class="dossier-meta">第2問（計7点：問1 2点, 問2 2点, 問3 3点）</span>
+        </div>
+        <span class="dossier-meta">論理回路・四則演算・計算誤差</span>
+      </div>
+      <h2 class="section-heading">お化け屋敷の照明回路「(A AND B) OR C」と、小数計算で誤差が出る理由</h2>
+      <p class="section-standfirst">ミツホさんの疑問：ANDとORの配線、加算器による四則演算、有限ビットが生む丸め誤差。</p>
+    </div>
+
+    <div class="equal-two-col">
+      <!-- Logic Gate Simulator -->
+      <div class="interactive-stage">
+        <div class="stage-header">
+          <h3 class="stage-title">体験1：お化け屋敷 論理回路 (A AND B) OR C</h3>
+          <span class="tag-chip">問1イメージ</span>
+        </div>
+        <div class="switch-grid">
+          <button type="button" class="toggle-btn" id="gate-a" onclick="toggleGate('A')">
+            <span>A: ドア開</span>
+            <span class="toggle-state" id="gate-a-val">0 (OFF)</span>
+          </button>
+          <button type="button" class="toggle-btn" id="gate-b" onclick="toggleGate('B')">
+            <span>B: 人接近</span>
+            <span class="toggle-state" id="gate-b-val">0 (OFF)</span>
+          </button>
+          <button type="button" class="toggle-btn" id="gate-c" onclick="toggleGate('C')">
+            <span>C: 非常ボタン</span>
+            <span class="toggle-state" id="gate-c-val">0 (OFF)</span>
+          </button>
+        </div>
+
+        <div class="svg-frame">
+          <svg viewBox="0 0 540 185" aria-label="論理回路 (A AND B) OR C の動作図">
+            <!-- Inputs -->
+            <text x="16" y="42" font-size="13" font-weight="700" fill="var(--on-surface)">A (ドア)</text>
+            <line id="wire-a" x1="88" y1="38" x2="175" y2="38" stroke="var(--data-context)" stroke-width="4"/>
+            <text x="16" y="86" font-size="13" font-weight="700" fill="var(--on-surface)">B (人感)</text>
+            <line id="wire-b" x1="88" y1="82" x2="175" y2="82" stroke="var(--data-context)" stroke-width="4"/>
+            <text x="16" y="148" font-size="13" font-weight="700" fill="var(--on-surface)">C (非常)</text>
+            <line id="wire-c" x1="88" y1="144" x2="320" y2="144" stroke="var(--data-context)" stroke-width="4"/>
+
+            <!-- AND Gate -->
+            <rect x="175" y="24" width="76" height="72" rx="8" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2"/>
+            <text x="213" y="65" text-anchor="middle" font-size="14" font-weight="700" fill="var(--secondary)">AND</text>
+
+            <!-- Wire AND -> OR -->
+            <path id="wire-ab" d="M 251 60 L 285 60 L 285 110 L 320 110" fill="none" stroke="var(--data-context)" stroke-width="4"/>
+            <text id="val-ab" x="278" y="50" font-size="11" font-weight="700" fill="var(--on-surface-variant)">A∩B=0</text>
+
+            <!-- OR Gate -->
+            <rect x="320" y="90" width="76" height="72" rx="8" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2"/>
+            <text x="358" y="131" text-anchor="middle" font-size="14" font-weight="700" fill="var(--secondary)">OR</text>
+
+            <!-- Output wire & Bulb -->
+            <line id="wire-out" x1="396" y1="126" x2="444" y2="126" stroke="var(--data-context)" stroke-width="4"/>
+            <circle id="lamp-circle" cx="478" cy="126" r="28" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="2"/>
+            <text id="lamp-text" x="478" y="131" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface-variant)">消灯</text>
+          </svg>
+        </div>
+        <div id="gate-status" class="status-banner">
+          条件式：<span class="qa-qnum">(0 AND 0) OR 0 = 0</span>（消灯）。AとBが両方1、またはCが1のときに点灯します。
+        </div>
+      </div>
+
+      <!-- Floating Point Error Visualizer -->
+      <div class="interactive-stage">
+        <div class="stage-header">
+          <h3 class="stage-title">体験2：小数の丸め誤差（問3イメージ）</h3>
+          <span class="tag-chip tag-chip--red">バグではない！</span>
+        </div>
+        <p class="prose">コンピュータは<strong>2進数の有限ビット</strong>（通常64bit浮動小数点）で小数を記憶します。10進数の「0.1」は2進数にすると割り切れない無限循環小数になるため、途中で打ち切ったわずかなズレが計算時に表れます。</p>
+        <div class="chip-row">
+          <button type="button" class="btn btn-secondary is-active" id="err-btn-1" onclick="runFloatDemo('0.1 + 0.2', 0.1 + 0.2, 0.3)">0.1 + 0.2</button>
+          <button type="button" class="btn btn-secondary" id="err-btn-2" onclick="runFloatDemo('1.0 - 0.9', 1.0 - 0.9, 0.1)">1.0 - 0.9</button>
+          <button type="button" class="btn btn-secondary" id="err-btn-3" onclick="runFloatDemo('0.3 - 0.1 - 0.2', 0.3 - 0.1 - 0.2, 0)">0.3 - 0.1 - 0.2</button>
+        </div>
+
+        <div class="aside-box">
+          <div class="dossier-meta">JS（IEEE 754 倍精度64bit）での実際の演算結果</div>
+          <div id="float-result" style="font-family: var(--font-label); font-size: 1.15rem; font-weight: 700; margin-top: 0.35rem; color: var(--error);">
+            0.1 + 0.2 = 0.30000000000000004
+          </div>
+          <div id="float-diff" style="font-family: var(--font-label); font-size: 0.84rem; color: var(--on-surface-variant); margin-top: 0.25rem;">
+            本来の値 0.3 との誤差：+5.551115123125783e-17
+          </div>
+        </div>
+
+        <div class="code-block" aria-label="0.1の2進数表現">
+          <div class="code-line"><span class="code-ln">10進</span><span>0.1</span></div>
+          <div class="code-line is-highlight"><span class="code-ln">2進</span><span>0.0001100110011001100110011... (無限に循環)</span></div>
+          <div class="code-line"><span class="code-ln">対策</span><span>扱うビット数を増やす（単精度32bit → 倍精度64bit）</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="qa-grid">
+      <div class="qa-item">
+        <button type="button" class="qa-trigger" onclick="toggleQa(this)" aria-expanded="false">
+          <span class="qa-trigger-left">
+            <span class="qa-qnum">問1</span>
+            <span class="qa-ans-badge">正解：ア</span>
+            <span>(A AND B) OR C の論理式</span>
+          </span>
+          <span class="qa-pts">2点（思考・判断）</span>
+        </button>
+        <div class="qa-body">
+          <p>「ドアが開いている(A) <strong>かつ</strong> 人が近づいた(B)」は <code>(A AND B)</code>。これに加えて「非常ボタンが押された(C)」ときは無条件で点灯するため、どちらかが成り立てばよい <code>OR</code> でつなぎ <code>(A AND B) OR C</code> となります。</p>
+        </div>
+      </div>
+      <div class="qa-item">
+        <button type="button" class="qa-trigger" onclick="toggleQa(this)" aria-expanded="false">
+          <span class="qa-trigger-left">
+            <span class="qa-qnum">問2</span>
+            <span class="qa-ans-badge">正解：イ</span>
+            <span>加算器による四則演算の実現方法</span>
+          </span>
+          <span class="qa-pts">2点（知識・技能）</span>
+        </button>
+        <div class="qa-body">
+          <p>CPU内部の基本演算回路（加算器）は<strong>足し算</strong>を行います。引き算は<strong>2の補数</strong>を作って足し算に変換し、掛け算は足し算の繰り返し、割り算は引き算（補数の足し算）を0になるまで繰り返した回数として計算します。</p>
+        </div>
+      </div>
+      <div class="qa-item">
+        <button type="button" class="qa-trigger" onclick="toggleQa(this)" aria-expanded="false">
+          <span class="qa-trigger-left">
+            <span class="qa-qnum">問3</span>
+            <span class="qa-ans-badge">正解：ア</span>
+            <span>小数の計算誤差が発生する理由（a, b, c）</span>
+          </span>
+          <span class="qa-pts">3点（思考・判断）</span>
+        </button>
+        <div class="qa-body">
+          <p><strong>a・b・cが正解</strong>です。有限のビット数しか扱えないため（a）、2進数小数で無限小数になる値を途中で打ち切ると誤差が生じ（b）、ビット数を増やすことで精度を高められます（c）。文法エラー（d）や文字列処理（e）は誤りです。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3 -->
+  <section id="sec-3" class="exam-section reveal-block">
+    <div>
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">SECTION 03</span>
+          <span class="dossier-meta">第3問（計22点：問1〜問8）</span>
+        </div>
+        <span class="dossier-meta">Pythonプログラミング基礎</span>
+      </div>
+      <h2 class="section-heading">割り算「//」と「%」、while無限ループ、リスト添え字、ガチャ確率を動かす</h2>
+      <p class="section-standfirst">ナミさんとカノンさんの推し活アプリ：4つのプログラムの実行トレースをその場で検証。</p>
+    </div>
+
+    <!-- Program 1 & 2 Tracer -->
+    <div class="equal-two-col">
+      <div class="interactive-stage">
+        <div class="stage-header">
+          <h3 class="stage-title">プログラム1：条件分岐トレース（問1・2）</h3>
+          <span class="tag-chip">// 商の整数部</span>
+        </div>
+        <div class="controls-row">
+          <div class="field-group" style="flex: 1; min-width: 180px;">
+            <label class="field-label" for="p1-price-input">購入金額 price（円）</label>
+            <input type="number" id="p1-price-input" class="field-input" value="1480" min="0" max="20000" step="10" oninput="updateProgram1(this.value)">
+          </div>
+          <div class="chip-row">
+            <button type="button" class="btn btn-secondary" onclick="setProgram1Preset(1480)">1480円(問題)</button>
+            <button type="button" class="btn btn-secondary" onclick="setProgram1Preset(5200)">5200円</button>
+          </div>
+        </div>
+        <div class="code-block" id="p1-code">
+          <div class="code-line" id="p1-l1"><span class="code-ln">01</span><span>price = <span id="p1-val-price">1480</span></span></div>
+          <div class="code-line is-highlight" id="p1-l2"><span class="code-ln">02</span><span>point = price // 100  # 商=<span id="p1-val-base">14</span></span></div>
+          <div class="code-line" id="p1-l3"><span class="code-ln">03</span><span>if price >= 5000:</span></div>
+          <div class="code-line" id="p1-l4"><span class="code-ln">04</span><span>    point = point + 50</span></div>
+          <div class="code-line is-highlight" id="p1-l5"><span class="code-ln">05</span><span>elif price >= 1000:</span></div>
+          <div class="code-line is-highlight" id="p1-l6"><span class="code-ln">06</span><span>    point = point + 10</span></div>
+          <div class="code-line" id="p1-l7"><span class="code-ln">07</span><span>print('獲得ポイント:', point)</span></div>
+        </div>
+        <div id="p1-status" class="status-banner is-positive">
+          実行結果：<code>獲得ポイント: 24</code>（基本 14 ＋ elifボーナス 10）
+        </div>
+      </div>
+
+      <div class="interactive-stage">
+        <div class="stage-header">
+          <h3 class="stage-title">プログラム2：whileループ追跡（問3・4）</h3>
+          <button type="button" class="btn btn-secondary" id="p2-bug-btn" onclick="toggleProgram2Bug()">更新行を消す（問4実験）</button>
+        </div>
+        <div id="p2-table-wrap" class="data-table-wrap">
+          <table class="brief-table">
+            <thead>
+              <tr><th>回数</th><th>判定 total_point &lt; 100</th><th>total_point</th><th>items_bought</th></tr>
+            </thead>
+            <tbody id="p2-tbody">
+              <tr><td class="num-cell">開始前</td><td>—</td><td class="num-cell">0</td><td class="num-cell">0</td></tr>
+              <tr><td class="num-cell">1回目</td><td>0 &lt; 100 (True)</td><td class="num-cell">30</td><td class="num-cell">1</td></tr>
+              <tr><td class="num-cell">2回目</td><td>30 &lt; 100 (True)</td><td class="num-cell">60</td><td class="num-cell">2</td></tr>
+              <tr><td class="num-cell">3回目</td><td>60 &lt; 100 (True)</td><td class="num-cell">90</td><td class="num-cell">3</td></tr>
+              <tr class="is-active-row"><td class="num-cell">4回目</td><td>90 &lt; 100 (True)→120で終了</td><td class="num-cell">120</td><td class="num-cell">4</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div id="p2-status" class="status-banner is-positive">
+          正常動作：4回目の加算で <code>total_point = 120</code> になり、次の判定 <code>120 &lt; 100</code> が False で終了。出力は <code>4</code>。
+        </div>
+      </div>
+    </div>
+
+    <!-- Program 3 & 4 Interactive Gacha Simulator -->
+    <div class="interactive-stage">
+      <div class="stage-header">
+        <h3 class="stage-title">プログラム3・4：リスト構造とガチャ確率シミュレーター（問5〜8）</h3>
+        <span class="tag-chip tag-chip--blue">1回 500円</span>
+      </div>
+
+      <div class="two-col">
+        <div style="display: grid; gap: var(--space-md);">
+          <div class="controls-row">
+            <div class="field-group" style="flex: 1; min-width: 180px;">
+              <label class="field-label" for="gacha-budget">所持金 budget（円）</label>
+              <input type="number" id="gacha-budget" class="field-input" value="2300" min="0" max="15000" step="100">
+            </div>
+            <button type="button" class="btn" onclick="runGachaSim()">ガチャを実行（draw_gacha）</button>
+          </div>
+          <div class="chip-row">
+            <button type="button" class="btn btn-secondary" onclick="setGachaBudget(2300)">2300円（問7）</button>
+            <button type="button" class="btn btn-secondary" onclick="setGachaBudget(3000)">3000円（問8-c）</button>
+          </div>
+          <div id="gacha-output" class="status-banner is-positive">
+            <code>引いた回数: 4</code>（2300 // 500） ／ <code>おつり: 300</code>（2300 % 500）<br>
+            <code>獲得カード一覧: ['レア', 'ノーマル', 'スーパーレア', 'レア']</code>
+          </div>
+        </div>
+
+        <div style="display: grid; gap: var(--space-md);">
+          <div>
+            <div class="field-label" style="margin-bottom: 0.4rem;">リスト <code>cards</code> のインデックス（0始まり・len=4）</div>
+            <div class="data-table-wrap">
+              <table class="brief-table">
+                <thead>
+                  <tr><th>cards[0]</th><th>cards[1]</th><th>cards[2]</th><th>cards[3]</th><th>cards[4]</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>'ノーマル'</td>
+                    <td>'レア'</td>
+                    <td>'スーパーレア'</td>
+                    <td>'ウルトラレア'</td>
+                    <td style="color: var(--error); font-weight: 700;">IndexError</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div>
+            <div class="field-label" style="margin-bottom: 0.4rem;">プログラム3の乱数 <code>r = random.randint(0, 99)</code>（全100通り）確率帯</div>
+            <div class="svg-frame" style="padding: var(--space-sm);">
+              <svg viewBox="0 0 500 66" aria-label="プログラム3のガチャ確率帯">
+                <rect x="0" y="14" width="15" height="26" fill="var(--data-2)"/>
+                <rect x="15" y="14" width="60" height="26" fill="var(--data-4)"/>
+                <rect x="75" y="14" width="150" height="26" fill="var(--data-1)"/>
+                <rect x="225" y="14" width="275" height="26" fill="var(--data-context)"/>
+                <text x="8" y="55" font-size="10" font-weight="700" fill="var(--tertiary)">UR 3% (0..2)</text>
+                <text x="60" y="10" font-size="11" font-weight="700" fill="var(--error)">SR 12% (3..14)</text>
+                <text x="145" y="55" font-size="11" fill="var(--secondary)">R 30% (15..44)</text>
+                <text x="355" y="31" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-surface)">N 55% (45..99)</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="qa-grid">
+      <div class="qa-item">
+        <button type="button" class="qa-trigger" onclick="toggleQa(this)" aria-expanded="false">
+          <span class="qa-trigger-left"><span class="qa-qnum">問1</span><span class="qa-ans-badge">正解：ウ</span><span>プログラム1の獲得ポイント</span></span>
+          <span class="qa-pts">2点（思考・判断）</span>
+        </button>
+        <div class="qa-body"><p><code>1480 // 100</code> で <code>point = 14</code>。<code>price >= 5000</code> は偽、<code>elif price >= 1000:</code> が真となり <code>14 + 10 = 24</code> が出力されます。</p></div>
+      </div>
+      <div class="qa-item">
+        <button type="button" class="qa-trigger" onclick="toggleQa(this)" aria-expanded="false">
+          <span class="qa-trigger-left"><span class="qa-qnum">問2</span><span class="qa-ans-badge">正解：イ</span><span>演算子 // と % の役割</span></span>
+          <span class="qa-pts">2点（知識・技能）</span>
+        </button>
+        <div class="qa-body"><p><code>//</code> は割り算の商（整数部、端数切り捨て）、<code>%</code> は割り算の余り（剰余）を求めます。代入 <code>=</code> は右辺の計算結果を左辺の変数に入れ直す操作です。</p></div>
+      </div>
+      <div class="qa-item">
+        <button type="button" class="qa-trigger" onclick="toggleQa(this)" aria-expanded="false">
+          <span class="qa-trigger-left"><span class="qa-qnum">問3</span><span class="qa-ans-badge">正解：イ</span><span>プログラム2の items_bought</span></span>
+          <span class="qa-pts">3点（思考・判断）</span>
+        </button>
+        <div class="qa-body"><p>30ずつ加算すると 30 → 60 → 90 → 120 となり、4回目で100以上（120）に達してループを抜けます。よって購入個数は <strong>4</strong> です。</p></div>
+      </div>
+      <div class="qa-item">
+        <button type="button" class="qa-trigger" onclick="toggleQa(this)" aria-expanded="false">
+          <span class="qa-trigger-left"><span class="qa-qnum">問4</span><span class="qa-ans-badge">正解：ア</span><span>更新行を消した場合の挙動</span></span>
+          <span class="qa-pts">2点（思考・判断）</span>
+        </button>
+        <div class="qa-body"><p><code>total_point</code> が 0 のまま更新されないため、条件式 <code>total_point &lt; 100</code> が常に真（True）となり<strong>無限ループ</strong>に陥ります。</p></div>
+      </div>
+      <div class="qa-item">
+        <button type="button" class="qa-trigger" onclick="toggleQa(this)" aria-expanded="false">
+          <span class="qa-trigger-left"><span class="qa-qnum">問5</span><span class="qa-ans-badge">正解：ア</span><span>リスト cards とインデックス（a, b）</span></span>
+          <span class="qa-pts">3点（思考・判断）</span>
+        </button>
+        <div class="qa-body"><p>インデックスは <strong>0から開始</strong>（aが正）。要素数4なので最後の要素は <code>cards[3]</code> で、<code>cards[4]</code> は範囲外エラー <code>IndexError</code> になります（bが正）。<code>len(cards)</code> は 4 です。</p></div>
+      </div>
+      <div class="qa-item">
+        <button type="button" class="qa-trigger" onclick="toggleQa(this)" aria-expanded="false">
+          <span class="qa-trigger-left"><span class="qa-qnum">問6</span><span class="qa-ans-badge">正解：イ</span><span>スーパーレアが当たる確率</span></span>
+          <span class="qa-pts">3点（思考・判断）</span>
+        </button>
+        <div class="qa-body"><p><code>if r &lt; 3:</code>（0,1,2の3通り）に該当しなかったものが <code>elif r &lt; 15:</code> に進みます。つまり <code>3〜14</code> の <strong>12通り</strong> / 100通り ＝ <strong>12%</strong> です（15%ではない点に注意！）。</p></div>
+      </div>
+      <div class="qa-item">
+        <button type="button" class="qa-trigger" onclick="toggleQa(this)" aria-expanded="false">
+          <span class="qa-trigger-left"><span class="qa-qnum">問7</span><span class="qa-ans-badge">正解：ア</span><span>2300円入力時の実行結果</span></span>
+          <span class="qa-pts">3点（思考・判断）</span>
+        </button>
+        <div class="qa-body"><p><code>times = 2300 // 500 = 4</code>、<code>change = 2300 % 500 = 300</code>。<code>range(4)</code> は <code>0, 1, 2, 3</code> の4回実行され、<code>append(c)</code> でリスト末尾に4枚のカードが順に追加されます。</p></div>
+      </div>
+      <div class="qa-item">
+        <button type="button" class="qa-trigger" onclick="toggleQa(this)" aria-expanded="false">
+          <span class="qa-trigger-left"><span class="qa-qnum">問8</span><span class="qa-ans-badge">正解：エ</span><span>プログラム4の総合仕様（a, b, c, d）</span></span>
+          <span class="qa-pts">4点（思考・判断）</span>
+        </button>
+        <div class="qa-body"><p><strong>a〜d すべて正しい記述</strong>です。<code>return</code> による値の返却と関数終了（a）、<code>r &lt; 5</code> の5%（b）、<code>3000 // 500 = 6</code>（c）、<code>input()</code> の文字列を <code>int()</code> で整数変換（d）のすべてが仕様通りです。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4 -->
+  <section id="sec-4" class="exam-section reveal-block">
+    <div>
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">SECTION 04</span>
+          <span class="dossier-meta">第4問（計23点：問1〜問10）</span>
+        </div>
+        <span class="dossier-meta">ネットワーク・暗号化・情報セキュリティ</span>
+      </div>
+      <h2 class="section-heading">パケット通信とDNS・TCP/IPから、暗号化とCIA・安全設計までを一本でつなぐ</h2>
+      <p class="section-standfirst">奈留町春祭りの特設サイト構築：URL入力からWeb表示・メール連絡・安全な運用設計までの流れ。</p>
+    </div>
+
+    <div class="interactive-stage">
+      <div class="stage-header">
+        <h3 class="stage-title">具体的イメージ：春祭りサイト通信＆セキュリティの4段階</h3>
+        <div class="chip-row" role="group" aria-label="通信ステップ切替">
+          <button type="button" class="btn btn-secondary is-active" id="nw-btn-1" onclick="setNwStep(1)">1. DNS名前解決</button>
+          <button type="button" class="btn btn-secondary" id="nw-btn-2" onclick="setNwStep(2)">2. パケットとTCP/IP</button>
+          <button type="button" class="btn btn-secondary" id="nw-btn-3" onclick="setNwStep(3)">3. SSL/TLSハイブリッド暗号</button>
+          <button type="button" class="btn btn-secondary" id="nw-btn-4" onclick="setNwStep(4)">4. メールと安全設計</button>
+        </div>
+      </div>
+
+      <div class="svg-frame">
+        <svg viewBox="0 0 680 155" aria-label="ネットワーク通信フロー図">
+          <rect id="nw-box-1" x="12" y="25" width="145" height="96" rx="6" fill="var(--secondary-soft)" stroke="var(--secondary)" stroke-width="2"/>
+          <text x="84" y="55" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">端末（ブラウザ）</text>
+          <text x="84" y="76" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">https://example.ed.jp</text>
+          <text x="84" y="98" text-anchor="middle" font-size="11" fill="var(--secondary)">プロキシ経由キャッシュ</text>
+
+          <line x1="157" y1="73" x2="195" y2="73" stroke="var(--outline)" stroke-width="2"/>
+
+          <rect id="nw-box-2" x="195" y="25" width="145" height="96" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+          <text x="267" y="55" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">DNSサーバ</text>
+          <text x="267" y="76" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">階層構造で分散管理</text>
+          <text x="267" y="98" text-anchor="middle" font-size="11" fill="var(--tertiary)">ドメイン ⇄ IP変換</text>
+
+          <line x1="340" y1="73" x2="378" y2="73" stroke="var(--outline)" stroke-width="2"/>
+
+          <rect id="nw-box-3" x="378" y="25" width="135" height="96" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+          <text x="445" y="55" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">通信経路</text>
+          <text x="445" y="76" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">パケット分割・TCP/IP</text>
+          <text x="445" y="98" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">ファイアウォール監視</text>
+
+          <line x1="513" y1="73" x2="545" y2="73" stroke="var(--outline)" stroke-width="2"/>
+
+          <rect id="nw-box-4" x="545" y="25" width="123" height="96" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+          <text x="606" y="55" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">Web/メール</text>
+          <text x="606" y="76" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">HTTPS・SMTP/IMAP</text>
+          <text x="606" y="98" text-anchor="middle" font-size="11" fill="var(--positive)">冗長化で可用性確保</text>
+        </svg>
+      </div>
+
+      <div id="nw-status" class="status-banner">
+        <strong>1. DNS名前解決（空欄3・問7）：</strong>人間が読みやすいドメイン名（example.ed.jp）をコンピュータが識別するIPアドレスへ変換します。DNSサーバは世界中で階層構造を用いて分散管理されています。
+      </div>
+    </div>
+
+    <div class="equal-two-col">
+      <div class="aside-box">
+        <h3 class="aside-title"><i data-lucide="shield-check" aria-hidden="true"></i> 情報セキュリティ3要素（CIA）と認証</h3>
+        <ul style="margin: 0; padding-left: 1.2rem; display: grid; gap: 0.4rem;">
+          <li><strong>機密性（C）</strong>：許可された人だけがアクセスでき、漏洩を防ぐ。</li>
+          <li><strong>完全性（I・問6）</strong>：データが改ざん・破壊されず、正確かつ最新に保たれる。</li>
+          <li><strong>可用性（A）</strong>：故障時も予備機（<strong>冗長化</strong>）や<strong>バックアップ</strong>でいつでも使える。</li>
+          <li><strong>多要素認証</strong>：記憶（PW）＋所持（スマホ承認）＋生体など異なる要素の組合せ。</li>
+        </ul>
+      </div>
+
+      <div class="aside-box">
+        <h3 class="aside-title"><i data-lucide="alert-triangle" aria-hidden="true"></i> 考査でひっかかりやすい対比</h3>
+        <ul style="margin: 0; padding-left: 1.2rem; display: grid; gap: 0.4rem;">
+          <li><strong>TCP vs IP（問4）</strong>：TCP＝到達確認・順序整理・再送／IP＝アドレス付与と配送。</li>
+          <li><strong>SMTP / POP / IMAP（問5）</strong>：送信＝SMTP／端末DL＝POP／複数端末同期＝IMAP。</li>
+          <li><strong>公開鍵 vs 共通鍵（問8）</strong>：公開鍵は処理が<strong>遅い</strong>ため、実データ通信は共通鍵を併用。</li>
+          <li><strong>フェイルセーフ vs フールプルーフ</strong>：故障時に安全側へ倒す＝フェイルセーフ／誤操作を防ぐ＝フールプルーフ。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="qa-grid">
+      <div class="qa-item">
+        <button type="button" class="qa-trigger" onclick="toggleQa(this)" aria-expanded="false">
+          <span class="qa-trigger-left"><span class="qa-qnum">問1〜3</span><span class="qa-ans-badge">正解：問1 イ ／ 問2 ウ ／ 問3 エ</span><span>会話文空欄補充</span></span>
+          <span class="qa-pts">計6点（知識・技能）</span>
+        </button>
+        <div class="qa-body"><p>空欄1：データを細分化して運ぶ＝<strong>パケット通信</strong>（イ）。空欄2：共通の通信規約＝<strong>プロトコル</strong>（ウ）。空欄3：名前解決を行う＝<strong>DNSサーバ</strong>（エ）。</p></div>
+      </div>
+      <div class="qa-item">
+        <button type="button" class="qa-trigger" onclick="toggleQa(this)" aria-expanded="false">
+          <span class="qa-trigger-left"><span class="qa-qnum">問4〜6</span><span class="qa-ans-badge">正解：問4 イ ／ 問5 イ ／ 問6 ウ</span><span>TCP/IP・メール・完全性</span></span>
+          <span class="qa-pts">計6点（知識・技能）</span>
+        </button>
+        <div class="qa-body"><p>問4：TCPが順序・再送で信頼性を担保し、IPがIPアドレス付与・経路配送を担当。問5：送信はSMTP、複数端末での同期管理はIMAP。問6：完全性（Integrity）は改ざんされず正確・最新であること。</p></div>
+      </div>
+      <div class="qa-item">
+        <button type="button" class="qa-trigger" onclick="toggleQa(this)" aria-expanded="false">
+          <span class="qa-trigger-left"><span class="qa-qnum">問7・8</span><span class="qa-ans-badge">正解：問7 ア ／ 問8 ウ</span><span>各種サーバ・暗号化技術</span></span>
+          <span class="qa-pts">計5点（思考・判断）</span>
+        </button>
+        <div class="qa-body"><p>問7：DNSサーバは世界中で階層構造・分散管理されています（プロキシはFWやDHCPではない）。問8：a, b, cが正。公開鍵暗号方式は計算が重く処理が遅いため、大容量通信には共通鍵と組み合わせて使うため d は誤り。</p></div>
+      </div>
+      <div class="qa-item">
+        <button type="button" class="qa-trigger" onclick="toggleQa(this)" aria-expanded="false">
+          <span class="qa-trigger-left"><span class="qa-qnum">問9・10</span><span class="qa-ans-badge">正解：問9 イ ／ 問10 イ</span><span>脅威対策・安全設計・多要素認証</span></span>
+          <span class="qa-pts">計6点（思考・判断）</span>
+        </button>
+        <div class="qa-body"><p>問9：a, b, dが正。ソーシャルエンジニアリング（覗き見や心理的隙）は技術対策だけでは防げないため c は誤り。問10：a, b, c, d, fが正。ファイアウォールは通信の遮断・制御を行うものであり、自動暗号化装置ではないため e は誤り。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5 -->
+  <section id="sec-5" class="exam-section reveal-block">
+    <div>
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">SECTION 05</span>
+          <span class="dossier-meta">第5問（計21点：問1〜問8）</span>
+        </div>
+        <span class="dossier-meta">データベースとデータの種類</span>
+      </div>
+      <h2 class="section-heading">行（レコード）と列（フィールド）の関係データモデル、排他制御とオープンデータ</h2>
+      <p class="section-standfirst">カエデさんとソウタさんの図書室アンケート：表形式の整理と、DBMSによる矛盾防止・保護。</p>
+    </div>
+
+    <div class="two-col">
+      <div class="interactive-stage">
+        <div class="stage-header">
+          <h3 class="stage-title">具体的イメージ：関係データモデルと排他制御</h3>
+          <div class="chip-row">
+            <button type="button" class="btn btn-secondary is-active" id="db-btn-rec" onclick="highlightDbPart('record')">レコード（行）</button>
+            <button type="button" class="btn btn-secondary" id="db-btn-fld" onclick="highlightDbPart('field')">フィールド（列）</button>
+            <button type="button" class="btn btn-secondary" id="db-btn-lock" onclick="highlightDbPart('lock')">排他制御（ロック）</button>
+          </div>
+        </div>
+
+        <div class="data-table-wrap">
+          <table class="brief-table" id="db-sample-table">
+            <thead>
+              <tr>
+                <th>回答ID</th>
+                <th id="db-col-grade">学年（フィールド）</th>
+                <th>利用頻度（構造化）</th>
+                <th>自由記述（非構造化）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr id="db-row-1" class="is-active-row">
+                <td class="num-cell">001</td>
+                <td>2年</td>
+                <td>5（毎日）</td>
+                <td>「新刊コーナーがわかりやすい」</td>
+              </tr>
+              <tr id="db-row-2">
+                <td class="num-cell">002</td>
+                <td>1年</td>
+                <td>3（週1回）</td>
+                <td>「自習席をもう少し増やしてほしい」</td>
+              </tr>
+              <tr id="db-row-3">
+                <td class="num-cell">003</td>
+                <td>2年</td>
+                <td>4（週数回）</td>
+                <td>「ポスターのQRコードが便利だった」</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div id="db-status" class="status-banner">
+          <strong>レコード（タプル）＝表の1行分：</strong>1人の生徒の回答データ1件分を表します。同じ「回答ID」などの共通項目で別の表と結びつけることも可能です。
+        </div>
+      </div>
+
+      <div class="aside-box">
+        <h3 class="aside-title"><i data-lucide="database" aria-hidden="true"></i> 構造化データ vs 非構造化データ</h3>
+        <ul style="margin: 0; padding-left: 1.2rem; display: grid; gap: 0.5rem;">
+          <li><strong>構造化データ</strong>：学年・利用頻度・POS販売履歴など、行と列の決まった型に整理できるデータ。</li>
+          <li><strong>非構造化データ</strong>：自由記述文・画像・音声・動画など定型を持たないデータ。<strong>AI解析やビッグデータ技術で保存・分析可能！</strong>（「分析できない」は誤り・問8）</li>
+          <li><strong>オープンデータ</strong>：国や自治体が二次利用可能な形式で公開。<strong>営利目的（商用利用）も可能</strong>（問7）。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="qa-grid">
+      <div class="qa-item">
+        <button type="button" class="qa-trigger" onclick="toggleQa(this)" aria-expanded="false">
+          <span class="qa-trigger-left"><span class="qa-qnum">問1〜4</span><span class="qa-ans-badge">正解：問1 ア ／ 問2 イ ／ 問3 ウ ／ 問4 エ</span><span>基本用語の空欄補充</span></span>
+          <span class="qa-pts">計8点（知識・技能）</span>
+        </button>
+        <div class="qa-body"><p>空欄1：<strong>データベース</strong>（ア）、空欄2：<strong>オープンデータ</strong>（イ）、空欄3：<strong>関係データモデル</strong>（ウ）、空欄4：<strong>DBMS</strong>（エ）。</p></div>
+      </div>
+      <div class="qa-item">
+        <button type="button" class="qa-trigger" onclick="toggleQa(this)" aria-expanded="false">
+          <span class="qa-trigger-left"><span class="qa-qnum">問5・6</span><span class="qa-ans-badge">正解：問5 ウ ／ 問6 イ（誤り選択）</span><span>関係データモデルとDBMS</span></span>
+          <span class="qa-pts">計6点（思考・判断）</span>
+        </button>
+        <div class="qa-body"><p>問5：a, b, dが正（ツリー構造は「階層データモデル」なので c は誤り）。問6は<strong>誤っている記述を選ぶ</strong>問題で、c（DBMSはハードウェアではなくソフトウェア）と d（DBMS自体にアクセス権限設定・不正アクセス防止機能がある）が誤り＝<strong>イ</strong>。</p></div>
+      </div>
+      <div class="qa-item">
+        <button type="button" class="qa-trigger" onclick="toggleQa(this)" aria-expanded="false">
+          <span class="qa-trigger-left"><span class="qa-qnum">問7・8</span><span class="qa-ans-badge">正解：問7 イ ／ 問8 イ（誤り選択）</span><span>活用例と構造化・非構造化</span></span>
+          <span class="qa-pts">計7点（思考・判断）</span>
+        </button>
+        <div class="qa-body"><p>問7：POS・オープンデータ・ATMが正しい a, b, c（オープンデータは営利利用も可能なので d は誤り）。問8は<strong>誤っている記述を選ぶ</strong>問題で、c（非構造化データも保存・分析可能）と d（学年や5段階選択は構造化データ）が誤り＝<strong>イ</strong>。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6 -->
+  <section id="sec-6" class="exam-section reveal-block">
+    <div>
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">SECTION 06</span>
+          <span class="dossier-meta">第6問（計21点：問1〜問8）</span>
+        </div>
+        <span class="dossier-meta">データの分析（ポケモン100体編）</span>
+      </div>
+      <h2 class="section-heading">箱ひげ図の四分位範囲、要約統計量の読み解き、相関係数と「偽相関」の罠</h2>
+      <p class="section-standfirst">シゲユキくんの探究データ：表1の抜粋20体、表2の全体100体要約統計量、そして相関と因果の区別。</p>
+    </div>
+
+    <div class="equal-two-col">
+      <!-- Boxplot from Table 2 -->
+      <div class="interactive-stage">
+        <div class="stage-header">
+          <h3 class="stage-title">図解1：全体100体の箱ひげ図（表2の正確な値）</h3>
+          <span class="tag-chip">問2〜4イメージ</span>
+        </div>
+        <div class="svg-frame">
+          <svg viewBox="0 0 540 220" aria-label="表2の4能力の箱ひげ図">
+            <!-- Axis -->
+            <line x1="85" y1="185" x2="515" y2="185" stroke="var(--on-surface)" stroke-width="1.5"/>
+            <text x="85" y="203" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">0</text>
+            <text x="192" y="203" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">40</text>
+            <text x="300" y="203" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">80</text>
+            <text x="407" y="203" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">120</text>
+            <text x="515" y="203" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">160</text>
+            <!-- Scale: x = 85 + val * (430 / 160) = 85 + val * 2.6875 -->
+            <!-- こうげき: min 10 (111.9), Q1 50 (219.4), med 65 (259.7), Q3 85 (313.4), max 160 (515) -->
+            <text x="10" y="38" font-size="12" font-weight="700" fill="var(--on-surface)">こうげき</text>
+            <line x1="112" y1="34" x2="515" y2="34" stroke="var(--on-surface-variant)" stroke-width="2"/>
+            <rect x="219" y="20" width="94" height="28" fill="var(--secondary-soft)" stroke="var(--data-1)" stroke-width="2"/>
+            <line x1="260" y1="20" x2="260" y2="48" stroke="var(--data-4)" stroke-width="3"/>
+            <text x="512" y="15" text-anchor="end" font-size="10" fill="var(--on-surface-variant)">IQR=35.0 / SD=26.9</text>
+
+            <!-- ぼうぎょ: min 15 (125.3), Q1 40 (192.5), med 55 (232.8), Q3 70 (273.1), max 95 (340.3) -->
+            <text x="10" y="82" font-size="12" font-weight="700" fill="var(--on-surface)">ぼうぎょ</text>
+            <line x1="125" y1="78" x2="340" y2="78" stroke="var(--on-surface-variant)" stroke-width="2"/>
+            <rect x="193" y="64" width="80" height="28" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="2"/>
+            <line x1="233" y1="64" x2="233" y2="92" stroke="var(--data-4)" stroke-width="3"/>
+            <text x="348" y="82" font-size="10" fill="var(--on-surface-variant)">IQR=30.0 / SD=17.1</text>
+
+            <!-- すばやさ: min 20 (138.8), Q1 65.8 (261.8), med 90 (326.9), Q3 102.5 (360.5), max 150 (488.1) -->
+            <text x="10" y="126" font-size="12" font-weight="700" fill="var(--on-surface)">すばやさ</text>
+            <line x1="139" y1="122" x2="488" y2="122" stroke="var(--on-surface-variant)" stroke-width="2"/>
+            <rect x="262" y="108" width="99" height="28" fill="var(--gold-soft)" stroke="var(--data-2)" stroke-width="2"/>
+            <line x1="327" y1="108" x2="327" y2="136" stroke="var(--data-4)" stroke-width="3"/>
+            <text x="488" y="103" text-anchor="end" font-size="10" fill="var(--tertiary)">IQR=36.7 / 中央値90.0</text>
+
+            <!-- HP: min 20 (138.8), Q1 44.8 (205.4), med 60 (246.3), Q3 75 (286.6), max 130 (434.4) -->
+            <text x="10" y="170" font-size="12" font-weight="700" fill="var(--on-surface)">HP</text>
+            <line x1="139" y1="166" x2="434" y2="166" stroke="var(--on-surface-variant)" stroke-width="2"/>
+            <rect x="205" y="152" width="82" height="28" fill="var(--positive-bg)" stroke="var(--data-3)" stroke-width="2"/>
+            <line x1="246" y1="152" x2="246" y2="180" stroke="var(--data-4)" stroke-width="3"/>
+            <text x="434" y="147" text-anchor="end" font-size="10" fill="var(--positive)">平均59.5 ≒ 中央値60.0</text>
+          </svg>
+        </div>
+        <div class="status-banner">
+          <strong>四分位範囲（IQR = 第3四分位 − 第1四分位）：</strong>箱の幅にあたり、中央50%の散らばりを表します（外れ値の影響を受けにくい）。問3のタイプ別比較では<strong>くさタイプ IQR=38.0（最大）</strong>、でんきタイプ IQR=15.0（最小）。
+        </div>
+      </div>
+
+      <!-- Interactive Scatter Plot from Table 1 -->
+      <div class="interactive-stage">
+        <div class="stage-header">
+          <h3 class="stage-title">図解2：表1（20体抜粋）散布図ビューア</h3>
+          <div class="chip-row">
+            <button type="button" class="btn btn-secondary is-active" id="sc-btn-def" onclick="setScatterMode('def')">こうげき × ぼうぎょ (r=0.51)</button>
+            <button type="button" class="btn btn-secondary" id="sc-btn-spd" onclick="setScatterMode('spd')">こうげき × すばやさ (r=0.45)</button>
+          </div>
+        </div>
+        <div class="svg-frame">
+          <svg id="poke-scatter-svg" viewBox="0 0 460 220" aria-label="表1のポケモン20体の散布図"></svg>
+        </div>
+        <div id="poke-inspect" class="status-banner">
+          点をクリックまたはタップすると、表1の個別ポケモン（リザードン こうげき104、ドククラゲ HP80 等）を確認できます。正の相関は全体傾向であり「例外なく高い」わけではありません（問5）。
+        </div>
+      </div>
+    </div>
+
+    <!-- Correlation vs Causation -->
+    <div class="aside-box">
+      <h3 class="aside-title"><i data-lucide="git-branch" aria-hidden="true"></i> 相関係数 r と「相関関係・因果関係・偽相関」（問6・7）</h3>
+      <div class="two-col">
+        <ul style="margin: 0; padding-left: 1.2rem; display: grid; gap: 0.4rem;">
+          <li><strong>相関係数 r の範囲</strong>：常に <code>-1 ≦ r ≦ 1</code>。<code>r = 1</code> で完全な右上がりの一直線。<code>r = 0</code> は「直線的な関係がない」だけで、曲線関係まで否定するものではない。</li>
+          <li><strong>因果関係の判定</strong>：強い相関があっても、原因と結果の方向性は確定しない。第3の共通要因（潜伏変数）による<strong>見かけ上の相関（偽相関）</strong>の可能性もある。</li>
+        </ul>
+        <div class="svg-frame" style="padding: var(--space-sm);">
+          <svg viewBox="0 0 380 120" aria-label="偽相関（第3の共通要因）の仕組み図">
+            <rect x="110" y="8" width="160" height="32" rx="4" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.5"/>
+            <text x="190" y="29" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-primary-container)">第3の共通要因（潜伏変数）</text>
+            <line x1="150" y1="40" x2="80" y2="75" stroke="var(--outline)" stroke-width="2"/>
+            <line x1="230" y1="40" x2="300" y2="75" stroke="var(--outline)" stroke-width="2"/>
+            <rect x="15" y="75" width="130" height="34" rx="4" fill="var(--surface-container-low)" stroke="var(--outline-variant)"/>
+            <text x="80" y="96" text-anchor="middle" font-size="12" font-weight="600" fill="var(--on-surface)">変数 X</text>
+            <rect x="235" y="75" width="130" height="34" rx="4" fill="var(--surface-container-low)" stroke="var(--outline-variant)"/>
+            <text x="300" y="96" text-anchor="middle" font-size="12" font-weight="600" fill="var(--on-surface)">変数 Y</text>
+            <line x1="145" y1="92" x2="235" y2="92" stroke="var(--error)" stroke-width="2" stroke-dasharray="4 3"/>
+            <text x="190" y="86" text-anchor="middle" font-size="10" font-weight="700" fill="var(--error)">見かけ上の相関</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="qa-grid">
+      <div class="qa-item">
+        <button type="button" class="qa-trigger" onclick="toggleQa(this)" aria-expanded="false">
+          <span class="qa-trigger-left"><span class="qa-qnum">問1・2</span><span class="qa-ans-badge">正解：問1 イ ／ 問2 イ</span><span>表1の読み取りと四分位範囲</span></span>
+          <span class="qa-pts">計5点（思考・判断）</span>
+        </button>
+        <div class="qa-body"><p>問1：a（リザードンこうげき104最大）、b（ドククラゲHP80最大）、c（ビリリダマすばやさ100＞ピカチュウ90）が正。フシギダネのぼうぎょは49でナゾノクサ55より低いため d は誤り。問2：四分位範囲は箱の高さ（長さ）で中央50%の散らばりを表します。</p></div>
+      </div>
+      <div class="qa-item">
+        <button type="button" class="qa-trigger" onclick="toggleQa(this)" aria-expanded="false">
+          <span class="qa-trigger-left"><span class="qa-qnum">問3・4</span><span class="qa-ans-badge">正解：問3 ウ（誤り選択） ／ 問4 イ</span><span>箱ひげ図と表2の要約統計量</span></span>
+          <span class="qa-pts">計5点（思考・判断）</span>
+        </button>
+        <div class="qa-body"><p>問3：くさタイプのIQRは38.0で4タイプ中最大（最小はでんき15.0）のためウが誤り。問4：b（HPは平均59.5≒中央60.0で偏りが小さい）と d（こうげきのSD 26.9・IQR 35.0はどちらもぼうぎょのSD 17.1・IQR 30.0より大きい）が正。</p></div>
+      </div>
+      <div class="qa-item">
+        <button type="button" class="qa-trigger" onclick="toggleQa(this)" aria-expanded="false">
+          <span class="qa-trigger-left"><span class="qa-qnum">問5・6</span><span class="qa-ans-badge">正解：問5 エ（誤り選択） ／ 問6 ウ</span><span>散布図の傾向と相関係数 r</span></span>
+          <span class="qa-pts">計4点（思考・判断）</span>
+        </button>
+        <div class="qa-body"><p>問5：正の相関は全体傾向であり「例外なく必ず高くなる」とは言えないためエが誤り。問6：相関係数は <code>-1 ≦ r ≦ 1</code> で、<code>r = 1</code> のとき全点が右上がりの一直線上に並びます。</p></div>
+      </div>
+      <div class="qa-item">
+        <button type="button" class="qa-trigger" onclick="toggleQa(this)" aria-expanded="false">
+          <span class="qa-trigger-left"><span class="qa-qnum">問7・8</span><span class="qa-ans-badge">正解：問7 ウ ／ 問8 イ（誤り選択）</span><span>因果関係・偽相関と統計指標の総括</span></span>
+          <span class="qa-pts">計7点（思考・判断）</span>
+        </button>
+        <div class="qa-body"><p>問7：a, b, dが正（相関から原因と結果の方向は決まらないため c は誤り）。問8は誤り選択で、箱の幅（IQR）が広いほどばらつきは「大きい」ため d のみが誤り＝<strong>イ</strong>。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 7: FLASHCARDS -->
+  <section id="flashcards" class="exam-section reveal-block">
+    <div>
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">SECTION 07 / FLASHCARDS</span>
+          <span class="dossier-meta">重要ポイント暗記カード（全18枚）</span>
+        </div>
+        <span class="dossier-meta" id="fc-mastery-text">習得済み：0 / 18 枚</span>
+      </div>
+      <h2 class="section-heading">フラッシュカードで試験直前の重要知識を総仕上げ</h2>
+      <p class="section-standfirst">カードをクリックすると裏面の解説が表示されます。単元別に絞り込んで「覚えた」をチェックしましょう。</p>
+    </div>
+
+    <div class="interactive-stage">
+      <div class="controls-row" style="justify-content: space-between;">
+        <div class="chip-row" role="group" aria-label="フラッシュカード単元フィルタ">
+          <button type="button" class="btn btn-secondary is-active" onclick="filterFlashcards('all', this)">すべて (18)</button>
+          <button type="button" class="btn btn-secondary" onclick="filterFlashcards('hw', this)">第1・2問</button>
+          <button type="button" class="btn btn-secondary" onclick="filterFlashcards('py', this)">第3問 Python</button>
+          <button type="button" class="btn btn-secondary" onclick="filterFlashcards('nw', this)">第4問 NW・安全</button>
+          <button type="button" class="btn btn-secondary" onclick="filterFlashcards('db', this)">第5問 DB</button>
+          <button type="button" class="btn btn-secondary" onclick="filterFlashcards('stat', this)">第6問 分析</button>
+        </div>
+        <button type="button" class="btn btn-secondary" id="fc-reset-btn" onclick="resetFlashcards(this)">習得リセット</button>
+      </div>
+
+      <div class="progress-track" aria-label="フラッシュカード習得進捗">
+        <div class="progress-fill" id="fc-progress-bar" style="width: 0%;"></div>
+      </div>
+
+      <div class="flashcard-scene">
+        <button type="button" class="flashcard-btn" id="fc-card-btn" onclick="flipFlashcard()" aria-label="フラッシュカードをめくる">
+          <div class="flashcard-inner">
+            <div class="flashcard-face">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span class="tag-chip" id="fc-unit-tag">第1問</span>
+                <span class="dossier-meta" id="fc-counter">CARD 1 / 18</span>
+              </div>
+              <p class="flashcard-term" id="fc-front-text">読み込み中…</p>
+              <span class="dossier-meta">クリック / Enter で裏面の解説を表示</span>
+            </div>
+            <div class="flashcard-face flashcard-face--back">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span class="tag-chip tag-chip--green">解答・解説</span>
+                <span class="dossier-meta" id="fc-status-badge">未チェック</span>
+              </div>
+              <p class="flashcard-answer" id="fc-back-text"></p>
+              <span class="dossier-meta">下のボタンで記録して次のカードへ</span>
+            </div>
+          </div>
+        </button>
+      </div>
+
+      <div class="controls-row" style="justify-content: space-between;">
+        <div class="chip-row">
+          <button type="button" class="btn btn-secondary" onclick="moveFlashcard(-1)">前のカード</button>
+          <button type="button" class="btn btn-secondary" onclick="moveFlashcard(1)">次のカード</button>
+        </div>
+        <div class="chip-row">
+          <button type="button" class="btn btn-secondary" onclick="markFlashcard(false)">もう一度復習</button>
+          <button type="button" class="btn" onclick="markFlashcard(true)">覚えた</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 8: MINI QUIZ -->
+  <section id="quiz" class="exam-section reveal-block">
+    <div>
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">SECTION 08 / CHECK QUIZ</span>
+          <span class="dossier-meta">理解度確認ミニクイズ（全8問）</span>
+        </div>
+        <span class="dossier-meta" id="quiz-score-meta">スコア：0 / 8 問正解</span>
+      </div>
+      <h2 class="section-heading">最後の理解度チェック：考査の重要ポイントを8問で確認</h2>
+      <p class="section-standfirst">間違えやすいひっかけ選択肢を含めた8問です。回答すると即座に解説が表示されます。</p>
+    </div>
+
+    <div class="interactive-stage" id="quiz-container">
+      <div class="stage-header">
+        <span class="dossier-meta" id="quiz-progress-label">QUESTION 1 / 8</span>
+        <button type="button" class="btn btn-secondary" id="quiz-reset-btn" onclick="resetQuiz(this)">クイズをやり直す</button>
+      </div>
+
+      <div id="quiz-question-box">
+        <div class="chip-row" style="margin-bottom: var(--space-sm);">
+          <span class="tag-chip" id="quiz-unit-badge">第1問</span>
+        </div>
+        <h3 class="stage-title" id="quiz-prompt" style="font-size: 1.15rem; margin-bottom: var(--space-md);"></h3>
+        <div class="quiz-options" id="quiz-options-list"></div>
+      </div>
+
+      <div id="quiz-feedback" class="status-banner" style="display: none;"></div>
+
+      <div id="quiz-summary" style="display: none;">
+        <div class="aside-box">
+          <h3 class="aside-title">確認クイズ結果サマリー</h3>
+          <p id="quiz-summary-text" style="margin: 0;"></p>
+        </div>
+      </div>
+
+      <div class="controls-row" style="justify-content: flex-end;">
+        <button type="button" class="btn btn-secondary" id="quiz-prev-btn" onclick="stepQuiz(-1)">前の問題</button>
+        <button type="button" class="btn" id="quiz-next-btn" onclick="stepQuiz(1)">次の問題</button>
+      </div>
+    </div>
+  </section>
+
+  <footer style="border-top: var(--section-rule); padding-top: var(--space-md); color: var(--on-surface-variant); font-size: 0.85rem;">
+    出典：令和8年度 第2学期期末考査 2年情報Ⅰ 問題冊子および模範解答・配点表・解説資料に基づき作成。
+  </footer>
+
+</div>
+
+<api-shim></api-shim>
+<script>
+// === DATA DEFINITIONS (backtick template literals for safety) ===
+var hwScenarios = {
+  io: {
+    msg: `<strong>入力→処理→出力：</strong>カメラやマイク（入力装置）で取り込んだデータをメモリ経由でCPUが処理し、ディスプレイやスピーカー（出力装置）へ送り出します（問1）。`,
+    memW: `46`,
+    memFill: `var(--data-1)`,
+    memNote: `作業机の広さに相当`,
+    ssdNote: `長期保管する「引き出し」（電源オフでも消えない）`
+  },
+  os: {
+    msg: `<strong>OS（基本ソフトウェア）の仲介（問2）：</strong>メーカーや型番の違いをOSが吸収してくれるため、写真編集やSNS・ゲームアプリがどのスマホでも同じように動作します。`,
+    memW: `54`,
+    memFill: `var(--data-2)`,
+    memNote: `OSがアプリごとに作業領域を割当`,
+    ssdNote: `OSがファイル読み書きを仲介管理`
+  },
+  mem: {
+    msg: `<strong>メモリ不足による動作低下（問3）：</strong>ゲームを複数同時起動すると「作業机（メモリ）」が満杯になり、OSが低速なSSDを代わりに使うため全体の処理速度が落ちます。`,
+    memW: `102`,
+    memFill: `var(--error)`,
+    memNote: `満杯！一度に扱えるデータ限界`,
+    ssdNote: `メモリ不足を補うため低速な退避が発生`
+  }
+};
+
+var gateState = { A: 0, B: 0, C: 0 };
+
+var p2BugActive = false;
+
+var pokeTable1 = [
+  { id: 1, name: `フシギダネ`, type: `くさ`, atk: 49, def: 49, spd: 45, hp: 45 },
+  { id: 4, name: `ヒトカゲ`, type: `ほのお`, atk: 52, def: 43, spd: 65, hp: 39 },
+  { id: 6, name: `リザードン`, type: `ほのお`, atk: 104, def: 78, spd: 100, hp: 78 },
+  { id: 7, name: `ゼニガメ`, type: `みず`, atk: 48, def: 65, spd: 43, hp: 44 },
+  { id: 8, name: `カメール`, type: `みず`, atk: 63, def: 80, spd: 58, hp: 59 },
+  { id: 25, name: `ピカチュウ`, type: `でんき`, atk: 55, def: 40, spd: 90, hp: 35 },
+  { id: 26, name: `ライチュウ`, type: `でんき`, atk: 85, def: 50, spd: 110, hp: 60 },
+  { id: 43, name: `ナゾノクサ`, type: `くさ`, atk: 50, def: 55, spd: 30, hp: 45 },
+  { id: 54, name: `コダック`, type: `みず`, atk: 52, def: 48, spd: 55, hp: 50 },
+  { id: 60, name: `ニョロモ`, type: `みず`, atk: 50, def: 40, spd: 90, hp: 40 },
+  { id: 69, name: `マダツボミ`, type: `くさ`, atk: 75, def: 35, spd: 40, hp: 50 },
+  { id: 72, name: `メノクラゲ`, type: `みず`, atk: 40, def: 35, spd: 70, hp: 40 },
+  { id: 73, name: `ドククラゲ`, type: `みず`, atk: 70, def: 65, spd: 100, hp: 80 },
+  { id: 77, name: `ポニータ`, type: `ほのお`, atk: 85, def: 55, spd: 90, hp: 50 },
+  { id: 78, name: `ギャロップ`, type: `ほのお`, atk: 100, def: 70, spd: 105, hp: 65 },
+  { id: 100, name: `ビリリダマ`, type: `でんき`, atk: 30, def: 50, spd: 100, hp: 40 },
+  { id: 101, name: `マルマイン`, type: `でんき`, atk: 50, def: 70, spd: 150, hp: 60 },
+  { id: 120, name: `ヒトデマン`, type: `みず`, atk: 45, def: 55, spd: 85, hp: 30 },
+  { id: 121, name: `スターミー`, type: `みず`, atk: 75, def: 85, spd: 115, hp: 60 },
+  { id: 125, name: `エレブー`, type: `でんき`, atk: 83, def: 57, spd: 105, hp: 65 }
+];
+
+var flashcardsData = [
+  { id: 0, cat: `hw`, unit: `第1問・問1`, front: `五大装置のうち「入力装置」と「出力装置」の代表例は？`, back: `入力装置：カメラ・マイク・タッチパネル・キーボード（外部データを内部へ）。出力装置：ディスプレイ・スピーカー（処理結果を外部へ）。` },
+  { id: 1, cat: `hw`, unit: `第1問・問2`, front: `基本ソフトウェア（OS）が果たす仲介の役割とは？`, back: `メーカーや型番など個々のハードウェアの違いを吸収し、応用ソフトウェア（アプリ）がどの端末でも共通して動作できるよう管理・仲介する。` },
+  { id: 2, cat: `hw`, unit: `第1問・問3`, front: `主記憶装置（メモリ）は人間の何に例えられる？`, back: `「作業場（作業机の天板の広さ）」。容量が不足すると一度に扱えるデータが限られ、補助記憶装置を使うため全体が遅くなる。` },
+  { id: 3, cat: `hw`, unit: `第2問・問2`, front: `CPUの演算回路は四則演算をどうやって処理している？`, back: `基本は足し算のみ。引き算は「2の補数」で足し算に変換、掛け算は足し算の繰り返し、割り算は引き算（補数の足し算）の繰り返し回数で計算。` },
+  { id: 4, cat: `hw`, unit: `第2問・問3`, front: `小数計算で 0.0000000000000002 のような誤差が出る理由は？`, back: `有限ビット数での表現限界による「丸め誤差」。10進数小数を2進数に変換すると循環小数になり途中で打ち切られるため。ビット数を増やすと減らせる。` },
+  { id: 5, cat: `py`, unit: `第3問・問2`, front: `Pythonの算術演算子 // と % の違いは？`, back: `// は割り算の商（整数部、端数切り捨て）、% は割り算の余り（剰余）を求める。1480 // 100 → 14、2300 % 500 → 300。` },
+  { id: 6, cat: `py`, unit: `第3問・問4`, front: `while文で条件に使っている変数を更新し忘れるとどうなる？`, back: `条件式が常に真（True）のまま変化しないため、繰り返し処理が永久に終わらない「無限ループ」が発生する。` },
+  { id: 7, cat: `py`, unit: `第3問・問5`, front: `要素数4のリスト cards で先頭要素と範囲外参照は？`, back: `インデックスは0始まりなので先頭は cards[0]、最後は cards[3]。cards[4] を指定すると範囲外エラー（IndexError）が発生する。` },
+  { id: 8, cat: `py`, unit: `第3問・問6`, front: `r=0..99 で if r<3: の次の elif r<15: が当たる確率は？`, back: `r >= 3 かつ r < 15、つまり 3〜14 の計12通り。全100通り中12通りなので確率は 12%（15%ではない！）。` },
+  { id: 9, cat: `nw`, unit: `第4問・問4`, front: `TCP と IP の役割分担は？`, back: `TCP：データの到着確認・順序の並べ替え・再送要求で信頼性を保証。IP：送信元・送信先IPアドレスを付与して目的地へ配送。` },
+  { id: 10, cat: `nw`, unit: `第4問・問5`, front: `電子メールの SMTP / POP / IMAP の違いは？`, back: `送信・配送＝SMTP。端末にダウンロードして受信＝POP。サーバ上のメールを複数端末で同期・閲覧管理＝IMAP。` },
+  { id: 11, cat: `nw`, unit: `第4問・問6`, front: `情報セキュリティ3要素（CIA）の「完全性」とは？`, back: `データが送信途中や保管中に改ざん・破壊されず、正確かつ最新の状態に保たれていること（機密性＝漏洩防止、可用性＝いつでも使える）。` },
+  { id: 12, cat: `nw`, unit: `第4問・問8・9`, front: `公開鍵暗号の弱点と、ソーシャルエンジニアリング対策の注意点は？`, back: `公開鍵暗号は処理が遅いため大容量通信では共通鍵と併用する。ソーシャルエンジニアリング（覗き見等）は技術対策だけでは完全に防げない。` },
+  { id: 13, cat: `nw`, unit: `第4問・問10`, front: `「フェイルセーフ」と「フールプルーフ」の違いは？`, back: `フェイルセーフ：機器の故障・破損時に常に安全側へ制御を倒す設計。フールプルーフ：利用者が誤操作しても事故や誤動作にならない設計。` },
+  { id: 14, cat: `db`, unit: `第5問・問5・6`, front: `関係データモデルの「レコード」「フィールド」とDBMSの「排他制御」とは？`, back: `1行＝レコード（タプル）、1列＝フィールド（属性）。排他制御は複数人が同時に同じデータを更新しても矛盾が起きないよう制御する機能。` },
+  { id: 15, cat: `db`, unit: `第5問・問7・8`, front: `「オープンデータ」の商用利用と「非構造化データ」の扱いは？`, back: `オープンデータは営利目的の二次利用も認められている。自由記述や画像などの非構造化データも、AI解析等で保存・分析が可能。` },
+  { id: 16, cat: `stat`, unit: `第6問・問2・8`, front: `箱ひげ図の「四分位範囲（IQR）」が示す意味は？`, back: `第3四分位 − 第1四分位（箱の幅・高さ）に相当し、中央50%の散らばりを表す。箱が広いほどばらつきが大きく、外れ値の影響を受けにくい。` },
+  { id: 17, cat: `stat`, unit: `第6問・問6・7`, front: `相関係数 r の範囲と「偽相関（見かけ上の相関）」とは？`, back: `-1 ≦ r ≦ 1（r=1で右上がり一直線）。強い相関があっても因果関係があるとは限らず、第3の共通要因（潜伏変数）による偽相関に注意。` }
+];
+
+var quizQuestions = [
+  {
+    unit: `第2問・問3`,
+    prompt: `小数の計算で「0.0000000000000002」のような意図しない細かい誤差が現れる原因と対策として、正しい組み合わせはどれ？`,
+    options: [
+      { key: `ア`, text: `有限ビット数で2進数小数を表現する際の丸め誤差であり、ビット数を増やすと誤差を減らせる。` },
+      { key: `イ`, text: `プログラミングの文法エラー（バグ）であり、正しいコードに書き直せば完全に消滅する。` },
+      { key: `ウ`, text: `コンピュータは整数しか扱えず、小数は画面表示用の文字列として計算しているため。` },
+      { key: `エ`, text: `CPUが10進数へ逆変換するときに余りを切り捨てるため、100円単位でしか計算できない。` }
+    ],
+    answer: 0,
+    explain: `正解は ア。0.1などの小数は2進数にすると循環小数になり、定められた有限ビット数で打ち切られるため「丸め誤差」が生じます。`
+  },
+  {
+    unit: `第3問・問6`,
+    prompt: `r = random.randint(0, 99) の直後に「if r < 3: ウルトラレア / elif r < 15: スーパーレア」と書かれた場合、スーパーレアが当たる確率は？`,
+    options: [
+      { key: `ア`, text: `3%` },
+      { key: `イ`, text: `12%` },
+      { key: `ウ`, text: `15%` },
+      { key: `エ`, text: `30%` }
+    ],
+    answer: 1,
+    explain: `正解は イ（12%）。r が 0, 1, 2 のときは上の if に入るため、elif r < 15 に到達するのは 3〜14 の 12通り（12/100 = 12%）です。`
+  },
+  {
+    unit: `第3問・問4`,
+    prompt: `while total_point < 100: のブロック内から「total_point = total_point + get_point」を消し忘れて実行するとどうなる？`,
+    options: [
+      { key: `ア`, text: `total_point が0のまま変化せず、条件が常に真となって無限ループが発生する。` },
+      { key: `イ`, text: `更新されないため直ちに条件が偽となり、1度も実行されずに終了する。` },
+      { key: `ウ`, text: `Pythonの文法エラー（SyntaxError）となり実行前に停止する。` },
+      { key: `エ`, text: `items_bought が100に達した時点で自動的に終了する。` }
+    ],
+    answer: 0,
+    explain: `正解は ア。条件式に使われている変数が更新されないため、0 < 100 が永遠に True となりプログラムが終わらなくなります。`
+  },
+  {
+    unit: `第4問・問5`,
+    prompt: `電子メールの「送信・配送」と「サーバ上のメールを複数端末で同期して閲覧・管理」にそれぞれ使われるプロトコルは？`,
+    options: [
+      { key: `ア`, text: `送信：POP ／ 複数端末同期：SMTP` },
+      { key: `イ`, text: `送信：SMTP ／ 複数端末同期：IMAP` },
+      { key: `ウ`, text: `送信：IMAP ／ 複数端末同期：DNS` },
+      { key: `エ`, text: `送信：SMTP ／ 複数端末同期：POP` }
+    ],
+    answer: 1,
+    explain: `正解は イ。メール送信・配送は SMTP、サーバ上にメールを残して複数端末から同期管理・閲覧するのは IMAP です（POPは端末へダウンロード受信）。`
+  },
+  {
+    unit: `第4問・問8`,
+    prompt: `暗号化技術（共通鍵暗号・公開鍵暗号・SSL/TLS）に関する記述として「誤っている」ものはどれ？`,
+    options: [
+      { key: `ア`, text: `共通鍵暗号方式は、暗号化と復号に同じ鍵を使用する。` },
+      { key: `イ`, text: `公開鍵暗号方式は、公開鍵と秘密鍵のペアを使用する。` },
+      { key: `ウ`, text: `SSL/TLS通信では、WebブラウザとWebサーバ間の通信を暗号化して保護する。` },
+      { key: `エ`, text: `公開鍵暗号方式は非常に高速なため、大容量データの通信には常に公開鍵暗号のみが使われる。` }
+    ],
+    answer: 3,
+    explain: `正解は エ（誤り）。公開鍵暗号方式は複雑な計算を行うため共通鍵暗号より処理が遅く、実際のSSL/TLS通信では共通鍵の受け渡しに公開鍵を使い、データ本体は共通鍵で高速に暗号化します。`
+  },
+  {
+    unit: `第5問・問6`,
+    prompt: `DBMS（データベース管理システム）について述べた記述のうち、「正しい」ものはどれ？`,
+    options: [
+      { key: `ア`, text: `DBMSは文字入力を画面に物理描画するためのハードウェア装置である。` },
+      { key: `イ`, text: `DBMSを導入すれば自動的に完璧なため、アクセス権限の設定機能は存在しない。` },
+      { key: `ウ`, text: `複数の利用者が同時にデータを更新する際の矛盾を防ぐため「排他制御」を行う。` },
+      { key: `エ`, text: `オープンデータは営利目的の二次利用が一律禁止されているためDBに保存できない。` }
+    ],
+    answer: 2,
+    explain: `正解は ウ。DBMSはソフトウェアであり、排他制御や障害復旧（リカバリ）、アクセス権限設定などのセキュリティ機能を備えています。`
+  },
+  {
+    unit: `第6問・問4`,
+    prompt: `表2（N=100）で「こうげき（平均68.8, SD 26.9, Q1=50, Q3=85）」と「ぼうぎょ（平均56.0, SD 17.1, Q1=40, Q3=70）」を比較した正しい考察はどれ？`,
+    options: [
+      { key: `ア`, text: `こうげきの四分位範囲は150.0であり、ぼうぎょよりばらつきが大きい。` },
+      { key: `イ`, text: `こうげきの標準偏差も四分位範囲（35.0）も、どちらもぼうぎょ（SD 17.1, IQR 30.0）より大きく、ばらつきが大きい。` },
+      { key: `ウ`, text: `平均値は外れ値の影響を全く受けないため、こうげきの代表値として中央値より常に優れている。` },
+      { key: `エ`, text: `標準偏差が大きいほど、データは平均値のすぐ近くに集中して分布している。` }
+    ],
+    answer: 1,
+    explain: `正解は イ。150.0は「最大値−最小値（範囲）」です。標準偏差も四分位範囲（Q3−Q1）も大きいほど散らばりが大きいことを表します。`
+  },
+  {
+    unit: `第6問・問7`,
+    prompt: `データ分析における「相関関係」と「因果関係」の区別について、誤っている記述はどれ？`,
+    options: [
+      { key: `ア`, text: `強い相関があっても、直ちに一方が原因で他方が結果であるとは結論付けられない。` },
+      { key: `イ`, text: `第3の共通要因（潜伏変数）によって見た目上の相関が出る現象を「偽相関」と呼ぶ。` },
+      { key: `ウ`, text: `散布図で右上がりの強い傾向が見られた場合、必ず原因と結果の方向性が一方向に確定する。` },
+      { key: `エ`, text: `因果関係を証明するには、実験計画や第3の要因の制御など相関係数以外の検証が必要である。` }
+    ],
+    answer: 2,
+    explain: `正解は ウ（誤り）。散布図の強い正の相関だけでは「X→Y」「Y→X」「第3の要因による偽相関」のいずれなのか確定できません。`
+  }
+];
+
+// === STATE ===
+var appState = {
+  masteredIds: [],
+  quizAnswers: {}
+};
+var fcFilter = `all`;
+var fcFilteredList = flashcardsData.slice();
+var fcIndex = 0;
+var quizCurrent = 0;
+
+// === HOISTED HANDLERS ===
+function persistState() {
+  if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+    window.notebookAppApi.setAppState(appState).catch(function () {});
+  }
+}
+
+function toggleQa(btn) {
+  if (!btn) return;
+  var item = btn.parentElement;
+  if (!item) return;
+  var open = item.classList.toggle(`is-open`);
+  btn.setAttribute(`aria-expanded`, open ? `true` : `false`);
+}
+
+function setHwScenario(key) {
+  var data = hwScenarios[key];
+  if (!data) return;
+  var btns = [`io`, `os`, `mem`];
+  for (var i = 0; i < btns.length; i++) {
+    var b = document.getElementById(`hw-btn-` + btns[i]);
+    if (b) b.classList.toggle(`is-active`, btns[i] === key);
+  }
+  var bar = document.getElementById(`hw-mem-bar`);
+  if (bar) {
+    bar.setAttribute(`width`, data.memW);
+    bar.setAttribute(`fill`, data.memFill);
+  }
+  var mNote = document.getElementById(`hw-mem-note`);
+  if (mNote) mNote.textContent = data.memNote;
+  var sNote = document.getElementById(`hw-ssd-note`);
+  if (sNote) sNote.textContent = data.ssdNote;
+  var status = document.getElementById(`hw-status`);
+  if (status) {
+    status.innerHTML = data.msg;
+    status.className = `status-banner` + (key === `mem` ? ` is-error` : ``);
+  }
+}
+
+function toggleGate(ch) {
+  gateState[ch] = gateState[ch] === 1 ? 0 : 1;
+  var btn = document.getElementById(`gate-` + ch.toLowerCase());
+  var valEl = document.getElementById(`gate-` + ch.toLowerCase() + `-val`);
+  if (btn) btn.classList.toggle(`is-on`, gateState[ch] === 1);
+  if (valEl) valEl.textContent = gateState[ch] === 1 ? `1 (ON)` : `0 (OFF)`;
+  renderGateDiagram();
+}
+
+function renderGateDiagram() {
+  var ab = (gateState.A && gateState.B) ? 1 : 0;
+  var out = (ab || gateState.C) ? 1 : 0;
+  var onColor = `var(--data-2)`;
+  var offColor = `var(--data-context)`;
+
+  var wa = document.getElementById(`wire-a`);
+  var wb = document.getElementById(`wire-b`);
+  var wc = document.getElementById(`wire-c`);
+  var wab = document.getElementById(`wire-ab`);
+  var wout = document.getElementById(`wire-out`);
+  var vab = document.getElementById(`val-ab`);
+  var lamp = document.getElementById(`lamp-circle`);
+  var ltxt = document.getElementById(`lamp-text`);
+  var status = document.getElementById(`gate-status`);
+
+  if (wa) wa.setAttribute(`stroke`, gateState.A ? onColor : offColor);
+  if (wb) wb.setAttribute(`stroke`, gateState.B ? onColor : offColor);
+  if (wc) wc.setAttribute(`stroke`, gateState.C ? onColor : offColor);
+  if (wab) wab.setAttribute(`stroke`, ab ? onColor : offColor);
+  if (wout) wout.setAttribute(`stroke`, out ? onColor : offColor);
+  if (vab) vab.textContent = `A∩B=` + ab;
+  if (lamp) {
+    lamp.setAttribute(`fill`, out ? `var(--primary-container)` : `var(--surface-container)`);
+    lamp.setAttribute(`stroke`, out ? `var(--outline)` : `var(--outline-variant)`);
+  }
+  if (ltxt) {
+    ltxt.textContent = out ? `点灯!` : `消灯`;
+    ltxt.setAttribute(`fill`, out ? `var(--on-primary-container)` : `var(--on-surface-variant)`);
+  }
+  if (status) {
+    status.className = `status-banner` + (out ? ` is-positive` : ``);
+    status.innerHTML = `条件式：<code>(` + gateState.A + ` AND ` + gateState.B + `) OR ` + gateState.C + ` = ` + out + `</code>（` + (out ? `照明点灯` : `消灯`) + `）`;
+  }
+}
+
+function runFloatDemo(expr, actual, exact) {
+  var resEl = document.getElementById(`float-result`);
+  var diffEl = document.getElementById(`float-diff`);
+  var map = { '0.1 + 0.2': `err-btn-1`, '1.0 - 0.9': `err-btn-2`, '0.3 - 0.1 - 0.2': `err-btn-3` };
+  for (var k in map) {
+    var b = document.getElementById(map[k]);
+    if (b) b.classList.toggle(`is-active`, k === expr);
+  }
+  if (resEl) resEl.textContent = expr + ` = ` + actual;
+  var diff = actual - exact;
+  if (diffEl) diffEl.textContent = `本来の値 ` + exact + ` との誤差：` + (diff >= 0 ? `+` : ``) + diff;
+}
+
+function setProgram1Preset(val) {
+  var inp = document.getElementById(`p1-price-input`);
+  if (inp) inp.value = val;
+  updateProgram1(val);
+}
+
+function updateProgram1(raw) {
+  var price = parseInt(raw, 10);
+  if (isNaN(price) || price < 0) price = 0;
+  var base = Math.floor(price / 100);
+  var bonus = 0;
+  var branch = `ボーナスなし（1000円未満）`;
+
+  var l3 = document.getElementById(`p1-l3`);
+  var l4 = document.getElementById(`p1-l4`);
+  var l5 = document.getElementById(`p1-l5`);
+  var l6 = document.getElementById(`p1-l6`);
+  if (l3) l3.classList.remove(`is-highlight`);
+  if (l4) l4.classList.remove(`is-highlight`);
+  if (l5) l5.classList.remove(`is-highlight`);
+  if (l6) l6.classList.remove(`is-highlight`);
+
+  if (price >= 5000) {
+    bonus = 50;
+    branch = `if 条件が真（+50）`;
+    if (l3) l3.classList.add(`is-highlight`);
+    if (l4) l4.classList.add(`is-highlight`);
+  } else if (price >= 1000) {
+    bonus = 10;
+    branch = `elif 条件が真（+10）`;
+    if (l5) l5.classList.add(`is-highlight`);
+    if (l6) l6.classList.add(`is-highlight`);
+  }
+
+  var vp = document.getElementById(`p1-val-price`);
+  var vb = document.getElementById(`p1-val-base`);
+  var st = document.getElementById(`p1-status`);
+  if (vp) vp.textContent = price;
+  if (vb) vb.textContent = base;
+  if (st) {
+    st.innerHTML = `実行結果：<code>獲得ポイント: ` + (base + bonus) + `</code>（基本 ` + base + ` ＋ ` + branch + `）`;
+  }
+}
+
+function toggleProgram2Bug() {
+  p2BugActive = !p2BugActive;
+  var btn = document.getElementById(`p2-bug-btn`);
+  var tbody = document.getElementById(`p2-tbody`);
+  var st = document.getElementById(`p2-status`);
+  if (btn) btn.classList.toggle(`is-active`, p2BugActive);
+  if (!tbody || !st) return;
+
+  if (p2BugActive) {
+    tbody.innerHTML =
+      `<tr><td class="num-cell">開始前</td><td>—</td><td class="num-cell">0</td><td class="num-cell">0</td></tr>` +
+      `<tr><td class="num-cell">1回目</td><td>0 &lt; 100 (True)</td><td class="num-cell">0（更新なし）</td><td class="num-cell">1</td></tr>` +
+      `<tr><td class="num-cell">2回目</td><td>0 &lt; 100 (True)</td><td class="num-cell">0（更新なし）</td><td class="num-cell">2</td></tr>` +
+      `<tr class="is-active-row"><td class="num-cell">∞回目</td><td>0 &lt; 100 が永遠に True</td><td class="num-cell">0</td><td class="num-cell">止まらない…</td></tr>`;
+    st.className = `status-banner is-error`;
+    st.innerHTML = `無限ループ発生（問4）：<code>total_point</code> が 0 のまま増えないため、終了条件を満たせず処理が永遠に止まりません。`;
+  } else {
+    tbody.innerHTML =
+      `<tr><td class="num-cell">開始前</td><td>—</td><td class="num-cell">0</td><td class="num-cell">0</td></tr>` +
+      `<tr><td class="num-cell">1回目</td><td>0 &lt; 100 (True)</td><td class="num-cell">30</td><td class="num-cell">1</td></tr>` +
+      `<tr><td class="num-cell">2回目</td><td>30 &lt; 100 (True)</td><td class="num-cell">60</td><td class="num-cell">2</td></tr>` +
+      `<tr><td class="num-cell">3回目</td><td>60 &lt; 100 (True)</td><td class="num-cell">90</td><td class="num-cell">3</td></tr>` +
+      `<tr class="is-active-row"><td class="num-cell">4回目</td><td>90 &lt; 100 (True)→120で終了</td><td class="num-cell">120</td><td class="num-cell">4</td></tr>`;
+    st.className = `status-banner is-positive`;
+    st.innerHTML = `正常動作：4回目の加算で <code>total_point = 120</code> になり、次の判定 <code>120 &lt; 100</code> が False で終了。出力は <code>4</code>。`;
+  }
+}
+
+function setGachaBudget(val) {
+  var inp = document.getElementById(`gacha-budget`);
+  if (inp) inp.value = val;
+  runGachaSim();
+}
+
+function runGachaSim() {
+  var inp = document.getElementById(`gacha-budget`);
+  var out = document.getElementById(`gacha-output`);
+  if (!inp || !out) return;
+  var budget = parseInt(inp.value, 10);
+  if (isNaN(budget) || budget < 0) budget = 0;
+  if (budget > 15000) budget = 15000;
+  inp.value = budget;
+
+  var times = Math.floor(budget / 500);
+  var change = budget % 500;
+  var cards = [`ノーマル`, `レア`, `スーパーレア`, `ウルトラレア`];
+  var myCards = [];
+  for (var i = 0; i < times; i++) {
+    var r = Math.floor(Math.random() * 100);
+    if (r < 5) myCards.push(cards[3]);
+    else if (r < 25) myCards.push(cards[2]);
+    else if (r < 60) myCards.push(cards[1]);
+    else myCards.push(cards[0]);
+  }
+  out.innerHTML =
+    `<code>引いた回数: ` + times + `</code>（` + budget + ` // 500） ／ <code>おつり: ` + change + `</code>（` + budget + ` % 500）<br>` +
+    `<code>獲得カード一覧（len=` + myCards.length + `）: [` + myCards.map(function (c) { return `'` + c + `'`; }).join(`, `) + `]</code>`;
+}
+
+function setNwStep(step) {
+  var msgs = {
+    1: `<strong>1. DNS名前解決（空欄3・問7）：</strong>人間が読みやすいドメイン名（example.ed.jp）をコンピュータが識別するIPアドレスへ変換します。DNSサーバは世界中で階層構造を用いて分散管理されています。`,
+    2: `<strong>2. パケット通信とTCP/IP（空欄1,2・問4）：</strong>データを細かく分割し、IPが宛先アドレスを付与して経路配送、TCPが到着確認・順序並べ替え・再送要求で信頼性を保証します。`,
+    3: `<strong>3. SSL/TLS（問8・9）：</strong>URLは <code>https://</code> になります。計算が重い<strong>公開鍵暗号</strong>で「共通鍵」だけを安全に共有し、データ本体の通信は高速な<strong>共通鍵暗号</strong>で行います。`,
+    4: `<strong>4. メールと安全設計（問5,10）：</strong>メール送信はSMTP、複数端末同期はIMAP。故障時に安全側へ倒すのがフェイルセーフ、誤操作防止がフールプルーフ、予備機確保が冗長化です。`
+  };
+  for (var i = 1; i <= 4; i++) {
+    var btn = document.getElementById(`nw-btn-` + i);
+    var box = document.getElementById(`nw-box-` + i);
+    if (btn) btn.classList.toggle(`is-active`, i === step);
+    if (box) {
+      box.setAttribute(`fill`, i === step ? `var(--secondary-soft)` : `var(--surface-container-low)`);
+      box.setAttribute(`stroke`, i === step ? `var(--secondary)` : `var(--outline-variant)`);
+      box.setAttribute(`stroke-width`, i === step ? `2` : `1.5`);
+    }
+  }
+  var st = document.getElementById(`nw-status`);
+  if (st && msgs[step]) st.innerHTML = msgs[step];
+}
+
+function highlightDbPart(mode) {
+  var btns = { record: `db-btn-rec`, field: `db-btn-fld`, lock: `db-btn-lock` };
+  for (var k in btns) {
+    var b = document.getElementById(btns[k]);
+    if (b) b.classList.toggle(`is-active`, k === mode);
+  }
+  var r1 = document.getElementById(`db-row-1`);
+  var r2 = document.getElementById(`db-row-2`);
+  var col = document.getElementById(`db-col-grade`);
+  var st = document.getElementById(`db-status`);
+  if (r1) r1.classList.remove(`is-active-row`);
+  if (r2) r2.classList.remove(`is-active-row`);
+  if (col) col.style.background = ``;
+
+  if (mode === `record`) {
+    if (r1) r1.classList.add(`is-active-row`);
+    if (st) {
+      st.className = `status-banner`;
+      st.innerHTML = `<strong>レコード（タプル）＝表の1行分：</strong>1人の生徒の回答データ1件分を表します。同じ「回答ID」などの共通項目で別の表と結びつけることも可能です。`;
+    }
+  } else if (mode === `field`) {
+    if (col) col.style.background = `var(--primary-container)`;
+    if (st) {
+      st.className = `status-banner`;
+      st.innerHTML = `<strong>フィールド（属性）＝表の1列分：</strong>「学年」「利用頻度」など、データの項目名や属性を表します。`;
+    }
+  } else {
+    if (r1) r1.classList.add(`is-active-row`);
+    if (r2) r2.classList.add(`is-active-row`);
+    if (st) {
+      st.className = `status-banner is-warning`;
+      st.innerHTML = `<strong>排他制御（問6）：</strong>複数ユーザが同時に同じデータを更新しようとしても、DBMSが一時的にロックをかけてデータの矛盾を防ぎます。`;
+    }
+  }
+}
+
+function setScatterMode(mode) {
+  var b1 = document.getElementById(`sc-btn-def`);
+  var b2 = document.getElementById(`sc-btn-spd`);
+  if (b1) b1.classList.toggle(`is-active`, mode === `def`);
+  if (b2) b2.classList.toggle(`is-active`, mode === `spd`);
+  renderPokeScatter(mode);
+}
+
+function renderPokeScatter(mode) {
+  var svg = document.getElementById(`poke-scatter-svg`);
+  if (!svg) return;
+  var yKey = mode === `spd` ? `spd` : `def`;
+  var yLabel = mode === `spd` ? `すばやさ` : `ぼうぎょ`;
+  var yMax = mode === `spd` ? 160 : 100;
+
+  var typeColor = {
+    'ほのお': `var(--data-4)`,
+    'みず': `var(--data-1)`,
+    'くさ': `var(--data-3)`,
+    'でんき': `var(--data-2)`
+  };
+
+  var html = ``;
+  // Legend for Pokémon types
+  html += `<g aria-hidden="true">`;
+  html += `<circle cx="250" cy="14" r="4.5" fill="var(--data-4)"/><text x="258" y="18" font-size="10" fill="var(--on-surface-variant)">ほのお</text>`;
+  html += `<circle cx="300" cy="14" r="4.5" fill="var(--data-1)"/><text x="308" y="18" font-size="10" fill="var(--on-surface-variant)">みず</text>`;
+  html += `<circle cx="342" cy="14" r="4.5" fill="var(--data-3)"/><text x="350" y="18" font-size="10" fill="var(--on-surface-variant)">くさ</text>`;
+  html += `<circle cx="384" cy="14" r="4.5" fill="var(--data-2)"/><text x="392" y="18" font-size="10" fill="var(--on-surface-variant)">でんき</text>`;
+  html += `</g>`;
+
+  // Grid & Axes: plot x in [50..430] (atk 0..120), y in [180..26] (0..yMax)
+  html += `<line x1="50" y1="180" x2="435" y2="180" stroke="var(--on-surface)" stroke-width="1.5"/>`;
+  html += `<line x1="50" y1="26" x2="50" y2="180" stroke="var(--on-surface)" stroke-width="1.5"/>`;
+  html += `<text x="240" y="210" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-surface)">こうげき（表1抜粋20体）</text>`;
+  html += `<text x="16" y="103" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-surface)" transform="rotate(-90 16 103)">` + yLabel + `</text>`;
+
+  for (var gx = 30; gx <= 120; gx += 30) {
+    var px = 50 + (gx / 120) * 380;
+    html += `<line x1="` + px + `" y1="26" x2="` + px + `" y2="180" stroke="var(--outline-variant)" stroke-dasharray="2 3"/>`;
+    html += `<text x="` + px + `" y="194" text-anchor="middle" font-size="10" fill="var(--on-surface-variant)">` + gx + `</text>`;
+  }
+
+  for (var i = 0; i < pokeTable1.length; i++) {
+    var p = pokeTable1[i];
+    var cx = 50 + (p.atk / 120) * 380;
+    var cy = 180 - (p[yKey] / yMax) * 154;
+    var col = typeColor[p.type] || `var(--primary)`;
+    html += `<circle cx="` + cx.toFixed(1) + `" cy="` + cy.toFixed(1) + `" r="6" fill="` + col + `" stroke="var(--surface-container-low)" stroke-width="1.5" style="cursor:pointer;" tabindex="0" role="button" aria-label="` + p.name + ` こうげき` + p.atk + ` ` + yLabel + p[yKey] + `" onclick="inspectPokemon(` + i + `)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();inspectPokemon(` + i + `);}"/>`;
+  }
+  svg.innerHTML = html;
+}
+
+function inspectPokemon(idx) {
+  var p = pokeTable1[idx];
+  var box = document.getElementById(`poke-inspect`);
+  if (!p || !box) return;
+  box.innerHTML =
+    `<strong>` + p.name + `</strong>（` + p.type + `タイプ） — こうげき: <code>` + p.atk + `</code> ／ ぼうぎょ: <code>` + p.def + `</code> ／ すばやさ: <code>` + p.spd + `</code> ／ HP: <code>` + p.hp + `</code>`;
+}
+
+// === FLASHCARDS ===
+function filterFlashcards(cat, btnEl) {
+  fcFilter = cat;
+  var parent = btnEl ? btnEl.parentElement : null;
+  if (parent) {
+    var btns = parent.querySelectorAll(`button`);
+    for (var i = 0; i < btns.length; i++) btns[i].classList.remove(`is-active`);
+  }
+  if (btnEl) btnEl.classList.add(`is-active`);
+
+  fcFilteredList = flashcardsData.filter(function (c) {
+    return cat === `all` || c.cat === cat;
+  });
+  fcIndex = 0;
+  var cardBtn = document.getElementById(`fc-card-btn`);
+  if (cardBtn) cardBtn.classList.remove(`is-flipped`);
+  renderFlashcard();
+}
+
+function flipFlashcard() {
+  var btn = document.getElementById(`fc-card-btn`);
+  if (btn) btn.classList.toggle(`is-flipped`);
+}
+
+function moveFlashcard(delta) {
+  if (fcFilteredList.length === 0) return;
+  fcIndex = (fcIndex + delta + fcFilteredList.length) % fcFilteredList.length;
+  var btn = document.getElementById(`fc-card-btn`);
+  if (btn) btn.classList.remove(`is-flipped`);
+  renderFlashcard();
+}
+
+function markFlashcard(mastered) {
+  if (fcFilteredList.length === 0) return;
+  var card = fcFilteredList[fcIndex];
+  var pos = appState.masteredIds.indexOf(card.id);
+  if (mastered && pos === -1) {
+    appState.masteredIds.push(card.id);
+  } else if (!mastered && pos !== -1) {
+    appState.masteredIds.splice(pos, 1);
+  }
+  persistState();
+  moveFlashcard(1);
+}
+
+function resetFlashcards(btn) {
+  if (!btn) return;
+  if (btn.dataset.armed !== `true`) {
+    btn.dataset.armed = `true`;
+    btn.textContent = `もう一度押してリセット`;
+    return;
+  }
+  btn.dataset.armed = `false`;
+  btn.textContent = `習得リセット`;
+  appState.masteredIds = [];
+  persistState();
+  renderFlashcard();
+}
+
+function renderFlashcard() {
+  var card = fcFilteredList[fcIndex];
+  if (!card) return;
+  var unitEl = document.getElementById(`fc-unit-tag`);
+  var cntEl = document.getElementById(`fc-counter`);
+  var frontEl = document.getElementById(`fc-front-text`);
+  var backEl = document.getElementById(`fc-back-text`);
+  var stBadge = document.getElementById(`fc-status-badge`);
+  var mText = document.getElementById(`fc-mastery-text`);
+  var pBar = document.getElementById(`fc-progress-bar`);
+
+  var isMastered = appState.masteredIds.indexOf(card.id) !== -1;
+  if (unitEl) unitEl.textContent = card.unit;
+  if (cntEl) cntEl.textContent = `CARD ` + (fcIndex + 1) + ` / ` + fcFilteredList.length;
+  if (frontEl) frontEl.textContent = card.front;
+  if (backEl) backEl.textContent = card.back;
+  if (stBadge) stBadge.textContent = isMastered ? `習得済み` : `要確認`;
+
+  var count = appState.masteredIds.length;
+  if (mText) mText.textContent = `習得済み：` + count + ` / ` + flashcardsData.length + ` 枚`;
+  if (pBar) pBar.style.width = Math.round((count / flashcardsData.length) * 100) + `%`;
+}
+
+// === QUIZ ===
+function selectQuizOption(optIdx) {
+  appState.quizAnswers[quizCurrent] = optIdx;
+  persistState();
+  renderQuiz();
+}
+
+function stepQuiz(delta) {
+  var next = quizCurrent + delta;
+  if (next < 0) next = 0;
+  if (next >= quizQuestions.length) next = quizQuestions.length - 1;
+  quizCurrent = next;
+  renderQuiz();
+}
+
+function resetQuiz(btn) {
+  if (!btn) return;
+  if (btn.dataset.armed !== `true`) {
+    btn.dataset.armed = `true`;
+    btn.textContent = `もう一度押してリセット`;
+    return;
+  }
+  btn.dataset.armed = `false`;
+  btn.textContent = `クイズをやり直す`;
+  appState.quizAnswers = {};
+  quizCurrent = 0;
+  persistState();
+  renderQuiz();
+}
+
+function renderQuiz() {
+  var q = quizQuestions[quizCurrent];
+  if (!q) return;
+
+  var progEl = document.getElementById(`quiz-progress-label`);
+  var badgeEl = document.getElementById(`quiz-unit-badge`);
+  var promptEl = document.getElementById(`quiz-prompt`);
+  var listEl = document.getElementById(`quiz-options-list`);
+  var fbEl = document.getElementById(`quiz-feedback`);
+  var prevBtn = document.getElementById(`quiz-prev-btn`);
+  var nextBtn = document.getElementById(`quiz-next-btn`);
+  var scoreMeta = document.getElementById(`quiz-score-meta`);
+  var summaryBox = document.getElementById(`quiz-summary`);
+  var summaryTxt = document.getElementById(`quiz-summary-text`);
+
+  if (progEl) progEl.textContent = `QUESTION ` + (quizCurrent + 1) + ` / ` + quizQuestions.length;
+  if (badgeEl) badgeEl.textContent = q.unit;
+  if (promptEl) promptEl.textContent = q.prompt;
+
+  var chosen = appState.quizAnswers.hasOwnProperty(quizCurrent) ? appState.quizAnswers[quizCurrent] : null;
+
+  if (listEl) {
+    var html = ``;
+    for (var i = 0; i < q.options.length; i++) {
+      var cls = `quiz-option`;
+      if (chosen !== null) {
+        if (i === q.answer) cls += ` is-correct`;
+        else if (i === chosen) cls += ` is-wrong`;
+      }
+      html += `<button type="button" class="` + cls + `" onclick="selectQuizOption(` + i + `)" ` + (chosen !== null ? `disabled` : ``) + `>` +
+        `<span class="quiz-opt-key">` + q.options[i].key + `</span>` +
+        `<span>` + q.options[i].text + `</span>` +
+        `</button>`;
+    }
+    listEl.innerHTML = html;
+  }
+
+  if (fbEl) {
+    if (chosen !== null) {
+      var isOk = chosen === q.answer;
+      fbEl.style.display = `block`;
+      fbEl.className = `status-banner ` + (isOk ? `is-positive` : `is-error`);
+      fbEl.innerHTML = (isOk ? `<strong>正解！</strong> ` : `<strong>不正解：</strong> `) + q.explain;
+    } else {
+      fbEl.style.display = `none`;
+    }
+  }
+
+  var answeredCount = 0;
+  var correctCount = 0;
+  for (var idx = 0; idx < quizQuestions.length; idx++) {
+    if (appState.quizAnswers.hasOwnProperty(idx)) {
+      answeredCount++;
+      if (appState.quizAnswers[idx] === quizQuestions[idx].answer) correctCount++;
+    }
+  }
+
+  if (scoreMeta) scoreMeta.textContent = `スコア：` + correctCount + ` / ` + quizQuestions.length + ` 問正解`;
+  if (prevBtn) prevBtn.disabled = quizCurrent === 0;
+  if (nextBtn) nextBtn.disabled = quizCurrent === quizQuestions.length - 1;
+
+  if (summaryBox && summaryTxt) {
+    if (answeredCount === quizQuestions.length) {
+      summaryBox.style.display = `block`;
+      var comment = correctCount >= 7
+        ? `素晴らしい理解度です！考査本番でも思考・判断問題を落ち着いてトレースできれば高得点が狙えます。`
+        : `間違えた問題の該当セクションに戻り、図解やトレースをもう一度動かして仕組みを確認しましょう。`;
+      summaryTxt.textContent = `全8問中 ${correctCount} 問正解（正答率 ${Math.round((correctCount / 8) * 100)}%）。${comment}`;
+    } else {
+      summaryBox.style.display = `none`;
+    }
+  }
+}
+
+// === INITIALIZATION ===
+document.addEventListener(`DOMContentLoaded`, async function () {
+  if (window.lucide && typeof window.lucide.createIcons === `function`) {
+    window.lucide.createIcons();
+  }
+
+  if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+    try {
+      var saved = await window.notebookAppApi.getAppState();
+      if (saved && typeof saved === `object`) {
+        if (Array.isArray(saved.masteredIds)) appState.masteredIds = saved.masteredIds;
+        if (saved.quizAnswers && typeof saved.quizAnswers === `object`) appState.quizAnswers = saved.quizAnswers;
+      }
+    } catch (e) {}
+  }
+
+  renderGateDiagram();
+  renderPokeScatter(`def`);
+  renderFlashcard();
+  renderQuiz();
+
+  // Scroll Reveal Observer
+  var blocks = document.querySelectorAll(`.reveal-block`);
+  if (`IntersectionObserver` in window) {
+    var io = new IntersectionObserver(function (entries) {
+      for (var i = 0; i < entries.length; i++) {
+        if (entries[i].isIntersecting) {
+          entries[i].target.classList.add(`is-visible`);
+          io.unobserve(entries[i].target);
+        }
+      }
+    }, { threshold: 0.08 });
+    for (var j = 0; j < blocks.length; j++) io.observe(blocks[j]);
+  } else {
+    for (var k = 0; k < blocks.length; k++) blocks[k].classList.add(`is-visible`);
+  }
+
+  if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+    window.notebookAppApi.notifyAppReady();
+  }
+});
+</script>
+</body>
+</html>
