@@ -701,85 +701,6 @@
       color: var(--secondary);
     }
 
-    /* Curriculum Balance Visualization */
-    .chart-card {
-      background: var(--surface-container-low);
-      border-radius: var(--rounded-lg);
-      box-shadow: var(--shadow-sky);
-      padding: var(--space-xl);
-    }
-
-    .chart-rows {
-      display: grid;
-      gap: var(--space-md);
-      margin-top: var(--space-lg);
-    }
-
-    .chart-row {
-      display: grid;
-      grid-template-columns: minmax(140px, 210px) minmax(0, 1fr) auto;
-      gap: var(--space-md);
-      align-items: center;
-    }
-
-    .chart-row-label {
-      font-weight: 700;
-      font-size: 0.9375rem;
-      color: var(--on-surface);
-    }
-
-    .lollipop-track {
-      display: flex;
-      align-items: center;
-      gap: var(--space-xs);
-      background: var(--surface-container);
-      border-radius: var(--rounded-full);
-      padding: var(--space-xs);
-      height: 28px;
-      position: relative;
-    }
-
-    .lollipop-seg {
-      height: 20px;
-      border-radius: var(--rounded-full);
-      transition: width var(--dur-long) var(--ease-out);
-      min-width: 12px;
-    }
-    .seg-core { background: var(--data-1); }
-    .seg-extra { background: var(--data-3); }
-
-    .chart-row-num {
-      font-family: var(--font-headline);
-      font-weight: 800;
-      font-variant-numeric: tabular-nums;
-      color: var(--on-surface);
-      font-size: 0.9375rem;
-      white-space: nowrap;
-    }
-
-    .chart-legend {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-md);
-      margin-top: var(--space-md);
-      font-size: var(--label-size);
-      font-weight: 700;
-      color: var(--on-surface-variant);
-    }
-
-    .legend-item {
-      display: inline-flex;
-      align-items: center;
-      gap: var(--space-xs);
-    }
-
-    .legend-dot {
-      width: 12px;
-      height: 12px;
-      border-radius: var(--rounded-full);
-      display: inline-block;
-    }
-
     /* TOC Explorer Controls */
     .explorer-controls {
       background: var(--surface-container-low);
@@ -1046,10 +967,6 @@
       .chapters-grid {
         grid-template-columns: 1fr;
       }
-      .chart-row {
-        grid-template-columns: 1fr;
-        gap: var(--space-xs);
-      }
       .top-nav {
         padding: var(--space-md);
       }
@@ -1098,10 +1015,6 @@
             <i data-lucide="book-open" aria-hidden="true" width="16" height="16"></i>
             <span>章別マップ</span>
           </a>
-          <a class="nav-pill" href="#curriculum-chart">
-            <i data-lucide="bar-chart-3" aria-hidden="true" width="16" height="16"></i>
-            <span>単元バランス</span>
-          </a>
           <a class="nav-pill" href="#toc-explorer">
             <i data-lucide="search" aria-hidden="true" width="16" height="16"></i>
             <span>全単元リスト</span>
@@ -1117,10 +1030,10 @@
           <div>
             <span class="badge">教科書目次ベース・学習スタートハブ</span>
             <h1 id="hero-heading" class="display" style="margin-top: var(--space-md);">
-              情報Ⅰの学びを、もっと<em>ポップ</em>に。
+              情報Ⅰの学びを、<br/>もっと<em>楽しく</em>
             </h1>
             <p class="hero-lede">
-              全4章・40の基本単元と24の「その他」発展トピックをすっきり整理した学習ポータルです。解説スライド、確認クイズ、ケーススタディ集、定期考査の解答解説まで、このトップページから迷わずアクセスできます。
+              全4章・40の基本単元と24の「その他」発展トピックをすっきり整理した学習ポータルです。解説スライド、確認クイズ、コンテンツ連動アプリ、定期考査の解答解説まで、このトップページから迷わずアクセスできます。
             </p>
           </div>
           <div class="hero-actions">
@@ -1211,15 +1124,15 @@
           <div>
             <div class="hub-card-head">
               <span class="hub-icon-pill hub-icon-grape" aria-hidden="true">
-                <i data-lucide="lightbulb"></i>
+                <i data-lucide="gamepad-2"></i>
               </span>
-              <span class="badge badge-grape">実社会トピック</span>
+              <span class="badge badge-grape">体験学習</span>
             </div>
-            <h3 class="hub-title">ケーススタディ集</h3>
-            <p class="hub-text">「アラブの春」「完全自動運転」「予約システム」など「その他」の事例を深掘り。</p>
+            <h3 class="hub-title">コンテンツ連動アプリ集</h3>
+            <p class="hub-text">色や画像、音、圧縮を体験できる学習アプリをまとめています。</p>
           </div>
           <div class="hub-footer">
-            <span class="tag-outline">発展24トピック連動</span>
+            <span class="tag-outline">学習アプリ9種類連動</span>
             <span aria-hidden="true"><i data-lucide="arrow-down-right" width="18" height="18"></i></span>
           </div>
         </button>
@@ -1276,32 +1189,6 @@
       </div>
 
       <div class="chapters-grid" id="chapters-grid"></div>
-    </section>
-
-    <!-- Curriculum Volume & Progress Chart -->
-    <section id="curriculum-chart" aria-labelledby="chart-heading" class="reveal">
-      <div class="chart-card">
-        <div class="section-header" style="margin-bottom: var(--space-sm);">
-          <div>
-            <span class="en-kicker">CURRICULUM OVERVIEW</span>
-            <h2 id="chart-heading" class="section-title">章ごとの単元数と「その他」トピック構成</h2>
-            <p class="section-desc">
-              各章とも基本の10単元に加え、実社会の話題や発展知識を扱う「その他」トピック（5〜7項目）で構成されています。
-            </p>
-          </div>
-        </div>
-        <div class="chart-rows" id="chart-rows"></div>
-        <div class="chart-legend">
-          <span class="legend-item">
-            <span class="legend-dot" style="background: var(--data-1);" aria-hidden="true"></span>
-            基本単元（各章10単元）
-          </span>
-          <span class="legend-item">
-            <span class="legend-dot" style="background: var(--data-3);" aria-hidden="true"></span>
-            その他・発展トピック（5〜7項目）
-          </span>
-        </div>
-      </div>
     </section>
 
     <!-- Searchable & Filterable TOC Explorer -->
@@ -1375,7 +1262,7 @@
       <div>
         <p class="brand-title">情報Ⅰ 学習ポータル（トップページ）</p>
         <p class="footer-note">
-          出典：情報Ⅰ教科書目次（1章 情報で問題を解決する／2章 情報を伝える／3章 コンピュータを活用する／4章 データを活用する）。各コンテンツカードおよび単元カードは、今後公開予定の解説スライド・確認クイズ・ケーススタディ集・定期考査解答解説へ拡張リンクできるよう構成されています。
+          出典：情報Ⅰ教科書目次（1章 情報で問題を解決する／2章 情報を伝える／3章 コンピュータを活用する／4章 データを活用する）。各コンテンツカードおよび単元カードは、解説スライド・確認クイズ・コンテンツ連動アプリ・定期考査解答解説へ拡張リンクできるよう構成されています。
         </p>
       </div>
       <a class="btn btn-quiet" href="#hero-heading">
@@ -1520,14 +1407,19 @@
         ]
       },
       cases: {
-        title: `ケーススタディ集｜リンク予定マップ`,
-        desc: `教科書の「その他」トピックを中心に、実社会とのつながりを掘り下げる事例集です。`,
-        filterType: `extra`,
+        title: `コンテンツ連動アプリ集`,
+        desc: `色・画像・音・データ圧縮・ネットワーク・データ分析をブラウザ上の学習アプリで体験できます。`,
+        filterType: `all`,
         slots: [
-          { ch: `1`, label: `1章 事例：ルールとAI`, detail: `著作権の例外規定・引用・ディープラーニング等（6項目）`, route: `cases/chapter-1` },
-          { ch: `2`, label: `2章 事例：情報と社会`, detail: `アラブの春・クラウドファンディング・QRコード等（7項目）`, route: `cases/chapter-2` },
-          { ch: `3`, label: `3章 事例：計算と未来`, detail: `CPUとメモリ・チューリングテスト・完全自動運転等（5項目）`, route: `cases/chapter-3` },
-          { ch: `4`, label: `4章 事例：つながる世界`, detail: `多要素認証・IoT・フェイルセーフ・予約システム等（6項目）`, route: `cases/chapter-4` }
+          { label: `色あてゲーム`, detail: `RGBの値を調整して、お題の色に近づけるゲームです。`, route: `colorMaster/index.html`, href: `./colorMaster/index.html` },
+          { label: `イメージ変換`, detail: `画像の標本化・量子化を調整し、デジタル画像の変化を確認できます。`, route: `DigitalImage/index.html`, href: `./DigitalImage/index.html` },
+          { label: `音のデジタル化`, detail: `標本化・量子化の設定を変えて、音のデジタル化を体験できます。`, route: `DigitalSound/index.html`, href: `./DigitalSound/index.html` },
+          { label: `ハフマン符号シミュレータ`, detail: `文字列とハフマン符号の仕組み、符号化の変化を確認できます。`, route: `HuffmanCoding/index.html`, href: `./HuffmanCoding/index.html` },
+          { label: `ランレングス圧縮`, detail: `連続するデータの繰り返しを圧縮し、ランレングス符号を学べます。`, route: `RunLengthEncoding/index.html`, href: `./RunLengthEncoding/index.html` },
+          { label: `TCP/IPシミュレータ`, detail: `ネットワーク層ごとの通信やパケットの流れを体験できます。`, route: `tcpip_sim/index.html`, href: `./tcpip_sim/index.html` },
+          { label: `HTTPSシミュレータ`, detail: `偽Wi-Fiや通信の盗聴・改ざんを通してHTTPSの役割を学べます。`, route: `https_simulation/index.html`, href: `./https_simulation/index.html` },
+          { label: `疑似相関ケーススタディ`, detail: `相関関係と因果関係を区別し、データから読み取れることを考えます。`, route: `Correlation Simulator`, href: `https://script.google.com/macros/s/AKfycbxoKbwnKkTn6BtQiKN4InXowgZ7KR2t0agymObdC3zorbTsDV4y8aVQxGXUFgZzVBhu/exec` },
+          { label: `食卓データラボ`, detail: `身近な食卓データを使い、統計と分析の問いを探ります。`, route: `情報統計探偵`, href: `https://script.google.com/macros/s/AKfycbxgeC8GEMvMD7kPOr_TAsZIzOFCiaT7At62xGTEfw2GSI7lvyxu6Elr5uT3JZ28BK9v2w/exec` }
         ]
       },
       exams: {
@@ -1606,16 +1498,21 @@
       slotsEl.innerHTML = hub.slots.map((slot) => `
         <div class="slot-card">
           <div>
-            <span class="slot-route">リンク枠：/${slot.route}</span>
+            <span class="slot-route">${slot.href ? `アプリ：${slot.route}` : `リンク枠：/${slot.route}`}</span>
             <h4 class="slot-title" style="margin-top: var(--space-sm);">${slot.label}</h4>
             <p class="slot-meta" style="margin-top: var(--space-xs);">${slot.detail}</p>
           </div>
           <div style="display: flex; align-items: center; justify-content: space-between; gap: var(--space-xs); margin-top: var(--space-xs);">
-            <span class="badge badge-sky">準備中</span>
-            <button type="button" class="resource-chip" onclick="filterToChapter('${slot.ch}', '${hub.filterType}')">
-              <span>${slot.ch}章の単元へ</span>
-              <i data-lucide="arrow-right" aria-hidden="true" width="14" height="14"></i>
-            </button>
+            ${slot.href
+              ? `<a class="resource-chip" href="${slot.href}">
+                  <span>アプリを開く</span>
+                  <i data-lucide="external-link" aria-hidden="true" width="14" height="14"></i>
+                </a>`
+              : `<span class="badge badge-sky">準備中</span>
+                <button type="button" class="resource-chip" onclick="filterToChapter('${slot.ch}', '${hub.filterType}')">
+                  <span>${slot.ch}章の単元へ</span>
+                  <i data-lucide="arrow-right" aria-hidden="true" width="14" height="14"></i>
+                </button>`}
           </div>
         </div>
       `).join('');
@@ -1683,31 +1580,6 @@
       }).join('');
 
       refreshIcons();
-    }
-
-    function renderCurriculumChart() {
-      const rowsEl = document.getElementById('chart-rows');
-      if (!rowsEl) return;
-
-      const maxItems = 17;
-      rowsEl.innerHTML = CHAPTERS.map((ch) => {
-        const items = TOC_ITEMS.filter((item) => item.chapter === ch.id);
-        const coreCount = items.filter((item) => item.type === 'core').length;
-        const extraCount = items.filter((item) => item.type === 'extra').length;
-        const coreWidth = Math.round((coreCount / maxItems) * 100);
-        const extraWidth = Math.round((extraCount / maxItems) * 100);
-
-        return `
-          <div class="chart-row">
-            <span class="chart-row-label">${ch.title}</span>
-            <div class="lollipop-track" aria-label="${ch.title} 基本${coreCount}単元、その他${extraCount}項目">
-              <div class="lollipop-seg seg-core" style="width: ${coreWidth}%;" title="基本単元: ${coreCount}"></div>
-              <div class="lollipop-seg seg-extra" style="width: ${extraWidth}%;" title="その他: ${extraCount}"></div>
-            </div>
-            <span class="chart-row-num">${coreCount} ＋ ${extraCount} ＝ ${items.length}項目</span>
-          </div>
-        `;
-      }).join('');
     }
 
     function getFilteredItems() {
@@ -1960,7 +1832,6 @@
       renderHeroStats();
       renderHubPreview();
       renderChaptersGrid();
-      renderCurriculumChart();
       renderFilterButtons();
       renderTocExplorer();
       setupRevealObserver();
