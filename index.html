@@ -1146,7 +1146,7 @@
               <span class="badge">テスト対策</span>
             </div>
             <h3 class="hub-title">定期考査の解答解説</h3>
-            <p class="hub-text">中間・期末考査の出題ポイント、解答例、つまずきやすい設問の詳しい解説。</p>
+            <p class="hub-text">期末考査の出題ポイント、解答例、つまずきやすい設問の詳しい解説。</p>
           </div>
           <div class="hub-footer">
             <span class="tag-outline">考査アーカイブ予定</span>
@@ -1424,13 +1424,12 @@
       },
       exams: {
         title: `定期考査の解答解説｜リンク予定マップ`,
-        desc: `年間4回〜5回の定期考査（1学期・2学期・学年末）の解答と解説をまとめるアーカイブ枠です。`,
+        desc: `年間3回の定期考査（1学期・2学期・学年末）の解答と解説をまとめるアーカイブ枠です。`,
         filterType: `all`,
         slots: [
-          { ch: `1`, label: `1学期中間考査 解説`, detail: `1章「情報で問題を解決する」中心の出題対策`, route: `exams/term1-mid` },
-          { ch: `2`, label: `1学期期末考査 解説`, detail: `2章「情報を伝える・デジタル表現」中心の出題対策`, route: `exams/term1-final` },
-          { ch: `3`, label: `2学期中間・期末 解説`, detail: `3章「アルゴリズム・プログラム・モデル化」対策`, route: `exams/term2` },
-          { ch: `4`, label: `学年末考査 解説`, detail: `4章「ネットワーク・セキュリティ・データ分析」総まとめ`, route: `exams/term3-final` }
+          { ch: `1`, label: `1学期期末考査 解説`, detail: `1章・2章中心の出題対策`, route: `exams/term1-final`, href: `./exams/term1-final.html` },
+          { ch: `2`, label: `2学期期末考査 解説`, detail: `3章・4章中心の出題対策`, route: `exams/term2-final`, href: `./exams/term2-final.html` },
+          { ch: `3`, label: `学年末考査 解説`, detail: `総まとめ`, route: `exams/term3-final` }
         ]
       }
     };
@@ -1498,14 +1497,14 @@
       slotsEl.innerHTML = hub.slots.map((slot) => `
         <div class="slot-card">
           <div>
-            <span class="slot-route">${slot.href ? `アプリ：${slot.route}` : `リンク枠：/${slot.route}`}</span>
+            <span class="slot-route">${slot.href ? `リンク先：${slot.route}` : `リンク枠：/${slot.route}`}</span>
             <h4 class="slot-title" style="margin-top: var(--space-sm);">${slot.label}</h4>
             <p class="slot-meta" style="margin-top: var(--space-xs);">${slot.detail}</p>
           </div>
           <div style="display: flex; align-items: center; justify-content: space-between; gap: var(--space-xs); margin-top: var(--space-xs);">
             ${slot.href
               ? `<a class="resource-chip" href="${slot.href}" target="_blank" rel="noopener noreferrer">
-                  <span>アプリを開く</span>
+                  <span>リンクを開く</span>
                   <i data-lucide="external-link" aria-hidden="true" width="14" height="14"></i>
                 </a>`
               : `<span class="badge badge-sky">準備中</span>
