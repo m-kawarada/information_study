@@ -1159,9 +1159,9 @@
       <div class="hub-preview" id="hub-preview-panel" aria-live="polite">
         <div class="hub-preview-head">
           <div>
-            <span class="badge badge-grape" id="hub-preview-badge">リンク構成プレビュー</span>
-            <h3 class="hub-title" id="hub-preview-title" style="margin-top: var(--space-xs);">各章の解説スライド｜リンク予定マップ</h3>
-            <p class="hub-text" id="hub-preview-desc">今後作成するスライドページの接続先スロットです。章ごとの単元一覧へそのまま絞り込めます。</p>
+            <span class="badge badge-grape" id="hub-preview-badge">スライド資料一覧</span>
+            <h3 class="hub-title" id="hub-preview-title" style="margin-top: var(--space-xs);">各章の解説スライド</h3>
+            <p class="hub-text" id="hub-preview-desc">章ごとの授業スライドを閲覧できます。公開済みの資料はリンクから開けます。</p>
           </div>
           <button type="button" class="btn btn-quiet" id="hub-jump-btn" onclick="jumpFromHub()">
             <i data-lucide="filter" aria-hidden="true" width="16" height="16"></i>
@@ -1385,13 +1385,15 @@
 
     const HUB_DATA = {
       slides: {
-        title: `各章の解説スライド｜リンク予定マップ`,
-        desc: `今後作成する解説スライドページの接続先スロットです。各章の授業スライドへリンクできます。`,
+        title: `各章の解説スライド`,
+        desc: `章ごとの授業スライドを閲覧できます。公開済みの資料はリンクから開けます。`,
         filterType: `core`,
         slots: [
           { ch: `1`, label: `1章 解説スライド`, detail: `問題解決・発想法・情報モラル・知的財産権（10単元）`, route: `slides/chapter-1` },
           { ch: `2`, label: `2章 解説スライド`, detail: `デジタル表現・音と画像・情報デザイン（10単元）`, route: `slides/chapter-2` },
-          { ch: `3`, label: `3章 解説スライド`, detail: `コンピュータ・アルゴリズム・シミュレーション（10単元）`, route: `slides/chapter-3/lesson-21.html`, href: `./slides/chapter-3/lesson-21.html` },
+          { ch: `3`, label: `21. コンピュータとは何か`, detail: `コンピュータの基本的な仕組み`, route: `slides/chapter-3/lesson-21.html`, href: `./slides/chapter-3/lesson-21.html` },
+          { ch: `3`, label: `22. ソフトウェアの仕組み`, detail: `ソフトウェアが動く仕組み`, route: `slides/chapter-3/lesson-22.html`, href: `./slides/chapter-3/lesson-22.html` },
+          { ch: `3`, label: `23. 演算の仕組みとコンピュータの限界`, detail: `演算の仕組みとコンピュータの限界`, route: `slides/chapter-3/lesson-23.html`, href: `./slides/chapter-3/lesson-23.html` },
           { ch: `4`, label: `4章 解説スライド`, detail: `ネットワーク・データベース・データ分析（10単元）`, route: `slides/chapter-4` }
         ]
       },
