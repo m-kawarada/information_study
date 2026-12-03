@@ -1,0 +1,2558 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="sticker">
+  <title>25 プログラムの基本構造 1｜情報Ⅰ 学習ポータル</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..900;1,9..40,400..900&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Sticker) */
+      --background: #fef7ff;
+      --surface-container-low: #ffffff;
+      --surface-container: #f8eef8;
+      --surface-container-high: #f2e8f2;
+
+      /* Ink */
+      --on-surface: #2e1a28;
+      --on-surface-variant: #604868;
+
+      /* Rules */
+      --outline: #907898;
+      --outline-variant: #dcc8e0;
+
+      /* Accents */
+      --primary: #c2207f;
+      --on-primary: #ffffff;
+      --primary-container: #f080c0;
+      --on-primary-container: #2e1a28;
+      --secondary: #7c52aa;
+      --on-secondary: #ffffff;
+      --secondary-container: #e9dcf7;
+      --tertiary: #0096cc;
+      --tertiary-container: #d8f3fc;
+      --error: #c53030;
+      --on-error: #ffffff;
+      --error-container: #fee2e2;
+
+      /* Data series */
+      --data-1: #c2207f;
+      --data-2: #7c52aa;
+      --data-3: #0096cc;
+      --data-4: #d96a00;
+      --data-context: #c8b8d0;
+
+      /* Fonts */
+      --font-headline: 'Noto Sans JP', 'DM Sans', sans-serif;
+      --font-body: 'Noto Sans JP', 'DM Sans', sans-serif;
+      --font-label: 'Noto Sans JP', 'DM Sans', sans-serif;
+      --font-mono: 'JetBrains Mono', 'Noto Sans JP', monospace;
+
+      /* Shape */
+      --rounded: 1rem;
+      --rounded-lg: 2rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --shadow-pink: 0 4px 16px rgb(224 64 160 / 0.2);
+      --shadow-pink-deep: 0 10px 28px rgb(224 64 160 / 0.32);
+      --shadow-grape: 0 4px 16px rgb(124 82 170 / 0.2);
+      --shadow-sky: 0 4px 16px rgb(0 150 204 / 0.2);
+      --pop-scale: scale(1.03);
+      --lift: translateY(-4px);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+      /* Semantic & code terminal tokens */
+      --positive: #15803d;
+      --positive-container: #dcfce7;
+      --warning: #b45309;
+      --warning-container: #fef3c7;
+      --focus: var(--primary);
+      --code-bg: #2e1a28;
+      --code-surface: #3d2436;
+      --code-text: #fef7ff;
+      --code-accent: #f080c0;
+      --code-sky: #6ad4f5;
+      --code-muted: #c8b8d0;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2rem, 1.4rem + 2.6vw, 3.25rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.125rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.09375rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Top Portal Bar */
+    .portal-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-sm);
+    }
+
+    .breadcrumb {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    .breadcrumb-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--surface-container-low);
+      color: var(--secondary);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      box-shadow: var(--shadow-grape);
+      font-weight: 700;
+    }
+
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: var(--shadow-sky);
+      transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .nav-link:hover {
+      transform: var(--pop-scale);
+      background: var(--surface-container);
+      box-shadow: var(--shadow-pink);
+    }
+
+    .progress-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-size: var(--label-size);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Hero Panel */
+    .hero-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-2xl) var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      border: 2px solid var(--secondary);
+      color: var(--secondary);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .display em, h2 em {
+      font-style: normal;
+      color: var(--primary);
+    }
+
+    .lede {
+      font-size: var(--subhead-size);
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    /* Card Grid */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg);
+    }
+    .card.sky-shadow { box-shadow: var(--shadow-sky); }
+    .card.grape-shadow { box-shadow: var(--shadow-grape); }
+
+    .overview-card {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+      transition: transform var(--dur-short) var(--ease-bounce);
+      text-decoration: none;
+      color: inherit;
+    }
+    .overview-card:hover {
+      transform: var(--lift);
+    }
+    .overview-num {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+    }
+    .overview-title {
+      font-weight: 800;
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+    }
+    .overview-desc {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Sections */
+    .lesson-section {
+      display: grid;
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+    }
+
+    .section-head {
+      display: grid;
+      gap: var(--space-sm);
+      max-width: 68ch;
+    }
+
+    .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      background: var(--secondary-container);
+      color: var(--secondary);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+
+    h2 {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    h3 {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--subhead-size);
+      line-height: 1.3;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    p {
+      margin: 0;
+      max-width: 65ch;
+    }
+
+    /* Inline code & Code blocks */
+    code.inline-code {
+      font-family: var(--font-mono);
+      font-size: 0.92em;
+      background: var(--surface-container);
+      color: var(--primary);
+      padding: 0.12em 0.45em;
+      border-radius: var(--rounded-full);
+      font-weight: 700;
+    }
+
+    .code-window {
+      background: var(--code-bg);
+      color: var(--code-text);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-grape);
+      display: grid;
+      gap: var(--space-md);
+      overflow-x: auto;
+    }
+
+    .code-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      color: var(--code-muted);
+    }
+
+    .code-dots {
+      display: inline-flex;
+      gap: var(--space-xs);
+    }
+    .code-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+    }
+    .code-dot.grape { background: var(--secondary); }
+    .code-dot.sky { background: var(--tertiary); }
+
+    pre.code-pre {
+      font-family: var(--font-mono);
+      font-size: 0.9375rem;
+      line-height: 1.65;
+      margin: 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .tok-comment { color: var(--code-muted); }
+    .tok-fn { color: var(--code-sky); font-weight: 700; }
+    .tok-str { color: var(--code-accent); }
+    .tok-kw { color: var(--code-accent); font-weight: 700; }
+
+    .console-out {
+      background: var(--code-surface);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      color: var(--code-sky);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .console-label {
+      font-size: var(--label-size);
+      color: var(--code-muted);
+      font-family: var(--font-label);
+      font-weight: 700;
+    }
+
+    /* Reference Operator Tables */
+    .op-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .op-list {
+      display: grid;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    .op-row {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+    }
+    .op-row.highlight {
+      background: var(--tertiary-container);
+    }
+
+    .op-sym {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--primary);
+      background: var(--surface-container-low);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      min-width: 2.75rem;
+      text-align: center;
+    }
+
+    .op-name {
+      font-weight: 700;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+    .op-ex {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Buttons & Interactive Controls */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: 0;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) { transform: var(--pop-scale); }
+    .btn:active:not(:disabled) { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .btn-primary:hover:not(:disabled) { box-shadow: var(--shadow-pink-deep); }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+
+    .btn-soft {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      box-shadow: none;
+    }
+    .btn-soft:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .chip:hover {
+      transform: var(--pop-scale);
+      border-color: var(--primary);
+    }
+    .chip.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-pink);
+    }
+
+    /* Segmented control */
+    .segmented {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      background: var(--surface-container-high);
+      padding: var(--space-xs);
+      border-radius: var(--rounded-full);
+    }
+    .seg-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: 0;
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-weight: 700;
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+    .seg-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+
+    /* Interactive Lab Shell */
+    .lab-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-sky);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+      container-type: inline-size;
+    }
+
+    .lab-card.pink { box-shadow: var(--shadow-pink); }
+    .lab-card.grape { box-shadow: var(--shadow-grape); }
+
+    .lab-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .lab-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--tertiary-container);
+      color: var(--on-surface);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 800;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Form Controls with always-visible label */
+    .control-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-lg);
+      align-items: end;
+    }
+
+    .field {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .input-pair {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 5.5rem;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    input[type="number"], input[type="text"] {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      width: 100%;
+    }
+    input[type="number"]:focus, input[type="text"]:focus {
+      border-color: var(--primary);
+      background: var(--surface-container-low);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* Simulator Results Grid */
+    .sim-results-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(145px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .sim-tile {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+    .sim-tile.featured {
+      background: var(--tertiary-container);
+    }
+    .sim-tile.featured-pink {
+      background: var(--primary-container);
+    }
+    .sim-tile-expr {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .sim-tile-val {
+      font-family: var(--font-mono);
+      font-size: clamp(1.25rem, 1rem + 0.8vw, 1.625rem);
+      font-weight: 800;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+      word-break: break-all;
+    }
+    .sim-tile-note {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+
+    /* Block Division Visualizer (// vs %) */
+    .div-viz-box {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .div-viz-summary {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+      font-weight: 700;
+    }
+
+    .div-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      font-weight: 800;
+    }
+    .div-pill.quot { background: var(--tertiary); color: var(--on-surface); }
+    .div-pill.rem { background: var(--secondary); color: var(--on-secondary); }
+
+    .blocks-stage {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: flex-start;
+      min-height: 76px;
+    }
+
+    .block-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      padding: var(--space-sm);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-sky);
+      align-items: center;
+    }
+
+    .block-group.remainder-group {
+      box-shadow: var(--shadow-grape);
+    }
+
+    .unit-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: var(--rounded-full);
+      background: var(--tertiary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .unit-dot.rem {
+      background: var(--secondary);
+      color: var(--on-secondary);
+    }
+
+    .error-banner {
+      background: var(--error-container);
+      color: var(--error);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Comparison matrix */
+    .cmp-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(175px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .cmp-card {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .cmp-card.is-true {
+      background: var(--positive-container);
+    }
+    .cmp-card.is-false {
+      background: var(--surface-container-high);
+    }
+    .cmp-expr {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--on-surface);
+    }
+    .cmp-result {
+      display: inline-flex;
+      width: fit-content;
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      font-weight: 800;
+    }
+    .cmp-result.true { background: var(--positive); color: var(--on-primary); }
+    .cmp-result.false { background: var(--on-surface-variant); color: var(--on-primary); }
+
+    /* Variable Step Tracer */
+    .trace-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+
+    @container (min-width: 700px) {
+      .trace-layout {
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      }
+    }
+
+    .trace-code-panel {
+      background: var(--code-bg);
+      color: var(--code-text);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+
+    .trace-line {
+      display: grid;
+      grid-template-columns: 1.75rem minmax(0, 1fr);
+      gap: var(--space-sm);
+      align-items: center;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      font-family: var(--font-mono);
+      font-size: 0.9375rem;
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+    .trace-line.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 700;
+    }
+    .trace-line.done {
+      color: var(--code-muted);
+    }
+    .trace-lno {
+      text-align: right;
+      opacity: 0.7;
+      font-size: var(--label-size);
+    }
+
+    .trace-explain {
+      margin-top: var(--space-sm);
+      padding: var(--space-md);
+      background: var(--code-surface);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+      color: var(--code-text);
+      min-height: 4.5rem;
+    }
+
+    .memory-stage {
+      display: grid;
+      gap: var(--space-md);
+      align-content: start;
+    }
+
+    .var-boxes {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr));
+      gap: var(--space-md);
+      min-height: 110px;
+    }
+
+    .var-box {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+      transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-short) var(--ease-out);
+    }
+    .var-box.updated {
+      background: var(--primary-container);
+      transform: var(--pop-scale);
+    }
+    .var-name {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .var-val {
+      font-family: var(--font-mono);
+      font-size: 1.625rem;
+      font-weight: 900;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+    .var-prev {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .trace-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* 3 Control Structures */
+    .control-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .ctrl-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-pink);
+      display: grid;
+      gap: var(--space-md);
+      align-content: space-between;
+    }
+    .ctrl-card.sky { box-shadow: var(--shadow-sky); }
+    .ctrl-card.grape { box-shadow: var(--shadow-grape); }
+
+    .ctrl-svg-wrap {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      justify-content: center;
+      min-height: 220px;
+    }
+
+    .flow-svg {
+      width: 100%;
+      max-width: 260px;
+      height: auto;
+      display: block;
+    }
+
+    .flow-node {
+      fill: var(--surface-container-low);
+      stroke: var(--outline);
+      stroke-width: 2;
+      transition: fill var(--dur-short) var(--ease-out), stroke var(--dur-short) var(--ease-out);
+    }
+    .flow-node.active {
+      fill: var(--primary-container);
+      stroke: var(--primary);
+      stroke-width: 3;
+    }
+    .flow-node.active-sky {
+      fill: var(--tertiary-container);
+      stroke: var(--tertiary);
+      stroke-width: 3;
+    }
+    .flow-node.active-grape {
+      fill: var(--secondary-container);
+      stroke: var(--secondary);
+      stroke-width: 3;
+    }
+
+    .flow-text {
+      fill: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 700;
+      text-anchor: middle;
+      dominant-baseline: central;
+    }
+    .flow-label {
+      fill: var(--primary);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      text-anchor: middle;
+    }
+    .flow-edge {
+      stroke: var(--outline);
+      stroke-width: 2.5;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .flow-edge.active {
+      stroke: var(--primary);
+      stroke-width: 3.5;
+    }
+
+    .ctrl-status {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      background: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      min-height: 3.25rem;
+      display: flex;
+      align-items: center;
+    }
+
+    /* Quiz Section */
+    .quiz-grid {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .quiz-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-grape);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .quiz-q {
+      font-weight: 800;
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .quiz-opt {
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .quiz-opt:hover {
+      transform: var(--pop-scale);
+      border-color: var(--primary);
+    }
+    .quiz-opt.correct {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--on-surface);
+    }
+    .quiz-opt.wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+
+    .quiz-feedback {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      display: none;
+    }
+    .quiz-feedback.show { display: block; }
+    .quiz-feedback.ok {
+      background: var(--positive-container);
+      color: var(--on-surface);
+    }
+    .quiz-feedback.ng {
+      background: var(--error-container);
+      color: var(--on-surface);
+    }
+
+    /* Summary & Footer */
+    .summary-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--shadow-pink);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .summary-list {
+      margin: 0;
+      padding-left: 1.4rem;
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .footer-note {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      padding-bottom: var(--space-xl);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .hidden { display: none !important; }
+
+    /* Container queries for lab internals */
+    @container (max-width: 520px) {
+      .input-pair {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .hero-panel, .lab-card {
+        padding: var(--space-lg);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <header class="portal-bar">
+      <div class="breadcrumb">
+        <span class="breadcrumb-pill">情報Ⅰ 学習ポータル</span>
+        <span>第3章 コンピュータを活用する</span>
+        <span>/</span>
+        <span>25 プログラムの基本構造 1</span>
+      </div>
+      <nav class="nav-pills" aria-label="ページ内ナビゲーション">
+        <a class="nav-link" href="#sec-operators">1. 演算と演算子</a>
+        <a class="nav-link" href="#sec-variables">2. 変数と代入</a>
+        <a class="nav-link" href="#sec-control">3. 制御構造</a>
+        <a class="nav-link" href="#sec-quiz">確認テスト</a>
+        <span class="progress-badge" id="quiz-progress-badge">クイズ 0 / 4 正解</span>
+      </nav>
+    </header>
+
+    <section class="hero-panel">
+      <div class="kicker-row">
+        <span class="badge">Lesson 25｜Pythonプログラミング基礎</span>
+        <span class="tag">第3章 コンピュータを活用する</span>
+      </div>
+      <h1 class="display">プログラムを動かす<em>基本ルール</em>を体感しよう</h1>
+      <p class="lede">
+        アルゴリズムをコンピュータに伝えるには、「データの計算のしかた」「値のしまい方」「処理の流れの組み立て方」の3つが必要です。電卓シミュレーターと変数トレースで、コードの本当の動きを目で確かめよう！
+      </p>
+      <div class="card-grid">
+        <a class="overview-card" href="#sec-operators">
+          <span class="overview-num">STEP 01</span>
+          <span class="overview-title">演算と演算子</span>
+          <p class="overview-desc">四則演算・商（//）・余り（%）・べき乗（**）・文字列連結・比較演算子</p>
+        </a>
+        <a class="overview-card" href="#sec-variables">
+          <span class="overview-num">STEP 02</span>
+          <span class="overview-title">値の扱い方（変数）</span>
+          <p class="overview-desc">変数という「箱」への代入と、x = x + 5 で値が更新される仕組み</p>
+        </a>
+        <a class="overview-card" href="#sec-control">
+          <span class="overview-num">STEP 03</span>
+          <span class="overview-title">3つの制御構造</span>
+          <p class="overview-desc">あらゆるプログラムの土台になる「順次・分岐・反復」の流れ</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- SECTION 1: OPERATORS -->
+    <section class="lesson-section" id="sec-operators">
+      <div class="section-head">
+        <span class="section-kicker">1. 演算と演算子</span>
+        <h2>計算も比較も、記号ひとつで<em>正確に指示</em>する</h2>
+        <p>
+          プログラムでは、入力した値やあらかじめ用意した値を、指定したルールで計算（<strong>演算</strong>）します。足し算や引き算だけでなく、「割り算の余り」を求めたり、文字列どうしをつなげたり、値の大小を比べたりすることも演算のひとつです。Pythonで使う主な<strong>演算子</strong>を整理しましょう。
+        </p>
+      </div>
+
+      <div class="op-grid">
+        <div class="card">
+          <h3>四則演算・特別な計算（7種類）</h3>
+          <div class="op-list">
+            <div class="op-row">
+              <span class="op-sym">+</span>
+              <span class="op-name">足し算</span>
+              <span class="op-ex">3 + 4 = 7</span>
+            </div>
+            <div class="op-row">
+              <span class="op-sym">-</span>
+              <span class="op-name">引き算</span>
+              <span class="op-ex">10 - 3 = 7</span>
+            </div>
+            <div class="op-row">
+              <span class="op-sym">*</span>
+              <span class="op-name">掛け算</span>
+              <span class="op-ex">3 * 4 = 12</span>
+            </div>
+            <div class="op-row">
+              <span class="op-sym">/</span>
+              <span class="op-name">割り算</span>
+              <span class="op-ex">24 / 7 = 3.42…</span>
+            </div>
+            <div class="op-row highlight">
+              <span class="op-sym">//</span>
+              <span class="op-name">商（整数部分）</span>
+              <span class="op-ex">24 // 7 = 3</span>
+            </div>
+            <div class="op-row highlight">
+              <span class="op-sym">%</span>
+              <span class="op-name">余り</span>
+              <span class="op-ex">24 % 7 = 3</span>
+            </div>
+            <div class="op-row">
+              <span class="op-sym">**</span>
+              <span class="op-name">べき乗（累乗）</span>
+              <span class="op-ex">2 ** 3 = 8</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card sky-shadow">
+          <h3>比較演算子（6種類）と文字列連結</h3>
+          <p style="margin-top: var(--space-sm); color: var(--on-surface-variant); font-size: 0.9375rem;">
+            比較演算子の結果は <code class="inline-code">True</code>（正しい）か <code class="inline-code">False</code>（正しくない）になります。
+          </p>
+          <div class="op-list">
+            <div class="op-row">
+              <span class="op-sym">&lt;</span>
+              <span class="op-name">より小さい</span>
+              <span class="op-ex">a &lt; b</span>
+            </div>
+            <div class="op-row">
+              <span class="op-sym">&lt;=</span>
+              <span class="op-name">以下</span>
+              <span class="op-ex">a &lt;= b</span>
+            </div>
+            <div class="op-row">
+              <span class="op-sym">&gt;</span>
+              <span class="op-name">より大きい</span>
+              <span class="op-ex">a &gt; b</span>
+            </div>
+            <div class="op-row">
+              <span class="op-sym">&gt;=</span>
+              <span class="op-name">以上</span>
+              <span class="op-ex">a &gt;= b</span>
+            </div>
+            <div class="op-row highlight">
+              <span class="op-sym">==</span>
+              <span class="op-name">等しい（注意：= 2つ）</span>
+              <span class="op-ex">a == b</span>
+            </div>
+            <div class="op-row">
+              <span class="op-sym">!=</span>
+              <span class="op-name">等しくない</span>
+              <span class="op-ex">a != b</span>
+            </div>
+            <div class="op-row">
+              <span class="op-sym">+</span>
+              <span class="op-name">文字列の連結</span>
+              <span class="op-ex">'Hi' + '!'</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="code-window">
+        <div class="code-header">
+          <div class="code-dots" aria-hidden="true">
+            <span class="code-dot"></span>
+            <span class="code-dot grape"></span>
+            <span class="code-dot sky"></span>
+          </div>
+          <span>教科書の例：表示と演算</span>
+        </div>
+<pre class="code-pre"><span class="tok-comment"># 表示と演算の例</span>
+<span class="tok-fn">print</span>(3 * 4 + 5)
+<span class="tok-fn">print</span>(24 % 7)
+<span class="tok-fn">print</span>(<span class="tok-str">'Hello'</span> + <span class="tok-str">'World'</span>)</pre>
+        <div class="console-out">
+          <span class="console-label">実行結果</span>
+          <span>17</span>
+          <span>3</span>
+          <span>HelloWorld</span>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE LAB 1 -->
+      <div class="lab-card" id="operator-lab">
+        <div class="lab-top">
+          <div>
+            <span class="lab-badge">体験ラボ 01｜計算シミュレーター</span>
+            <h3 style="margin-top: var(--space-xs);">演算子の動きをリアルタイムで試そう</h3>
+          </div>
+          <div class="segmented" role="tablist" aria-label="計算シミュレーターのモード切替">
+            <button type="button" class="seg-btn active" id="tab-arith" onclick="switchLabMode('arith')">数値演算（// と % ほか）</button>
+            <button type="button" class="seg-btn" id="tab-str-cmp" onclick="switchLabMode('strcmp')">文字列連結・比較演算子</button>
+          </div>
+        </div>
+
+        <!-- Mode A: Arithmetic -->
+        <div id="panel-arith">
+          <div class="preset-row" style="margin-bottom: var(--space-md);">
+            <span style="font-size: var(--label-size); font-weight: 700; color: var(--on-surface-variant);">おすすめ例：</span>
+            <button type="button" class="chip active" id="preset-op-1" onclick="applyOpPreset(24, 7, 1)">教科書の例 (24 と 7)</button>
+            <button type="button" class="chip" id="preset-op-2" onclick="applyOpPreset(15, 2, 2)">奇数チェック (15 と 2)</button>
+            <button type="button" class="chip" id="preset-op-3" onclick="applyOpPreset(2, 8, 3)">べき乗を体験 (2 と 8)</button>
+            <button type="button" class="chip" id="preset-op-4" onclick="applyOpPreset(12, 4, 4)">割り切れる (12 と 4)</button>
+          </div>
+
+          <div class="control-grid">
+            <div class="field">
+              <label class="field-label" for="num-a">
+                <span>左の値 a（割られる数など）</span>
+                <span>0〜30</span>
+              </label>
+              <div class="input-pair">
+                <input type="range" id="slider-a" min="0" max="30" value="24" aria-label="左の値 a スライダー" oninput="syncAFromSlider(this.value)">
+                <input type="number" id="num-a" min="0" max="30" value="24" oninput="syncAFromNumber(this.value)">
+              </div>
+            </div>
+            <div class="field">
+              <label class="field-label" for="num-b">
+                <span>右の値 b（割る数・指数など）</span>
+                <span>0〜15</span>
+              </label>
+              <div class="input-pair">
+                <input type="range" id="slider-b" min="0" max="15" value="7" aria-label="右の値 b スライダー" oninput="syncBFromSlider(this.value)">
+                <input type="number" id="num-b" min="0" max="15" value="7" oninput="syncBFromNumber(this.value)">
+              </div>
+            </div>
+          </div>
+
+          <div class="sim-results-grid" style="margin-top: var(--space-lg);" id="arith-results">
+            <div class="sim-tile">
+              <span class="sim-tile-expr" id="expr-add">24 + 7</span>
+              <span class="sim-tile-val" id="val-add">31</span>
+              <span class="sim-tile-note">足し算</span>
+            </div>
+            <div class="sim-tile">
+              <span class="sim-tile-expr" id="expr-sub">24 - 7</span>
+              <span class="sim-tile-val" id="val-sub">17</span>
+              <span class="sim-tile-note">引き算</span>
+            </div>
+            <div class="sim-tile">
+              <span class="sim-tile-expr" id="expr-mul">24 * 7</span>
+              <span class="sim-tile-val" id="val-mul">168</span>
+              <span class="sim-tile-note">掛け算</span>
+            </div>
+            <div class="sim-tile">
+              <span class="sim-tile-expr" id="expr-div">24 / 7</span>
+              <span class="sim-tile-val" id="val-div">3.43</span>
+              <span class="sim-tile-note">割り算（小数あり）</span>
+            </div>
+            <div class="sim-tile featured">
+              <span class="sim-tile-expr" id="expr-floordiv">24 // 7</span>
+              <span class="sim-tile-val" id="val-floordiv">3</span>
+              <span class="sim-tile-note">商（整数部分だけ）</span>
+            </div>
+            <div class="sim-tile featured-pink">
+              <span class="sim-tile-expr" id="expr-mod">24 % 7</span>
+              <span class="sim-tile-val" id="val-mod">3</span>
+              <span class="sim-tile-note">余り（あまった数）</span>
+            </div>
+            <div class="sim-tile">
+              <span class="sim-tile-expr" id="expr-pow">24 ** 7</span>
+              <span class="sim-tile-val" id="val-pow">4586471424</span>
+              <span class="sim-tile-note">べき乗（aのb乗）</span>
+            </div>
+          </div>
+
+          <div class="div-viz-box" style="margin-top: var(--space-lg);">
+            <div class="div-viz-summary" id="div-viz-summary">
+              <span>ブロック図で体感：<code class="inline-code">24</code> 個を <code class="inline-code">7</code> 個ずつ分けると…</span>
+              <span class="div-pill quot" id="viz-quot-pill">商 24 // 7 = 3 グループ</span>
+              <span class="div-pill rem" id="viz-rem-pill">余り 24 % 7 = 3 個</span>
+            </div>
+            <div class="blocks-stage" id="blocks-stage"></div>
+          </div>
+        </div>
+
+        <!-- Mode B: String Concat & Comparison -->
+        <div id="panel-strcmp" class="hidden">
+          <div style="display: grid; gap: var(--space-xl);">
+            <div>
+              <h4 style="margin: 0 0 var(--space-sm) 0; font-weight: 800;">文字列の連結（+）の実験</h4>
+              <div class="control-grid">
+                <div class="field">
+                  <label class="field-label" for="str-a">文字列 1</label>
+                  <input type="text" id="str-a" value="Hello" maxlength="18" oninput="updateStrCmp()">
+                </div>
+                <div class="field">
+                  <label class="field-label" for="str-b">文字列 2</label>
+                  <input type="text" id="str-b" value="World" maxlength="18" oninput="updateStrCmp()">
+                </div>
+              </div>
+              <div class="sim-results-grid" style="margin-top: var(--space-md);">
+                <div class="sim-tile featured" style="grid-column: 1 / -1;">
+                  <span class="sim-tile-expr" id="str-expr">print('Hello' + 'World')</span>
+                  <span class="sim-tile-val" id="str-result">'HelloWorld'</span>
+                  <span class="sim-tile-note" id="str-tip">数字でも '10' + '5' のようにクォーテーションで囲むと文字として連結され '105' になります。</span>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <h4 style="margin: 0 0 var(--space-sm) 0; font-weight: 800;">比較演算子（True / False）チェッカー</h4>
+              <div class="control-grid">
+                <div class="field">
+                  <label class="field-label" for="cmp-a">左の値 x</label>
+                  <input type="number" id="cmp-a" value="10" oninput="updateStrCmp()">
+                </div>
+                <div class="field">
+                  <label class="field-label" for="cmp-b">右の値 y</label>
+                  <input type="number" id="cmp-b" value="15" oninput="updateStrCmp()">
+                </div>
+              </div>
+              <div class="cmp-grid" style="margin-top: var(--space-md);" id="cmp-matrix"></div>
+              <p style="margin-top: var(--space-sm); font-size: var(--label-size); color: var(--on-surface-variant);">
+                ポイント：等しいかどうかを比べるのは <code class="inline-code">==</code>（イコール2つ）です。<code class="inline-code">=</code> 1つは「代入」の意味になります！
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: VARIABLES & ASSIGNMENT -->
+    <section class="lesson-section" id="sec-variables">
+      <div class="section-head">
+        <span class="section-kicker">2. 値の扱い方（変数と代入）</span>
+        <h2>変数という箱と<em>x = x + 5</em>の本当の意味</h2>
+        <p>
+          プログラムでたくさんの値を扱いやすくするために、名前を付けたデータの入れ物を<strong>変数</strong>と呼びます。変数に値を入れ込む操作を<strong>代入</strong>といい、Pythonでは <code class="inline-code">=</code> を使います。
+        </p>
+        <p>
+          数学では <code class="inline-code">x = x + 5</code> は成り立ちませんが、プログラムの <code class="inline-code">=</code> は「右側の計算結果を、左側の変数に入れ直す（更新する）」という命令です。ステップ実行で動きを追ってみましょう！
+        </p>
+      </div>
+
+      <div class="lab-card pink" id="variable-lab">
+        <div class="lab-top">
+          <div>
+            <span class="lab-badge">体験ラボ 02｜変数ステップトレース</span>
+            <h3 style="margin-top: var(--space-xs);">1行ずつ実行してメモリの中身をのぞこう</h3>
+          </div>
+          <div class="preset-row">
+            <button type="button" class="chip active" id="trace-preset-0" onclick="selectTracePreset(0)">教科書の例 (x = x + 5)</button>
+            <button type="button" class="chip" id="trace-preset-1" onclick="selectTracePreset(1)">演算と更新 (ans)</button>
+            <button type="button" class="chip" id="trace-preset-2" onclick="selectTracePreset(2)">合計点と合格判定</button>
+          </div>
+        </div>
+
+        <div class="control-grid" id="trace-custom-box">
+          <div class="field">
+            <label class="field-label" for="custom-x">x の最初の値（初期値）</label>
+            <input type="number" id="custom-x" value="10" min="-99" max="999" oninput="updateCustomTrace()">
+          </div>
+          <div class="field">
+            <label class="field-label" for="custom-add">x に足す数（+ の右側）</label>
+            <input type="number" id="custom-add" value="5" min="-99" max="999" oninput="updateCustomTrace()">
+          </div>
+        </div>
+
+        <div class="trace-controls">
+          <button type="button" class="btn btn-soft" id="btn-trace-prev" onclick="tracePrev()">前のステップ</button>
+          <button type="button" class="btn btn-primary" id="btn-trace-next" onclick="traceNext()">次のステップを実行</button>
+          <button type="button" class="btn btn-secondary" id="btn-trace-auto" onclick="traceToggleAuto()">自動再生</button>
+          <button type="button" class="btn btn-soft" id="btn-trace-reset" onclick="traceReset()">最初から</button>
+          <span class="badge" id="trace-step-badge" style="margin-left: auto;">ステップ 0 / 3</span>
+        </div>
+
+        <div class="trace-layout">
+          <div class="trace-code-panel">
+            <div class="code-header">
+              <span>実行中のプログラム</span>
+              <span id="trace-program-title">x = x + 5 の確認</span>
+            </div>
+            <div id="trace-code-lines"></div>
+            <div class="trace-explain" id="trace-explain">
+              「次のステップを実行」を押して、1行目から順番に実行してみましょう。
+            </div>
+          </div>
+
+          <div class="memory-stage">
+            <div style="font-weight: 800; font-size: var(--label-size); color: var(--on-surface-variant);">
+              メモリ内の変数（値を入れる箱）
+            </div>
+            <div class="var-boxes" id="trace-var-boxes"></div>
+            <div class="console-out" style="background: var(--code-bg);">
+              <span class="console-label">出力コンソール（printの結果）</span>
+              <div id="trace-console-out">（まだ何も表示されていません）</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: 3 CONTROL STRUCTURES -->
+    <section class="lesson-section" id="sec-control">
+      <div class="section-head">
+        <span class="section-kicker">3. 制御構造</span>
+        <h2>あらゆるアルゴリズムは<em>3つの基本構造</em>から作られる</h2>
+        <p>
+          どんなに複雑なゲームやアプリでも、処理の流れ（<strong>制御構造</strong>）を分解すると、次の3つの基本構造の組み合わせだけで表現できます。それぞれのカードで流れを動かして確かめよう。
+        </p>
+      </div>
+
+      <div class="control-cards-grid">
+        <!-- 1. Sequence -->
+        <article class="ctrl-card">
+          <div>
+            <span class="badge">構造 1</span>
+            <h3 style="margin-top: var(--space-sm);">順次構造（じゅんじこうぞう）</h3>
+            <p style="margin-top: var(--space-xs); font-size: 0.9375rem; color: var(--on-surface-variant);">
+              1つの処理が終了したら、次の処理へと<strong>上から順番に</strong>実行する最も基本的な構造です。
+            </p>
+          </div>
+          <div class="ctrl-svg-wrap">
+            <svg class="flow-svg" viewBox="0 0 240 220" aria-hidden="true">
+              <line class="flow-edge" id="seq-edge-1" x1="120" y1="54" x2="120" y2="82" />
+              <polygon fill="var(--outline)" points="120,86 115,78 125,78" />
+              <line class="flow-edge" id="seq-edge-2" x1="120" y1="128" x2="120" y2="156" />
+              <polygon fill="var(--outline)" points="120,160 115,152 125,152" />
+
+              <rect class="flow-node" id="seq-node-1" x="35" y="14" width="170" height="40" rx="12" />
+              <text class="flow-text" x="120" y="34">1. x = 10 を代入</text>
+
+              <rect class="flow-node" id="seq-node-2" x="35" y="88" width="170" height="40" rx="12" />
+              <text class="flow-text" x="120" y="108">2. x = x + 5 を計算</text>
+
+              <rect class="flow-node" id="seq-node-3" x="35" y="162" width="170" height="40" rx="12" />
+              <text class="flow-text" x="120" y="182">3. print(x) で表示</text>
+            </svg>
+          </div>
+          <div class="ctrl-status" id="seq-status">「順番に実行」を押すと上から流れます</div>
+          <button type="button" class="btn btn-primary" onclick="runSeqDemo()">順番に実行する</button>
+        </article>
+
+        <!-- 2. Selection -->
+        <article class="ctrl-card sky">
+          <div>
+            <span class="badge" style="background: var(--tertiary-container);">構造 2</span>
+            <h3 style="margin-top: var(--space-sm);">分岐構造（ぶんきこうぞう）</h3>
+            <p style="margin-top: var(--space-xs); font-size: 0.9375rem; color: var(--on-surface-variant);">
+              比較演算子などの<strong>条件によって処理を選択</strong>し、どちらか一方を実行する構造です。
+            </p>
+          </div>
+          <div class="ctrl-svg-wrap">
+            <svg class="flow-svg" viewBox="0 0 240 220" aria-hidden="true">
+              <path class="flow-edge" id="sel-edge-yes" d="M 70 60 L 56 60 L 56 128" />
+              <path class="flow-edge" id="sel-edge-no" d="M 170 60 L 184 60 L 184 128" />
+              <path class="flow-edge" d="M 56 172 L 56 196 L 120 196" />
+              <path class="flow-edge" d="M 184 172 L 184 196 L 120 196" />
+
+              <polygon class="flow-node" id="sel-node-cond" points="120,16 184,60 120,104 56,60" />
+              <text class="flow-text" x="120" y="53">点数は</text>
+              <text class="flow-text" x="120" y="69">80以上?</text>
+
+              <text class="flow-label" x="36" y="52">True</text>
+              <text class="flow-label" x="204" y="52">False</text>
+
+              <rect class="flow-node" id="sel-node-yes" x="10" y="130" width="94" height="42" rx="12" />
+              <text class="flow-text" x="57" y="151">合格！</text>
+
+              <rect class="flow-node" id="sel-node-no" x="136" y="130" width="94" height="42" rx="12" />
+              <text class="flow-text" x="183" y="151">もう一息</text>
+            </svg>
+          </div>
+          <div class="ctrl-status" id="sel-status">条件を切り替えて流れをテストしよう</div>
+          <div class="preset-row">
+            <button type="button" class="chip active" id="sel-btn-true" onclick="runSelDemo(true)">True（85点）で実行</button>
+            <button type="button" class="chip" id="sel-btn-false" onclick="runSelDemo(false)">False（65点）で実行</button>
+          </div>
+        </article>
+
+        <!-- 3. Iteration -->
+        <article class="ctrl-card grape">
+          <div>
+            <span class="badge" style="background: var(--secondary-container); color: var(--secondary);">構造 3</span>
+            <h3 style="margin-top: var(--space-sm);">反復構造（はんぷくこうぞう）</h3>
+            <p style="margin-top: var(--space-xs); font-size: 0.9375rem; color: var(--on-surface-variant);">
+              ある<strong>条件を満たす間、同じ処理を繰り返し</strong>実行し、条件を外れたら抜ける構造です。
+            </p>
+          </div>
+          <div class="ctrl-svg-wrap">
+            <svg class="flow-svg" viewBox="0 0 240 220" aria-hidden="true">
+              <path class="flow-edge" id="rep-edge-loop" d="M 120 96 L 120 120" />
+              <path class="flow-edge" id="rep-edge-back" d="M 185 142 L 214 142 L 214 54 L 178 54" />
+              <path class="flow-edge" id="rep-edge-exit" d="M 62 54 L 34 54 L 34 186 L 78 186" />
+
+              <polygon class="flow-node" id="rep-node-cond" points="120,14 180,54 120,94 60,54" />
+              <text class="flow-text" x="120" y="48">3回未満？</text>
+              <text class="flow-text" id="rep-count-svg" x="120" y="64">(現在 0回)</text>
+
+              <text class="flow-label" x="138" y="112">Yes</text>
+              <text class="flow-label" x="44" y="44">No</text>
+
+              <rect class="flow-node" id="rep-node-body" x="56" y="122" width="128" height="40" rx="12" />
+              <text class="flow-text" x="120" y="142">あいさつを表示</text>
+
+              <rect class="flow-node" id="rep-node-end" x="80" y="170" width="90" height="34" rx="17" />
+              <text class="flow-text" x="125" y="187">終了</text>
+            </svg>
+          </div>
+          <div class="ctrl-status" id="rep-status">ループを1回ずつ進めて確認しよう</div>
+          <div class="preset-row">
+            <button type="button" class="btn btn-secondary" onclick="stepRepDemo()">1回進める</button>
+            <button type="button" class="btn btn-soft" onclick="resetRepDemo()">リセット</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 4: MINI QUIZ & SUMMARY -->
+    <section class="lesson-section" id="sec-quiz">
+      <div class="section-head">
+        <span class="section-kicker">確認テスト</span>
+        <h2>今日のポイントをチェックしよう</h2>
+        <p>
+          4つの問題に答えて、演算子・変数・制御構造がしっかり身についたか確認しましょう。
+        </p>
+      </div>
+
+      <div class="quiz-grid" id="quiz-container">
+        <div class="quiz-card" data-q="0">
+          <div class="quiz-q">Q1. Pythonで <code class="inline-code">24 // 7</code> と <code class="inline-code">24 % 7</code> を計算した結果はそれぞれいくつ？</div>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt" onclick="answerQuiz(0, 0)">商 3.43 ／ 余り 3</button>
+            <button type="button" class="quiz-opt" onclick="answerQuiz(0, 1)">商 3 ／ 余り 3</button>
+            <button type="button" class="quiz-opt" onclick="answerQuiz(0, 2)">商 7 ／ 余り 0</button>
+          </div>
+          <div class="quiz-feedback" id="quiz-fb-0"></div>
+        </div>
+
+        <div class="quiz-card" data-q="1">
+          <div class="quiz-q">Q2. <code class="inline-code">print('10' + '5')</code> を実行すると、画面には何が表示される？</div>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt" onclick="answerQuiz(1, 0)">15</button>
+            <button type="button" class="quiz-opt" onclick="answerQuiz(1, 1)">105</button>
+            <button type="button" class="quiz-opt" onclick="answerQuiz(1, 2)">10 + 5</button>
+          </div>
+          <div class="quiz-feedback" id="quiz-fb-1"></div>
+        </div>
+
+        <div class="quiz-card" data-q="2">
+          <div class="quiz-q">Q3. <code class="inline-code">x = 10</code> のあとに <code class="inline-code">x = x + 5</code> を実行したときの説明として正しいものは？</div>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt" onclick="answerQuiz(2, 0)">右辺を計算した 15 が、左辺の変数 x に代入される</button>
+            <button type="button" class="quiz-opt" onclick="answerQuiz(2, 1)">左辺と右辺が等しくないのでエラーになる</button>
+            <button type="button" class="quiz-opt" onclick="answerQuiz(2, 2)">x の値は 10 のまま変わらない</button>
+          </div>
+          <div class="quiz-feedback" id="quiz-fb-2"></div>
+        </div>
+
+        <div class="quiz-card" data-q="3">
+          <div class="quiz-q">Q4. 「条件が満たされている間、同じ処理を繰り返し実行する」制御構造はどれ？</div>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt" onclick="answerQuiz(3, 0)">順次構造</button>
+            <button type="button" class="quiz-opt" onclick="answerQuiz(3, 1)">分岐構造</button>
+            <button type="button" class="quiz-opt" onclick="answerQuiz(3, 2)">反復構造</button>
+          </div>
+          <div class="quiz-feedback" id="quiz-fb-3"></div>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-md);">
+        <span class="badge" id="quiz-summary-text">まだ解答していない問題があります</span>
+        <button type="button" class="btn btn-soft" id="btn-reset-quiz" onclick="resetQuiz(this)">クイズをやり直す</button>
+      </div>
+
+      <div class="summary-card">
+        <h3>この単元のまとめ</h3>
+        <ul class="summary-list">
+          <li><strong>演算子</strong>：Pythonでは <code class="inline-code">//</code>（商）や <code class="inline-code">%</code>（余り）、<code class="inline-code">**</code>（べき乗）、文字列連結の <code class="inline-code">+</code>、比較演算子（<code class="inline-code">==</code>, <code class="inline-code">!=</code> など）を使い分けます。</li>
+          <li><strong>変数と代入</strong>：<code class="inline-code">=</code> は「等しい」ではなく「右辺の結果を左辺の変数に入れる」記号。<code class="inline-code">x = x + 5</code> で変数の値を更新できます。</li>
+          <li><strong>3つの制御構造</strong>：アルゴリズムは「順次構造」「分岐構造」「反復構造」の3つの組み合わせで表現できます。次の単元（26 プログラムの基本構造 2）では、<code class="inline-code">if</code> 文や <code class="inline-code">for</code>・<code class="inline-code">while</code> 文の具体的な書き方を学びます！</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      <span>出典：「新編情報Ⅰ」第3章 コンピュータを活用する（25 プログラムの基本構造 1）</span>
+      <span>情報Ⅰ 学習ポータル｜インタラクティブ解説</span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // --- Persistent App State ---
+    let appState = {
+      labMode: 'arith',
+      opA: 24,
+      opB: 7,
+      strA: `Hello`,
+      strB: `World`,
+      cmpA: 10,
+      cmpB: 15,
+      quizAnswers: {}
+    };
+
+    async function saveState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (e) {
+          // Ignore persistence errors in standalone mode
+        }
+      }
+    }
+
+    // --- LAB 1: OPERATOR SIMULATOR ---
+    function switchLabMode(mode) {
+      appState.labMode = mode;
+      const tabArith = document.getElementById('tab-arith');
+      const tabStrCmp = document.getElementById('tab-str-cmp');
+      const panelArith = document.getElementById('panel-arith');
+      const panelStrCmp = document.getElementById('panel-strcmp');
+      if (!tabArith || !tabStrCmp || !panelArith || !panelStrCmp) return;
+
+      if (mode === 'arith') {
+        tabArith.classList.add('active');
+        tabStrCmp.classList.remove('active');
+        panelArith.classList.remove('hidden');
+        panelStrCmp.classList.add('hidden');
+      } else {
+        tabArith.classList.remove('active');
+        tabStrCmp.classList.add('active');
+        panelArith.classList.add('hidden');
+        panelStrCmp.classList.remove('hidden');
+      }
+      saveState();
+    }
+
+    function clearPresetHighlights() {
+      for (let i = 1; i <= 4; i++) {
+        const chip = document.getElementById('preset-op-' + i);
+        if (chip) chip.classList.remove('active');
+      }
+    }
+
+    function applyOpPreset(a, b, idx) {
+      clearPresetHighlights();
+      const chip = document.getElementById('preset-op-' + idx);
+      if (chip) chip.classList.add('active');
+
+      const sliderA = document.getElementById('slider-a');
+      const numA = document.getElementById('num-a');
+      const sliderB = document.getElementById('slider-b');
+      const numB = document.getElementById('num-b');
+      if (sliderA) sliderA.value = a;
+      if (numA) numA.value = a;
+      if (sliderB) sliderB.value = b;
+      if (numB) numB.value = b;
+
+      appState.opA = a;
+      appState.opB = b;
+      renderArithmetic();
+      saveState();
+    }
+
+    function syncAFromSlider(val) {
+      clearPresetHighlights();
+      const parsed = clampInt(val, 0, 30, 24);
+      const numA = document.getElementById('num-a');
+      if (numA) numA.value = parsed;
+      appState.opA = parsed;
+      renderArithmetic();
+      saveState();
+    }
+
+    function syncAFromNumber(val) {
+      clearPresetHighlights();
+      const parsed = clampInt(val, 0, 30, 24);
+      const sliderA = document.getElementById('slider-a');
+      if (sliderA) sliderA.value = parsed;
+      appState.opA = parsed;
+      renderArithmetic();
+      saveState();
+    }
+
+    function syncBFromSlider(val) {
+      clearPresetHighlights();
+      const parsed = clampInt(val, 0, 15, 7);
+      const numB = document.getElementById('num-b');
+      if (numB) numB.value = parsed;
+      appState.opB = parsed;
+      renderArithmetic();
+      saveState();
+    }
+
+    function syncBFromNumber(val) {
+      clearPresetHighlights();
+      const parsed = clampInt(val, 0, 15, 7);
+      const sliderB = document.getElementById('slider-b');
+      if (sliderB) sliderB.value = parsed;
+      appState.opB = parsed;
+      renderArithmetic();
+      saveState();
+    }
+
+    function clampInt(val, min, max, fallback) {
+      const n = parseInt(val, 10);
+      if (Number.isNaN(n)) return fallback;
+      return Math.min(max, Math.max(min, n));
+    }
+
+    function setText(id, txt) {
+      const el = document.getElementById(id);
+      if (el) el.textContent = txt;
+    }
+
+    function renderArithmetic() {
+      const a = appState.opA;
+      const b = appState.opB;
+
+      setText('expr-add', `${a} + ${b}`);
+      setText('val-add', `${a + b}`);
+
+      setText('expr-sub', `${a} - ${b}`);
+      setText('val-sub', `${a - b}`);
+
+      setText('expr-mul', `${a} * ${b}`);
+      setText('val-mul', `${a * b}`);
+
+      setText('expr-pow', `${a} ** ${b}`);
+      const powVal = Math.pow(a, b);
+      setText('val-pow', Number.isFinite(powVal) ? powVal.toLocaleString('en-US') : `非常に大きい数`);
+
+      const stage = document.getElementById('blocks-stage');
+      const summary = document.getElementById('div-viz-summary');
+
+      if (b === 0) {
+        setText('expr-div', `${a} / 0`);
+        setText('val-div', `エラー`);
+        setText('expr-floordiv', `${a} // 0`);
+        setText('val-floordiv', `エラー`);
+        setText('expr-mod', `${a} % 0`);
+        setText('val-mod', `エラー`);
+
+        if (summary) {
+          summary.innerHTML = `<div class="error-banner">0 で割ることはできません（Pythonでは ZeroDivisionError が発生します）。右の値 b を 1 以上にしてみよう！</div>`;
+        }
+        if (stage) stage.innerHTML = '';
+        return;
+      }
+
+      const divRaw = a / b;
+      const divStr = Number.isInteger(divRaw) ? `${divRaw}.0` : `${parseFloat(divRaw.toFixed(3))}`;
+      const quot = Math.floor(a / b);
+      const rem = a % b;
+
+      setText('expr-div', `${a} / ${b}`);
+      setText('val-div', divStr);
+      setText('expr-floordiv', `${a} // ${b}`);
+      setText('val-floordiv', `${quot}`);
+      setText('expr-mod', `${a} % ${b}`);
+      setText('val-mod', `${rem}`);
+
+      if (summary) {
+        summary.innerHTML = `
+          <span>ブロック図で体感：<code class="inline-code">${a}</code> 個を <code class="inline-code">${b}</code> 個ずつ分けると…</span>
+          <span class="div-pill quot">商 ${a} // ${b} = ${quot} グループ</span>
+          <span class="div-pill rem">余り ${a} % ${b} = ${rem} 個</span>
+        `;
+      }
+
+      if (stage) {
+        let html = '';
+        let count = 1;
+        for (let g = 0; g < quot; g++) {
+          html += `<div class="block-group" aria-label="グループ ${g + 1}">`;
+          for (let i = 0; i < b; i++) {
+            html += `<span class="unit-dot">${count++}</span>`;
+          }
+          html += `</div>`;
+        }
+        if (rem > 0) {
+          html += `<div class="block-group remainder-group" aria-label="余り">`;
+          for (let r = 0; r < rem; r++) {
+            html += `<span class="unit-dot rem">${count++}</span>`;
+          }
+          html += `</div>`;
+        }
+        if (a === 0) {
+          html = `<span style="color: var(--on-surface-variant); font-weight: 700;">ブロックが 0 個なので、商も余りも 0 です。</span>`;
+        }
+        stage.innerHTML = html;
+      }
+    }
+
+    function updateStrCmp() {
+      const strAEl = document.getElementById('str-a');
+      const strBEl = document.getElementById('str-b');
+      const cmpAEl = document.getElementById('cmp-a');
+      const cmpBEl = document.getElementById('cmp-b');
+
+      const sA = strAEl ? strAEl.value : `Hello`;
+      const sB = strBEl ? strBEl.value : `World`;
+      const cA = cmpAEl ? parseFloat(cmpAEl.value) : 10;
+      const cB = cmpBEl ? parseFloat(cmpBEl.value) : 15;
+
+      appState.strA = sA;
+      appState.strB = sB;
+      appState.cmpA = Number.isNaN(cA) ? 0 : cA;
+      appState.cmpB = Number.isNaN(cB) ? 0 : cB;
+
+      setText('str-expr', `print('${sA}' + '${sB}')`);
+      setText('str-result', `'${sA}${sB}'`);
+
+      const matrix = document.getElementById('cmp-matrix');
+      if (matrix) {
+        const x = appState.cmpA;
+        const y = appState.cmpB;
+        const checks = [
+          { sym: `<`, label: `より小さい`, res: x < y },
+          { sym: `<=`, label: `以下`, res: x <= y },
+          { sym: `>`, label: `より大きい`, res: x > y },
+          { sym: `>=`, label: `以上`, res: x >= y },
+          { sym: `==`, label: `等しい`, res: x === y },
+          { sym: `!=`, label: `等しくない`, res: x !== y }
+        ];
+        matrix.innerHTML = checks.map(function (c) {
+          const cls = c.res ? 'is-true' : 'is-false';
+          const badgeCls = c.res ? 'true' : 'false';
+          const pyBool = c.res ? 'True' : 'False';
+          return `
+            <div class="cmp-card ${cls}">
+              <span class="cmp-expr">${x} ${c.sym} ${y}</span>
+              <span class="cmp-result ${badgeCls}">${pyBool}</span>
+              <span style="font-size: var(--label-size); color: var(--on-surface-variant);">${x} は ${y} ${c.label}？</span>
+            </div>
+          `;
+        }).join('');
+      }
+      saveState();
+    }
+
+    // --- LAB 2: VARIABLE STEP TRACER ---
+    let currentTracePreset = 0;
+    let traceStep = 0;
+    let traceTimer = null;
+
+    function getTraceScenarios() {
+      const customXEl = document.getElementById('custom-x');
+      const customAddEl = document.getElementById('custom-add');
+      const x0 = customXEl ? clampInt(customXEl.value, -99, 999, 10) : 10;
+      const addVal = customAddEl ? clampInt(customAddEl.value, -99, 999, 5) : 5;
+      const x1 = x0 + addVal;
+
+      return [
+        {
+          title: `x = x + 5 の仕組み`,
+          customizable: true,
+          lines: [
+            `x = ${x0}`,
+            `x = x + ${addVal}`,
+            `print(x)`
+          ],
+          steps: [
+            {
+              line: 0,
+              vars: [{ name: `x`, val: x0, prev: null, updated: true }],
+              console: [],
+              explain: `1行目：変数 x という箱を新しく用意し、最初の値 ${x0} を代入しました。`
+            },
+            {
+              line: 1,
+              vars: [{ name: `x`, val: x1, prev: x0, updated: true }],
+              console: [],
+              explain: `2行目：まず右辺 (x + ${addVal}) を今の値 ${x0} で計算して ${x1} を求め、その結果を左辺の箱 x に上書き代入しました！`
+            },
+            {
+              line: 2,
+              vars: [{ name: `x`, val: x1, prev: null, updated: false }],
+              console: [`${x1}`],
+              explain: `3行目：箱 x の中に入っている現在の値 ${x1} を画面に表示（print）しました。`
+            }
+          ]
+        },
+        {
+          title: `演算結果の代入と余り`,
+          customizable: false,
+          lines: [
+            `a = 3`,
+            `b = 4`,
+            `ans = a * b + 5`,
+            `ans = ans % 7`,
+            `print(ans)`
+          ],
+          steps: [
+            {
+              line: 0,
+              vars: [{ name: `a`, val: 3, prev: null, updated: true }],
+              console: [],
+              explain: `1行目：変数 a に 3 を代入します。`
+            },
+            {
+              line: 1,
+              vars: [
+                { name: `a`, val: 3, prev: null, updated: false },
+                { name: `b`, val: 4, prev: null, updated: true }
+              ],
+              console: [],
+              explain: `2行目：変数 b に 4 を代入します。`
+            },
+            {
+              line: 2,
+              vars: [
+                { name: `a`, val: 3, prev: null, updated: false },
+                { name: `b`, val: 4, prev: null, updated: false },
+                { name: `ans`, val: 17, prev: null, updated: true }
+              ],
+              console: [],
+              explain: `3行目：右辺 3 * 4 + 5 (= 17) を計算し、変数 ans に代入します。`
+            },
+            {
+              line: 3,
+              vars: [
+                { name: `a`, val: 3, prev: null, updated: false },
+                { name: `b`, val: 4, prev: null, updated: false },
+                { name: `ans`, val: 3, prev: 17, updated: true }
+              ],
+              console: [],
+              explain: `4行目：今の ans (17) を 7 で割った余り (17 % 7 = 3) を計算し、ans を 3 に更新します！`
+            },
+            {
+              line: 4,
+              vars: [
+                { name: `a`, val: 3, prev: null, updated: false },
+                { name: `b`, val: 4, prev: null, updated: false },
+                { name: `ans`, val: 3, prev: null, updated: false }
+              ],
+              console: [`3`],
+              explain: `5行目：更新された ans の値 3 を表示します。`
+            }
+          ]
+        },
+        {
+          title: `合計点と合格判定（比較の代入）`,
+          customizable: false,
+          lines: [
+            `score = 80`,
+            `bonus = 15`,
+            `score = score + bonus`,
+            `ok = score >= 90`,
+            `print(score)`,
+            `print(ok)`
+          ],
+          steps: [
+            {
+              line: 0,
+              vars: [{ name: `score`, val: 80, prev: null, updated: true }],
+              console: [],
+              explain: `1行目：変数 score に 80 を代入します。`
+            },
+            {
+              line: 1,
+              vars: [
+                { name: `score`, val: 80, prev: null, updated: false },
+                { name: `bonus`, val: 15, prev: null, updated: true }
+              ],
+              console: [],
+              explain: `2行目：変数 bonus に 15 を代入します。`
+            },
+            {
+              line: 2,
+              vars: [
+                { name: `score`, val: 95, prev: 80, updated: true },
+                { name: `bonus`, val: 15, prev: null, updated: false }
+              ],
+              console: [],
+              explain: `3行目：80 + 15 を計算して、score を 95 に更新します。`
+            },
+            {
+              line: 3,
+              vars: [
+                { name: `score`, val: 95, prev: null, updated: false },
+                { name: `bonus`, val: 15, prev: null, updated: false },
+                { name: `ok`, val: `True`, prev: null, updated: true }
+              ],
+              console: [],
+              explain: `4行目：比較式 95 >= 90 の結果（True）を、変数 ok に代入します。`
+            },
+            {
+              line: 4,
+              vars: [
+                { name: `score`, val: 95, prev: null, updated: false },
+                { name: `bonus`, val: 15, prev: null, updated: false },
+                { name: `ok`, val: `True`, prev: null, updated: false }
+              ],
+              console: [`95`],
+              explain: `5行目：score の値 95 を表示します。`
+            },
+            {
+              line: 5,
+              vars: [
+                { name: `score`, val: 95, prev: null, updated: false },
+                { name: `bonus`, val: 15, prev: null, updated: false },
+                { name: `ok`, val: `True`, prev: null, updated: false }
+              ],
+              console: [`95`, `True`],
+              explain: `6行目：ok の値 True を表示して完了です！`
+            }
+          ]
+        }
+      ];
+    }
+
+    function selectTracePreset(idx) {
+      stopTraceAuto();
+      currentTracePreset = idx;
+      traceStep = 0;
+      for (let i = 0; i < 3; i++) {
+        const chip = document.getElementById('trace-preset-' + i);
+        if (chip) chip.classList.toggle('active', i === idx);
+      }
+      renderTrace();
+    }
+
+    function updateCustomTrace() {
+      stopTraceAuto();
+      traceStep = 0;
+      renderTrace();
+    }
+
+    function traceNext() {
+      const scenarios = getTraceScenarios();
+      const sc = scenarios[currentTracePreset];
+      if (traceStep < sc.steps.length) {
+        traceStep++;
+        renderTrace();
+      } else {
+        stopTraceAuto();
+      }
+    }
+
+    function tracePrev() {
+      stopTraceAuto();
+      if (traceStep > 0) {
+        traceStep--;
+        renderTrace();
+      }
+    }
+
+    function traceReset() {
+      stopTraceAuto();
+      traceStep = 0;
+      renderTrace();
+    }
+
+    function stopTraceAuto() {
+      if (traceTimer) {
+        clearInterval(traceTimer);
+        traceTimer = null;
+      }
+      setText('btn-trace-auto', `自動再生`);
+    }
+
+    function traceToggleAuto() {
+      if (traceTimer) {
+        stopTraceAuto();
+        return;
+      }
+      const scenarios = getTraceScenarios();
+      const sc = scenarios[currentTracePreset];
+      if (traceStep >= sc.steps.length) {
+        traceStep = 0;
+        renderTrace();
+      }
+      setText('btn-trace-auto', `停止`);
+      traceTimer = setInterval(function () {
+        const currentSc = getTraceScenarios()[currentTracePreset];
+        if (traceStep < currentSc.steps.length) {
+          traceStep++;
+          renderTrace();
+        } else {
+          stopTraceAuto();
+        }
+      }, 1300);
+    }
+
+    function renderTrace() {
+      const scenarios = getTraceScenarios();
+      const sc = scenarios[currentTracePreset];
+      const total = sc.steps.length;
+
+      const customBox = document.getElementById('trace-custom-box');
+      if (customBox) {
+        customBox.classList.toggle('hidden', !sc.customizable);
+      }
+
+      setText('trace-program-title', sc.title);
+      setText('trace-step-badge', `ステップ ${traceStep} / ${total}`);
+
+      const prevBtn = document.getElementById('btn-trace-prev');
+      const nextBtn = document.getElementById('btn-trace-next');
+      if (prevBtn) prevBtn.disabled = traceStep === 0;
+      if (nextBtn) nextBtn.disabled = traceStep >= total;
+
+      const activeStep = traceStep > 0 ? sc.steps[traceStep - 1] : null;
+
+      const linesEl = document.getElementById('trace-code-lines');
+      if (linesEl) {
+        linesEl.innerHTML = sc.lines.map(function (ln, idx) {
+          let cls = '';
+          if (activeStep) {
+            if (idx === activeStep.line) cls = 'active';
+            else if (idx < activeStep.line) cls = 'done';
+          }
+          return `<div class="trace-line ${cls}"><span class="trace-lno">${idx + 1}</span><span>${ln}</span></div>`;
+        }).join('');
+      }
+
+      const explainEl = document.getElementById('trace-explain');
+      if (explainEl) {
+        explainEl.textContent = activeStep
+          ? activeStep.explain
+          : `「次のステップを実行」を押して、1行目から順番に実行してみましょう。`;
+      }
+
+      const varBoxesEl = document.getElementById('trace-var-boxes');
+      if (varBoxesEl) {
+        if (!activeStep || activeStep.vars.length === 0) {
+          varBoxesEl.innerHTML = `<div class="var-box"><span class="var-name">（準備中）</span><span class="var-val">—</span><span class="var-prev">実行すると箱が作られます</span></div>`;
+        } else {
+          varBoxesEl.innerHTML = activeStep.vars.map(function (v) {
+            const updCls = v.updated ? 'updated' : '';
+            const prevNote = v.prev !== null
+              ? `変更前: ${v.prev} → 上書き！`
+              : (v.updated ? `新しく代入されました` : `保持中`);
+            return `
+              <div class="var-box ${updCls}">
+                <span class="var-name">変数 ${v.name}</span>
+                <span class="var-val">${v.val}</span>
+                <span class="var-prev">${prevNote}</span>
+              </div>
+            `;
+          }).join('');
+        }
+      }
+
+      const consoleEl = document.getElementById('trace-console-out');
+      if (consoleEl) {
+        if (!activeStep || activeStep.console.length === 0) {
+          consoleEl.innerHTML = `<span>（まだ何も表示されていません）</span>`;
+        } else {
+          consoleEl.innerHTML = activeStep.console.map(function (c) {
+            return `<div>&gt; ${c}</div>`;
+          }).join('');
+        }
+      }
+    }
+
+    // --- SECTION 3: CONTROL STRUCTURES DEMOS ---
+    let seqTimer = null;
+    function runSeqDemo() {
+      if (seqTimer) clearInterval(seqTimer);
+      let step = 1;
+      highlightSeq(step);
+      seqTimer = setInterval(function () {
+        step++;
+        if (step <= 3) {
+          highlightSeq(step);
+        } else {
+          clearInterval(seqTimer);
+          seqTimer = null;
+          setText('seq-status', `完了：1 → 2 → 3 の順で実行されました`);
+        }
+      }, 750);
+    }
+
+    function highlightSeq(step) {
+      for (let i = 1; i <= 3; i++) {
+        const node = document.getElementById('seq-node-' + i);
+        if (node) node.classList.toggle('active', i === step);
+      }
+      const msgs = [
+        ``,
+        `ステップ1：まず x = 10 を実行中…`,
+        `ステップ2：つぎに x = x + 5 を実行中…`,
+        `ステップ3：最後に print(x) を実行中…`
+      ];
+      setText('seq-status', msgs[step] || ``);
+    }
+
+    function runSelDemo(isTrue) {
+      const btnT = document.getElementById('sel-btn-true');
+      const btnF = document.getElementById('sel-btn-false');
+      if (btnT) btnT.classList.toggle('active', isTrue);
+      if (btnF) btnF.classList.toggle('active', !isTrue);
+
+      const cond = document.getElementById('sel-node-cond');
+      const yesNode = document.getElementById('sel-node-yes');
+      const noNode = document.getElementById('sel-node-no');
+      const yesEdge = document.getElementById('sel-edge-yes');
+      const noEdge = document.getElementById('sel-edge-no');
+
+      if (cond) cond.classList.add('active-sky');
+      if (yesNode) yesNode.classList.toggle('active-sky', isTrue);
+      if (noNode) noNode.classList.toggle('active-sky', !isTrue);
+      if (yesEdge) yesEdge.classList.toggle('active', isTrue);
+      if (noEdge) noEdge.classList.toggle('active', !isTrue);
+
+      setText(
+        'sel-status',
+        isTrue
+          ? `条件 True（85 >= 80）なので左ルート「合格！」だけが実行されました`
+          : `条件 False（65 >= 80）なので右ルート「もう一息」だけが実行されました`
+      );
+    }
+
+    let repCount = 0;
+    let repPhase = 0; // 0: start, 1: loop body, 2: finished
+    function stepRepDemo() {
+      const cond = document.getElementById('rep-node-cond');
+      const body = document.getElementById('rep-node-body');
+      const end = document.getElementById('rep-node-end');
+      const countSvg = document.getElementById('rep-count-svg');
+
+      if (repPhase === 2) {
+        resetRepDemo();
+        return;
+      }
+
+      if (repCount < 3) {
+        repCount++;
+        if (cond) cond.classList.add('active-grape');
+        if (body) body.classList.add('active-grape');
+        if (end) end.classList.remove('active-grape');
+        if (countSvg) countSvg.textContent = `(現在 ${repCount}回)`;
+        setText('rep-status', `${repCount}回目の繰り返し：「あいさつを表示」を実行して条件へ戻ります`);
+        repPhase = 1;
+      } else {
+        if (cond) cond.classList.remove('active-grape');
+        if (body) body.classList.remove('active-grape');
+        if (end) end.classList.add('active-grape');
+        setText('rep-status', `3回に達したので条件 No（False）となり、ループを抜けて終了しました！`);
+        repPhase = 2;
+      }
+    }
+
+    function resetRepDemo() {
+      repCount = 0;
+      repPhase = 0;
+      const cond = document.getElementById('rep-node-cond');
+      const body = document.getElementById('rep-node-body');
+      const end = document.getElementById('rep-node-end');
+      const countSvg = document.getElementById('rep-count-svg');
+      if (cond) cond.classList.remove('active-grape');
+      if (body) body.classList.remove('active-grape');
+      if (end) end.classList.remove('active-grape');
+      if (countSvg) countSvg.textContent = `(現在 0回)`;
+      setText('rep-status', `ループを1回ずつ進めて確認しよう`);
+    }
+
+    // --- SECTION 4: QUIZ ---
+    const quizMeta = [
+      {
+        correct: 1,
+        ok: `正解！// は商（整数部分）を求めるので 3、% は余りを求めるので 3 になります。`,
+        ng: `おしい！/ なら小数になりますが、// は整数部分の商（3）、% は余り（3）を求めます。`
+      },
+      {
+        correct: 1,
+        ok: `正解！'10' と '5' はクォーテーションで囲まれた「文字列」なので、そのまま連結されて '105' になります。`,
+        ng: `おしい！'...' で囲まれているため数値ではなく文字列です。+ を使うと文字どうしがつながり '105' になります。`
+      },
+      {
+        correct: 0,
+        ok: `正解！プログラムの = は代入です。右辺の 10 + 5 (= 15) を計算してから左辺の x に入れ直します。`,
+        ng: `おしい！プログラムの = は数学のイコールではなく「代入」です。右辺を計算した 15 が x に上書きされます。`
+      },
+      {
+        correct: 2,
+        ok: `正解！ある条件によって同じ処理を繰り返し実行する構造を「反復構造」といいます。`,
+        ng: `おしい！「順次」は順番どおり、「分岐」は条件で選択、「反復」が繰り返し実行する構造です。`
+      }
+    ];
+
+    function answerQuiz(qIdx, optIdx) {
+      appState.quizAnswers[qIdx] = optIdx;
+      renderQuizState();
+      saveState();
+    }
+
+    function renderQuizState() {
+      let correctCount = 0;
+      let answeredCount = 0;
+
+      for (let qIdx = 0; qIdx < quizMeta.length; qIdx++) {
+        const chosen = appState.quizAnswers[qIdx];
+        const card = document.querySelector(`.quiz-card[data-q="${qIdx}"]`);
+        const fb = document.getElementById('quiz-fb-' + qIdx);
+        if (!card || !fb) continue;
+
+        const buttons = card.querySelectorAll('.quiz-opt');
+        buttons.forEach(function (btn, idx) {
+          btn.classList.remove('correct', 'wrong');
+          if (chosen !== undefined) {
+            if (idx === quizMeta[qIdx].correct && chosen === idx) {
+              btn.classList.add('correct');
+            } else if (chosen === idx) {
+              btn.classList.add('wrong');
+            }
+          }
+        });
+
+        if (chosen !== undefined) {
+          answeredCount++;
+          const isOk = chosen === quizMeta[qIdx].correct;
+          if (isOk) correctCount++;
+          fb.textContent = isOk ? quizMeta[qIdx].ok : quizMeta[qIdx].ng;
+          fb.className = `quiz-feedback show ${isOk ? 'ok' : 'ng'}`;
+        } else {
+          fb.textContent = ``;
+          fb.className = `quiz-feedback`;
+        }
+      }
+
+      setText('quiz-progress-badge', `クイズ ${correctCount} / 4 正解`);
+      if (answeredCount === 0) {
+        setText('quiz-summary-text', `まだ解答していない問題があります`);
+      } else if (answeredCount < 4) {
+        setText('quiz-summary-text', `現在 ${answeredCount} 問解答済み（${correctCount} 問正解）`);
+      } else if (correctCount === 4) {
+        setText('quiz-summary-text', `全問正解おめでとう！第25課の基本構造はバッチリです！`);
+      } else {
+        setText('quiz-summary-text', `4問中 ${correctCount} 問正解！解説を読み直して再チャレンジしよう`);
+      }
+    }
+
+    function resetQuiz(btn) {
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `もう一度押すとリセット`;
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = `クイズをやり直す`;
+      appState.quizAnswers = {};
+      renderQuizState();
+      saveState();
+    }
+
+    // --- INITIALIZATION ---
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (typeof saved.opA === 'number') appState.opA = clampInt(saved.opA, 0, 30, 24);
+            if (typeof saved.opB === 'number') appState.opB = clampInt(saved.opB, 0, 15, 7);
+            if (typeof saved.strA === 'string') appState.strA = saved.strA;
+            if (typeof saved.strB === 'string') appState.strB = saved.strB;
+            if (typeof saved.cmpA === 'number') appState.cmpA = saved.cmpA;
+            if (typeof saved.cmpB === 'number') appState.cmpB = saved.cmpB;
+            if (saved.labMode === 'arith' || saved.labMode === 'strcmp') appState.labMode = saved.labMode;
+            if (saved.quizAnswers && typeof saved.quizAnswers === 'object') appState.quizAnswers = saved.quizAnswers;
+          }
+        } catch (e) {
+          // Ignore storage read errors
+        }
+      }
+
+      const sliderA = document.getElementById('slider-a');
+      const numA = document.getElementById('num-a');
+      const sliderB = document.getElementById('slider-b');
+      const numB = document.getElementById('num-b');
+      const strA = document.getElementById('str-a');
+      const strB = document.getElementById('str-b');
+      const cmpA = document.getElementById('cmp-a');
+      const cmpB = document.getElementById('cmp-b');
+
+      if (sliderA) sliderA.value = appState.opA;
+      if (numA) numA.value = appState.opA;
+      if (sliderB) sliderB.value = appState.opB;
+      if (numB) numB.value = appState.opB;
+      if (strA) strA.value = appState.strA;
+      if (strB) strB.value = appState.strB;
+      if (cmpA) cmpA.value = appState.cmpA;
+      if (cmpB) cmpB.value = appState.cmpB;
+
+      switchLabMode(appState.labMode);
+      renderArithmetic();
+      updateStrCmp();
+      renderTrace();
+      runSelDemo(true);
+      renderQuizState();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

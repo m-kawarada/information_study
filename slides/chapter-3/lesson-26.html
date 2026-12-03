@@ -1,0 +1,3051 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="sticker">
+  <title>26 プログラムの基本構造 2 | 情報Ⅰ 学習ポータル</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..900;1,9..40,400..900&family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js" defer></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Sticker) */
+      --background: #fef7ff;
+      --surface-container-low: #ffffff;
+      --surface-container: #f8eef8;
+      --surface-container-high: #f2e8f2;
+
+      /* Ink */
+      --on-surface: #2e1a28;
+      --on-surface-variant: #604868;
+
+      /* Rules */
+      --outline: #907898;
+      --outline-variant: #dcc8e0;
+
+      /* Accents */
+      --primary: #c2207f;
+      --on-primary: #ffffff;
+      --primary-container: #f080c0;
+      --on-primary-container: #2e1a28;
+      --secondary: #7c52aa;
+      --on-secondary: #ffffff;
+      --tertiary: #0096cc;
+      --error: #c53030;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #c2207f;
+      --data-2: #7c52aa;
+      --data-3: #0096cc;
+      --data-4: #d96a00;
+      --data-context: #c8b8d0;
+
+      /* Semantic */
+      --positive: #15803d;
+      --positive-container: #dcfce7;
+      --warning: #b45309;
+      --warning-container: #fef3c7;
+      --error-container: #fee2e2;
+      --focus: #c2207f;
+
+      /* Fonts */
+      --font-headline: 'Noto Sans JP', 'DM Sans', sans-serif;
+      --font-body: 'Noto Sans JP', 'DM Sans', sans-serif;
+      --font-label: 'Noto Sans JP', 'DM Sans', sans-serif;
+      --font-mono: 'JetBrains Mono', 'Noto Sans JP', monospace;
+
+      /* Shape */
+      --rounded: 1rem;
+      --rounded-lg: 2rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --shadow-pink: 0 4px 16px rgb(224 64 160 / 0.2);
+      --shadow-pink-deep: 0 10px 28px rgb(224 64 160 / 0.32);
+      --shadow-grape: 0 4px 16px rgb(124 82 170 / 0.2);
+      --shadow-grape-deep: 0 10px 28px rgb(124 82 170 / 0.32);
+      --shadow-sky: 0 4px 16px rgb(0 150 204 / 0.2);
+      --shadow-error: 0 4px 16px rgb(197 48 48 / 0.22);
+      --shadow-line-active: 0 2px 10px rgb(224 64 160 / 0.16);
+      --focus-ring: 0 0 0 3px color-mix(in srgb, var(--primary) 25%, transparent);
+      --pop-scale: scale(1.03);
+      --lift: translateY(-4px);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2rem, 1.25rem + 3.2vw, 3.5rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.25rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Top Portal Bar */
+    .portal-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-top: var(--space-xs);
+    }
+
+    .breadcrumb {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+    }
+    .breadcrumb .sep {
+      color: var(--outline);
+    }
+    .breadcrumb .current {
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .lesson-meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Badges & Tags */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-md);
+      line-height: 1.3;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--secondary);
+      color: var(--secondary);
+      background: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-md);
+      line-height: 1.3;
+    }
+
+    /* Hero Panel */
+    .hero-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .hero-top {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .display em {
+      font-style: normal;
+      color: var(--primary);
+    }
+
+    .lede {
+      font-size: var(--subhead-size);
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    .hero-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      text-decoration: none;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .nav-pill:hover {
+      background: var(--primary-container);
+      transform: var(--pop-scale);
+      box-shadow: var(--shadow-pink);
+    }
+    .nav-pill:active {
+      transform: scale(0.97);
+    }
+
+    /* Key Takeaways Card Row */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+    .card:nth-child(3n+2) { box-shadow: var(--shadow-sky); }
+    .card:nth-child(3n+3) { box-shadow: var(--shadow-grape); }
+
+    .card-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    .card-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 800;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: 0.95rem;
+    }
+
+    /* Section Layout */
+    .lesson-section {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .section-header {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      justify-self: start;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+      background: var(--surface-container);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 800;
+      line-height: 1.25;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .section-title em {
+      font-style: normal;
+      color: var(--primary);
+    }
+
+    .prose {
+      max-width: 65ch;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    /* Concept Split Grid (Text + Reference Code) */
+    .concept-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .concept-box {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-grape);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .concept-list {
+      margin: 0;
+      padding-left: 1.25rem;
+      display: grid;
+      gap: var(--space-sm);
+      color: var(--on-surface);
+    }
+
+    .inline-code {
+      font-family: var(--font-mono);
+      font-size: 0.9em;
+      background: var(--surface-container);
+      color: var(--primary);
+      font-weight: 600;
+      padding: 0.1em 0.45em;
+      border-radius: var(--rounded-full);
+    }
+
+    .code-reference {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-sky);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .code-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    .code-pre {
+      margin: 0;
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      line-height: 1.7;
+      color: var(--on-surface);
+      overflow-x: auto;
+    }
+
+    .tok-kw { color: var(--primary); font-weight: 700; }
+    .tok-fn { color: var(--secondary); font-weight: 700; }
+    .tok-str { color: var(--positive); font-weight: 600; }
+    .tok-cmt { color: var(--on-surface-variant); }
+    .tok-num { color: var(--data-4); font-weight: 700; }
+
+    /* Operator Chips Row */
+    .op-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .op-pill {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: grid;
+      gap: 2px;
+    }
+    .op-pill code {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 0.95rem;
+    }
+    .op-pill span {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Interactive Lab Shell */
+    .lab-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+      container-type: inline-size;
+    }
+    .lab-panel.lab-sky { box-shadow: var(--shadow-sky); }
+    .lab-panel.lab-grape { box-shadow: var(--shadow-grape); }
+
+    .lab-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .lab-title-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .lab-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 800;
+      margin: 0;
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .lab-subtitle {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Segmented Control (Pills) */
+    .segmented {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      background: var(--surface-container-high);
+      padding: var(--space-xs);
+      border-radius: var(--rounded-full);
+    }
+
+    .seg-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-lg);
+      border: 0;
+      border-radius: var(--rounded-full);
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-in-out),
+                  color var(--dur-short) var(--ease-in-out),
+                  transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .seg-btn:hover {
+      color: var(--on-surface);
+    }
+    .seg-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+
+    /* Controls Bar */
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: var(--space-md);
+      background: var(--surface-container);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+    }
+
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+      min-width: 140px;
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    .input-pill {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.95rem;
+      width: 100%;
+      transition: border-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .input-pill:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: var(--focus-ring);
+    }
+
+    select.input-pill {
+      padding-right: 2.25rem;
+      cursor: pointer;
+    }
+
+    .slider-wrap {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+    }
+
+    input[type="range"].range-pill {
+      accent-color: var(--primary);
+      width: 140px;
+      height: 8px;
+      cursor: pointer;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .chip {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out);
+    }
+    .chip:hover {
+      transform: var(--pop-scale);
+      border-color: var(--primary);
+    }
+    .chip.is-active {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-left: auto;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: 0;
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) { transform: var(--pop-scale); }
+    .btn:active:not(:disabled) { transform: scale(0.97); }
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .btn-primary:hover:not(:disabled) { box-shadow: var(--shadow-pink-deep); }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+    .btn-secondary:hover:not(:disabled) { box-shadow: var(--shadow-grape-deep); }
+
+    .btn-quiet {
+      background: var(--surface-container-low);
+      color: var(--primary);
+      border: 2px solid var(--outline-variant);
+    }
+    .btn-quiet:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+
+    /* Lab Stage: Code Trace + Visual + State */
+    .lab-stage {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    @container (max-width: 760px) {
+      .lab-stage {
+        grid-template-columns: 1fr;
+      }
+      .btn-row {
+        margin-left: 0;
+      }
+    }
+
+    .trace-pane {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .trace-pane-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      padding: 0 var(--space-sm) var(--space-xs);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .code-lines {
+      display: grid;
+      gap: var(--space-xs);
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+    }
+
+    .code-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: transparent;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  transform var(--dur-short) var(--ease-out);
+    }
+
+    .code-line-left {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      white-space: pre;
+      overflow-x: auto;
+    }
+
+    .line-no {
+      color: var(--on-surface-variant);
+      font-size: 0.78rem;
+      min-width: 1.4em;
+      user-select: none;
+    }
+
+    .code-line.is-active {
+      background: color-mix(in srgb, var(--primary-container) 55%, var(--surface-container-low));
+      box-shadow: var(--shadow-line-active);
+      font-weight: 700;
+    }
+
+    .code-line.is-skipped {
+      opacity: 0.45;
+    }
+
+    .code-line.is-error {
+      background: var(--error-container);
+      color: var(--error);
+      font-weight: 700;
+    }
+
+    .eval-badge {
+      flex-shrink: 0;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+    .eval-badge.is-true {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+    .eval-badge.is-false {
+      background: var(--error-container);
+      color: var(--error);
+    }
+
+    /* Visual Output & Variable Watch Column */
+    .visual-pane {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .viz-box {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .flow-svg-wrap {
+      width: 100%;
+      min-height: 250px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+    }
+
+    .flow-svg {
+      width: 100%;
+      height: auto;
+      max-height: 280px;
+    }
+
+    .flow-node rect, .flow-node polygon {
+      fill: var(--surface-container);
+      stroke: var(--outline);
+      stroke-width: 2;
+      transition: fill var(--dur-short) var(--ease-out),
+                  stroke var(--dur-short) var(--ease-out);
+    }
+    .flow-node text {
+      fill: var(--on-surface);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .flow-node.is-active rect, .flow-node.is-active polygon {
+      fill: var(--primary-container);
+      stroke: var(--primary);
+      stroke-width: 3;
+    }
+    .flow-node.is-passed rect, .flow-node.is-passed polygon {
+      fill: var(--positive-container);
+      stroke: var(--positive);
+      stroke-width: 2.5;
+    }
+
+    .flow-edge {
+      fill: none;
+      stroke: var(--outline-variant);
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: stroke var(--dur-short) var(--ease-out);
+    }
+    .flow-edge.is-active {
+      stroke: var(--primary);
+      stroke-width: 3.5;
+    }
+    .flow-edge.is-passed {
+      stroke: var(--positive);
+      stroke-width: 3;
+    }
+    .flow-edge-label {
+      font-family: var(--font-label);
+      font-size: 11px;
+      font-weight: 700;
+      fill: var(--on-surface-variant);
+    }
+    .flow-edge-label.is-active {
+      fill: var(--primary);
+    }
+
+    /* Variable & Console Watch Cards */
+    .watch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .watch-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: grid;
+      gap: 2px;
+    }
+
+    .watch-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    .watch-value {
+      font-family: var(--font-mono);
+      font-size: 1.5rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+    }
+
+    .console-box {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      min-height: 88px;
+    }
+
+    .console-output {
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      color: var(--on-surface);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .console-line {
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      justify-self: start;
+      animation: popIn var(--dur-short) var(--ease-bounce);
+    }
+
+    .status-banner {
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+    .status-banner.is-positive {
+      background: var(--positive-container);
+      color: var(--positive);
+      font-weight: 700;
+    }
+    .status-banner.is-error {
+      background: var(--error-container);
+      color: var(--error);
+      font-weight: 700;
+    }
+
+    /* Range Pills Track (for Lab) */
+    .range-track {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-sm);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+    }
+
+    .range-item {
+      min-width: 44px;
+      height: 44px;
+      padding: 0 var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+    .range-item.is-done {
+      background: var(--tertiary);
+      color: var(--on-surface);
+    }
+    .range-item.is-current {
+      background: var(--primary);
+      color: var(--on-primary);
+      transform: scale(1.12);
+      box-shadow: var(--shadow-pink);
+    }
+
+    /* Progress Bar (Sticker lollipop) */
+    .progress {
+      width: 100%;
+      height: 12px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-high);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Lollipop Bar Chart for Total Sum */
+    .bar-chart {
+      display: grid;
+      gap: var(--space-xs);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      min-height: 140px;
+      align-content: start;
+    }
+    .bar-row {
+      display: grid;
+      grid-template-columns: 56px minmax(0, 1fr) 48px;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+    }
+    .bar-track {
+      height: 14px;
+      background: var(--surface-container);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      background: var(--data-1);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* While Number Line */
+    .numline-box {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+      min-height: 130px;
+    }
+
+    .numline-svg {
+      width: 100%;
+      height: auto;
+    }
+
+    /* Comparison Table */
+    .table-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-grape);
+      padding: var(--space-lg);
+      overflow-x: auto;
+    }
+
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+    .compare-table th {
+      text-align: left;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      background: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .compare-table th:first-child { border-radius: var(--rounded-full) 0 0 var(--rounded-full); }
+    .compare-table th:last-child { border-radius: 0 var(--rounded-full) var(--rounded-full) 0; }
+    .compare-table td {
+      padding: var(--space-md);
+      color: var(--on-surface);
+      vertical-align: top;
+    }
+    .compare-table tbody tr:nth-child(even) td {
+      background: var(--surface-container);
+    }
+    .compare-table tbody tr:nth-child(even) td:first-child { border-radius: var(--rounded) 0 0 var(--rounded); }
+    .compare-table tbody tr:nth-child(even) td:last-child { border-radius: 0 var(--rounded) var(--rounded) 0; }
+
+    /* Quiz Section */
+    .quiz-grid {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .quiz-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .quiz-card:nth-child(even) { box-shadow: var(--shadow-sky); }
+
+    .quiz-q {
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin: 0;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .quiz-opt {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out);
+    }
+    .quiz-opt:hover:not(:disabled) {
+      transform: var(--pop-scale);
+      border-color: var(--primary);
+    }
+    .quiz-opt.is-correct {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+    .quiz-opt.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    .quiz-feedback {
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.92rem;
+      display: none;
+    }
+    .quiz-feedback.is-visible { display: block; }
+    .quiz-feedback.is-correct {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+    .quiz-feedback.is-wrong {
+      background: var(--error-container);
+      color: var(--error);
+    }
+
+    .quiz-summary {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-grape);
+      padding: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Footer */
+    .portal-footer {
+      padding-block: var(--space-xl) var(--space-2xl);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+    }
+
+    /* Icon helper */
+    .icon-inline {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+    .hidden { display: none !important; }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(6px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity var(--dur-long) var(--ease-out),
+                  transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .hero-panel, .lab-panel {
+        padding: var(--space-lg);
+      }
+      .concept-split {
+        grid-template-columns: 1fr;
+      }
+      .controls-row {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- Portal Header -->
+    <header class="portal-header">
+      <nav class="breadcrumb" aria-label="学習単元の位置">
+        <span>情報Ⅰ 学習ポータル</span>
+        <span class="sep" aria-hidden="true">/</span>
+        <span>第3章 コンピュータを活用する</span>
+        <span class="sep" aria-hidden="true">/</span>
+        <span class="current">26 プログラムの基本構造 2</span>
+      </nav>
+      <div class="lesson-meta-pills">
+        <span class="badge">Python対応</span>
+        <span class="tag">lesson-26</span>
+      </div>
+    </header>
+
+    <!-- Hero Panel -->
+    <section class="hero-panel" aria-labelledby="hero-title">
+      <div class="hero-top">
+        <span class="badge">第3章 単元26・制御構造をマスター</span>
+        <h1 class="display" id="hero-title">条件で選び、<em>くり返し</em>動かす</h1>
+        <p class="lede">
+          順次構造に続いて学ぶのは、プログラムに「判断」と「反復」を与える2つの基本構造です。数値を変えながら実行の流れをその場でトレースして、<code>if</code>・<code>for</code>・<code>while</code> の仕組みを体でつかもう。
+        </p>
+      </div>
+
+      <div class="hero-nav" aria-label="ページ内セクション移動">
+        <a class="nav-pill" href="#section-branch">
+          <i data-lucide="git-branch" class="icon-inline" aria-hidden="true"></i>
+          1. 分岐構造 (if / elif / else)
+        </a>
+        <a class="nav-pill" href="#section-for">
+          <i data-lucide="repeat" class="icon-inline" aria-hidden="true"></i>
+          2. 回数反復 (for文とrange)
+        </a>
+        <a class="nav-pill" href="#section-while">
+          <i data-lucide="gauge" class="icon-inline" aria-hidden="true"></i>
+          3. 条件反復 (while文と無限ループ)
+        </a>
+        <a class="nav-pill" href="#section-quiz">
+          <i data-lucide="check-circle-2" class="icon-inline" aria-hidden="true"></i>
+          4. 確認クイズ
+        </a>
+      </div>
+
+      <div class="card-grid">
+        <article class="card">
+          <span class="card-kicker">01 / 分岐構造</span>
+          <h2 class="card-title">条件の True / False で道を選ぶ</h2>
+          <p>比較演算子や余り <code class="inline-code">%</code> を使った条件式が成り立つかどうかで、実行する命令を切り替えます。</p>
+        </article>
+        <article class="card">
+          <span class="card-kicker">02 / 回数指定の反復</span>
+          <h2 class="card-title">for文 × range() で回数を決める</h2>
+          <p><code class="inline-code">range(3)</code> は 0, 1, 2 の3つの整数を順に取り出し、決まった回数だけ処理を繰り返します。</p>
+        </article>
+        <article class="card">
+          <span class="card-kicker">03 / 条件指定の反復</span>
+          <h2 class="card-title">while文は終了条件が命</h2>
+          <p>条件が満たされている間だけくり返します。カウンタ変数の更新を忘れると無限ループに陥ります。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 1: 分岐構造 -->
+    <section class="lesson-section reveal" id="section-branch" aria-labelledby="branch-heading">
+      <div class="section-header">
+        <span class="section-kicker">
+          <i data-lucide="git-branch" class="icon-inline" aria-hidden="true"></i>
+          PART 1・分岐構造
+        </span>
+        <h2 class="section-title" id="branch-heading">条件式の評価で、<em>進むルート</em>を切り替える</h2>
+        <p class="prose">
+          分岐構造は、入力された値や計算結果を基に「条件が成り立つならA、そうでなければB」のようにプログラムの動作を変える仕組みです。Pythonでは条件の後ろにコロン <code class="inline-code">:</code> を書き、その条件のときに実行する行を<strong>インデント（字下げ）</strong>してまとめます。
+        </p>
+      </div>
+
+      <div class="concept-split">
+        <div class="concept-box">
+          <h3 class="card-title">条件式のルールと 3つのキーワード</h3>
+          <ul class="concept-list">
+            <li><strong><code class="inline-code">if 条件:</code></strong> 条件式を評価し、正しければ（<strong>True</strong>）下のブロックを実行します。</li>
+            <li><strong><code class="inline-code">elif 条件:</code></strong> 上の条件がすべて <strong>False</strong> だったときに、追加の条件を判定します（何個でも書けます）。</li>
+            <li><strong><code class="inline-code">else:</code></strong> どの条件にも当てはまらなかったときに必ず実行する受け皿です。</li>
+          </ul>
+          <div class="op-grid" aria-label="主な比較演算子と余り演算子">
+            <div class="op-pill"><code>a % b</code><span>aをbで割った余り</span></div>
+            <div class="op-pill"><code>==</code><span>左と右が等しい</span></div>
+            <div class="op-pill"><code>!=</code><span>左と右が等しくない</span></div>
+            <div class="op-pill"><code>&gt;= / &lt;=</code><span>以上 / 以下</span></div>
+          </div>
+        </div>
+
+        <div class="code-reference">
+          <div class="code-label">
+            <span>教科書の基本コード：偶数・奇数の判定</span>
+            <span class="badge">x = 15 → Kisuu</span>
+          </div>
+          <pre class="code-pre"><code><span class="tok-cmt"># xに代入した数が偶数か奇数かを判定するプログラム</span>
+x = <span class="tok-num">15</span>
+<span class="tok-kw">if</span> x % <span class="tok-num">2</span> == <span class="tok-num">0</span>:
+    <span class="tok-fn">print</span>(<span class="tok-str">'Guusuu'</span>)
+<span class="tok-kw">else</span>:
+    <span class="tok-fn">print</span>(<span class="tok-str">'Kisuu'</span>)
+<span class="tok-cmt"># 実行結果: Kisuu</span></code></pre>
+        </div>
+      </div>
+
+      <!-- Interactive Lab 1: Branching Trace Lab -->
+      <div class="lab-panel" aria-labelledby="lab1-title">
+        <div class="lab-header">
+          <div class="lab-title-group">
+            <h3 class="lab-title" id="lab1-title">
+              <i data-lucide="sparkles" class="icon-inline" aria-hidden="true"></i>
+              分岐トレース・ラボ
+            </h3>
+            <p class="lab-subtitle">数値を変えて、条件式の True / False とフロー図の進み方を1行ずつ追跡しよう。</p>
+          </div>
+
+          <div class="segmented" role="group" aria-label="分岐プログラムの切り替え">
+            <button type="button" class="seg-btn" id="branch-mode-parity" aria-pressed="true" onclick="setBranchMode('parity')">
+              偶数・奇数 (if / else)
+            </button>
+            <button type="button" class="seg-btn" id="branch-mode-rank" aria-pressed="false" onclick="setBranchMode('rank')">
+              成績ランク (if / elif / else)
+            </button>
+          </div>
+        </div>
+
+        <div class="controls-row">
+          <div class="field-group">
+            <label class="field-label" for="branch-number-input" id="branch-input-label">変数 x の値（整数）</label>
+            <div class="slider-wrap">
+              <input type="range" class="range-pill" id="branch-slider" min="-10" max="100" value="15" oninput="syncBranchFromSlider(this.value)" aria-label="変数 x のスライダー">
+              <input type="number" class="input-pill" id="branch-number-input" min="-999" max="999" value="15" style="max-width: 96px;" oninput="syncBranchFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="field-group">
+            <span class="field-label">よく使う値（プリセット）</span>
+            <div class="preset-row" id="branch-presets">
+              <button type="button" class="chip is-active" onclick="applyBranchPreset(15)">15 (奇数)</button>
+              <button type="button" class="chip" onclick="applyBranchPreset(24)">24 (偶数)</button>
+              <button type="button" class="chip" onclick="applyBranchPreset(0)">0 (偶数)</button>
+              <button type="button" class="chip" onclick="applyBranchPreset(-7)">-7 (負の奇数)</button>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" id="branch-step-btn" onclick="stepBranch()">
+              <i data-lucide="step-forward" class="icon-inline" aria-hidden="true"></i>
+              1ステップ進む
+            </button>
+            <button type="button" class="btn btn-secondary" onclick="runAllBranch()">
+              <i data-lucide="play" class="icon-inline" aria-hidden="true"></i>
+              結果まで実行
+            </button>
+            <button type="button" class="btn btn-quiet" onclick="resetBranch()">
+              <i data-lucide="rotate-ccw" class="icon-inline" aria-hidden="true"></i>
+              リセット
+            </button>
+          </div>
+        </div>
+
+        <div class="lab-stage">
+          <div class="trace-pane">
+            <div class="trace-pane-title">
+              <span>Python コードトレース</span>
+              <span id="branch-step-indicator">ステップ 0 / 3</span>
+            </div>
+            <div class="code-lines" id="branch-code-lines"></div>
+          </div>
+
+          <div class="visual-pane">
+            <div class="viz-box">
+              <span class="field-label">フローチャート追跡</span>
+              <div class="flow-svg-wrap" id="branch-flow-wrap"></div>
+            </div>
+
+            <div class="watch-grid">
+              <div class="watch-card">
+                <span class="watch-label" id="branch-var-name">変数 x</span>
+                <span class="watch-value" id="branch-var-val">15</span>
+              </div>
+              <div class="watch-card">
+                <span class="watch-label" id="branch-calc-label">x % 2 の計算</span>
+                <span class="watch-value" id="branch-calc-val">—</span>
+              </div>
+            </div>
+
+            <div class="console-box">
+              <span class="field-label">実行結果（コンソール出力）</span>
+              <div class="console-output" id="branch-console">
+                <span class="card-kicker">「1ステップ進む」または「結果まで実行」を押してください</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="status-banner" id="branch-status" role="status" aria-live="polite">
+          現在の入力 x = 15 でトレースできます。まずは「1ステップ進む」を押してみよう。
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: 反復構造 1 (for文) -->
+    <section class="lesson-section reveal" id="section-for" aria-labelledby="for-heading">
+      <div class="section-header">
+        <span class="section-kicker">
+          <i data-lucide="repeat" class="icon-inline" aria-hidden="true"></i>
+          PART 2・回数を指定した反復構造
+        </span>
+        <h2 class="section-title" id="for-heading"><em>for文</em>と range() で、決まった回数くり返す</h2>
+        <p class="prose">
+          同じ処理を何回もくり返したいときに使うのが<strong>反復構造（ループ処理）</strong>です。くり返す回数があらかじめ決まっているときは <code class="inline-code">for</code> 文と <code class="inline-code">range()</code> 関数を組み合わせて書きます。
+        </p>
+      </div>
+
+      <div class="concept-split">
+        <div class="concept-box">
+          <h3 class="card-title">range() 関数が生み出す数のルール</h3>
+          <ul class="concept-list">
+            <li><strong><code class="inline-code">range(3)</code></strong> は <code class="inline-code">0, 1, 2</code> の3つの整数を順番に生成します（<strong>0から始まり、3は含まない</strong>のがポイント！）。</li>
+            <li><strong><code class="inline-code">range(start, stop)</code></strong> と2つ書くと、<code class="inline-code">start</code> から <code class="inline-code">stop - 1</code> までの整数を順番に生成します。</li>
+            <li>ループの中で行う処理はインデントし、ループが終わった後に1回だけ実行したい行（例：<code class="inline-code">print('end')</code>）はインデントを戻して書きます。</li>
+          </ul>
+        </div>
+
+        <div class="code-reference">
+          <div class="code-label">
+            <span>教科書の基本コード：Hello World を3回表示</span>
+            <span class="badge">range(3) → 0, 1, 2</span>
+          </div>
+          <pre class="code-pre"><code><span class="tok-cmt"># Hello World を3回表示する</span>
+<span class="tok-kw">for</span> cnt <span class="tok-kw">in</span> <span class="tok-fn">range</span>(<span class="tok-num">3</span>):
+    <span class="tok-fn">print</span>(<span class="tok-str">'Hello World'</span>)
+<span class="tok-fn">print</span>(<span class="tok-str">'end'</span>)</code></pre>
+        </div>
+      </div>
+
+      <!-- Interactive Lab 2: for loop lab -->
+      <div class="lab-panel lab-sky" aria-labelledby="lab2-title">
+        <div class="lab-header">
+          <div class="lab-title-group">
+            <h3 class="lab-title" id="lab2-title">
+              <i data-lucide="terminal" class="icon-inline" aria-hidden="true"></i>
+              for文 ステップ＆変数アニメ・ラボ
+            </h3>
+            <p class="lab-subtitle"><code class="inline-code">range()</code> から数が1つずつ取り出され、ループが回る様子をコマ送り・自動再生で確認しよう。</p>
+          </div>
+
+          <div class="segmented" role="group" aria-label="for文プログラムの選択">
+            <button type="button" class="seg-btn" id="for-mode-hello" aria-pressed="true" onclick="setForMode('hello')">
+              Hello World (教科書)
+            </button>
+            <button type="button" class="seg-btn" id="for-mode-sum" aria-pressed="false" onclick="setForMode('sum')">
+              合計を計算 (range範囲指定)
+            </button>
+          </div>
+        </div>
+
+        <div class="controls-row">
+          <div class="field-group" id="for-hello-controls">
+            <label class="field-label" for="for-n-input">くり返す回数 n（range(n)）</label>
+            <div class="slider-wrap">
+              <input type="range" class="range-pill" id="for-n-slider" min="1" max="8" value="3" oninput="syncForFromSlider(this.value)" aria-label="くり返す回数 n のスライダー">
+              <input type="number" class="input-pill" id="for-n-input" min="1" max="8" value="3" style="max-width: 84px;" oninput="syncForFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="field-group hidden" id="for-sum-start-group">
+            <label class="field-label" for="for-start-select">開始値 start</label>
+            <select class="input-pill" id="for-start-select" onchange="onForRangeChange()">
+              <option value="1" selected>1 から</option>
+              <option value="0">0 から</option>
+              <option value="3">3 から</option>
+            </select>
+          </div>
+
+          <div class="field-group hidden" id="for-sum-stop-group">
+            <label class="field-label" for="for-stop-select">終了値 stop（未満）</label>
+            <select class="input-pill" id="for-stop-select" onchange="onForRangeChange()">
+              <option value="5">5 未満 (〜4)</option>
+              <option value="6" selected>6 未満 (〜5)</option>
+              <option value="8">8 未満 (〜7)</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="for-speed-select">再生スピード</label>
+            <select class="input-pill" id="for-speed-select">
+              <option value="900">ゆっくり (0.9秒)</option>
+              <option value="550" selected>ふつう (0.55秒)</option>
+              <option value="260">はやい (0.26秒)</option>
+            </select>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" id="for-play-btn" onclick="toggleForPlay()">
+              <i data-lucide="play" class="icon-inline" id="for-icon-play" aria-hidden="true"></i>
+              <i data-lucide="pause" class="icon-inline hidden" id="for-icon-pause" aria-hidden="true"></i>
+              <span id="for-play-label">自動再生</span>
+            </button>
+            <button type="button" class="btn btn-secondary" id="for-step-btn" onclick="stepFor()">
+              <i data-lucide="step-forward" class="icon-inline" aria-hidden="true"></i>
+              1ステップ
+            </button>
+            <button type="button" class="btn btn-quiet" onclick="resetFor()">
+              <i data-lucide="rotate-ccw" class="icon-inline" aria-hidden="true"></i>
+              リセット
+            </button>
+          </div>
+        </div>
+
+        <div class="viz-box">
+          <div class="trace-pane-title">
+            <span id="for-range-title">range(3) が生成した整数の列（0 〜 2）</span>
+            <span id="for-progress-text">進捗: 0 / 3 周</span>
+          </div>
+          <div class="range-track" id="for-range-track" aria-label="range生成値一覧"></div>
+          <div class="progress" aria-hidden="true">
+            <div class="progress-fill" id="for-progress-fill"></div>
+          </div>
+        </div>
+
+        <div class="lab-stage">
+          <div class="trace-pane">
+            <div class="trace-pane-title">
+              <span>Python コードトレース</span>
+              <span id="for-phase-badge">待機中</span>
+            </div>
+            <div class="code-lines" id="for-code-lines"></div>
+          </div>
+
+          <div class="visual-pane">
+            <div class="watch-grid">
+              <div class="watch-card">
+                <span class="watch-label" id="for-var1-label">ループ変数 cnt</span>
+                <span class="watch-value" id="for-var1-val">—</span>
+              </div>
+              <div class="watch-card">
+                <span class="watch-label" id="for-var2-label">表示回数</span>
+                <span class="watch-value" id="for-var2-val">0</span>
+              </div>
+            </div>
+
+            <div class="bar-chart hidden" id="for-sum-chart" aria-label="合計値の増加グラフ">
+              <span class="field-label">変数 total の積み上がり</span>
+              <div id="for-sum-bars"></div>
+            </div>
+
+            <div class="console-box">
+              <span class="field-label">コンソール出力</span>
+              <div class="console-output" id="for-console">
+                <span class="card-kicker">再生または1ステップを押して動かしてみよう</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="status-banner" id="for-status" role="status" aria-live="polite">
+          range(3) は 0, 1, 2 の3回ループし、ループを抜けた後に print('end') を1回だけ実行します。
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: 反復構造 2 (while文 & 無限ループ) -->
+    <section class="lesson-section reveal" id="section-while" aria-labelledby="while-heading">
+      <div class="section-header">
+        <span class="section-kicker">
+          <i data-lucide="gauge" class="icon-inline" aria-hidden="true"></i>
+          PART 3・条件を満たす間の反復構造
+        </span>
+        <h2 class="section-title" id="while-heading"><em>while文</em>とカウンタ変数・無限ループの落とし穴</h2>
+        <p class="prose">
+          回数が決まっていなくても「ある条件が満たされている間ずっとくり返したい」ときは <code class="inline-code">while</code> 文を使います。条件を判定するたびに <strong>True なら本体を実行、False ならループを終了</strong>します。
+        </p>
+      </div>
+
+      <div class="concept-split">
+        <div class="concept-box">
+          <h3 class="card-title">while文を安全に止める 3つの要素</h3>
+          <ul class="concept-list">
+            <li><strong>① 初期値</strong>：<code class="inline-code">k = 1</code> のように、ループの前で変数の最初の値を決めます。</li>
+            <li><strong>② 継続条件</strong>：<code class="inline-code">while k &lt; 10:</code> の条件が <strong>True</strong> の間だけくり返します。</li>
+            <li><strong>③ 変数の更新</strong>：ループ内で <code class="inline-code">k = k + 1</code> と更新することで、いずれ条件が <strong>False</strong> になり正しく終了します。</li>
+            <li><strong>無限ループの危険性</strong>：もし変数の更新を忘れたり、条件が永遠に False にならない更新をすると、プログラムが止まらなくなります！</li>
+          </ul>
+        </div>
+
+        <div class="code-reference">
+          <div class="code-label">
+            <span>教科書の基本コード：10未満の間 1から表示</span>
+            <span class="badge">出力: 1 〜 9, end</span>
+          </div>
+          <pre class="code-pre"><code><span class="tok-cmt"># 10未満の間、1から順に数を表示する</span>
+k = <span class="tok-num">1</span>
+<span class="tok-kw">while</span> k &lt; <span class="tok-num">10</span>:
+    <span class="tok-fn">print</span>(k)
+    k = k + <span class="tok-num">1</span>
+<span class="tok-fn">print</span>(<span class="tok-str">'end'</span>)</code></pre>
+        </div>
+      </div>
+
+      <!-- Interactive Lab 3: while & infinite loop lab -->
+      <div class="lab-panel lab-grape" aria-labelledby="lab3-title">
+        <div class="lab-header">
+          <div class="lab-title-group">
+            <h3 class="lab-title" id="lab3-title">
+              <i data-lucide="alert-triangle" class="icon-inline" aria-hidden="true"></i>
+              while文・無限ループ体験シミュレータ
+            </h3>
+            <p class="lab-subtitle">初期値・条件・更新式を組み替えて、正しく止まるループと無限ループの違いを安全に観察しよう。</p>
+          </div>
+          <div class="preset-row">
+            <button type="button" class="chip is-active" id="while-preset-ok" onclick="applyWhilePreset('ok')">教科書どおり (正常)</button>
+            <button type="button" class="chip" id="while-preset-forget" onclick="applyWhilePreset('forget')">更新忘れ (無限ループ)</button>
+            <button type="button" class="chip" id="while-preset-reverse" onclick="applyWhilePreset('reverse')">逆向き更新 (無限ループ)</button>
+          </div>
+        </div>
+
+        <div class="controls-row">
+          <div class="field-group">
+            <label class="field-label" for="while-init-input">初期値 k</label>
+            <div class="slider-wrap">
+              <input type="range" class="range-pill" id="while-init-slider" min="0" max="12" value="1" oninput="syncWhileFromSlider(this.value)" aria-label="初期値 k のスライダー">
+              <input type="number" class="input-pill" id="while-init-input" min="-5" max="15" value="1" style="max-width: 84px;" oninput="syncWhileFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="while-cond-select">継続条件</label>
+            <select class="input-pill" id="while-cond-select" onchange="onWhileConfigChange()">
+              <option value="lt10" selected>k &lt; 10（10未満）</option>
+              <option value="le5">k &lt;= 5（5以下）</option>
+              <option value="gt0">k &gt; 0（0より大きい）</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="while-update-select">カウンタ変数の更新</label>
+            <select class="input-pill" id="while-update-select" onchange="onWhileConfigChange()">
+              <option value="plus1" selected>k = k + 1（+1ずつ増やす）</option>
+              <option value="plus2">k = k + 2（+2ずつ増やす）</option>
+              <option value="none">更新なし（k = k + 1 を忘れた）</option>
+              <option value="minus1">k = k - 1（-1ずつ減らす）</option>
+            </select>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" id="while-play-btn" onclick="toggleWhilePlay()">
+              <i data-lucide="play" class="icon-inline" id="while-icon-play" aria-hidden="true"></i>
+              <i data-lucide="pause" class="icon-inline hidden" id="while-icon-pause" aria-hidden="true"></i>
+              <span id="while-play-label">自動再生</span>
+            </button>
+            <button type="button" class="btn btn-secondary" id="while-step-btn" onclick="stepWhile()">
+              <i data-lucide="step-forward" class="icon-inline" aria-hidden="true"></i>
+              1ステップ
+            </button>
+            <button type="button" class="btn btn-quiet" onclick="resetWhile()">
+              <i data-lucide="rotate-ccw" class="icon-inline" aria-hidden="true"></i>
+              リセット
+            </button>
+          </div>
+        </div>
+
+        <div class="numline-box">
+          <div class="trace-pane-title">
+            <span>数直線でみるカウンタ変数 k と終了ゾーン</span>
+            <span id="while-loop-count">ループ回数: 0 回（安全上限: 20回）</span>
+          </div>
+          <svg class="numline-svg" id="while-numline-svg" viewBox="0 0 640 84" aria-hidden="true"></svg>
+        </div>
+
+        <div class="lab-stage">
+          <div class="trace-pane">
+            <div class="trace-pane-title">
+              <span>Python コードトレース</span>
+              <span id="while-phase-badge">準備完了</span>
+            </div>
+            <div class="code-lines" id="while-code-lines"></div>
+          </div>
+
+          <div class="visual-pane">
+            <div class="watch-grid">
+              <div class="watch-card">
+                <span class="watch-label">カウンタ変数 k</span>
+                <span class="watch-value" id="while-k-val">1</span>
+              </div>
+              <div class="watch-card">
+                <span class="watch-label">条件式の判定</span>
+                <span class="watch-value" id="while-cond-val">—</span>
+              </div>
+            </div>
+
+            <div class="console-box">
+              <span class="field-label">コンソール出力</span>
+              <div class="console-output" id="while-console">
+                <span class="card-kicker">再生または1ステップを押して動作を確かめよう</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="status-banner" id="while-status" role="status" aria-live="polite">
+          初期値 k = 1 からスタートし、k &lt; 10 が True の間だけ print(k) と k = k + 1 をくり返します。
+        </div>
+      </div>
+
+      <!-- Comparison Table -->
+      <div class="table-card">
+        <h3 class="card-title" style="margin-bottom: var(--space-md);">for文 と while文 の使い分けまとめ</h3>
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>項目</th>
+              <th>for文（回数指定）</th>
+              <th>while文（条件指定）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>向いている場面</strong></td>
+              <td>「10回くり返す」「0から99まで調べる」など回数が決まっているとき</td>
+              <td>「合計が100を超えるまで」「正解が入力されるまで」など終了条件で決めたいとき</td>
+            </tr>
+            <tr>
+              <td><strong>変数の変化</strong></td>
+              <td><code class="inline-code">range()</code> が自動で次の値を代入してくれる</td>
+              <td>自分で <code class="inline-code">k = k + 1</code> のように更新処理を書く必要がある</td>
+            </tr>
+            <tr>
+              <td><strong>注意点</strong></td>
+              <td><code class="inline-code">range(n)</code> は 0 〜 n-1 まで（n自体は含まない）</td>
+              <td>条件が False にならないと無限ループして止まらなくなる</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 4: Check Quiz -->
+    <section class="lesson-section reveal" id="section-quiz" aria-labelledby="quiz-heading">
+      <div class="section-header">
+        <span class="section-kicker">
+          <i data-lucide="check-circle-2" class="icon-inline" aria-hidden="true"></i>
+          PART 4・理解度チェック
+        </span>
+        <h2 class="section-title" id="quiz-heading">4問チャレンジで<em>基本構造</em>を定着させよう</h2>
+        <p class="prose">ここまでの体験をもとに、コードの出力結果や仕組みを予想して選んでみよう。</p>
+      </div>
+
+      <div class="quiz-grid" id="quiz-container">
+        <article class="quiz-card" data-quiz-index="0">
+          <p class="quiz-q">Q1. <code class="inline-code">x = 28</code> のとき、<code class="inline-code">if x % 2 == 0: print('Guusuu') else: print('Kisuu')</code> の実行結果はどれ？</p>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt" onclick="answerQuiz(0, 0, true)">A. Guusuu</button>
+            <button type="button" class="quiz-opt" onclick="answerQuiz(0, 1, false)">B. Kisuu</button>
+            <button type="button" class="quiz-opt" onclick="answerQuiz(0, 2, false)">C. 0</button>
+          </div>
+          <div class="quiz-feedback" id="quiz-fb-0" aria-live="polite"></div>
+        </article>
+
+        <article class="quiz-card" data-quiz-index="1">
+          <p class="quiz-q">Q2. <code class="inline-code">for cnt in range(4):</code> のとき、変数 <code class="inline-code">cnt</code> に順番に入る値の組み合わせはどれ？</p>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt" onclick="answerQuiz(1, 0, false)">A. 1, 2, 3, 4</button>
+            <button type="button" class="quiz-opt" onclick="answerQuiz(1, 1, true)">B. 0, 1, 2, 3</button>
+            <button type="button" class="quiz-opt" onclick="answerQuiz(1, 2, false)">C. 0, 1, 2, 3, 4</button>
+          </div>
+          <div class="quiz-feedback" id="quiz-fb-1" aria-live="polite"></div>
+        </article>
+
+        <article class="quiz-card" data-quiz-index="2">
+          <p class="quiz-q">Q3. 教科書のプログラムで <code class="inline-code">k = 1</code> から <code class="inline-code">while k &lt; 10:</code> のとき、最後に表示される数字（<code class="inline-code">end</code> の直前）はいくつ？</p>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt" onclick="answerQuiz(2, 0, false)">A. 10</button>
+            <button type="button" class="quiz-opt" onclick="answerQuiz(2, 1, true)">B. 9</button>
+            <button type="button" class="quiz-opt" onclick="answerQuiz(2, 2, false)">C. 11</button>
+          </div>
+          <div class="quiz-feedback" id="quiz-fb-2" aria-live="polite"></div>
+        </article>
+
+        <article class="quiz-card" data-quiz-index="3">
+          <p class="quiz-q">Q4. <code class="inline-code">while k &lt; 10:</code> のループで、中の <code class="inline-code">k = k + 1</code> を書き忘れるとどうなる？</p>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt" onclick="answerQuiz(3, 0, false)">A. 1回も実行されずに end が表示される</button>
+            <button type="button" class="quiz-opt" onclick="answerQuiz(3, 1, false)">B. 1回だけ実行されて止まる</button>
+            <button type="button" class="quiz-opt" onclick="answerQuiz(3, 2, true)">C. 条件がずっと True のままになり無限ループする</button>
+          </div>
+          <div class="quiz-feedback" id="quiz-fb-3" aria-live="polite"></div>
+        </article>
+      </div>
+
+      <div class="quiz-summary">
+        <div>
+          <span class="card-kicker">現在のスコア</span>
+          <div class="card-title" id="quiz-score-text">0 / 4 問正解（未回答 4 問）</div>
+        </div>
+        <button type="button" class="btn btn-quiet" onclick="resetQuiz()">
+          <i data-lucide="rotate-ccw" class="icon-inline" aria-hidden="true"></i>
+          クイズをやり直す
+        </button>
+      </div>
+    </section>
+
+    <footer class="portal-footer">
+      <span>高校「情報Ⅰ」学習ポータル — 第3章 コンピュータを活用する / 26 プログラムの基本構造 2</span>
+      <span>出典：新編情報Ⅰ 第3章 テキスト文字起こしデータに基づく解説ページ</span>
+    </footer>
+  </div>
+
+  <script>
+    /* =========================================================
+       1. Branching Trace Lab (Lab 1)
+       ========================================================= */
+    const branchState = {
+      mode: 'parity', // 'parity' | 'rank'
+      value: 15,
+      step: 0,
+      steps: []
+    };
+
+    function buildBranchPlan() {
+      const val = branchState.value;
+      if (branchState.mode === 'parity') {
+        const rem = ((val % 2) + 2) % 2;
+        const isEven = (val % 2 === 0);
+        const lines = [
+          { no: 1, text: `x = ${val}`, indent: 0 },
+          { no: 2, text: `if x % 2 == 0:`, indent: 0 },
+          { no: 3, text: `    print('Guusuu')`, indent: 1 },
+          { no: 4, text: `else:`, indent: 0 },
+          { no: 5, text: `    print('Kisuu')`, indent: 1 }
+        ];
+        const steps = [
+          {
+            activeLine: 1,
+            node: 'assign',
+            edge: null,
+            calc: `—`,
+            badgeLine: null,
+            badgeText: ``,
+            badgeClass: ``,
+            output: null,
+            message: `ステップ1：変数 x に ${val} を代入しました。`
+          },
+          {
+            activeLine: 2,
+            node: 'cond1',
+            edge: isEven ? 'true1' : 'false1',
+            calc: `${val} % 2 = ${Math.abs(val % 2)}`,
+            badgeLine: 2,
+            badgeText: isEven ? `True (${Math.abs(val % 2)} == 0)` : `False (${Math.abs(val % 2)} != 0)`,
+            badgeClass: isEven ? `is-true` : `is-false`,
+            output: null,
+            message: isEven
+              ? `ステップ2：条件 x % 2 == 0 は True！if のブロックへ進みます。`
+              : `ステップ2：条件 x % 2 == 0 は False。if の中はスキップして else へ進みます。`
+          },
+          {
+            activeLine: isEven ? 3 : 5,
+            node: isEven ? 'outTrue' : 'outFalse',
+            edge: isEven ? 'true1' : 'false1',
+            calc: `${val} % 2 = ${Math.abs(val % 2)}`,
+            badgeLine: 2,
+            badgeText: isEven ? `True` : `False`,
+            badgeClass: isEven ? `is-true` : `is-false`,
+            output: isEven ? `Guusuu` : `Kisuu`,
+            message: isEven
+              ? `ステップ3（完了）：Guusuu（偶数）が出力されました！`
+              : `ステップ3（完了）：Kisuu（奇数）が出力されました！`,
+            skippedLines: isEven ? [4, 5] : [3]
+          }
+        ];
+        return { lines, steps };
+      } else {
+        const condA = val >= 80;
+        const condB = val >= 60;
+        const lines = [
+          { no: 1, text: `score = ${val}` },
+          { no: 2, text: `if score >= 80:` },
+          { no: 3, text: `    print('Rank A')` },
+          { no: 4, text: `elif score >= 60:` },
+          { no: 5, text: `    print('Rank B')` },
+          { no: 6, text: `else:` },
+          { no: 7, text: `    print('Rank C')` }
+        ];
+        const steps = [
+          {
+            activeLine: 1,
+            node: 'assign',
+            edge: null,
+            calc: `判定待ち`,
+            output: null,
+            message: `ステップ1：変数 score に ${val} を代入しました。`
+          },
+          {
+            activeLine: 2,
+            node: 'cond1',
+            edge: condA ? 'true1' : 'false1',
+            calc: `${val} >= 80 → ${condA ? 'True' : 'False'}`,
+            badgeLine: 2,
+            badgeText: condA ? `True` : `False`,
+            badgeClass: condA ? `is-true` : `is-false`,
+            output: null,
+            message: condA
+              ? `ステップ2：score >= 80 が True！Rank A へ進みます。`
+              : `ステップ2：score >= 80 は False。次の elif 条件を調べます。`
+          }
+        ];
+        if (condA) {
+          steps.push({
+            activeLine: 3,
+            node: 'outA',
+            edge: 'true1',
+            calc: `Rank A`,
+            badgeLine: 2,
+            badgeText: `True`,
+            badgeClass: `is-true`,
+            output: `Rank A`,
+            skippedLines: [4, 5, 6, 7],
+            message: `ステップ3（完了）：Rank A が出力され、残りの elif / else はスキップされました！`
+          });
+        } else {
+          steps.push({
+            activeLine: 4,
+            node: 'cond2',
+            edge: condB ? 'true2' : 'false2',
+            calc: `${val} >= 60 → ${condB ? 'True' : 'False'}`,
+            badgeLine: 4,
+            badgeText: condB ? `True` : `False`,
+            badgeClass: condB ? `is-true` : `is-false`,
+            output: null,
+            skippedLines: [3],
+            message: condB
+              ? `ステップ3：elif score >= 60 が True！Rank B へ進みます。`
+              : `ステップ3：elif score >= 60 も False。else ブロックへ進みます。`
+          });
+          steps.push({
+            activeLine: condB ? 5 : 7,
+            node: condB ? 'outB' : 'outC',
+            edge: condB ? 'true2' : 'false2',
+            calc: condB ? `Rank B` : `Rank C`,
+            badgeLine: 4,
+            badgeText: condB ? `True` : `False`,
+            badgeClass: condB ? `is-true` : `is-false`,
+            output: condB ? `Rank B` : `Rank C`,
+            skippedLines: condB ? [3, 6, 7] : [3, 5],
+            message: condB
+              ? `ステップ4（完了）：Rank B が出力され、else はスキップされました！`
+              : `ステップ4（完了）：どの条件も False だったため、else の Rank C が出力されました！`
+          });
+        }
+        return { lines, steps };
+      }
+    }
+
+    function renderBranchFlowSVG(curStepObj) {
+      const wrap = document.getElementById('branch-flow-wrap');
+      if (!wrap) return;
+      const node = curStepObj ? curStepObj.node : '';
+      const edge = curStepObj ? curStepObj.edge : '';
+
+      if (branchState.mode === 'parity') {
+        const cls = (id) => node === id ? 'is-active' : '';
+        const eCls = (id) => edge === id ? 'is-active' : '';
+        wrap.innerHTML = `
+          <svg class="flow-svg" viewBox="0 0 420 245" aria-hidden="true">
+            <g class="flow-node ${cls('assign')}">
+              <rect x="135" y="10" width="150" height="36" rx="18"></rect>
+              <text x="210" y="33" text-anchor="middle">x = ${branchState.value}</text>
+            </g>
+            <path class="flow-edge ${node ? 'is-passed' : ''}" d="M210 46 L210 68"></path>
+
+            <g class="flow-node ${cls('cond1')}">
+              <polygon points="210,68 300,104 210,140 120,104"></polygon>
+              <text x="210" y="108" text-anchor="middle">x % 2 == 0 ?</text>
+            </g>
+
+            <path class="flow-edge ${eCls('true1')}" d="M120 104 L78 104 L78 156"></path>
+            <text class="flow-edge-label ${eCls('true1')}" x="74" y="96" text-anchor="middle">True</text>
+
+            <path class="flow-edge ${eCls('false1')}" d="M300 104 L342 104 L342 156"></path>
+            <text class="flow-edge-label ${eCls('false1')}" x="346" y="96" text-anchor="middle">False</text>
+
+            <g class="flow-node ${cls('outTrue')}">
+              <rect x="12" y="156" width="132" height="40" rx="12"></rect>
+              <text x="78" y="180" text-anchor="middle">print('Guusuu')</text>
+            </g>
+
+            <g class="flow-node ${cls('outFalse')}">
+              <rect x="276" y="156" width="132" height="40" rx="12"></rect>
+              <text x="342" y="180" text-anchor="middle">print('Kisuu')</text>
+            </g>
+
+            <path class="flow-edge ${node === 'outTrue' ? 'is-passed' : ''}" d="M78 196 L78 220 L210 220"></path>
+            <path class="flow-edge ${node === 'outFalse' ? 'is-passed' : ''}" d="M342 196 L342 220 L210 220"></path>
+            <circle cx="210" cy="220" r="6" fill="var(--outline)"></circle>
+            <text class="flow-edge-label" x="210" y="238" text-anchor="middle">合流して終了</text>
+          </svg>
+        `;
+      } else {
+        const cls = (id) => node === id ? 'is-active' : '';
+        const eCls = (id) => edge === id ? 'is-active' : '';
+        wrap.innerHTML = `
+          <svg class="flow-svg" viewBox="0 0 440 270" aria-hidden="true">
+            <g class="flow-node ${cls('assign')}">
+              <rect x="145" y="6" width="150" height="32" rx="16"></rect>
+              <text x="220" y="26" text-anchor="middle">score = ${branchState.value}</text>
+            </g>
+            <path class="flow-edge ${node ? 'is-passed' : ''}" d="M220 38 L220 52"></path>
+
+            <g class="flow-node ${cls('cond1')}">
+              <polygon points="220,52 310,82 220,112 130,82"></polygon>
+              <text x="220" y="86" text-anchor="middle">score &gt;= 80 ?</text>
+            </g>
+
+            <path class="flow-edge ${eCls('true1')}" d="M130 82 L75 82 L75 130"></path>
+            <text class="flow-edge-label ${eCls('true1')}" x="95" y="74" text-anchor="middle">True</text>
+            <g class="flow-node ${cls('outA')}">
+              <rect x="14" y="130" width="122" height="36" rx="12"></rect>
+              <text x="75" y="152" text-anchor="middle">print('Rank A')</text>
+            </g>
+
+            <path class="flow-edge ${eCls('false1')}" d="M310 82 L336 82 L336 122"></path>
+            <text class="flow-edge-label ${eCls('false1')}" x="336" y="74" text-anchor="middle">False</text>
+
+            <g class="flow-node ${cls('cond2')}">
+              <polygon points="336,122 426,152 336,182 246,152"></polygon>
+              <text x="336" y="156" text-anchor="middle">score &gt;= 60 ?</text>
+            </g>
+
+            <path class="flow-edge ${eCls('true2')}" d="M246 152 L222 152 L222 204"></path>
+            <text class="flow-edge-label ${eCls('true2')}" x="222" y="144" text-anchor="middle">True</text>
+            <g class="flow-node ${cls('outB')}">
+              <rect x="160" y="204" width="124" height="36" rx="12"></rect>
+              <text x="222" y="226" text-anchor="middle">print('Rank B')</text>
+            </g>
+
+            <path class="flow-edge ${eCls('false2')}" d="M336 182 L368 182 L368 204"></path>
+            <text class="flow-edge-label ${eCls('false2')}" x="386" y="196" text-anchor="middle">False</text>
+            <g class="flow-node ${cls('outC')}">
+              <rect x="306" y="204" width="124" height="36" rx="12"></rect>
+              <text x="368" y="226" text-anchor="middle">print('Rank C')</text>
+            </g>
+          </svg>
+        `;
+      }
+    }
+
+    function renderBranch() {
+      const plan = buildBranchPlan();
+      branchState.steps = plan.steps;
+      const totalSteps = plan.steps.length;
+      const stepIdx = branchState.step;
+      const curStepObj = stepIdx > 0 ? plan.steps[stepIdx - 1] : null;
+
+      const indicator = document.getElementById('branch-step-indicator');
+      if (indicator) indicator.textContent = `ステップ ${stepIdx} / ${totalSteps}`;
+
+      const codeWrap = document.getElementById('branch-code-lines');
+      if (codeWrap) {
+        const skippedSet = new Set(curStepObj && curStepObj.skippedLines ? curStepObj.skippedLines : []);
+        codeWrap.innerHTML = plan.lines.map((line) => {
+          const isAct = curStepObj && curStepObj.activeLine === line.no;
+          const isSkip = skippedSet.has(line.no);
+          let badgeHtml = ``;
+          if (curStepObj && curStepObj.badgeLine === line.no) {
+            badgeHtml = `<span class="eval-badge ${curStepObj.badgeClass}">${curStepObj.badgeText}</span>`;
+          }
+          return `
+            <div class="code-line ${isAct ? 'is-active' : ''} ${isSkip ? 'is-skipped' : ''}">
+              <div class="code-line-left">
+                <span class="line-no">${line.no}</span>
+                <span>${line.text}</span>
+              </div>
+              ${badgeHtml}
+            </div>
+          `;
+        }).join('');
+      }
+
+      const varNameEl = document.getElementById('branch-var-name');
+      const varValEl = document.getElementById('branch-var-val');
+      const calcLabelEl = document.getElementById('branch-calc-label');
+      const calcValEl = document.getElementById('branch-calc-val');
+      if (varNameEl) varNameEl.textContent = branchState.mode === 'parity' ? `変数 x` : `変数 score`;
+      if (varValEl) varValEl.textContent = `${branchState.value}`;
+      if (calcLabelEl) calcLabelEl.textContent = branchState.mode === 'parity' ? `x % 2 の計算` : `条件の判定`;
+      if (calcValEl) calcValEl.textContent = curStepObj ? curStepObj.calc : `—`;
+
+      const consoleEl = document.getElementById('branch-console');
+      if (consoleEl) {
+        if (curStepObj && curStepObj.output) {
+          consoleEl.innerHTML = `<span class="console-line">${curStepObj.output}</span>`;
+        } else {
+          consoleEl.innerHTML = `<span class="card-kicker">${stepIdx === 0 ? '「1ステップ進む」または「結果まで実行」を押してください' : 'まだ print は実行されていません'}</span>`;
+        }
+      }
+
+      const statusEl = document.getElementById('branch-status');
+      if (statusEl) {
+        statusEl.className = 'status-banner';
+        if (curStepObj) {
+          if (curStepObj.output) statusEl.classList.add('is-positive');
+          statusEl.textContent = curStepObj.message;
+        } else {
+          statusEl.textContent = branchState.mode === 'parity'
+            ? `現在の入力 x = ${branchState.value} でトレースできます。まずは「1ステップ進む」を押してみよう。`
+            : `現在の点数 score = ${branchState.value} で if / elif / else の流れを追跡してみよう。`;
+        }
+      }
+
+      const stepBtn = document.getElementById('branch-step-btn');
+      if (stepBtn) stepBtn.disabled = stepIdx >= totalSteps;
+
+      renderBranchFlowSVG(curStepObj);
+    }
+
+    function setBranchMode(mode) {
+      branchState.mode = mode;
+      branchState.step = 0;
+
+      const btnParity = document.getElementById('branch-mode-parity');
+      const btnRank = document.getElementById('branch-mode-rank');
+      if (btnParity) btnParity.setAttribute('aria-pressed', mode === 'parity' ? 'true' : 'false');
+      if (btnRank) btnRank.setAttribute('aria-pressed', mode === 'rank' ? 'true' : 'false');
+
+      const labelEl = document.getElementById('branch-input-label');
+      const sliderEl = document.getElementById('branch-slider');
+      const numEl = document.getElementById('branch-number-input');
+      const presetsEl = document.getElementById('branch-presets');
+
+      if (mode === 'parity') {
+        branchState.value = 15;
+        if (labelEl) labelEl.textContent = `変数 x の値（整数）`;
+        if (sliderEl) { sliderEl.min = '-10'; sliderEl.max = '100'; sliderEl.value = '15'; }
+        if (numEl) { numEl.min = '-999'; numEl.max = '999'; numEl.value = '15'; }
+        if (presetsEl) {
+          presetsEl.innerHTML = `
+            <button type="button" class="chip is-active" onclick="applyBranchPreset(15)">15 (奇数)</button>
+            <button type="button" class="chip" onclick="applyBranchPreset(24)">24 (偶数)</button>
+            <button type="button" class="chip" onclick="applyBranchPreset(0)">0 (偶数)</button>
+            <button type="button" class="chip" onclick="applyBranchPreset(-7)">-7 (負の奇数)</button>
+          `;
+        }
+      } else {
+        branchState.value = 72;
+        if (labelEl) labelEl.textContent = `点数 score（0〜100）`;
+        if (sliderEl) { sliderEl.min = '0'; sliderEl.max = '100'; sliderEl.value = '72'; }
+        if (numEl) { numEl.min = '0'; numEl.max = '100'; numEl.value = '72'; }
+        if (presetsEl) {
+          presetsEl.innerHTML = `
+            <button type="button" class="chip" onclick="applyBranchPreset(90)">90点 (Rank A)</button>
+            <button type="button" class="chip is-active" onclick="applyBranchPreset(72)">72点 (Rank B)</button>
+            <button type="button" class="chip" onclick="applyBranchPreset(60)">60点 (境界)</button>
+            <button type="button" class="chip" onclick="applyBranchPreset(45)">45点 (Rank C)</button>
+          `;
+        }
+      }
+      renderBranch();
+    }
+
+    function syncBranchFromSlider(val) {
+      const parsed = parseInt(val, 10);
+      if (isNaN(parsed)) return;
+      branchState.value = parsed;
+      branchState.step = 0;
+      const numEl = document.getElementById('branch-number-input');
+      if (numEl) numEl.value = parsed;
+      updateBranchPresetHighlight(parsed);
+      renderBranch();
+    }
+
+    function syncBranchFromNumber(val) {
+      const parsed = parseInt(val, 10);
+      if (isNaN(parsed)) return;
+      branchState.value = parsed;
+      branchState.step = 0;
+      const sliderEl = document.getElementById('branch-slider');
+      if (sliderEl) {
+        const min = parseInt(sliderEl.min, 10);
+        const max = parseInt(sliderEl.max, 10);
+        sliderEl.value = Math.max(min, Math.min(max, parsed));
+      }
+      updateBranchPresetHighlight(parsed);
+      renderBranch();
+    }
+
+    function applyBranchPreset(val) {
+      branchState.value = val;
+      branchState.step = 0;
+      const sliderEl = document.getElementById('branch-slider');
+      const numEl = document.getElementById('branch-number-input');
+      if (sliderEl) sliderEl.value = val;
+      if (numEl) numEl.value = val;
+      updateBranchPresetHighlight(val);
+      renderBranch();
+    }
+
+    function updateBranchPresetHighlight(val) {
+      const chips = document.querySelectorAll('#branch-presets .chip');
+      chips.forEach((c) => {
+        const match = c.textContent.trim().startsWith(`${val}`);
+        c.classList.toggle('is-active', match);
+      });
+    }
+
+    function stepBranch() {
+      if (branchState.step < branchState.steps.length) {
+        branchState.step += 1;
+        renderBranch();
+      }
+    }
+
+    function runAllBranch() {
+      buildBranchPlan();
+      branchState.step = branchState.steps.length;
+      renderBranch();
+    }
+
+    function resetBranch() {
+      branchState.step = 0;
+      renderBranch();
+    }
+
+    /* =========================================================
+       2. For Loop Lab (Lab 2)
+       ========================================================= */
+    const forState = {
+      mode: 'hello', // 'hello' | 'sum'
+      n: 3,
+      start: 1,
+      stop: 6,
+      cursor: 0,
+      steps: [],
+      timer: null
+    };
+
+    function buildForPlan() {
+      const steps = [];
+      let seq = [];
+      let lines = [];
+
+      if (forState.mode === 'hello') {
+        for (let i = 0; i < forState.n; i++) seq.push(i);
+        lines = [
+          { no: 1, text: `for cnt in range(${forState.n}):` },
+          { no: 2, text: `    print('Hello World')` },
+          { no: 3, text: `print('end')` }
+        ];
+        const logs = [];
+        seq.forEach((v, idx) => {
+          steps.push({
+            activeLine: 1,
+            rangeIdx: idx,
+            doneCount: idx,
+            var1: v,
+            var2: logs.length,
+            logs: logs.slice(),
+            phase: `${idx + 1}周目・変数代入`,
+            message: `range(${forState.n}) から ${v} を取り出して cnt = ${v} に代入しました。`
+          });
+          logs.push(`Hello World`);
+          steps.push({
+            activeLine: 2,
+            rangeIdx: idx,
+            doneCount: idx + 1,
+            var1: v,
+            var2: logs.length,
+            logs: logs.slice(),
+            phase: `${idx + 1}周目・処理実行`,
+            message: `cnt = ${v} の処理を実行し、'Hello World' を表示しました（計 ${logs.length} 回目）。`
+          });
+        });
+        logs.push(`end`);
+        steps.push({
+          activeLine: 3,
+          rangeIdx: -1,
+          doneCount: seq.length,
+          var1: seq.length > 0 ? seq[seq.length - 1] : `—`,
+          var2: seq.length,
+          logs: logs.slice(),
+          phase: `ループ終了`,
+          finished: true,
+          message: `range(${forState.n}) のすべての数を使い切ったためループを抜け、インデント外の print('end') を1回だけ実行しました！`
+        });
+      } else {
+        for (let i = forState.start; i < forState.stop; i++) seq.push(i);
+        lines = [
+          { no: 1, text: `total = 0` },
+          { no: 2, text: `for i in range(${forState.start}, ${forState.stop}):` },
+          { no: 3, text: `    total = total + i` },
+          { no: 4, text: `print(total)` }
+        ];
+        let total = 0;
+        const barHistory = [];
+        steps.push({
+          activeLine: 1,
+          rangeIdx: -1,
+          doneCount: 0,
+          var1: `—`,
+          var2: 0,
+          bars: [],
+          logs: [],
+          phase: `初期設定`,
+          message: `まず合計を入れる変数 total を 0 に初期化します。`
+        });
+        seq.forEach((v, idx) => {
+          steps.push({
+            activeLine: 2,
+            rangeIdx: idx,
+            doneCount: idx,
+            var1: v,
+            var2: total,
+            bars: barHistory.slice(),
+            logs: [],
+            phase: `${idx + 1}周目・i = ${v}`,
+            message: `range(${forState.start}, ${forState.stop}) から次の値 i = ${v} を取り出します。`
+          });
+          const prev = total;
+          total = total + v;
+          barHistory.push({ i: v, total: total });
+          steps.push({
+            activeLine: 3,
+            rangeIdx: idx,
+            doneCount: idx + 1,
+            var1: v,
+            var2: total,
+            bars: barHistory.slice(),
+            logs: [],
+            phase: `${idx + 1}周目・加算`,
+            message: `total = ${prev} + ${v} を計算し、total が ${total} になりました。`
+          });
+        });
+        steps.push({
+          activeLine: 4,
+          rangeIdx: -1,
+          doneCount: seq.length,
+          var1: seq.length > 0 ? seq[seq.length - 1] : `—`,
+          var2: total,
+          bars: barHistory.slice(),
+          logs: [`${total}`],
+          phase: `ループ終了`,
+          finished: true,
+          message: `ループが完了し、最終合計 total = ${total} が表示されました！`
+        });
+      }
+      return { seq, lines, steps };
+    }
+
+    function renderFor() {
+      const plan = buildForPlan();
+      forState.steps = plan.steps;
+      const cur = forState.cursor > 0 ? plan.steps[forState.cursor - 1] : null;
+      const totalIters = plan.seq.length;
+      const doneIters = cur ? cur.doneCount : 0;
+
+      const rangeTitle = document.getElementById('for-range-title');
+      if (rangeTitle) {
+        rangeTitle.textContent = forState.mode === 'hello'
+          ? `range(${forState.n}) が生成した整数の列（0 〜 ${forState.n - 1}）`
+          : `range(${forState.start}, ${forState.stop}) が生成した整数の列（${forState.start} 〜 ${forState.stop - 1}）`;
+      }
+
+      const progText = document.getElementById('for-progress-text');
+      if (progText) progText.textContent = `進捗: ${doneIters} / ${totalIters} 周`;
+
+      const progFill = document.getElementById('for-progress-fill');
+      if (progFill) {
+        const pct = totalIters > 0 ? Math.round((doneIters / totalIters) * 100) : 0;
+        progFill.style.width = `${pct}%`;
+      }
+
+      const trackEl = document.getElementById('for-range-track');
+      if (trackEl) {
+        trackEl.innerHTML = plan.seq.map((val, idx) => {
+          let cls = '';
+          if (cur && cur.rangeIdx === idx) cls = 'is-current';
+          else if (idx < doneIters) cls = 'is-done';
+          return `<span class="range-item ${cls}">${val}</span>`;
+        }).join('');
+      }
+
+      const phaseEl = document.getElementById('for-phase-badge');
+      if (phaseEl) phaseEl.textContent = cur ? cur.phase : `待機中`;
+
+      const codeEl = document.getElementById('for-code-lines');
+      if (codeEl) {
+        codeEl.innerHTML = plan.lines.map((l) => `
+          <div class="code-line ${cur && cur.activeLine === l.no ? 'is-active' : ''}">
+            <div class="code-line-left">
+              <span class="line-no">${l.no}</span>
+              <span>${l.text}</span>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const v1Label = document.getElementById('for-var1-label');
+      const v1Val = document.getElementById('for-var1-val');
+      const v2Label = document.getElementById('for-var2-label');
+      const v2Val = document.getElementById('for-var2-val');
+      if (forState.mode === 'hello') {
+        if (v1Label) v1Label.textContent = `ループ変数 cnt`;
+        if (v2Label) v2Label.textContent = `表示回数`;
+      } else {
+        if (v1Label) v1Label.textContent = `ループ変数 i`;
+        if (v2Label) v2Label.textContent = `合計 total`;
+      }
+      if (v1Val) v1Val.textContent = cur ? `${cur.var1}` : `—`;
+      if (v2Val) v2Val.textContent = cur ? `${cur.var2}` : `0`;
+
+      const sumChart = document.getElementById('for-sum-chart');
+      const sumBars = document.getElementById('for-sum-bars');
+      if (sumChart && sumBars) {
+        if (forState.mode === 'sum') {
+          sumChart.classList.remove('hidden');
+          const maxSum = plan.seq.reduce((acc, x) => acc + x, 0) || 1;
+          const bars = cur && cur.bars ? cur.bars : [];
+          if (bars.length === 0) {
+            sumBars.innerHTML = `<span class="card-kicker">ステップを進めると加算のグラフが伸びます</span>`;
+          } else {
+            sumBars.innerHTML = bars.map((b) => {
+              const pct = Math.round((b.total / maxSum) * 100);
+              return `
+                <div class="bar-row">
+                  <span>i=${b.i}</span>
+                  <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+                  <span style="text-align:right; font-weight:700;">${b.total}</span>
+                </div>
+              `;
+            }).join('');
+          }
+        } else {
+          sumChart.classList.add('hidden');
+        }
+      }
+
+      const consoleEl = document.getElementById('for-console');
+      if (consoleEl) {
+        if (cur && cur.logs.length > 0) {
+          consoleEl.innerHTML = cur.logs.map((line) => `<span class="console-line">${line}</span>`).join('');
+        } else {
+          consoleEl.innerHTML = `<span class="card-kicker">再生または1ステップを押して動かしてみよう</span>`;
+        }
+      }
+
+      const statusEl = document.getElementById('for-status');
+      if (statusEl) {
+        statusEl.className = 'status-banner';
+        if (cur && cur.finished) statusEl.classList.add('is-positive');
+        statusEl.textContent = cur
+          ? cur.message
+          : (forState.mode === 'hello'
+            ? `range(${forState.n}) は 0 〜 ${forState.n - 1} の ${forState.n} 回ループし、ループを抜けた後に print('end') を1回だけ実行します。`
+            : `range(${forState.start}, ${forState.stop}) は ${forState.start} から ${forState.stop - 1} まで順番に足し合わせます。`);
+      }
+
+      const stepBtn = document.getElementById('for-step-btn');
+      if (stepBtn) stepBtn.disabled = forState.cursor >= plan.steps.length;
+    }
+
+    function stopForTimer() {
+      if (forState.timer) {
+        clearInterval(forState.timer);
+        forState.timer = null;
+      }
+      const playIcon = document.getElementById('for-icon-play');
+      const pauseIcon = document.getElementById('for-icon-pause');
+      const playLbl = document.getElementById('for-play-label');
+      if (playIcon) playIcon.classList.remove('hidden');
+      if (pauseIcon) pauseIcon.classList.add('hidden');
+      if (playLbl) playLbl.textContent = `自動再生`;
+    }
+
+    function toggleForPlay() {
+      if (forState.timer) {
+        stopForTimer();
+        return;
+      }
+      if (forState.cursor >= forState.steps.length) {
+        forState.cursor = 0;
+        renderFor();
+      }
+      const playIcon = document.getElementById('for-icon-play');
+      const pauseIcon = document.getElementById('for-icon-pause');
+      const playLbl = document.getElementById('for-play-label');
+      if (playIcon) playIcon.classList.add('hidden');
+      if (pauseIcon) pauseIcon.classList.remove('hidden');
+      if (playLbl) playLbl.textContent = `一時停止`;
+
+      const speedEl = document.getElementById('for-speed-select');
+      const intervalMs = speedEl ? parseInt(speedEl.value, 10) : 550;
+
+      forState.timer = setInterval(() => {
+        if (forState.cursor < forState.steps.length) {
+          forState.cursor += 1;
+          renderFor();
+        }
+        if (forState.cursor >= forState.steps.length) {
+          stopForTimer();
+        }
+      }, intervalMs);
+    }
+
+    function stepFor() {
+      stopForTimer();
+      if (forState.cursor < forState.steps.length) {
+        forState.cursor += 1;
+        renderFor();
+      }
+    }
+
+    function resetFor() {
+      stopForTimer();
+      forState.cursor = 0;
+      renderFor();
+    }
+
+    function setForMode(mode) {
+      stopForTimer();
+      forState.mode = mode;
+      forState.cursor = 0;
+
+      const btnHello = document.getElementById('for-mode-hello');
+      const btnSum = document.getElementById('for-mode-sum');
+      if (btnHello) btnHello.setAttribute('aria-pressed', mode === 'hello' ? 'true' : 'false');
+      if (btnSum) btnSum.setAttribute('aria-pressed', mode === 'sum' ? 'true' : 'false');
+
+      const helloCtrl = document.getElementById('for-hello-controls');
+      const sumStart = document.getElementById('for-sum-start-group');
+      const sumStop = document.getElementById('for-sum-stop-group');
+      if (helloCtrl) helloCtrl.classList.toggle('hidden', mode !== 'hello');
+      if (sumStart) sumStart.classList.toggle('hidden', mode !== 'sum');
+      if (sumStop) sumStop.classList.toggle('hidden', mode !== 'sum');
+
+      renderFor();
+    }
+
+    function syncForFromSlider(val) {
+      stopForTimer();
+      const parsed = Math.max(1, Math.min(8, parseInt(val, 10) || 3));
+      forState.n = parsed;
+      forState.cursor = 0;
+      const numEl = document.getElementById('for-n-input');
+      if (numEl) numEl.value = parsed;
+      renderFor();
+    }
+
+    function syncForFromNumber(val) {
+      stopForTimer();
+      const parsed = Math.max(1, Math.min(8, parseInt(val, 10) || 3));
+      forState.n = parsed;
+      forState.cursor = 0;
+      const sliderEl = document.getElementById('for-n-slider');
+      if (sliderEl) sliderEl.value = parsed;
+      renderFor();
+    }
+
+    function onForRangeChange() {
+      stopForTimer();
+      const startEl = document.getElementById('for-start-select');
+      const stopEl = document.getElementById('for-stop-select');
+      if (startEl) forState.start = parseInt(startEl.value, 10);
+      if (stopEl) forState.stop = parseInt(stopEl.value, 10);
+      forState.cursor = 0;
+      renderFor();
+    }
+
+    /* =========================================================
+       3. While Loop & Infinite Loop Simulator (Lab 3)
+       ========================================================= */
+    const whileState = {
+      init: 1,
+      cond: 'lt10',    // 'lt10' | 'le5' | 'gt0'
+      update: 'plus1', // 'plus1' | 'plus2' | 'none' | 'minus1'
+      cursor: 0,
+      steps: [],
+      timer: null
+    };
+
+    const MAX_WHILE_ITERS = 20;
+
+    function evalWhileCond(k, condKey) {
+      if (condKey === 'lt10') return k < 10;
+      if (condKey === 'le5') return k <= 5;
+      return k > 0;
+    }
+
+    function condLabel(condKey) {
+      if (condKey === 'lt10') return `k < 10`;
+      if (condKey === 'le5') return `k <= 5`;
+      return `k > 0`;
+    }
+
+    function updateLabel(updateKey) {
+      if (updateKey === 'plus1') return `k = k + 1`;
+      if (updateKey === 'plus2') return `k = k + 2`;
+      if (updateKey === 'minus1') return `k = k - 1`;
+      return `# k = k + 1  (更新を忘れた！)`;
+    }
+
+    function buildWhilePlan() {
+      const condText = condLabel(whileState.cond);
+      const updText = updateLabel(whileState.update);
+      const lines = [
+        { no: 1, text: `k = ${whileState.init}` },
+        { no: 2, text: `while ${condText}:` },
+        { no: 3, text: `    print(k)` },
+        { no: 4, text: `    ${updText}` },
+        { no: 5, text: `print('end')` }
+      ];
+
+      const steps = [];
+      let k = whileState.init;
+      const logs = [];
+      let iter = 0;
+
+      steps.push({
+        activeLine: 1,
+        k: k,
+        condResult: null,
+        iterCount: 0,
+        logs: [],
+        phase: `初期値代入`,
+        message: `まずカウンタ変数 k に初期値 ${k} を代入します。`
+      });
+
+      while (true) {
+        const ok = evalWhileCond(k, whileState.cond);
+        steps.push({
+          activeLine: 2,
+          k: k,
+          condResult: ok,
+          iterCount: iter,
+          logs: logs.slice(),
+          phase: `条件チェック (${iter + 1}回目)`,
+          message: ok
+            ? `条件 ${condText}（現在 k = ${k}）は True！ループの中に入ります。`
+            : `条件 ${condText}（現在 k = ${k}）が False になりました！ループを抜けます。`
+        });
+
+        if (!ok) {
+          logs.push(`end`);
+          steps.push({
+            activeLine: 5,
+            k: k,
+            condResult: false,
+            iterCount: iter,
+            logs: logs.slice(),
+            phase: `正常終了`,
+            finished: true,
+            message: `ループを正しく抜け、最後に 'end' を表示して終了しました（計 ${iter} 回くり返しました）。`
+          });
+          break;
+        }
+
+        iter += 1;
+        logs.push(`${k}`);
+        steps.push({
+          activeLine: 3,
+          k: k,
+          condResult: true,
+          iterCount: iter,
+          logs: logs.slice(),
+          phase: `${iter}周目・表示`,
+          message: `print(k) で ${k} を表示しました。`
+        });
+
+        let nextK = k;
+        if (whileState.update === 'plus1') nextK = k + 1;
+        else if (whileState.update === 'plus2') nextK = k + 2;
+        else if (whileState.update === 'minus1') nextK = k - 1;
+
+        const isForgot = whileState.update === 'none';
+        steps.push({
+          activeLine: 4,
+          k: nextK,
+          condResult: true,
+          iterCount: iter,
+          logs: logs.slice(),
+          phase: isForgot ? `更新なし！` : `${iter}周目・変数更新`,
+          message: isForgot
+            ? `更新処理がないため k は ${nextK} のまま変化しません…`
+            : `カウンタ変数を更新して k = ${nextK} になりました。`
+        });
+        k = nextK;
+
+        if (iter >= MAX_WHILE_ITERS) {
+          steps.push({
+            activeLine: 2,
+            k: k,
+            condResult: true,
+            iterCount: iter,
+            logs: logs.slice(),
+            phase: `無限ループ検知・緊急停止`,
+            infinite: true,
+            message: whileState.update === 'none'
+              ? `【無限ループを検知して停止】k の値が更新されず、条件 ${condText} が永遠に True のままです。対処法：k = k + 1 のような更新式を入れましょう！`
+              : `【無限ループを検知して停止】k が終了条件から遠ざかっているため、${MAX_WHILE_ITERS}回を超えても止まりません。対処法：更新の向き（+ / -）と条件式を見直しましょう！`
+          });
+          break;
+        }
+      }
+
+      return { lines, steps };
+    }
+
+    function renderWhileNumberLine(kValue, isInfinite) {
+      const svg = document.getElementById('while-numline-svg');
+      if (!svg) return;
+
+      const minVal = -6;
+      const maxVal = 14;
+      const span = maxVal - minVal;
+      const toX = (v) => 32 + ((Math.max(minVal, Math.min(maxVal, v)) - minVal) / span) * 576;
+
+      let loopZoneX1 = toX(minVal);
+      let loopZoneX2 = toX(10);
+      let exitLabel = `終了ゾーン (k >= 10)`;
+      if (whileState.cond === 'le5') {
+        loopZoneX2 = toX(5.5);
+        exitLabel = `終了ゾーン (k > 5)`;
+      } else if (whileState.cond === 'gt0') {
+        loopZoneX1 = toX(0.5);
+        loopZoneX2 = toX(maxVal);
+        exitLabel = `終了ゾーン (k <= 0)`;
+      }
+
+      const loopWidth = Math.max(0, loopZoneX2 - loopZoneX1);
+      const ticks = [-4, 0, 5, 10, 14].map((t) => `
+        <line x1="${toX(t)}" y1="42" x2="${toX(t)}" y2="54" stroke="var(--outline)" stroke-width="2"></line>
+        <text x="${toX(t)}" y="72" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-mono)" font-size="11" font-weight="700">${t}</text>
+      `).join('');
+
+      const kx = toX(kValue);
+      const markerColor = isInfinite ? 'var(--error)' : 'var(--primary)';
+
+      svg.innerHTML = `
+        <rect x="32" y="34" width="576" height="16" rx="8" fill="var(--positive-container)"></rect>
+        <rect x="${loopZoneX1}" y="34" width="${loopWidth}" height="16" rx="8" fill="color-mix(in srgb, var(--primary-container) 50%, var(--surface-container-low))"></rect>
+        <text x="40" y="22" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11" font-weight="700">継続条件: ${condLabel(whileState.cond)} ｜ ${exitLabel}</text>
+        <line x1="32" y1="48" x2="608" y2="48" stroke="var(--outline)" stroke-width="2"></line>
+        ${ticks}
+        <g transform="translate(${kx}, 42)">
+          <circle r="13" fill="${markerColor}"></circle>
+          <text y="4" text-anchor="middle" fill="var(--on-primary)" font-family="var(--font-mono)" font-size="11" font-weight="700">${kValue}</text>
+        </g>
+      `;
+    }
+
+    function renderWhile() {
+      const plan = buildWhilePlan();
+      whileState.steps = plan.steps;
+      const cur = whileState.cursor > 0 ? plan.steps[whileState.cursor - 1] : null;
+      const curK = cur ? cur.k : whileState.init;
+      const iterCount = cur ? cur.iterCount : 0;
+
+      const loopCountEl = document.getElementById('while-loop-count');
+      if (loopCountEl) loopCountEl.textContent = `ループ回数: ${iterCount} 回（安全上限: ${MAX_WHILE_ITERS}回）`;
+
+      const phaseEl = document.getElementById('while-phase-badge');
+      if (phaseEl) phaseEl.textContent = cur ? cur.phase : `準備完了`;
+
+      const codeEl = document.getElementById('while-code-lines');
+      if (codeEl) {
+        codeEl.innerHTML = plan.lines.map((l) => {
+          const isAct = cur && cur.activeLine === l.no;
+          const isErr = cur && cur.infinite && l.no === 4;
+          let badge = ``;
+          if (cur && l.no === 2 && cur.condResult !== null) {
+            badge = `<span class="eval-badge ${cur.condResult ? 'is-true' : 'is-false'}">${cur.condResult ? 'True' : 'False'}</span>`;
+          }
+          return `
+            <div class="code-line ${isAct ? 'is-active' : ''} ${isErr ? 'is-error' : ''}">
+              <div class="code-line-left">
+                <span class="line-no">${l.no}</span>
+                <span>${l.text}</span>
+              </div>
+              ${badge}
+            </div>
+          `;
+        }).join('');
+      }
+
+      const kValEl = document.getElementById('while-k-val');
+      const condValEl = document.getElementById('while-cond-val');
+      if (kValEl) kValEl.textContent = `${curK}`;
+      if (condValEl) {
+        condValEl.textContent = cur && cur.condResult !== null ? (cur.condResult ? `True` : `False`) : `—`;
+      }
+
+      const consoleEl = document.getElementById('while-console');
+      if (consoleEl) {
+        if (cur && cur.logs.length > 0) {
+          consoleEl.innerHTML = cur.logs.map((line) => `<span class="console-line">${line}</span>`).join('');
+        } else {
+          consoleEl.innerHTML = `<span class="card-kicker">再生または1ステップを押して動作を確かめよう</span>`;
+        }
+      }
+
+      const statusEl = document.getElementById('while-status');
+      if (statusEl) {
+        statusEl.className = 'status-banner';
+        if (cur && cur.infinite) statusEl.classList.add('is-error');
+        else if (cur && cur.finished) statusEl.classList.add('is-positive');
+        statusEl.textContent = cur
+          ? cur.message
+          : `初期値 k = ${whileState.init} からスタートし、${condLabel(whileState.cond)} が True の間だけくり返します。`;
+      }
+
+      const stepBtn = document.getElementById('while-step-btn');
+      if (stepBtn) stepBtn.disabled = whileState.cursor >= plan.steps.length;
+
+      renderWhileNumberLine(curK, cur && cur.infinite);
+    }
+
+    function stopWhileTimer() {
+      if (whileState.timer) {
+        clearInterval(whileState.timer);
+        whileState.timer = null;
+      }
+      const playIcon = document.getElementById('while-icon-play');
+      const pauseIcon = document.getElementById('while-icon-pause');
+      const playLbl = document.getElementById('while-play-label');
+      if (playIcon) playIcon.classList.remove('hidden');
+      if (pauseIcon) pauseIcon.classList.add('hidden');
+      if (playLbl) playLbl.textContent = `自動再生`;
+    }
+
+    function toggleWhilePlay() {
+      if (whileState.timer) {
+        stopWhileTimer();
+        return;
+      }
+      if (whileState.cursor >= whileState.steps.length) {
+        whileState.cursor = 0;
+        renderWhile();
+      }
+      const playIcon = document.getElementById('while-icon-play');
+      const pauseIcon = document.getElementById('while-icon-pause');
+      const playLbl = document.getElementById('while-play-label');
+      if (playIcon) playIcon.classList.add('hidden');
+      if (pauseIcon) pauseIcon.classList.remove('hidden');
+      if (playLbl) playLbl.textContent = `一時停止`;
+
+      whileState.timer = setInterval(() => {
+        if (whileState.cursor < whileState.steps.length) {
+          whileState.cursor += 1;
+          renderWhile();
+        }
+        if (whileState.cursor >= whileState.steps.length) {
+          stopWhileTimer();
+        }
+      }, 260);
+    }
+
+    function stepWhile() {
+      stopWhileTimer();
+      if (whileState.cursor < whileState.steps.length) {
+        whileState.cursor += 1;
+        renderWhile();
+      }
+    }
+
+    function resetWhile() {
+      stopWhileTimer();
+      whileState.cursor = 0;
+      renderWhile();
+    }
+
+    function syncWhileFromSlider(val) {
+      stopWhileTimer();
+      const parsed = parseInt(val, 10);
+      if (isNaN(parsed)) return;
+      whileState.init = parsed;
+      whileState.cursor = 0;
+      const numEl = document.getElementById('while-init-input');
+      if (numEl) numEl.value = parsed;
+      renderWhile();
+    }
+
+    function syncWhileFromNumber(val) {
+      stopWhileTimer();
+      const parsed = parseInt(val, 10);
+      if (isNaN(parsed)) return;
+      whileState.init = parsed;
+      whileState.cursor = 0;
+      const sliderEl = document.getElementById('while-init-slider');
+      if (sliderEl) sliderEl.value = Math.max(0, Math.min(12, parsed));
+      renderWhile();
+    }
+
+    function onWhileConfigChange() {
+      stopWhileTimer();
+      const condEl = document.getElementById('while-cond-select');
+      const updEl = document.getElementById('while-update-select');
+      if (condEl) whileState.cond = condEl.value;
+      if (updEl) whileState.update = updEl.value;
+      whileState.cursor = 0;
+      renderWhile();
+    }
+
+    function applyWhilePreset(presetKey) {
+      stopWhileTimer();
+      const pOk = document.getElementById('while-preset-ok');
+      const pForget = document.getElementById('while-preset-forget');
+      const pRev = document.getElementById('while-preset-reverse');
+      if (pOk) pOk.classList.toggle('is-active', presetKey === 'ok');
+      if (pForget) pForget.classList.toggle('is-active', presetKey === 'forget');
+      if (pRev) pRev.classList.toggle('is-active', presetKey === 'reverse');
+
+      if (presetKey === 'ok') {
+        whileState.init = 1;
+        whileState.cond = 'lt10';
+        whileState.update = 'plus1';
+      } else if (presetKey === 'forget') {
+        whileState.init = 1;
+        whileState.cond = 'lt10';
+        whileState.update = 'none';
+      } else {
+        whileState.init = 1;
+        whileState.cond = 'lt10';
+        whileState.update = 'minus1';
+      }
+
+      const initSlider = document.getElementById('while-init-slider');
+      const initNum = document.getElementById('while-init-input');
+      const condEl = document.getElementById('while-cond-select');
+      const updEl = document.getElementById('while-update-select');
+      if (initSlider) initSlider.value = whileState.init;
+      if (initNum) initNum.value = whileState.init;
+      if (condEl) condEl.value = whileState.cond;
+      if (updEl) updEl.value = whileState.update;
+
+      whileState.cursor = 0;
+      renderWhile();
+    }
+
+    /* =========================================================
+       4. Quiz Logic
+       ========================================================= */
+    const quizExplanations = [
+      `28 を 2 で割った余り（28 % 2）は 0 なので、条件 x % 2 == 0 は True となり 'Guusuu' が表示されます。`,
+      `range(4) は 0 から始まり 4 未満の整数を順番に生成するため、0, 1, 2, 3 の4つになります。`,
+      `k < 10（10未満）が条件なので、k = 9 を表示して k = 10 になった瞬間に条件が False となり、ループを抜けます。`,
+      `k がずっと 1 のまま増えないため、k < 10 が永遠に True となり処理が終わらない（無限ループ）状態になります。`
+    ];
+    const quizAnswers = [null, null, null, null];
+
+    function answerQuiz(qIdx, optIdx, isCorrect) {
+      const card = document.querySelector(`.quiz-card[data-quiz-index="${qIdx}"]`);
+      if (!card) return;
+      const buttons = card.querySelectorAll('.quiz-opt');
+      buttons.forEach((btn, idx) => {
+        btn.classList.remove('is-correct', 'is-wrong');
+        if (idx === optIdx) {
+          btn.classList.add(isCorrect ? 'is-correct' : 'is-wrong');
+        }
+      });
+
+      quizAnswers[qIdx] = isCorrect;
+      const fb = document.getElementById(`quiz-fb-${qIdx}`);
+      if (fb) {
+        fb.className = `quiz-feedback is-visible ${isCorrect ? 'is-correct' : 'is-wrong'}`;
+        fb.textContent = `${isCorrect ? '正解！' : 'おしい！'} ${quizExplanations[qIdx]}`;
+      }
+      updateQuizScore();
+    }
+
+    function updateQuizScore() {
+      const correctCount = quizAnswers.filter((v) => v === true).length;
+      const unanswered = quizAnswers.filter((v) => v === null).length;
+      const scoreEl = document.getElementById('quiz-score-text');
+      if (scoreEl) {
+        scoreEl.textContent = `${correctCount} / 4 問正解（未回答 ${unanswered} 問）`;
+      }
+    }
+
+    function resetQuiz() {
+      for (let i = 0; i < quizAnswers.length; i++) quizAnswers[i] = null;
+      document.querySelectorAll('.quiz-opt').forEach((btn) => {
+        btn.classList.remove('is-correct', 'is-wrong');
+      });
+      document.querySelectorAll('.quiz-feedback').forEach((fb) => {
+        fb.className = 'quiz-feedback';
+        fb.textContent = '';
+      });
+      updateQuizScore();
+    }
+
+    /* =========================================================
+       5. Init & Scroll Reveal
+       ========================================================= */
+    document.addEventListener('DOMContentLoaded', () => {
+      renderBranch();
+      renderFor();
+      renderWhile();
+      updateQuizScore();
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+
+      const reveals = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries, obs) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1 });
+        reveals.forEach((el) => observer.observe(el));
+      } else {
+        reveals.forEach((el) => el.classList.add('is-visible'));
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,2163 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="sticker">
+  <title>27 プログラミングの工夫 | 情報Ⅰ 学習ポータル</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..900;1,9..40,400..900&family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Sticker) */
+      --background: #fef7ff;
+      --surface-container-low: #ffffff;
+      --surface-container: #f8eef8;
+      --surface-container-high: #f2e8f2;
+
+      /* Ink */
+      --on-surface: #2e1a28;
+      --on-surface-variant: #604868;
+
+      /* Rules */
+      --outline: #907898;
+      --outline-variant: #dcc8e0;
+
+      /* Accents */
+      --primary: #c2207f;
+      --on-primary: #ffffff;
+      --primary-container: #f080c0;
+      --on-primary-container: #2e1a28;
+      --secondary: #7c52aa;
+      --on-secondary: #ffffff;
+      --secondary-container: #ebe0f7;
+      --tertiary: #0096cc;
+      --tertiary-container: #ddf3fc;
+      --error: #c53030;
+      --on-error: #ffffff;
+      --error-container: #fee2e2;
+
+      /* Data series */
+      --data-1: #c2207f;
+      --data-2: #7c52aa;
+      --data-3: #0096cc;
+      --data-4: #d96a00;
+      --data-context: #c8b8d0;
+
+      /* Fonts */
+      --font-headline: 'Noto Sans JP', 'DM Sans', sans-serif;
+      --font-body: 'Noto Sans JP', 'DM Sans', sans-serif;
+      --font-label: 'Noto Sans JP', 'DM Sans', sans-serif;
+      --font-mono: 'JetBrains Mono', 'Noto Sans JP', monospace;
+
+      /* Shape */
+      --rounded: 1rem;
+      --rounded-lg: 2rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --shadow-pink: 0 4px 16px rgb(224 64 160 / 0.2);
+      --shadow-pink-deep: 0 10px 28px rgb(224 64 160 / 0.32);
+      --shadow-grape: 0 4px 16px rgb(124 82 170 / 0.2);
+      --shadow-grape-deep: 0 10px 28px rgb(124 82 170 / 0.32);
+      --shadow-sky: 0 4px 16px rgb(0 150 204 / 0.2);
+      --shadow-sky-deep: 0 10px 28px rgb(0 150 204 / 0.32);
+      --pop-scale: scale(1.03);
+      --lift: translateY(-4px);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+      /* Semantic & code tokens */
+      --positive: #15803d;
+      --positive-container: #dcfce7;
+      --warning: #b45309;
+      --warning-container: #fef3c7;
+      --focus: #c2207f;
+
+      --code-bg: #2e1a28;
+      --code-surface: #3d2436;
+      --code-text: #fef7ff;
+      --code-muted: #c8b8d0;
+      --code-pink: #f48cc6;
+      --code-sky: #7dd3fc;
+      --code-amber: #fde68a;
+      --code-mint: #86efac;
+      --code-active-bg: rgb(194 32 127 / 0.34);
+      --tint-pink-soft: rgb(194 32 127 / 0.09);
+      --tint-grape-soft: rgb(124 82 170 / 0.1);
+      --tint-sky-soft: rgb(0 150 204 / 0.12);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2rem, 1.4rem + 2.6vw, 3.35rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.2rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.5vw, 1.4rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      letter-spacing: 0;
+    }
+    header {
+      position: static !important;
+    }
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * {
+      min-width: 0;
+    }
+
+    /* Typography */
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      letter-spacing: 0;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .display em, h2 em {
+      font-style: normal;
+      color: var(--primary);
+    }
+    h2 {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      margin: 0 0 var(--space-sm);
+      color: var(--on-surface);
+    }
+    h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.35;
+      margin: 0 0 var(--space-sm);
+      color: var(--on-surface);
+    }
+    p {
+      margin: 0 0 var(--space-md);
+      max-width: 65ch;
+    }
+    p:last-child {
+      margin-bottom: 0;
+    }
+    .muted {
+      color: var(--on-surface-variant);
+    }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--secondary);
+      margin-bottom: var(--space-sm);
+    }
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+    .inline-code {
+      font-family: var(--font-mono);
+      font-size: 0.9em;
+      font-weight: 600;
+      background: var(--surface-container);
+      color: var(--primary);
+      padding: 0.1em 0.45em;
+      border-radius: var(--rounded-full);
+    }
+
+    /* Top Portal Nav */
+    .portal-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-full);
+      box-shadow: var(--shadow-grape);
+    }
+    .portal-brand {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      font-weight: 700;
+      font-size: 0.9375rem;
+    }
+    .portal-crumb {
+      color: var(--on-surface-variant);
+      font-weight: 500;
+      font-size: var(--label-size);
+    }
+    .portal-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Pills, Badges, Buttons */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 700;
+      font-size: var(--label-size);
+      line-height: 1.4;
+    }
+    .badge-grape {
+      background: var(--secondary-container);
+      color: var(--secondary);
+    }
+    .badge-sky {
+      background: var(--tertiary-container);
+      color: var(--on-surface);
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--secondary);
+      color: var(--secondary);
+      font-weight: 700;
+      font-size: var(--label-size);
+      background: var(--surface-container-low);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: none;
+      font-weight: 700;
+      font-size: 0.9375rem;
+      line-height: 1.2;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      transform: var(--pop-scale);
+    }
+    .btn:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-sm {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.875rem;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .btn-primary:hover:not(:disabled) {
+      box-shadow: var(--shadow-pink-deep);
+    }
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      box-shadow: var(--shadow-grape-deep);
+    }
+    .btn-surface {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .btn-surface:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .btn-quiet {
+      background: transparent;
+      color: var(--primary);
+      padding: var(--space-xs) var(--space-md);
+    }
+    .btn-quiet:hover:not(:disabled) {
+      background: var(--tint-pink-soft);
+    }
+    .btn-nav {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-nav:hover {
+      background: var(--surface-container-high);
+      transform: var(--pop-scale);
+    }
+
+    /* Hero Section */
+    .hero-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-2xl) var(--space-xl);
+      display: grid;
+      gap: var(--space-xl);
+    }
+    .hero-top {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .hero-lede {
+      font-size: var(--subhead-size);
+      color: var(--on-surface-variant);
+      max-width: 60ch;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    /* Cards & Asymmetric Grids */
+    .goal-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg);
+    }
+    .card-sky {
+      box-shadow: var(--shadow-sky);
+    }
+    .card-grape {
+      box-shadow: var(--shadow-grape);
+    }
+    .goal-card {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+    .goal-card.goal-primary {
+      background: var(--tint-pink-soft);
+    }
+    .goal-card.goal-sky {
+      background: var(--tint-sky-soft);
+    }
+    .goal-card.goal-grape {
+      background: var(--tint-grape-soft);
+    }
+    .goal-num {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+    }
+    .goal-card.goal-grape .goal-num {
+      color: var(--secondary);
+    }
+    .goal-title {
+      font-weight: 800;
+      font-size: 1.0625rem;
+      color: var(--on-surface);
+    }
+    .goal-desc {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Section Layout */
+    .lesson-section {
+      display: grid;
+      gap: var(--space-xl);
+    }
+    .section-head {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .two-col-asym {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .two-col-lab {
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.18fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .three-col-asym {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.95fr) minmax(0, 0.95fr);
+      gap: var(--space-lg);
+    }
+
+    /* Code Blocks */
+    .code-well {
+      background: var(--code-bg);
+      color: var(--code-text);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      line-height: 1.7;
+      overflow-x: auto;
+      box-shadow: var(--shadow-grape);
+    }
+    .code-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--code-surface);
+      font-size: var(--label-size);
+      color: var(--code-muted);
+      font-weight: 600;
+    }
+    .code-line {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-md);
+      padding: 0.15rem var(--space-sm);
+      border-radius: var(--rounded-full);
+      white-space: pre;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .code-line.active-line {
+      background: var(--code-active-bg);
+    }
+    .line-no {
+      color: var(--code-muted);
+      user-select: none;
+      min-width: 1.5ch;
+      text-align: right;
+      font-size: 0.8rem;
+    }
+    .tok-kw { color: var(--code-pink); font-weight: 700; }
+    .tok-fn { color: var(--code-sky); font-weight: 600; }
+    .tok-num { color: var(--code-amber); }
+    .tok-str { color: var(--code-mint); }
+    .tok-cmt { color: var(--code-muted); font-style: italic; }
+
+    /* Callout Notes */
+    .callout {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .callout-title {
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    /* Lab Container */
+    .lab-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .lab-panel.lab-sky {
+      box-shadow: var(--shadow-sky-deep);
+    }
+    .lab-panel.lab-grape {
+      box-shadow: var(--shadow-grape-deep);
+    }
+    .lab-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Form Controls (Sticker pills + visible labels) */
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .pill-input {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      border: 2px solid var(--outline);
+      color: var(--on-surface);
+      font-weight: 600;
+      transition: border-color var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .pill-input:focus {
+      border-color: var(--primary);
+      background: var(--surface-container-low);
+      outline: none;
+      box-shadow: 0 0 0 3px var(--tint-pink-soft);
+    }
+    .pill-range {
+      accent-color: var(--primary);
+      min-height: 44px;
+      cursor: pointer;
+    }
+    .segmented {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      padding: var(--space-xs);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-high);
+    }
+    .seg-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: none;
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-weight: 700;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+    .seg-btn:hover {
+      color: var(--on-surface);
+    }
+    .seg-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .chip {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: 0.875rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+    .chip:hover {
+      transform: var(--pop-scale);
+      border-color: var(--primary);
+    }
+    .chip.selected {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+    }
+
+    /* Lab 1: Variable Monitor & Number Grid */
+    .monitor-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(115px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .stat-pill {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .stat-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .stat-val {
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+    .stat-val.is-true {
+      color: var(--primary);
+    }
+    .stat-val.is-false {
+      color: var(--on-surface-variant);
+    }
+
+    .number-grid-wrap {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .grid-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .legend-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: var(--rounded-full);
+      display: inline-block;
+    }
+    .dot-match { background: var(--primary); }
+    .dot-scan { background: var(--tertiary); }
+    .dot-skip { background: var(--outline-variant); }
+
+    .number-grid {
+      display: grid;
+      grid-template-columns: repeat(10, minmax(0, 1fr));
+      gap: var(--space-xs);
+    }
+    .num-cell {
+      aspect-ratio: 1 / 1;
+      min-height: 32px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+    .num-cell.scanned-skip {
+      background: var(--surface-container-high);
+      color: var(--outline);
+    }
+    .num-cell.scanned-match {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+      transform: scale(1.06);
+    }
+    .num-cell.is-current {
+      box-shadow: 0 0 0 3px var(--tertiary);
+      transform: scale(1.12);
+      z-index: 1;
+    }
+
+    .console-box {
+      background: var(--code-bg);
+      color: var(--code-text);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      min-height: 88px;
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+    .console-title {
+      font-size: var(--label-size);
+      color: var(--code-muted);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .console-output {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      line-height: 1.5;
+    }
+    .out-chip {
+      background: var(--code-surface);
+      color: var(--code-mint);
+      padding: 0.15rem 0.55rem;
+      border-radius: var(--rounded-full);
+      font-weight: 700;
+    }
+    .out-chip.out-err {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    /* Lab 2: List Slots */
+    .list-stage {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .list-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .slots-track {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: stretch;
+    }
+    .slot-card {
+      min-width: 108px;
+      flex: 1 1 112px;
+      max-width: 170px;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border: 2px solid transparent;
+      box-shadow: var(--shadow-sky);
+      display: grid;
+      gap: var(--space-xs);
+      justify-items: center;
+      text-align: center;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+    .slot-card:hover {
+      transform: var(--lift);
+      box-shadow: var(--shadow-pink);
+    }
+    .slot-card.active-slot {
+      border-color: var(--primary);
+      background: var(--tint-pink-soft);
+      box-shadow: var(--shadow-pink-deep);
+      transform: var(--lift);
+    }
+    .slot-idx {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--tertiary-container);
+      color: var(--on-surface);
+    }
+    .slot-card.active-slot .slot-idx {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .slot-val {
+      font-family: var(--font-mono);
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--on-surface);
+      word-break: break-word;
+    }
+    .slot-ord {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+
+    .feedback-banner {
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .feedback-banner.ok {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+    .feedback-banner.err {
+      background: var(--error-container);
+      color: var(--error);
+    }
+    .feedback-banner.info {
+      background: var(--tertiary-container);
+      color: var(--on-surface);
+    }
+
+    /* Quiz Section */
+    .quiz-grid {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .quiz-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .quiz-card:nth-child(3n+2) {
+      box-shadow: var(--shadow-sky);
+    }
+    .quiz-card:nth-child(3n+3) {
+      box-shadow: var(--shadow-grape);
+    }
+    .quiz-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .quiz-opt {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt:hover {
+      transform: var(--pop-scale);
+      border-color: var(--primary);
+    }
+    .quiz-opt.chosen-correct {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+    .quiz-opt.chosen-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    /* Flowchart Schematic */
+    .flow-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-sky);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .flow-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Footer */
+    .portal-footer {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-grape);
+      padding: var(--space-lg) var(--space-xl);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-xl);
+    }
+
+    /* Container Queries & Responsive */
+    .lab-wrapper {
+      container-type: inline-size;
+    }
+    @container (max-width: 720px) {
+      .two-col-lab {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .goal-grid,
+      .two-col-asym,
+      .two-col-lab,
+      .three-col-asym {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-xl);
+      }
+      .hero-panel,
+      .lab-panel {
+        padding: var(--space-lg) var(--space-md);
+      }
+      .portal-bar {
+        border-radius: var(--rounded);
+        padding: var(--space-md);
+      }
+      .number-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+      .slot-card {
+        max-width: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- Portal Breadcrumb Header -->
+    <header class="portal-bar">
+      <div class="portal-brand">
+        <span class="badge">情報Ⅰ</span>
+        <span>第3章 コンピュータを活用する</span>
+        <span class="portal-crumb">/ 27 プログラミングの工夫</span>
+      </div>
+      <nav class="portal-nav" aria-label="ページ内セクション移動">
+        <button type="button" class="btn-nav" onclick="jumpToSection('sec-nest')">1. 制御構造の組み合わせ</button>
+        <button type="button" class="btn-nav" onclick="jumpToSection('lab-nest')">ラボ1: フィルター体験</button>
+        <button type="button" class="btn-nav" onclick="jumpToSection('sec-list')">2. リストと配列</button>
+        <button type="button" class="btn-nav" onclick="jumpToSection('lab-list')">ラボ2: インデックス操作</button>
+        <button type="button" class="btn-nav" onclick="jumpToSection('sec-quiz')">確認テスト</button>
+      </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-panel">
+      <div class="hero-top">
+        <div class="hero-badges">
+          <span class="badge">LESSON 27</span>
+          <span class="tag">Python入門</span>
+          <span class="badge badge-sky">インタラクティブラボ付き</span>
+        </div>
+        <h1 class="display">組み合わせと<em>まとまり</em>で、プログラムを工夫しよう</h1>
+        <p class="hero-lede">
+          これまでの「順次・分岐・反復」と「変数」を掛け合わせると、プログラムはぐっと実用的になります。このページでは、くり返しの中に条件判定を組み込む<strong>ネスト処理</strong>と、複数のデータを番号で管理する<strong>リスト（配列）</strong>を、手を動かしながらマスターしましょう。
+        </p>
+      </div>
+
+      <div class="goal-grid">
+        <div class="goal-card goal-primary">
+          <span class="goal-num">POINT 01</span>
+          <span class="goal-title">反復 × 分岐の組み合わせ</span>
+          <p class="goal-desc"><span class="inline-code">for</span>文の中に<span class="inline-code">if</span>文を入れ、特定の条件を満たす値だけを抽出・カウントする仕組みを理解する。</p>
+        </div>
+        <div class="goal-card goal-sky">
+          <span class="goal-num">POINT 02</span>
+          <span class="goal-title">リストと 0始まり添え字</span>
+          <p class="goal-desc">複数の値を1つにまとめ、先頭を <span class="inline-code">0</span> とする添え字（インデックス）で自在に参照できるようにする。</p>
+        </div>
+        <div class="goal-card goal-grape">
+          <span class="goal-num">POINT 03</span>
+          <span class="goal-title">追加と入力の連携</span>
+          <p class="goal-desc"><span class="inline-code">append()</span> で後から要素を追加したり、<span class="inline-code">input()</span> で選んだ要素を取り出す流れをつかむ。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: 制御構造の組み合わせ -->
+    <section id="sec-nest" class="lesson-section">
+      <div class="section-head">
+        <span class="kicker">PART 01 // NESTED CONTROL STRUCTURES</span>
+        <h2>反復の中に分岐を入れて「必要な値だけ」を選び出す</h2>
+        <p class="muted">
+          26節で学んだ<strong>分岐構造（if文）</strong>と<strong>反復構造（for文）</strong>を組み合わせると、「何回もくり返す中で、ある条件に当てはまるときだけ処理を実行する」ことができるようになります。このように制御構造を入れ子にすることを<strong>ネスト</strong>と呼びます。
+        </p>
+      </div>
+
+      <div class="two-col-asym">
+        <div style="display: grid; gap: var(--space-md);">
+          <div class="code-well">
+            <div class="code-header">
+              <span>例題：0から99までのうち、7の倍数を表示する</span>
+              <span>Python</span>
+            </div>
+            <div class="code-line"><span class="line-no">1</span><span><span class="tok-cmt"># 0から99までの整数のうち、7で割った余りが0となる数を表示する</span></span></div>
+            <div class="code-line"><span class="line-no">2</span><span><span class="tok-kw">for</span> k <span class="tok-kw">in</span> <span class="tok-fn">range</span>(<span class="tok-num">100</span>):</span></div>
+            <div class="code-line"><span class="line-no">3</span><span>    <span class="tok-kw">if</span> k % <span class="tok-num">7</span> == <span class="tok-num">0</span>:</span></div>
+            <div class="code-line"><span class="line-no">4</span><span>        <span class="tok-fn">print</span>(k)</span></div>
+          </div>
+
+          <div class="callout">
+            <span class="callout-title">
+              <i data-lucide="sparkles" aria-hidden="true" style="width: 18px; height: 18px;"></i>
+              コードを読み解く3つのカギ
+            </span>
+            <p>
+              <strong>1. <span class="inline-code">range(100)</span> の範囲：</strong>変数 <span class="inline-code">k</span> には <span class="inline-code">0</span> から <span class="inline-code">99</span> までの整数が1つずつ順番に入ります（<span class="inline-code">100</span> は含まれません）。<br>
+              <strong>2. <span class="inline-code">k % 7 == 0</span> の意味：</strong><span class="inline-code">%</span> は割り算の「余り」を求める演算子です。「7で割った余りが0と等しい（<span class="inline-code">==</span>）」つまり「7の倍数」を判定します。<br>
+              <strong>3. インデント（字下げ）：</strong>3行目の <span class="inline-code">if</span> は <span class="inline-code">for</span> の中に、4行目の <span class="inline-code">print(k)</span> は <span class="inline-code">if</span> の中に入っています。
+            </p>
+          </div>
+
+          <div class="callout">
+            <span class="callout-title">
+              <i data-lucide="calculator" aria-hidden="true" style="width: 18px; height: 18px;"></i>
+              発展：当てはまった個数をカウントする工夫
+            </span>
+            <p>
+              条件に合う数がいくつあったか数えたいときは、ループの前に <span class="inline-code">cnt = 0</span> を用意し、<span class="inline-code">if</span> の中に <span class="inline-code">cnt = cnt + 1</span> を追加します。下のラボでONにして確かめてみましょう！
+            </p>
+          </div>
+        </div>
+
+        <!-- SVG Schematic: Loop + Branch Flowchart -->
+        <div class="flow-card">
+          <h3>処理の流れ（フロー図）</h3>
+          <p class="muted" style="font-size: 0.9rem;">条件が成立（True）のときだけ表示処理を通ります。</p>
+          <svg class="flow-svg" viewBox="0 0 360 390" role="img" aria-label="forループの中にif分岐が入った処理のフロー図">
+            <defs>
+              <marker id="arrow-plum" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--on-surface-variant)" />
+              </marker>
+              <marker id="arrow-pink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--primary)" />
+              </marker>
+            </defs>
+
+            <!-- Start Loop -->
+            <rect x="45" y="16" width="240" height="50" rx="25" fill="var(--secondary-container)" stroke="var(--secondary)" stroke-width="2.5" />
+            <text x="165" y="46" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-mono)" font-size="13" font-weight="700">for k in range(100):</text>
+
+            <!-- Arrow down -->
+            <line x1="165" y1="66" x2="165" y2="102" stroke="var(--on-surface-variant)" stroke-width="2.5" marker-end="url(#arrow-plum)" />
+
+            <!-- Condition Diamond / Pill -->
+            <rect x="55" y="108" width="220" height="54" rx="27" fill="var(--tertiary-container)" stroke="var(--tertiary)" stroke-width="2.5" />
+            <text x="165" y="140" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-mono)" font-size="13" font-weight="700">if k % 7 == 0 ?</text>
+
+            <!-- True branch (down) -->
+            <line x1="165" y1="162" x2="165" y2="210" stroke="var(--primary)" stroke-width="2.5" marker-end="url(#arrow-pink)" />
+            <rect x="132" y="172" width="66" height="24" rx="12" fill="var(--primary-container)" />
+            <text x="165" y="188" text-anchor="middle" fill="var(--on-primary-container)" font-family="var(--font-mono)" font-size="11" font-weight="700">True</text>
+
+            <!-- Print box -->
+            <rect x="55" y="216" width="220" height="56" rx="16" fill="var(--primary)" />
+            <text x="165" y="241" text-anchor="middle" fill="var(--on-primary)" font-family="var(--font-mono)" font-size="13" font-weight="700">print(k)</text>
+            <text x="165" y="260" text-anchor="middle" fill="var(--on-primary)" font-family="var(--font-mono)" font-size="11" font-weight="600">(cnt = cnt + 1)</text>
+
+            <!-- False branch (skip right) -->
+            <path d="M 275 135 L 328 135 L 328 296 L 175 296" fill="none" stroke="var(--on-surface-variant)" stroke-width="2.5" stroke-dasharray="5 4" marker-end="url(#arrow-plum)" />
+            <rect x="286" y="190" width="56" height="24" rx="12" fill="var(--surface-container-high)" />
+            <text x="314" y="206" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-mono)" font-size="11" font-weight="700">False</text>
+
+            <!-- Merge after print -->
+            <line x1="165" y1="272" x2="165" y2="296" stroke="var(--primary)" stroke-width="2.5" />
+
+            <!-- Loop back to top -->
+            <path d="M 165 296 L 165 322 L 22 322 L 22 41 L 39 41" fill="none" stroke="var(--on-surface-variant)" stroke-width="2.5" marker-end="url(#arrow-plum)" />
+            <rect x="55" y="308" width="130" height="26" rx="13" fill="var(--surface-container)" />
+            <text x="120" y="325" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="11" font-weight="700">次の k へくり返す</text>
+
+            <!-- End exit -->
+            <line x1="165" y1="322" x2="165" y2="350" stroke="var(--on-surface-variant)" stroke-width="2.5" />
+            <rect x="85" y="350" width="160" height="32" rx="16" fill="var(--surface-container-high)" />
+            <text x="165" y="370" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="12" font-weight="700">99まで調べたら終了</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Lab 1: Filter & Count -->
+    <section id="lab-nest" class="lab-wrapper">
+      <div class="lab-panel lab-sky">
+        <div class="lab-header">
+          <div>
+            <span class="kicker">INTERACTIVE LAB 01 // LOOP × BRANCH</span>
+            <h2>ネスト処理・フィルター実行ラボ</h2>
+            <p class="muted" style="margin-bottom: 0;">条件や範囲を変えて、プログラムが 0 から 1 つずつ判定していく様子を動かしてみよう。</p>
+          </div>
+          <span class="badge badge-sky">リアルタイム追跡</span>
+        </div>
+
+        <!-- Lab 1 Controls -->
+        <div class="controls-row">
+          <div class="field">
+            <label for="lab1-range-input">調べる範囲 range(N)</label>
+            <div style="display: flex; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+              <input id="lab1-range-slider" class="pill-range" type="range" min="10" max="100" step="10" value="100" aria-label="調べる範囲スライダー" oninput="syncLab1RangeFromSlider(this.value)">
+              <input id="lab1-range-input" class="pill-input mono" type="number" min="10" max="100" value="100" style="width: 84px;" oninput="syncLab1RangeFromInput(this.value)">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="lab1-divisor-input">割る数（k % D == 0）</label>
+            <div style="display: flex; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+              <div class="chip-group" role="group" aria-label="割る数プリセット">
+                <button type="button" class="chip selected" data-div="7" onclick="setLab1Divisor(7)">7（教科書例）</button>
+                <button type="button" class="chip" data-div="3" onclick="setLab1Divisor(3)">3の倍数</button>
+                <button type="button" class="chip" data-div="5" onclick="setLab1Divisor(5)">5の倍数</button>
+                <button type="button" class="chip" data-div="2" onclick="setLab1Divisor(2)">2（偶数）</button>
+              </div>
+              <input id="lab1-divisor-input" class="pill-input mono" type="number" min="2" max="20" value="7" style="width: 78px;" oninput="setLab1Divisor(this.value)">
+            </div>
+          </div>
+
+          <div class="field">
+            <label>カウント変数 cnt</label>
+            <div class="segmented" role="group" aria-label="カウント表示切替">
+              <button type="button" id="cnt-off-btn" class="seg-btn" onclick="toggleLab1Count(false)">OFF</button>
+              <button type="button" id="cnt-on-btn" class="seg-btn active" onclick="toggleLab1Count(true)">ON（個数も数える）</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="controls-row" style="justify-content: space-between;">
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+            <button type="button" id="lab1-play-btn" class="btn btn-primary" onclick="toggleLab1Play()">
+              <i data-lucide="play" aria-hidden="true" style="width: 18px; height: 18px;"></i>
+              <span>再生スタート</span>
+            </button>
+            <button type="button" id="lab1-step-btn" class="btn btn-secondary" onclick="stepLab1Once()">
+              <i data-lucide="step-forward" aria-hidden="true" style="width: 18px; height: 18px;"></i>
+              <span>1ステップ進む</span>
+            </button>
+            <button type="button" id="lab1-all-btn" class="btn btn-surface" onclick="runLab1All()">
+              <i data-lucide="zap" aria-hidden="true" style="width: 18px; height: 18px;"></i>
+              <span>一気に全実行</span>
+            </button>
+            <button type="button" id="lab1-reset-btn" class="btn btn-quiet" onclick="resetLab1()">
+              <i data-lucide="rotate-ccw" aria-hidden="true" style="width: 18px; height: 18px;"></i>
+              <span>リセット</span>
+            </button>
+          </div>
+
+          <div class="field">
+            <label>再生スピード</label>
+            <div class="segmented" role="group" aria-label="再生スピード">
+              <button type="button" id="spd-slow" class="seg-btn" onclick="setLab1Speed('slow')">ゆっくり</button>
+              <button type="button" id="spd-normal" class="seg-btn active" onclick="setLab1Speed('normal')">ふつう</button>
+              <button type="button" id="spd-fast" class="seg-btn" onclick="setLab1Speed('fast')">はやい</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lab 1 Workspace -->
+        <div class="two-col-lab">
+          <div style="display: grid; gap: var(--space-md);">
+            <div class="code-well" id="lab1-code-box">
+              <div class="code-header">
+                <span>実行中のプログラム</span>
+                <span id="lab1-status-label">待機中</span>
+              </div>
+              <div id="lab1-code-lines"></div>
+            </div>
+
+            <div class="monitor-strip" aria-live="polite">
+              <div class="stat-pill">
+                <span class="stat-label">変数 k</span>
+                <span class="stat-val" id="mon-k">-</span>
+              </div>
+              <div class="stat-pill">
+                <span class="stat-label" id="mon-mod-label">k % 7</span>
+                <span class="stat-val" id="mon-mod">-</span>
+              </div>
+              <div class="stat-pill">
+                <span class="stat-label">if 判定</span>
+                <span class="stat-val" id="mon-cond">-</span>
+              </div>
+              <div class="stat-pill" id="mon-cnt-pill">
+                <span class="stat-label">個数 cnt</span>
+                <span class="stat-val is-true" id="mon-cnt">0</span>
+              </div>
+            </div>
+
+            <div class="console-box">
+              <div class="console-title">
+                <span>コンソール出力（抽出された値）</span>
+                <span id="lab1-out-count">0件</span>
+              </div>
+              <div class="console-output" id="lab1-console">
+                <span style="color: var(--code-muted);">「再生スタート」または「1ステップ進む」を押すと出力されます</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="number-grid-wrap">
+            <div class="grid-legend">
+              <span class="legend-item"><span class="legend-dot dot-scan"></span>現在チェック中</span>
+              <span class="legend-item"><span class="legend-dot dot-match"></span>True（条件一致・抽出）</span>
+              <span class="legend-item"><span class="legend-dot dot-skip"></span>False（スキップ）</span>
+            </div>
+            <div class="number-grid" id="lab1-grid" aria-label="判定対象の整数グリッド"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: リストと配列 -->
+    <section id="sec-list" class="lesson-section">
+      <div class="section-head">
+        <span class="kicker">PART 02 // LISTS AND ARRAYS</span>
+        <h2>複数の値を1つにまとめる「リスト」と、<em>0</em>から始まる添え字</h2>
+        <p class="muted">
+          たくさんのデータを扱うとき、変数を何十個も作るのは大変です。<strong>リスト</strong>（他の言語では<strong>配列</strong>とも呼びます）を使えば、複数の値を1つの変数名にまとめて並べ、<strong>添え字（インデックス）</strong>と呼ばれる番号で中身を指定できます。
+        </p>
+      </div>
+
+      <div class="three-col-asym">
+        <article class="card">
+          <span class="badge" style="margin-bottom: var(--space-sm);">基本 01</span>
+          <h3>先頭の添え字は「0」から！</h3>
+          <p class="muted" style="font-size: 0.9375rem;">
+            リストでは1番目の要素の添え字が <span class="inline-code">0</span>、2番目が <span class="inline-code">1</span>、3番目が <span class="inline-code">2</span>…と続きます。「先頭から何歩ずれているか」と考えると納得しやすいです。
+          </p>
+          <div class="code-well" style="padding: var(--space-md); font-size: 0.85rem;">
+            <div class="code-line"><span>a = [<span class="tok-num">4</span>, <span class="tok-num">7</span>, <span class="tok-num">2</span>, <span class="tok-num">9</span>, <span class="tok-num">15</span>]</span></div>
+            <div class="code-line"><span><span class="tok-fn">print</span>(a)     <span class="tok-cmt"># リスト全体</span></span></div>
+            <div class="code-line"><span><span class="tok-fn">print</span>(a[<span class="tok-num">3</span>])  <span class="tok-cmt"># -&gt; 9 (4番目)</span></span></div>
+          </div>
+        </article>
+
+        <article class="card card-sky">
+          <span class="badge badge-sky" style="margin-bottom: var(--space-sm);">基本 02</span>
+          <h3>要素を後から追加する append</h3>
+          <p class="muted" style="font-size: 0.9375rem;">
+            <span class="inline-code">リスト名.append(値)</span> を実行すると、リストの一番後ろ（末尾）に新しい要素を追加できます。新しい要素には次の添え字が自動で付きます。
+          </p>
+          <div class="code-well" style="padding: var(--space-md); font-size: 0.85rem;">
+            <div class="code-line"><span>a.<span class="tok-fn">append</span>(<span class="tok-num">33</span>)</span></div>
+            <div class="code-line"><span><span class="tok-fn">print</span>(a)</span></div>
+            <div class="code-line"><span class="tok-cmt"># [4, 7, 2, 9, 15, 33]</span></span></div>
+          </div>
+        </article>
+
+        <article class="card card-grape">
+          <span class="badge badge-grape" style="margin-bottom: var(--space-sm);">基本 03</span>
+          <h3>文字列リスト × 入力の活用</h3>
+          <p class="muted" style="font-size: 0.9375rem;">
+            リストには文字列も入れられます。<span class="inline-code">input()</span> で受け取った数字を <span class="inline-code">int()</span> で整数にして添え字に使えば、好きな要素を取り出せます。
+          </p>
+          <div class="code-well" style="padding: var(--space-md); font-size: 0.85rem;">
+            <div class="code-line"><span>fruits = [<span class="tok-str">'apple'</span>, <span class="tok-str">'melon'</span>,</span></div>
+            <div class="code-line"><span>          <span class="tok-str">'orange'</span>, <span class="tok-str">'peach'</span>]</span></div>
+            <div class="code-line"><span>k = <span class="tok-fn">int</span>(<span class="tok-fn">input</span>(<span class="tok-str">'0 to 3&gt;&gt;&gt;'</span>))</span></div>
+            <div class="code-line"><span><span class="tok-fn">print</span>(fruits[k])</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Interactive Lab 2: List & Index Simulator -->
+    <section id="lab-list" class="lab-wrapper">
+      <div class="lab-panel lab-grape">
+        <div class="lab-header">
+          <div>
+            <span class="kicker">INTERACTIVE LAB 02 // LIST &amp; INDEX SIMULATOR</span>
+            <h2>リスト＆0始まりインデックス・シミュレーター</h2>
+            <p class="muted" style="margin-bottom: 0;">ロッカー（要素）をクリックしたり、<span class="inline-code">append()</span> で新しい値を追加したりして、添え字の動きを体感しよう。</p>
+          </div>
+
+          <div class="segmented" role="group" aria-label="リストの種類を選択">
+            <button type="button" id="mode-num-btn" class="seg-btn active" onclick="switchListMode('numbers')">数値リスト a</button>
+            <button type="button" id="mode-str-btn" class="seg-btn" onclick="switchListMode('fruits')">文字列リスト fruits</button>
+          </div>
+        </div>
+
+        <!-- Visual List Stage -->
+        <div class="list-stage">
+          <div class="list-meta">
+            <div>
+              <strong class="mono" id="list-var-title" style="font-size: 1.05rem;">a</strong>
+              <span class="muted" style="font-size: 0.9rem;" id="list-len-caption">（要素数 5個 ／ 使える添え字: 0 〜 4）</span>
+            </div>
+            <span class="badge badge-grape">カードをクリックでも参照できます</span>
+          </div>
+          <div class="slots-track" id="list-slots"></div>
+        </div>
+
+        <!-- Lab 2 Controls -->
+        <div class="two-col-lab">
+          <div style="display: grid; gap: var(--space-md);">
+            <div class="callout" style="background: var(--surface-container-low); box-shadow: var(--shadow-pink);">
+              <span class="callout-title">1. 添え字を指定して取り出す（list[k]）</span>
+              <div class="controls-row">
+                <div class="field">
+                  <label for="lab2-idx-input">添え字 k の値</label>
+                  <input id="lab2-idx-input" class="pill-input mono" type="number" min="-1" max="15" value="3" style="width: 96px;">
+                </div>
+                <button type="button" class="btn btn-primary" onclick="accessListByInput()">
+                  <i data-lucide="search" aria-hidden="true" style="width: 18px; height: 18px;"></i>
+                  <span>取り出す print()</span>
+                </button>
+              </div>
+              <div class="field">
+                <label>クイック選択（先頭は 0！）</label>
+                <div class="chip-group" id="lab2-idx-chips"></div>
+              </div>
+            </div>
+
+            <div class="callout" style="background: var(--surface-container-low); box-shadow: var(--shadow-sky);">
+              <span class="callout-title" style="color: var(--secondary);">2. 末尾に要素を追加する（append）</span>
+              <div class="controls-row">
+                <div class="field" style="flex: 1 1 160px;">
+                  <label for="lab2-append-input">追加する値</label>
+                  <input id="lab2-append-input" class="pill-input mono" type="text" value="33" maxlength="16">
+                </div>
+                <button type="button" class="btn btn-secondary" onclick="appendToList()">
+                  <i data-lucide="plus" aria-hidden="true" style="width: 18px; height: 18px;"></i>
+                  <span>append()</span>
+                </button>
+              </div>
+              <div class="controls-row" style="justify-content: space-between;">
+                <div class="chip-group" id="lab2-append-presets"></div>
+                <div style="display: flex; gap: var(--space-xs);">
+                  <button type="button" class="btn btn-surface btn-sm" onclick="popFromList()">1つ戻す</button>
+                  <button type="button" class="btn btn-quiet btn-sm" onclick="resetListLab()">初期化</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div style="display: grid; gap: var(--space-md);">
+            <div class="code-well">
+              <div class="code-header">
+                <span>現在の Python コード</span>
+                <span id="lab2-action-tag">参照</span>
+              </div>
+              <div id="lab2-code-lines"></div>
+            </div>
+
+            <div id="lab2-feedback" class="feedback-banner info" aria-live="polite">
+              <span>インデックス 3 は「先頭から4番目」の要素です。</span>
+            </div>
+
+            <div class="console-box">
+              <div class="console-title">
+                <span>実行ログ（ターミナル）</span>
+                <button type="button" class="btn btn-quiet btn-sm" style="color: var(--code-muted); padding: 0 var(--space-sm);" onclick="clearListLog()">ログ消去</button>
+              </div>
+              <div class="console-output" id="lab2-console" style="flex-direction: column;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Quick Understanding Check -->
+    <section id="sec-quiz" class="lesson-section">
+      <div class="section-head" style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-md);">
+        <div>
+          <span class="kicker">CHECKPOINT // 理解度チェック</span>
+          <h2>3問ミニテストで定着させよう</h2>
+        </div>
+        <span class="badge" id="quiz-score-badge">スコア: 0 / 3 問正解</span>
+      </div>
+
+      <div class="quiz-grid">
+        <article class="quiz-card" id="qcard-1">
+          <h3>Q1. 次のプログラムを実行したとき、最初に表示される数はどれ？</h3>
+          <div class="code-well" style="padding: var(--space-md); font-size: 0.875rem;">
+            <div class="code-line"><span><span class="tok-kw">for</span> k <span class="tok-kw">in</span> <span class="tok-fn">range</span>(<span class="tok-num">100</span>):</span></div>
+            <div class="code-line"><span>    <span class="tok-kw">if</span> k % <span class="tok-num">7</span> == <span class="tok-num">0</span>:</span></div>
+            <div class="code-line"><span>        <span class="tok-fn">print</span>(k)</span></div>
+          </div>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt mono" onclick="answerQuiz(1, 0, this)">0</button>
+            <button type="button" class="quiz-opt mono" onclick="answerQuiz(1, 1, this)">1</button>
+            <button type="button" class="quiz-opt mono" onclick="answerQuiz(1, 7, this)">7</button>
+          </div>
+          <div id="qfb-1" class="muted" style="font-size: 0.9375rem;">選択肢を1つ選んでください。</div>
+        </article>
+
+        <article class="quiz-card" id="qcard-2">
+          <h3>Q2. <span class="inline-code">fruits = ['apple', 'melon', 'orange', 'peach']</span> のとき、<span class="inline-code">fruits[2]</span> の値はどれ？</h3>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt mono" onclick="answerQuiz(2, 'melon', this)">'melon'</button>
+            <button type="button" class="quiz-opt mono" onclick="answerQuiz(2, 'orange', this)">'orange'</button>
+            <button type="button" class="quiz-opt mono" onclick="answerQuiz(2, 'peach', this)">'peach'</button>
+          </div>
+          <div id="qfb-2" class="muted" style="font-size: 0.9375rem;">選択肢を1つ選んでください。</div>
+        </article>
+
+        <article class="quiz-card" id="qcard-3">
+          <h3>Q3. <span class="inline-code">a = [4, 7, 2, 9, 15]</span> に <span class="inline-code">a.append(33)</span> を実行したあと、<span class="inline-code">33</span> の添え字（インデックス）はいくつ？</h3>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt mono" onclick="answerQuiz(3, 4, this)">4</button>
+            <button type="button" class="quiz-opt mono" onclick="answerQuiz(3, 5, this)">5</button>
+            <button type="button" class="quiz-opt mono" onclick="answerQuiz(3, 6, this)">6</button>
+          </div>
+          <div id="qfb-3" class="muted" style="font-size: 0.9375rem;">選択肢を1つ選んでください。</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="portal-footer">
+      <div>
+        <strong>情報Ⅰ 第3章 コンピュータを活用する — 27 プログラミングの工夫</strong>
+        <p class="muted" style="font-size: 0.875rem; margin: 0;">出典：『新編情報Ⅰ』第3章 文字起こしデータ（第25〜27節の内容に準拠）</p>
+      </div>
+      <button type="button" class="btn btn-surface" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">
+        <i data-lucide="arrow-up" aria-hidden="true" style="width: 18px; height: 18px;"></i>
+        <span>ページトップへ戻る</span>
+      </button>
+    </footer>
+  </main>
+
+  <script>
+    // ==========================================
+    // Navigation helper
+    // ==========================================
+    function jumpToSection(id) {
+      var target = document.getElementById(id);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    // ==========================================
+    // Lab 1: Nested Loop & Branch Simulator
+    // ==========================================
+    var lab1State = {
+      rangeMax: 100,
+      divisor: 7,
+      useCount: true,
+      currentK: -1,
+      phase: 'idle', // 'idle' | 'for' | 'if' | 'body' | 'done'
+      cnt: 0,
+      matches: [],
+      results: {}, // k -> 'match' | 'skip'
+      playing: false,
+      timerId: null,
+      speedMs: 140
+    };
+
+    function renderLab1Code() {
+      var container = document.getElementById('lab1-code-lines');
+      if (!container) return;
+
+      var lines = [];
+      if (lab1State.useCount) {
+        lines.push({ no: 1, html: `cnt = <span class="tok-num">0</span>`, active: false });
+        lines.push({ no: 2, html: `<span class="tok-kw">for</span> k <span class="tok-kw">in</span> <span class="tok-fn">range</span>(<span class="tok-num">${lab1State.rangeMax}</span>):`, active: lab1State.phase === 'for' });
+        lines.push({ no: 3, html: `    <span class="tok-kw">if</span> k % <span class="tok-num">${lab1State.divisor}</span> == <span class="tok-num">0</span>:`, active: lab1State.phase === 'if' });
+        lines.push({ no: 4, html: `        <span class="tok-fn">print</span>(k)`, active: lab1State.phase === 'body' });
+        lines.push({ no: 5, html: `        cnt = cnt + <span class="tok-num">1</span>`, active: lab1State.phase === 'body' });
+      } else {
+        lines.push({ no: 1, html: `<span class="tok-kw">for</span> k <span class="tok-kw">in</span> <span class="tok-fn">range</span>(<span class="tok-num">${lab1State.rangeMax}</span>):`, active: lab1State.phase === 'for' });
+        lines.push({ no: 2, html: `    <span class="tok-kw">if</span> k % <span class="tok-num">${lab1State.divisor}</span> == <span class="tok-num">0</span>:`, active: lab1State.phase === 'if' });
+        lines.push({ no: 3, html: `        <span class="tok-fn">print</span>(k)`, active: lab1State.phase === 'body' });
+      }
+
+      container.innerHTML = lines.map(function (ln) {
+        return `<div class="code-line ${ln.active ? 'active-line' : ''}"><span class="line-no">${ln.no}</span><span>${ln.html}</span></div>`;
+      }).join('');
+    }
+
+    function renderLab1Grid() {
+      var grid = document.getElementById('lab1-grid');
+      if (!grid) return;
+
+      var html = '';
+      for (var i = 0; i < lab1State.rangeMax; i++) {
+        var cls = 'num-cell';
+        if (lab1State.results[i] === 'match') cls += ' scanned-match';
+        else if (lab1State.results[i] === 'skip') cls += ' scanned-skip';
+        if (i === lab1State.currentK && lab1State.phase !== 'done') cls += ' is-current';
+        html += `<div class="${cls}">${i}</div>`;
+      }
+      grid.innerHTML = html;
+    }
+
+    function renderLab1Monitor() {
+      var kEl = document.getElementById('mon-k');
+      var modLabelEl = document.getElementById('mon-mod-label');
+      var modEl = document.getElementById('mon-mod');
+      var condEl = document.getElementById('mon-cond');
+      var cntPill = document.getElementById('mon-cnt-pill');
+      var cntEl = document.getElementById('mon-cnt');
+      var statusEl = document.getElementById('lab1-status-label');
+      var consoleEl = document.getElementById('lab1-console');
+      var countEl = document.getElementById('lab1-out-count');
+
+      if (modLabelEl) modLabelEl.textContent = `k % ${lab1State.divisor}`;
+      if (cntPill) cntPill.style.display = lab1State.useCount ? 'grid' : 'none';
+      if (cntEl) cntEl.textContent = String(lab1State.cnt);
+
+      if (lab1State.currentK < 0) {
+        if (kEl) kEl.textContent = '-';
+        if (modEl) modEl.textContent = '-';
+        if (condEl) {
+          condEl.textContent = '-';
+          condEl.className = 'stat-val';
+        }
+      } else {
+        var rem = lab1State.currentK % lab1State.divisor;
+        var isMatch = rem === 0;
+        if (kEl) kEl.textContent = String(lab1State.currentK);
+        if (modEl) modEl.textContent = String(rem);
+        if (condEl) {
+          if (lab1State.phase === 'for') {
+            condEl.textContent = '判定前';
+            condEl.className = 'stat-val';
+          } else {
+            condEl.textContent = isMatch ? 'True' : 'False';
+            condEl.className = isMatch ? 'stat-val is-true' : 'stat-val is-false';
+          }
+        }
+      }
+
+      if (statusEl) {
+        if (lab1State.phase === 'idle') statusEl.textContent = '待機中';
+        else if (lab1State.phase === 'done') statusEl.textContent = `完了（0〜${lab1State.rangeMax - 1}）`;
+        else if (lab1State.playing) statusEl.textContent = `自動実行中 k=${lab1State.currentK}`;
+        else statusEl.textContent = `ステップ実行中 k=${lab1State.currentK}`;
+      }
+
+      if (countEl) countEl.textContent = `${lab1State.matches.length}件`;
+      if (consoleEl) {
+        if (lab1State.matches.length === 0) {
+          consoleEl.innerHTML = `<span style="color: var(--code-muted);">${lab1State.phase === 'done' ? '一致する値はありませんでした' : '「再生スタート」または「1ステップ進む」を押すと出力されます'}</span>`;
+        } else {
+          consoleEl.innerHTML = lab1State.matches.map(function (m) {
+            return `<span class="out-chip">${m}</span>`;
+          }).join('');
+        }
+      }
+    }
+
+    function updateLab1AllViews() {
+      renderLab1Code();
+      renderLab1Grid();
+      renderLab1Monitor();
+    }
+
+    function stopLab1Timer() {
+      if (lab1State.timerId !== null) {
+        clearInterval(lab1State.timerId);
+        lab1State.timerId = null;
+      }
+      lab1State.playing = false;
+      var playBtn = document.getElementById('lab1-play-btn');
+      if (playBtn) {
+        playBtn.innerHTML = `<i data-lucide="play" aria-hidden="true" style="width: 18px; height: 18px;"></i><span>再生スタート</span>`;
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
+        }
+      }
+    }
+
+    function advanceLab1Step() {
+      if (lab1State.phase === 'done') {
+        stopLab1Timer();
+        return;
+      }
+
+      if (lab1State.phase === 'idle') {
+        lab1State.currentK = 0;
+        lab1State.phase = 'for';
+      } else if (lab1State.phase === 'for') {
+        lab1State.phase = 'if';
+      } else if (lab1State.phase === 'if') {
+        var isMatch = (lab1State.currentK % lab1State.divisor) === 0;
+        if (isMatch) {
+          lab1State.phase = 'body';
+          lab1State.results[lab1State.currentK] = 'match';
+          lab1State.matches.push(lab1State.currentK);
+          if (lab1State.useCount) lab1State.cnt += 1;
+        } else {
+          lab1State.results[lab1State.currentK] = 'skip';
+          if (lab1State.currentK + 1 < lab1State.rangeMax) {
+            lab1State.currentK += 1;
+            lab1State.phase = 'for';
+          } else {
+            lab1State.phase = 'done';
+            stopLab1Timer();
+          }
+        }
+      } else if (lab1State.phase === 'body') {
+        if (lab1State.currentK + 1 < lab1State.rangeMax) {
+          lab1State.currentK += 1;
+          lab1State.phase = 'for';
+        } else {
+          lab1State.phase = 'done';
+          stopLab1Timer();
+        }
+      }
+      updateLab1AllViews();
+    }
+
+    // Fast step for auto-play: one full k evaluation per tick so 100 items finishes smoothly
+    function advanceLab1AutoTick() {
+      if (lab1State.phase === 'done') {
+        stopLab1Timer();
+        return;
+      }
+      if (lab1State.phase === 'idle' || lab1State.phase === 'body') {
+        lab1State.currentK = lab1State.currentK < 0 ? 0 : lab1State.currentK + 1;
+      } else if (lab1State.phase === 'for' || lab1State.phase === 'if') {
+        // evaluate currentK immediately
+      }
+
+      if (lab1State.currentK >= lab1State.rangeMax) {
+        lab1State.phase = 'done';
+        stopLab1Timer();
+        updateLab1AllViews();
+        return;
+      }
+
+      var isMatch = (lab1State.currentK % lab1State.divisor) === 0;
+      if (isMatch) {
+        lab1State.results[lab1State.currentK] = 'match';
+        lab1State.matches.push(lab1State.currentK);
+        if (lab1State.useCount) lab1State.cnt += 1;
+        lab1State.phase = 'body';
+      } else {
+        lab1State.results[lab1State.currentK] = 'skip';
+        lab1State.phase = 'if';
+      }
+
+      if (lab1State.currentK === lab1State.rangeMax - 1) {
+        lab1State.phase = 'done';
+        stopLab1Timer();
+      }
+      updateLab1AllViews();
+    }
+
+    function toggleLab1Play() {
+      if (lab1State.playing) {
+        stopLab1Timer();
+        updateLab1AllViews();
+        return;
+      }
+      if (lab1State.phase === 'done') {
+        resetLab1();
+      }
+      lab1State.playing = true;
+      var playBtn = document.getElementById('lab1-play-btn');
+      if (playBtn) {
+        playBtn.innerHTML = `<i data-lucide="pause" aria-hidden="true" style="width: 18px; height: 18px;"></i><span>一時停止</span>`;
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
+        }
+      }
+      lab1State.timerId = setInterval(advanceLab1AutoTick, lab1State.speedMs);
+      updateLab1AllViews();
+    }
+
+    function stepLab1Once() {
+      stopLab1Timer();
+      if (lab1State.phase === 'done') resetLab1();
+      advanceLab1Step();
+    }
+
+    function runLab1All() {
+      stopLab1Timer();
+      lab1State.cnt = 0;
+      lab1State.matches = [];
+      lab1State.results = {};
+      for (var i = 0; i < lab1State.rangeMax; i++) {
+        if (i % lab1State.divisor === 0) {
+          lab1State.results[i] = 'match';
+          lab1State.matches.push(i);
+          if (lab1State.useCount) lab1State.cnt += 1;
+        } else {
+          lab1State.results[i] = 'skip';
+        }
+      }
+      lab1State.currentK = lab1State.rangeMax - 1;
+      lab1State.phase = 'done';
+      updateLab1AllViews();
+    }
+
+    function resetLab1() {
+      stopLab1Timer();
+      lab1State.currentK = -1;
+      lab1State.phase = 'idle';
+      lab1State.cnt = 0;
+      lab1State.matches = [];
+      lab1State.results = {};
+      updateLab1AllViews();
+    }
+
+    function syncLab1RangeFromSlider(val) {
+      var n = Math.max(10, Math.min(100, parseInt(val, 10) || 100));
+      var inputEl = document.getElementById('lab1-range-input');
+      if (inputEl) inputEl.value = n;
+      lab1State.rangeMax = n;
+      resetLab1();
+    }
+
+    function syncLab1RangeFromInput(val) {
+      var n = parseInt(val, 10);
+      if (isNaN(n)) return;
+      n = Math.max(10, Math.min(100, n));
+      var sliderEl = document.getElementById('lab1-range-slider');
+      if (sliderEl) sliderEl.value = n;
+      lab1State.rangeMax = n;
+      resetLab1();
+    }
+
+    function setLab1Divisor(val) {
+      var d = parseInt(val, 10);
+      if (isNaN(d)) return;
+      d = Math.max(2, Math.min(20, d));
+      lab1State.divisor = d;
+      var divInput = document.getElementById('lab1-divisor-input');
+      if (divInput) divInput.value = d;
+      var chips = document.querySelectorAll('#lab-nest .chip[data-div]');
+      chips.forEach(function (ch) {
+        if (parseInt(ch.getAttribute('data-div'), 10) === d) {
+          ch.classList.add('selected');
+        } else {
+          ch.classList.remove('selected');
+        }
+      });
+      resetLab1();
+    }
+
+    function toggleLab1Count(enabled) {
+      lab1State.useCount = enabled;
+      var onBtn = document.getElementById('cnt-on-btn');
+      var offBtn = document.getElementById('cnt-off-btn');
+      if (onBtn) onBtn.classList.toggle('active', enabled);
+      if (offBtn) offBtn.classList.toggle('active', !enabled);
+      resetLab1();
+    }
+
+    function setLab1Speed(speed) {
+      var map = { slow: 360, normal: 130, fast: 40 };
+      lab1State.speedMs = map[speed] || 130;
+      ['slow', 'normal', 'fast'].forEach(function (s) {
+        var b = document.getElementById('spd-' + s);
+        if (b) b.classList.toggle('active', s === speed);
+      });
+      if (lab1State.playing) {
+        clearInterval(lab1State.timerId);
+        lab1State.timerId = setInterval(advanceLab1AutoTick, lab1State.speedMs);
+      }
+    }
+
+    // ==========================================
+    // Lab 2: List & 0-Based Index Simulator
+    // ==========================================
+    var lab2State = {
+      mode: 'numbers', // 'numbers' | 'fruits'
+      items: [4, 7, 2, 9, 15],
+      selectedIdx: 3,
+      actionTag: '参照',
+      lastCommand: `print(a[3])`,
+      logs: [`print(a[3]) -> 9`]
+    };
+
+    function formatListItems(arr, isStringMode) {
+      return '[' + arr.map(function (v) {
+        return isStringMode ? `'${v}'` : String(v);
+      }).join(', ') + ']';
+    }
+
+    function renderLab2() {
+      var isStr = lab2State.mode === 'fruits';
+      var varName = isStr ? 'fruits' : 'a';
+
+      var varTitle = document.getElementById('list-var-title');
+      var lenCap = document.getElementById('list-len-caption');
+      var slotsEl = document.getElementById('list-slots');
+      var chipsEl = document.getElementById('lab2-idx-chips');
+      var presetsEl = document.getElementById('lab2-append-presets');
+      var codeEl = document.getElementById('lab2-code-lines');
+      var tagEl = document.getElementById('lab2-action-tag');
+      var consoleEl = document.getElementById('lab2-console');
+
+      if (varTitle) varTitle.textContent = varName;
+      if (lenCap) {
+        var maxIdx = lab2State.items.length - 1;
+        lenCap.textContent = `（要素数 ${lab2State.items.length}個 ／ 使える添え字: 0 〜 ${maxIdx}）`;
+      }
+
+      if (slotsEl) {
+        slotsEl.innerHTML = lab2State.items.map(function (val, idx) {
+          var activeCls = idx === lab2State.selectedIdx ? 'active-slot' : '';
+          var disp = isStr ? `'${val}'` : String(val);
+          return `<button type="button" class="slot-card ${activeCls}" onclick="selectListSlot(${idx})">
+            <span class="slot-idx">[${idx}]</span>
+            <span class="slot-val">${disp}</span>
+            <span class="slot-ord">${idx + 1}番目の要素</span>
+          </button>`;
+        }).join('');
+      }
+
+      if (chipsEl) {
+        var idxBtns = lab2State.items.map(function (_, idx) {
+          var sel = idx === lab2State.selectedIdx ? 'selected' : '';
+          return `<button type="button" class="chip mono ${sel}" onclick="selectListSlot(${idx})">${idx}</button>`;
+        }).join('');
+        // Include an out-of-range button so students can safely explore IndexError
+        var oob = lab2State.items.length;
+        idxBtns += `<button type="button" class="chip mono" onclick="selectListSlot(${oob})">${oob} (範囲外)</button>`;
+        chipsEl.innerHTML = idxBtns;
+      }
+
+      if (presetsEl) {
+        var presets = isStr ? ['grape', 'banana'] : ['33', '99'];
+        presetsEl.innerHTML = presets.map(function (p) {
+          return `<button type="button" class="chip mono" onclick="quickAppendPreset('${p}')">+ ${isStr ? `'${p}'` : p}</button>`;
+        }).join('');
+      }
+
+      if (tagEl) tagEl.textContent = lab2State.actionTag;
+
+      if (codeEl) {
+        var listStr = formatListItems(lab2State.items, isStr);
+        var cLines = [
+          `${varName} = ${listStr}`,
+          lab2State.lastCommand
+        ];
+        codeEl.innerHTML = cLines.map(function (line, i) {
+          return `<div class="code-line ${i === 1 ? 'active-line' : ''}"><span class="line-no">${i + 1}</span><span>${line}</span></div>`;
+        }).join('');
+      }
+
+      if (consoleEl) {
+        consoleEl.innerHTML = lab2State.logs.slice(-4).map(function (entry) {
+          var isErr = entry.indexOf('IndexError') !== -1;
+          return `<span class="out-chip ${isErr ? 'out-err' : ''}">${entry}</span>`;
+        }).join('');
+      }
+    }
+
+    function setLab2Feedback(msg, type) {
+      var fb = document.getElementById('lab2-feedback');
+      if (!fb) return;
+      fb.className = `feedback-banner ${type || 'info'}`;
+      fb.innerHTML = `<span>${msg}</span>`;
+    }
+
+    function selectListSlot(idx) {
+      var isStr = lab2State.mode === 'fruits';
+      var varName = isStr ? 'fruits' : 'a';
+      var idxInput = document.getElementById('lab2-idx-input');
+      if (idxInput) idxInput.value = idx;
+
+      lab2State.selectedIdx = idx;
+      lab2State.actionTag = '要素の参照';
+      lab2State.lastCommand = `print(${varName}[${idx}])`;
+
+      if (idx < 0 || idx >= lab2State.items.length) {
+        lab2State.logs.push(`IndexError: ${varName}[${idx}] は範囲外です`);
+        setLab2Feedback(`エラー！要素数 ${lab2State.items.length} 個のリストで使える添え字は 0 〜 ${lab2State.items.length - 1} までです（IndexError）。`, 'err');
+      } else {
+        var val = lab2State.items[idx];
+        var disp = isStr ? `'${val}'` : String(val);
+        lab2State.logs.push(`print(${varName}[${idx}]) -> ${disp}`);
+        setLab2Feedback(`添え字 ${idx} は「先頭から ${idx + 1} 番目」の要素なので、${disp} が取り出されました！`, 'ok');
+      }
+      renderLab2();
+    }
+
+    function accessListByInput() {
+      var idxInput = document.getElementById('lab2-idx-input');
+      if (!idxInput) return;
+      var k = parseInt(idxInput.value, 10);
+      if (isNaN(k)) {
+        setLab2Feedback('添え字には整数を入力してください。', 'err');
+        return;
+      }
+      selectListSlot(k);
+    }
+
+    function appendToList() {
+      var appInput = document.getElementById('lab2-append-input');
+      if (!appInput) return;
+      var raw = appInput.value.trim();
+      if (!raw) {
+        setLab2Feedback('追加する値を入力してください。', 'err');
+        return;
+      }
+      if (lab2State.items.length >= 10) {
+        setLab2Feedback('シミュレーターの上限（10要素）に達しました。「1つ戻す」か「初期化」を押してください。', 'err');
+        return;
+      }
+
+      var isStr = lab2State.mode === 'fruits';
+      var varName = isStr ? 'fruits' : 'a';
+
+      if (isStr) {
+        var clean = raw.replace(/['"]/g, '');
+        if (!clean) clean = 'grape';
+        lab2State.items.push(clean);
+        lab2State.selectedIdx = lab2State.items.length - 1;
+        lab2State.actionTag = '末尾に追加';
+        lab2State.lastCommand = `${varName}.append('${clean}')`;
+        lab2State.logs.push(`${varName}.append('${clean}') -> 末尾 [${lab2State.selectedIdx}] に追加`);
+        setLab2Feedback(`'${clean}' を末尾（添え字 ${lab2State.selectedIdx}）に追加しました！`, 'ok');
+      } else {
+        var num = Number(raw);
+        if (isNaN(num)) {
+          setLab2Feedback('数値リストモードでは半角の数字を入力してください。', 'err');
+          return;
+        }
+        lab2State.items.push(num);
+        lab2State.selectedIdx = lab2State.items.length - 1;
+        lab2State.actionTag = '末尾に追加';
+        lab2State.lastCommand = `${varName}.append(${num})`;
+        lab2State.logs.push(`${varName}.append(${num}) -> 末尾 [${lab2State.selectedIdx}] に追加`);
+        setLab2Feedback(`${num} を末尾（添え字 ${lab2State.selectedIdx}）に追加しました！`, 'ok');
+      }
+      renderLab2();
+    }
+
+    function quickAppendPreset(val) {
+      var appInput = document.getElementById('lab2-append-input');
+      if (appInput) appInput.value = val;
+      appendToList();
+    }
+
+    function popFromList() {
+      if (lab2State.items.length <= 1) {
+        setLab2Feedback('リストが空にならないよう、最低1つの要素は残します。', 'err');
+        return;
+      }
+      var isStr = lab2State.mode === 'fruits';
+      var varName = isStr ? 'fruits' : 'a';
+      var removed = lab2State.items.pop();
+      lab2State.selectedIdx = Math.min(lab2State.selectedIdx, lab2State.items.length - 1);
+      lab2State.actionTag = '末尾を削除';
+      lab2State.lastCommand = `${varName}.pop()`;
+      lab2State.logs.push(`末尾の ${isStr ? `'${removed}'` : removed} を取り除きました`);
+      setLab2Feedback(`末尾の要素を削除しました。現在の要素数は ${lab2State.items.length} 個です。`, 'info');
+      renderLab2();
+    }
+
+    function switchListMode(mode) {
+      lab2State.mode = mode;
+      var numBtn = document.getElementById('mode-num-btn');
+      var strBtn = document.getElementById('mode-str-btn');
+      if (numBtn) numBtn.classList.toggle('active', mode === 'numbers');
+      if (strBtn) strBtn.classList.toggle('active', mode === 'fruits');
+      resetListLab();
+    }
+
+    function resetListLab() {
+      var isStr = lab2State.mode === 'fruits';
+      var appInput = document.getElementById('lab2-append-input');
+      var idxInput = document.getElementById('lab2-idx-input');
+
+      if (isStr) {
+        lab2State.items = ['apple', 'melon', 'orange', 'peach'];
+        lab2State.selectedIdx = 2;
+        lab2State.actionTag = '参照';
+        lab2State.lastCommand = `print(fruits[2])`;
+        lab2State.logs = [`print(fruits[2]) -> 'orange'`];
+        if (appInput) appInput.value = 'grape';
+        if (idxInput) idxInput.value = '2';
+        setLab2Feedback(`添え字 2 は「3番目」の 'orange' を指しています。`, 'info');
+      } else {
+        lab2State.items = [4, 7, 2, 9, 15];
+        lab2State.selectedIdx = 3;
+        lab2State.actionTag = '参照';
+        lab2State.lastCommand = `print(a[3])`;
+        lab2State.logs = [`print(a[3]) -> 9`];
+        if (appInput) appInput.value = '33';
+        if (idxInput) idxInput.value = '3';
+        setLab2Feedback(`インデックス 3 は「先頭から4番目」の要素 9 です。`, 'info');
+      }
+      renderLab2();
+    }
+
+    function clearListLog() {
+      lab2State.logs = [];
+      renderLab2();
+    }
+
+    // ==========================================
+    // Quiz Logic
+    // ==========================================
+    var quizAnswers = {
+      1: {
+        correct: 0,
+        explain: `正解！range(100) は 0 からスタートします。0 % 7 の余りは 0 なので、最初に 0 が表示されます。`
+      },
+      2: {
+        correct: 'orange',
+        explain: `正解！添え字は 0='apple', 1='melon', 2='orange', 3='peach' なので fruits[2] は 'orange' です。`
+      },
+      3: {
+        correct: 5,
+        explain: `正解！もともとの5個に 0〜4 の添え字が付いているため、append(33) で追加された要素は添え字 5 になります。`
+      }
+    };
+    var quizSolved = { 1: false, 2: false, 3: false };
+
+    function answerQuiz(qNum, choice, btnEl) {
+      var card = document.getElementById('qcard-' + qNum);
+      var fb = document.getElementById('qfb-' + qNum);
+      if (!card || !fb) return;
+
+      var opts = card.querySelectorAll('.quiz-opt');
+      opts.forEach(function (o) {
+        o.classList.remove('chosen-correct', 'chosen-wrong');
+      });
+
+      var q = quizAnswers[qNum];
+      if (!q) return;
+
+      if (choice === q.correct) {
+        btnEl.classList.add('chosen-correct');
+        fb.style.color = 'var(--positive)';
+        fb.style.fontWeight = '700';
+        fb.textContent = q.explain;
+        quizSolved[qNum] = true;
+      } else {
+        btnEl.classList.add('chosen-wrong');
+        fb.style.color = 'var(--error)';
+        fb.style.fontWeight = '700';
+        fb.textContent = `惜しい！先頭（スタート）が 0 になることを思い出して、もう一度数えてみましょう。`;
+      }
+
+      var total = 0;
+      if (quizSolved[1]) total += 1;
+      if (quizSolved[2]) total += 1;
+      if (quizSolved[3]) total += 1;
+      var scoreEl = document.getElementById('quiz-score-badge');
+      if (scoreEl) scoreEl.textContent = `スコア: ${total} / 3 問正解`;
+    }
+
+    // ==========================================
+    // Initialization
+    // ==========================================
+    document.addEventListener('DOMContentLoaded', function () {
+      updateLab1AllViews();
+      renderLab2();
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    });
+  </script>
+</body>
+</html>

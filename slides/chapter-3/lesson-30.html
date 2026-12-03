@@ -1,0 +1,2451 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="sticker">
+  <title>第3章 30 シミュレーションの活用｜情報Ⅰ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..900;1,9..40,400..900&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Sticker) */
+      --background: #fef7ff;
+      --surface-container-low: #ffffff;
+      --surface-container: #f8eef8;
+      --surface-container-high: #f2e8f2;
+      --code-surface: #2e1a28;
+      --code-surface-highlight: #47283e;
+      --code-text: #fef7ff;
+      --code-muted: #cbb4cc;
+
+      /* Ink */
+      --on-surface: #2e1a28;
+      --on-surface-variant: #604868;
+
+      /* Rules */
+      --outline: #907898;
+      --outline-variant: #dcc8e0;
+
+      /* Accents */
+      --primary: #c2207f;
+      --primary-hover: #a5186b;
+      --on-primary: #ffffff;
+      --primary-container: #f080c0;
+      --on-primary-container: #2e1a28;
+      --secondary: #7c52aa;
+      --secondary-hover: #643d8f;
+      --on-secondary: #ffffff;
+      --secondary-container: #ece2f8;
+      --tertiary: #0096cc;
+      --tertiary-container: #dff4fc;
+      --error: #c53030;
+      --error-container: #fde8e8;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #c2207f;
+      --data-2: #7c52aa;
+      --data-3: #0096cc;
+      --data-4: #d96a00;
+      --data-context: #c8b8d0;
+
+      /* Fonts */
+      --font-headline: 'Noto Sans JP', 'DM Sans', sans-serif;
+      --font-body: 'Noto Sans JP', 'DM Sans', sans-serif;
+      --font-label: 'Noto Sans JP', 'DM Sans', sans-serif;
+      --font-mono: 'JetBrains Mono', 'Noto Sans JP', monospace;
+
+      /* Shape */
+      --rounded: 1rem;
+      --rounded-lg: 2rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --shadow-pink: 0 4px 16px rgb(224 64 160 / 0.2);
+      --shadow-pink-deep: 0 10px 28px rgb(224 64 160 / 0.32);
+      --shadow-grape: 0 4px 16px rgb(124 82 170 / 0.2);
+      --shadow-grape-deep: 0 10px 28px rgb(124 82 170 / 0.3);
+      --shadow-sky: 0 4px 16px rgb(0 150 204 / 0.2);
+      --shadow-sky-deep: 0 10px 28px rgb(0 150 204 / 0.28);
+      --pop-scale: scale(1.03);
+      --press-scale: scale(0.97);
+      --lift: translateY(-4px);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+      /* Shared semantic & focus */
+      --positive: #137a55;
+      --positive-container: #e0f5ec;
+      --warning: #b35900;
+      --warning-container: #fff2e0;
+      --focus: var(--primary);
+
+      /* Type scale (Narrative, tuned for Japanese) */
+      --display-size: clamp(2.125rem, 1.4rem + 2.8vw, 3.25rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.3vw, 2.125rem);
+      --subhead-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Top Header (lesson-21 pattern) */
+    .site-header {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      min-height: 32px;
+      white-space: nowrap;
+    }
+
+    .header-subtitle {
+      font-weight: 700;
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+    }
+
+    .top-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 700;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .nav-pill:hover {
+      background: var(--primary);
+      color: var(--on-primary);
+      transform: var(--pop-scale);
+      box-shadow: var(--shadow-pink);
+    }
+    .nav-pill:active {
+      transform: var(--press-scale);
+    }
+
+    /* Hero Banner */
+    .hero-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-sky);
+      padding: var(--space-2xl) var(--space-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--tertiary-container);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: 0.8125rem;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      margin-bottom: var(--space-md);
+    }
+
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md) 0;
+    }
+    .display em {
+      font-style: normal;
+      color: var(--primary);
+    }
+
+    .hero-lede {
+      color: var(--on-surface-variant);
+      font-size: clamp(1rem, 0.96rem + 0.35vw, 1.1875rem);
+      max-width: 58ch;
+      margin: 0 0 var(--space-lg) 0;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .hero-summary-card {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .summary-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+
+    .summary-num {
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: var(--rounded-full);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.875rem;
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .summary-item:nth-child(2) .summary-num {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .summary-item:nth-child(3) .summary-num {
+      background: var(--secondary);
+      color: var(--on-secondary);
+    }
+
+    .summary-text strong {
+      display: block;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+    .summary-text span {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Section Layout */
+    .lesson-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+    }
+
+    .section-header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .section-tag {
+      display: inline-flex;
+      align-items: center;
+      align-self: flex-start;
+      gap: var(--space-xs);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+      background: var(--secondary-container);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .section-lede {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+    }
+
+    /* Cards & Sticker Shadows */
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg);
+    }
+    .card.shadow-sky { box-shadow: var(--shadow-sky); }
+    .card.shadow-grape { box-shadow: var(--shadow-grape); }
+
+    .card-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .card-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .card-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--subhead-size);
+      margin: 0 0 var(--space-sm) 0;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      color: var(--on-surface);
+    }
+
+    .icon-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: var(--rounded-full);
+      flex-shrink: 0;
+      background: var(--surface-container);
+      color: var(--primary);
+    }
+    .icon-badge.sky {
+      background: var(--tertiary-container);
+      color: var(--on-surface);
+    }
+    .icon-badge.grape {
+      background: var(--secondary-container);
+      color: var(--secondary);
+    }
+    .icon-badge.green {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+    .icon-badge.amber {
+      background: var(--warning-container);
+      color: var(--warning);
+    }
+
+    .prose {
+      max-width: 65ch;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .highlight-chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    .tag-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 700;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: 0;
+      font-size: 0.9375rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      transform: var(--pop-scale);
+    }
+    .btn:active:not(:disabled) {
+      transform: var(--press-scale);
+    }
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      box-shadow: var(--shadow-pink-deep);
+    }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--secondary-hover);
+      box-shadow: var(--shadow-grape-deep);
+    }
+
+    .btn-sky {
+      background: var(--tertiary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-sky);
+    }
+    .btn-sky:hover:not(:disabled) {
+      box-shadow: var(--shadow-sky-deep);
+    }
+
+    .btn-soft {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .btn-soft:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+
+    .btn-quiet {
+      background: transparent;
+      color: var(--primary);
+      padding-inline: var(--space-md);
+    }
+    .btn-quiet:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+
+    /* Section 1: Parameter Explorer */
+    .scenario-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .chip-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out);
+    }
+    .chip-btn:hover {
+      transform: var(--pop-scale);
+      border-color: var(--primary);
+    }
+    .chip-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-pink);
+    }
+
+    .scenario-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .scenario-box {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .scenario-box-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .scenario-box-val {
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    /* Section 2: Python Code Walkthrough */
+    .code-walkthrough {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+
+    .code-panel {
+      background: var(--code-surface);
+      color: var(--code-text);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-grape);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .code-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--code-surface-highlight);
+    }
+
+    .code-filename {
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      color: var(--primary-container);
+      font-weight: 700;
+    }
+
+    .code-hint {
+      font-size: 0.75rem;
+      color: var(--code-muted);
+    }
+
+    .code-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      line-height: 1.65;
+      overflow-x: auto;
+    }
+
+    .code-line-btn {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-md);
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 0;
+      color: var(--code-text);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      min-height: 36px;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .code-line-btn:hover {
+      background: var(--code-surface-highlight);
+    }
+    .code-line-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .line-num {
+      color: var(--code-muted);
+      min-width: 1.5rem;
+      user-select: none;
+      font-variant-numeric: tabular-nums;
+    }
+    .code-line-btn.active .line-num {
+      color: var(--on-primary);
+      font-weight: 700;
+    }
+
+    .code-explain-panel {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .explain-step-badge {
+      display: inline-flex;
+      align-items: center;
+      align-self: flex-start;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+    }
+
+    .explain-title {
+      font-size: var(--subhead-size);
+      font-weight: 800;
+      margin: var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+
+    .explain-body {
+      margin: 0;
+      color: var(--on-surface-variant);
+    }
+
+    .explain-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Section 2: Interactive Dice Simulator Lab */
+    .lab-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .lab-controls {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+    }
+
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .control-label {
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .dice-selector {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .die-pick-btn {
+      min-width: 46px;
+      min-height: 46px;
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out);
+    }
+    .die-pick-btn:hover {
+      transform: var(--pop-scale);
+      border-color: var(--primary);
+    }
+    .die-pick-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-pink);
+    }
+
+    /* Key Figures Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .kpi-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-sky);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .kpi-card:nth-child(1) { box-shadow: var(--shadow-grape); }
+    .kpi-card:nth-child(2) { box-shadow: var(--shadow-sky); }
+    .kpi-card:nth-child(3) { box-shadow: var(--shadow-pink); }
+    .kpi-card:nth-child(4) { box-shadow: var(--shadow-grape); }
+
+    .kpi-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    .kpi-value {
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+      line-height: 1.15;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-value.accent {
+      color: var(--primary);
+    }
+
+    .kpi-caption {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Charts Row */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+
+    .chart-card {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .chart-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .chart-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.0625rem;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .chart-box {
+      position: relative;
+      height: 300px;
+      min-height: 280px;
+      width: 100%;
+    }
+
+    .observation-banner {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-sky);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .die-preview-wrap {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .die-svg {
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+      color: var(--primary);
+    }
+
+    .recent-rolls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+
+    .roll-dot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: var(--rounded-full);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.8125rem;
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .roll-dot.hit {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Section 3: Merits vs Limits + Reality Gap Mini-Lab */
+    .merit-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .merit-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+
+    .model-compare-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-grape);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .compare-bars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .compare-item {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .progress-track {
+      height: 16px;
+      width: 100%;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: var(--rounded-full);
+      background: var(--tertiary);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .progress-fill.pink {
+      background: var(--primary);
+    }
+
+    /* Section 4: Quiz */
+    .quiz-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .quiz-progress-bar {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .quiz-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-grape);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .quiz-card:nth-child(even) {
+      box-shadow: var(--shadow-sky);
+    }
+
+    .quiz-q-header {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .quiz-num {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+    }
+
+    .quiz-q-text {
+      font-weight: 700;
+      font-size: 1.0625rem;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-sm);
+    }
+
+    .quiz-option-btn {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      width: 100%;
+      min-height: 48px;
+      text-align: left;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out);
+    }
+    .quiz-option-btn:hover:not(:disabled) {
+      transform: var(--pop-scale);
+      border-color: var(--primary);
+      background: var(--surface-container-low);
+    }
+    .quiz-option-btn.selected-correct {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--on-surface);
+    }
+    .quiz-option-btn.selected-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+
+    .opt-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.8125rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .quiz-feedback {
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-size: 0.9375rem;
+      display: none;
+    }
+    .quiz-feedback.show {
+      display: block;
+    }
+    .quiz-feedback.correct {
+      background: var(--positive-container);
+      color: var(--on-surface);
+    }
+    .quiz-feedback.wrong {
+      background: var(--error-container);
+      color: var(--on-surface);
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      margin-bottom: var(--space-xl);
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity var(--dur-long) var(--ease-out),
+                  transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Container Queries for Lab & Cards */
+    .lab-wrapper { container-type: inline-size; }
+    @container (max-width: 760px) {
+      .charts-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .code-walkthrough {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    /* Mobile Breakpoint */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-lg);
+      }
+      .hero-panel {
+        grid-template-columns: minmax(0, 1fr);
+        padding: var(--space-lg);
+      }
+      .site-header {
+        padding: var(--space-md);
+      }
+      .lab-card {
+        padding: var(--space-md);
+      }
+      .chart-box {
+        height: 250px;
+        min-height: 240px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- Top Header (lesson-21.html pattern) -->
+    <header class="site-header">
+      <div class="brand-group">
+        <span class="badge">情報Ⅰ｜第3章 30</span>
+        <span class="header-subtitle">シミュレーションの活用</span>
+      </div>
+      <nav class="top-nav" aria-label="ページ内ナビゲーション">
+        <a class="nav-pill" href="#sec-features">1. コンピュータ実験の特徴</a>
+        <a class="nav-pill" href="#sec-simulator">2. サイコロ確率シミュレータ</a>
+        <a class="nav-pill" href="#sec-limits">3. 活用のメリットと限界</a>
+        <a class="nav-pill" href="#sec-quiz">理解度チェック</a>
+      </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero-panel reveal">
+      <div>
+        <div class="hero-kicker">
+          <i data-lucide="sparkles" width="16" height="16" aria-hidden="true"></i>
+          <span>モデル化 × プログラム × 確率実験</span>
+        </div>
+        <h1 class="display">コンピュータで<br>世界を<em>実験</em>しよう</h1>
+        <p class="hero-lede">
+          前節で学んだ「モデル化とシミュレーション」にコンピュータの計算力とプログラムを組み合わせると、数値を変えながら何万回もの実験を一瞬で試せます。サイコロを10,000回振るプログラムを実際に動かして、確率の法則とシミュレーションの注意点を確かめましょう。
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#sec-simulator">
+            <i data-lucide="play" width="18" height="18" aria-hidden="true"></i>
+            <span>シミュレータを体験する</span>
+          </a>
+          <a class="btn btn-soft" href="#sec-quiz">
+            <span>理解度チェックへ</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-summary-card">
+        <div class="summary-item">
+          <span class="summary-num">1</span>
+          <div class="summary-text">
+            <strong>数値パラメータの自由な変更</strong>
+            <span>モデルを書き直さず、設定値だけ変えて条件比較できる。</span>
+          </div>
+        </div>
+        <div class="summary-item">
+          <span class="summary-num">2</span>
+          <div class="summary-text">
+            <strong>乱数と大数の法則を可視化</strong>
+            <span>100回・1,000回・10,000回の試行で相対度数の収束を観察。</span>
+          </div>
+        </div>
+        <div class="summary-item">
+          <span class="summary-num">3</span>
+          <div class="summary-text">
+            <strong>限界と現実との違いを検証</strong>
+            <span>モデルの誤差や丸め誤差を知り、現実データで確かめる。</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: Features of Computer Simulation -->
+    <section id="sec-features" class="lesson-section reveal">
+      <div class="section-header">
+        <span class="section-tag">Section 01｜コンピュータ実験の特徴</span>
+        <h2 class="section-title">1. コンピュータ実験の特徴：数値を変えて、不規則な現象を分析する</h2>
+        <p class="section-lede">
+          対象を単純化した「モデル」をコンピュータ上のプログラムとして作ると、紙や実物の実験では難しい2つの強力なアプローチが可能になります。
+        </p>
+      </div>
+
+      <div class="card-grid-2">
+        <article class="card">
+          <h3 class="card-title">
+            <span class="icon-badge"><i data-lucide="sliders-horizontal" width="20" height="20" aria-hidden="true"></i></span>
+            <span>特徴① パラメータ（数値）を変えるだけで条件検証</span>
+          </h3>
+          <p class="prose">
+            コンピュータを用いたシミュレーションでは、モデルの仕組みそのものを毎回作り直す必要はありません。プログラムの中にある<strong>パラメータ（数値）</strong>を書き換えるだけで、「もし速度が2倍だったら？」「もし試行回数を100倍にしたら？」といったさまざまな条件の実験をすぐに比較・検証できます。
+          </p>
+          <div class="highlight-chip-row">
+            <span class="tag-chip">設定値だけ差し替え</span>
+            <span class="tag-chip">何通りもの条件を比較</span>
+          </div>
+        </article>
+
+        <article class="card shadow-sky">
+          <h3 class="card-title">
+            <span class="icon-badge sky"><i data-lucide="shuffle" width="20" height="20" aria-hidden="true"></i></span>
+            <span>特徴② 不規則な事象の予測・分析ができる</span>
+          </h3>
+          <p class="prose">
+            サイコロの出目、交通渋滞、天気の変化、来店客の動きなど、現実には偶然や不規則さを含む現象がたくさんあります。プログラムで<strong>乱数（不規則に発生する数）</strong>を使えば、偶然に左右される現象もコンピュータ上で何度も再現し、全体の傾向や発生確率を分析できます。
+          </p>
+          <div class="highlight-chip-row">
+            <span class="tag-chip">乱数で偶然を再現</span>
+            <span class="tag-chip">大量試行で傾向を発見</span>
+          </div>
+        </article>
+      </div>
+
+      <!-- Interactive Parameter Scenario Switcher -->
+      <div class="card shadow-grape">
+        <h3 class="card-title">
+          <span class="icon-badge grape"><i data-lucide="layers" width="20" height="20" aria-hidden="true"></i></span>
+          <span>ミニ確認：身近なシミュレーションの「モデル」と「パラメータ」</span>
+        </h3>
+        <p class="prose" style="margin-bottom: var(--space-md);">
+          分野を選んで、どの数値をパラメータとして動かすと何がわかるかを確認してみましょう。
+        </p>
+        <div class="scenario-tabs" role="tablist" aria-label="シミュレーション分野の切り替え">
+          <button type="button" class="chip-btn active" id="tab-dice" onclick="selectScenario('dice')">サイコロの確率実験</button>
+          <button type="button" class="chip-btn" id="tab-crash" onclick="selectScenario('crash')">自動車の衝突実験</button>
+          <button type="button" class="chip-btn" id="tab-weather" onclick="selectScenario('weather')">気象予測</button>
+        </div>
+        <div class="scenario-grid" id="scenario-detail">
+          <div class="scenario-box">
+            <div class="scenario-box-label">単純化したモデル</div>
+            <div class="scenario-box-val" id="sc-model">1〜6の整数が等確率で出る乱数モデル</div>
+          </div>
+          <div class="scenario-box">
+            <div class="scenario-box-label">変更するパラメータ（数値）</div>
+            <div class="scenario-box-val" id="sc-param">試行回数（100回 / 1,000回 / 10,000回）や狙う目</div>
+          </div>
+          <div class="scenario-box">
+            <div class="scenario-box-label">検証・分析できること</div>
+            <div class="scenario-box-val" id="sc-outcome">試行回数が増えると相対度数が理論確率に近づく様子</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Python Code & Interactive Simulator Lab -->
+    <section id="sec-simulator" class="lesson-section lab-wrapper reveal">
+      <div class="section-header">
+        <span class="section-tag">Section 02｜プログラム例と体験ラボ</span>
+        <h2 class="section-title">2. サイコロ確率シミュレータ：Pythonコードと大数の法則</h2>
+        <p class="section-lede">
+          実際にサイコロを10,000回手作業で振るのは大変ですが、Pythonの反復構造（for文）と乱数（random）を使えば一瞬です。まずはコードの各行の意味を確かめてから、下の体験ラボで実験しましょう。
+        </p>
+      </div>
+
+      <!-- Python Code Walkthrough -->
+      <div class="code-walkthrough">
+        <div class="code-panel">
+          <div class="code-header">
+            <span class="code-filename">dice_simulation.py</span>
+            <span class="code-hint">行をクリックして解説を表示</span>
+          </div>
+          <div class="code-lines" role="listbox" aria-label="Pythonシミュレーションコードの行選択">
+            <button type="button" class="code-line-btn active" id="code-line-0" onclick="selectCodeStep(0)">
+              <span class="line-num">1</span>
+              <span># サイコロを10,000回振ったとき、1の目が出る割合を求める</span>
+            </button>
+            <button type="button" class="code-line-btn" id="code-line-1" onclick="selectCodeStep(1)">
+              <span class="line-num">2</span>
+              <span>import random</span>
+            </button>
+            <button type="button" class="code-line-btn" id="code-line-2" onclick="selectCodeStep(2)">
+              <span class="line-num">3</span>
+              <span>cnt = 0</span>
+            </button>
+            <button type="button" class="code-line-btn" id="code-line-3" onclick="selectCodeStep(3)">
+              <span class="line-num">4</span>
+              <span>for i in range(10000):</span>
+            </button>
+            <button type="button" class="code-line-btn" id="code-line-4" onclick="selectCodeStep(4)">
+              <span class="line-num">5</span>
+              <span>&nbsp;&nbsp;&nbsp;&nbsp;r = random.randint(1, 6)</span>
+            </button>
+            <button type="button" class="code-line-btn" id="code-line-5" onclick="selectCodeStep(5)">
+              <span class="line-num">6</span>
+              <span>&nbsp;&nbsp;&nbsp;&nbsp;if r == 1:</span>
+            </button>
+            <button type="button" class="code-line-btn" id="code-line-6" onclick="selectCodeStep(6)">
+              <span class="line-num">7</span>
+              <span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cnt = cnt + 1</span>
+            </button>
+            <button type="button" class="code-line-btn" id="code-line-7" onclick="selectCodeStep(7)">
+              <span class="line-num">8</span>
+              <span>p = cnt / 10000</span>
+            </button>
+            <button type="button" class="code-line-btn" id="code-line-8" onclick="selectCodeStep(8)">
+              <span class="line-num">9</span>
+              <span>print(p)</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="code-explain-panel">
+          <div>
+            <span class="explain-step-badge" id="explain-badge">1行目｜プログラムの目的</span>
+            <h3 class="explain-title" id="explain-title">コメント：どんな実験をするか</h3>
+            <p class="explain-body" id="explain-body">
+              「#」から始まる行はプログラムの実行に影響しないメモ（コメント）です。ここでは「10,000回（パラメータ）」と「1の目が出る割合」を調べる目的を示しています。
+            </p>
+          </div>
+          <div class="explain-nav">
+            <button type="button" class="btn btn-soft" onclick="stepCode(-1)">
+              <i data-lucide="arrow-left" width="16" height="16" aria-hidden="true"></i>
+              <span>前の行</span>
+            </button>
+            <button type="button" class="btn btn-primary" onclick="stepCode(1)">
+              <span>次の行</span>
+              <i data-lucide="arrow-right" width="16" height="16" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Simulator Lab -->
+      <div class="lab-card" id="simulator-lab">
+        <div class="chart-title-row">
+          <div>
+            <h3 class="card-title" style="margin-bottom: var(--space-xs);">
+              <span class="icon-badge"><i data-lucide="dices" width="20" height="20" aria-hidden="true"></i></span>
+              <span>体験ラボ：サイコロ確率シミュレータ</span>
+            </h3>
+            <p class="prose" style="color: var(--on-surface-variant); font-size: 0.9375rem;">
+              試行回数を変えて、相対度数（出た回数 ÷ 試行回数）が理論上の確率 1/6（約 0.1667）にどう近づくかを観察しよう。
+            </p>
+          </div>
+          <span class="badge" id="sim-status-badge">現在の実験：100回</span>
+        </div>
+
+        <div class="lab-controls">
+          <div class="control-row">
+            <div class="control-group">
+              <span class="control-label">新しく実験を実行する（試行回数パラメータを変更）</span>
+              <div class="btn-group">
+                <button type="button" class="btn btn-primary" onclick="runFreshSimulation(100)">100回振る</button>
+                <button type="button" class="btn btn-sky" onclick="runFreshSimulation(1000)">1,000回振る</button>
+                <button type="button" class="btn btn-secondary" onclick="runFreshSimulation(10000)">10,000回振る</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <span class="control-label">追加で振る・リセット</span>
+              <div class="btn-group">
+                <button type="button" class="btn btn-soft" onclick="addRolls(1)">+1回振る</button>
+                <button type="button" class="btn btn-soft" onclick="addRolls(1000)">+1,000回追加</button>
+                <button type="button" class="btn btn-quiet" onclick="resetSimulation()">リセット</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="control-row">
+            <div class="control-group">
+              <span class="control-label">割合を観察する目（Pythonコードの if r == ? の値）</span>
+              <div class="dice-selector" role="group" aria-label="観察するサイコロの目の選択">
+                <button type="button" class="die-pick-btn active" id="pick-face-1" onclick="setTargetFace(1)">1</button>
+                <button type="button" class="die-pick-btn" id="pick-face-2" onclick="setTargetFace(2)">2</button>
+                <button type="button" class="die-pick-btn" id="pick-face-3" onclick="setTargetFace(3)">3</button>
+                <button type="button" class="die-pick-btn" id="pick-face-4" onclick="setTargetFace(4)">4</button>
+                <button type="button" class="die-pick-btn" id="pick-face-5" onclick="setTargetFace(5)">5</button>
+                <button type="button" class="die-pick-btn" id="pick-face-6" onclick="setTargetFace(6)">6</button>
+              </div>
+            </div>
+
+            <div class="die-preview-wrap" aria-live="polite">
+              <svg class="die-svg" id="latest-die-svg" viewBox="0 0 48 48" aria-hidden="true"></svg>
+              <div>
+                <div class="control-label">直近の10回の出目（ピンク＝当たり目）</div>
+                <div class="recent-rolls" id="recent-rolls-list"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- KPI Key Figures -->
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <span class="kpi-label">累計試行回数 (N)</span>
+            <span class="kpi-value" id="kpi-total">0</span>
+            <span class="kpi-caption">for文で繰り返した回数</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label" id="kpi-hit-label">1の目が出た回数 (cnt)</span>
+            <span class="kpi-value" id="kpi-hits">0</span>
+            <span class="kpi-caption">if文の条件を満たした回数</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">相対度数 p = cnt / N</span>
+            <span class="kpi-value accent" id="kpi-freq">0.0000</span>
+            <span class="kpi-caption" id="kpi-pct">0.00%</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">理論確率 (1/6 ≒ 0.1667) との差</span>
+            <span class="kpi-value" id="kpi-diff">0.0000</span>
+            <span class="kpi-caption">0に近いほど理論値に一致</span>
+          </div>
+        </div>
+
+        <!-- Charts Grid -->
+        <div class="charts-grid">
+          <div class="chart-card">
+            <div class="chart-title-row">
+              <h4 class="chart-title" id="conv-chart-title">試行回数と「1の目」の相対度数の収束（大数の法則）</h4>
+              <span class="tag-chip">理論値 1/6 ≒ 0.1667</span>
+            </div>
+            <div class="chart-box">
+              <canvas id="convergence-chart" aria-label="試行回数による相対度数の収束グラフ"></canvas>
+            </div>
+          </div>
+
+          <div class="chart-card">
+            <div class="chart-title-row">
+              <h4 class="chart-title">1〜6の各目の出現割合（%）</h4>
+              <span class="tag-chip">均等なら各 16.67%</span>
+            </div>
+            <div class="chart-box">
+              <canvas id="distribution-chart" aria-label="1から6の各目の出現割合グラフ"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dynamic Observation Note -->
+        <div class="observation-banner" aria-live="polite">
+          <span class="icon-badge sky"><i data-lucide="line-chart" width="20" height="20" aria-hidden="true"></i></span>
+          <div>
+            <strong id="obs-headline">実験を観察してみよう</strong>
+            <p class="prose" id="obs-text" style="color: var(--on-surface-variant); margin-top: var(--space-xs);"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Merits, Limits & Reality Verification -->
+    <section id="sec-limits" class="lesson-section reveal">
+      <div class="section-header">
+        <span class="section-tag">Section 03｜活用のメリットと限界</span>
+        <h2 class="section-title">3. 活用のメリットと限界：モデルの誤差と現実との違いを検証しよう</h2>
+        <p class="section-lede">
+          シミュレーションは万能ではありません。なぜ使うのかという「メリット」と、結果をうのみにしてはいけない「限界・注意点」の両面を押さえましょう。
+        </p>
+      </div>
+
+      <div class="card-grid-2">
+        <article class="card shadow-sky">
+          <h3 class="card-title">
+            <span class="icon-badge green"><i data-lucide="check-circle-2" width="20" height="20" aria-hidden="true"></i></span>
+            <span>シミュレーションを活用するメリット</span>
+          </h3>
+          <ul class="merit-list">
+            <li>
+              <span class="icon-badge sky"><i data-lucide="shield-check" width="18" height="18" aria-hidden="true"></i></span>
+              <div>
+                <strong>危険・困難な実験を安全に再現できる</strong>
+                <p class="prose" style="color: var(--on-surface-variant); font-size: 0.9375rem;">
+                  建物の耐震実験、自動車の衝突実験や空力実験、手術のトレーニングなど、実物では危険を伴う検証が安全に行えます。
+                </p>
+              </div>
+            </li>
+            <li>
+              <span class="icon-badge sky"><i data-lucide="clock" width="18" height="18" aria-hidden="true"></i></span>
+              <div>
+                <strong>時間・費用を抑えて何度でも試せる</strong>
+                <p class="prose" style="color: var(--on-surface-variant); font-size: 0.9375rem;">
+                  気象予測や長期的な変化、一度しかできない事象も、パラメータを変えながら短時間・低コストで繰り返し検証できます。
+                </p>
+              </div>
+            </li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3 class="card-title">
+            <span class="icon-badge amber"><i data-lucide="alert-triangle" width="20" height="20" aria-hidden="true"></i></span>
+            <span>シミュレーションの限界と注意点</span>
+          </h3>
+          <ul class="merit-list">
+            <li>
+              <span class="icon-badge amber"><i data-lucide="git-compare" width="18" height="18" aria-hidden="true"></i></span>
+              <div>
+                <strong>前提モデルの単純化による誤差</strong>
+                <p class="prose" style="color: var(--on-surface-variant); font-size: 0.9375rem;">
+                  モデルは現実を単純化（抽象化）したものです。省略した要素や前提条件が現実とズレていると、計算結果も現実から外れます。
+                </p>
+              </div>
+            </li>
+            <li>
+              <span class="icon-badge amber"><i data-lucide="cpu" width="18" height="18" aria-hidden="true"></i></span>
+              <div>
+                <strong>コンピュータのビット数による計算誤差</strong>
+                <p class="prose" style="color: var(--on-surface-variant); font-size: 0.9375rem;">
+                  第3章23節で学んだように、コンピュータは限られたビット数で小数を扱うため、丸め誤差などの微小な計算誤差が蓄積することがあります。
+                </p>
+              </div>
+            </li>
+          </ul>
+        </article>
+      </div>
+
+      <!-- Reality Verification Mini-Lab -->
+      <div class="model-compare-card">
+        <div class="chart-title-row">
+          <div>
+            <h3 class="card-title" style="margin-bottom: var(--space-xs);">
+              <span class="icon-badge grape"><i data-lucide="microscope" width="20" height="20" aria-hidden="true"></i></span>
+              <span>検証ミニ実験：前提モデルと「現実」にズレがあったら？</span>
+            </h3>
+            <p class="prose" style="color: var(--on-surface-variant); font-size: 0.9375rem;">
+              プログラムの「理想モデル（すべての目が均等）」と、現実の「少し重心が偏ったサイコロ」を切り替えて1,000回ずつ比べてみましょう。
+            </p>
+          </div>
+          <div class="btn-group">
+            <button type="button" class="chip-btn active" id="btn-reality-fair" onclick="setRealityMode('fair')">均等なサイコロ（理想どおり）</button>
+            <button type="button" class="chip-btn" id="btn-reality-biased" onclick="setRealityMode('biased')">重心が偏ったサイコロ（1が出やすい現実）</button>
+          </div>
+        </div>
+
+        <div class="compare-bars">
+          <div class="compare-item">
+            <div class="control-label">コンピュータ上の「理想モデル」の予測（1の目）</div>
+            <div class="kpi-value" style="font-size: 1.5rem;" id="cmp-model-val">16.7%</div>
+            <div class="progress-track">
+              <div class="progress-fill" id="cmp-model-bar" style="width: 16.7%;"></div>
+            </div>
+            <span class="kpi-caption">前提：1〜6がすべて同じ確率 (1/6) で出る</span>
+          </div>
+
+          <div class="compare-item">
+            <div class="control-label">現実世界で1,000回振った観測結果（1の目）</div>
+            <div class="kpi-value accent" style="font-size: 1.5rem;" id="cmp-real-val">16.9%</div>
+            <div class="progress-track">
+              <div class="progress-fill pink" id="cmp-real-bar" style="width: 16.9%;"></div>
+            </div>
+            <span class="kpi-caption" id="cmp-real-note">現実とモデルの差が小さく、モデルは妥当と言えます。</span>
+          </div>
+        </div>
+
+        <div>
+          <button type="button" class="btn btn-secondary" onclick="rerunRealitySample()">
+            <i data-lucide="refresh-cw" width="16" height="16" aria-hidden="true"></i>
+            <span>現実の観測データをもう一度1,000回計測する</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Comprehension Quiz -->
+    <section id="sec-quiz" class="lesson-section reveal">
+      <div class="section-header">
+        <span class="section-tag">Check｜理解度チェック</span>
+        <h2 class="section-title">理解度チェック：全4問でポイントをおさらい</h2>
+        <p class="section-lede">
+          第3章30「シミュレーションの活用」の重要ポイントをクイズで確認しましょう。選択肢をクリックするとすぐに解説が表示されます。
+        </p>
+      </div>
+
+      <div class="quiz-wrapper">
+        <div class="quiz-progress-bar">
+          <div>
+            <strong id="quiz-score-text">現在のスコア：0 / 4 問正解（未回答 4 問）</strong>
+          </div>
+          <div style="display: flex; align-items: center; gap: var(--space-md); flex: 1; max-width: 340px;">
+            <div class="progress-track" style="flex: 1;">
+              <div class="progress-fill pink" id="quiz-progress-fill" style="width: 0%;"></div>
+            </div>
+            <button type="button" class="btn btn-soft" id="quiz-reset-btn" onclick="resetQuiz(this)">リセット</button>
+          </div>
+        </div>
+
+        <div id="quiz-container" class="quiz-wrapper"></div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div>
+        <strong>情報Ⅰ｜第3章 コンピュータを活用する（30 シミュレーションの活用）</strong><br>
+        <span>関連単元：23 演算の仕組みとコンピュータの限界 ／ 25〜26 基本構造 ／ 28 乱数 ／ 29 モデル化とシミュレーション</span>
+      </div>
+      <div>
+        <span>出典：『新編情報Ⅰ』第3章 テキスト内容に基づく学習教材</span>
+      </div>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // ---------- Data & Constants ----------
+    const SCENARIOS = {
+      dice: {
+        model: `1〜6の整数が等確率で出る乱数モデル（random.randint）`,
+        param: `試行回数 N（100 / 1,000 / 10,000回）、判定する目（1〜6）`,
+        outcome: `試行回数が増えるほど相対度数が理論確率 1/6 に収束する様子（大数の法則）`
+      },
+      crash: {
+        model: `車体の変形や衝撃の伝わり方を表した物理・数理モデル`,
+        param: `衝突速度、車両の質量、壁の硬さ、シートベルトやエアバッグの条件`,
+        outcome: `実車を壊さずに安全な構造や乗員への衝撃の大きさを比較検証できる`
+      },
+      weather: {
+        model: `大気や海洋の動きを数式で表した地球規模の数理モデル`,
+        param: `観測された気温、気圧、風向・風速、湿度などの初期値データ`,
+        outcome: `数時間〜数日後の天気や台風の進路を確率的に予測できる`
+      }
+    };
+
+    const CODE_STEPS = [
+      {
+        badge: `1行目｜プログラムの目的`,
+        title: `コメント：どんな実験をするか`,
+        body: `「#」から始まる行はプログラムの実行に影響しないメモ（コメント）です。ここでは「10,000回（パラメータ）」と「1の目が出る割合」を調べる目的を示しています。`
+      },
+      {
+        badge: `2行目｜準備（モジュール読み込み）`,
+        title: `import random：乱数を使う準備`,
+        body: `第3章28節で学んだ「乱数」を使うために、Pythonの標準機能である random モジュールを読み込みます。これにより不規則な数を作れるようになります。`
+      },
+      {
+        badge: `3行目｜変数と代入`,
+        title: `cnt = 0：回数カウンターを0にする`,
+        body: `1の目が出た回数を数える変数 cnt を用意し、最初に 0 を代入して初期化します。数える前にゼロからスタートさせるのがポイントです。`
+      },
+      {
+        badge: `4行目｜反復構造（for文）`,
+        title: `for i in range(10000): 1万回くり返す`,
+        body: `字下げ（インデント）された5〜7行目の処理を、10,000回くり返します。ここの数値（10000）をパラメータとして変えるだけで、100回や1,000回の実験にすぐ切り替えられます。`
+      },
+      {
+        badge: `5行目｜乱数の生成`,
+        title: `r = random.randint(1, 6)：サイコロを1回振る`,
+        body: `1から6までの整数の中からランダムに1つを選び、変数 r に代入します。コンピュータの中でサイコロを1回振ったことに相当します。`
+      },
+      {
+        badge: `6行目｜分岐構造（if文）`,
+        title: `if r == 1: 出た目が1かどうか判定`,
+        body: `出た目 r が 1 と等しい（==）かどうかを調べます。条件を満たしたときだけ、次の7行目が実行されます。`
+      },
+      {
+        badge: `7行目｜カウントの更新`,
+        title: `cnt = cnt + 1：回数を1増やす`,
+        body: `1の目が出たので、現在の cnt の値に 1 を足して cnt を更新します。これを10,000回くり返すうちに、1が出た合計回数がたまっていきます。`
+      },
+      {
+        badge: `8行目｜割合（相対度数）の計算`,
+        title: `p = cnt / 10000：出た割合を求める`,
+        body: `くり返しが終わったら、1が出た回数 cnt を全体の試行回数 10,000 で割り、相対度数（割合）を求めて変数 p に代入します。`
+      },
+      {
+        badge: `9行目｜結果の出力`,
+        title: `print(p)：結果を画面に表示`,
+        body: `計算した割合 p を出力します。10,000回も振ると、理論上の確率 1/6（約 0.1667）に近い値が表示されることが確かめられます。`
+      }
+    ];
+
+    const QUIZ_DATA = [
+      {
+        id: `q1`,
+        question: `コンピュータを用いたシミュレーションにおいて、モデルの仕組み自体は作り直さず、設定する数値だけを変えてさまざまな条件を検証するとき、変更する数値のことを何と呼ぶか。`,
+        options: [
+          `フローチャート`,
+          `パラメータ`,
+          `インタフェース`,
+          `クロック信号`
+        ],
+        answerIndex: 1,
+        explanation: `コンピュータ実験では、プログラム内の数値「パラメータ」を変更するだけで、異なる条件での結果を簡単に比較・検証できます。`
+      },
+      {
+        id: `q2`,
+        question: `Pythonのサイコロ実験プログラムにある「r = random.randint(1, 6)」と「if r == 1:」の組み合わせが表している処理として、正しいものはどれか。`,
+        options: [
+          `1から6まで順番に数を作り、1のときだけループを終了する`,
+          `1から6の整数の乱数を1つ発生させ、1が出たときだけ回数を数える`,
+          `1から5の乱数を発生させ、6回だけくり返し処理を行う`,
+          `変数 r に 1 を代入し、毎回 6 を足して合計を求める`
+        ],
+        answerIndex: 1,
+        explanation: `random.randint(1, 6) は1〜6の整数から不規則に1つの数（乱数）を選びます。続く if r == 1: によって、1が出た場合だけ cnt = cnt + 1 が実行されます。`
+      },
+      {
+        id: `q3`,
+        question: `公正なサイコロを振る試行回数を 100回 → 1,000回 → 10,000回 と増やしていったとき、1の目が出る相対度数 p の変化として最も適切なものはどれか。`,
+        options: [
+          `試行回数が増えるほど、毎回まったく同じ 0.5000 になる`,
+          `試行回数が増えるほど、結果のブレが大きくなり予測できなくなる`,
+          `試行回数が増えるほどブレが小さくなり、理論確率 1/6（約0.1667）に近づく`,
+          `100回でも10,000回でも、ブレの大きさはまったく変わらない`
+        ],
+        answerIndex: 2,
+        explanation: `試行回数が少ないうちは偶然の偏りで相対度数が上下に大きくブレますが、回数を増やすにつれて理論確率（1/6 ≒ 0.1667）に安定して近づきます（大数の法則）。`
+      },
+      {
+        id: `q4`,
+        question: `シミュレーションの結果を活用する際の注意点として、最も適切なものはどれか。`,
+        options: [
+          `コンピュータは丸め誤差のない完全な計算をするため、結果の検証は不要である`,
+          `シミュレーションの結果はつねに100%現実と一致するため、実物での確認はしなくてよい`,
+          `乱数を使えば、どんなに少ない試行回数でも常に正確な未来が予測できる`,
+          `モデルは現実を単純化したものであり誤差も含むため、現実の観測値と比較・検証することが大切である`
+        ],
+        answerIndex: 3,
+        explanation: `モデルは本質を抜き出して単純化しているため、前提条件のズレやコンピュータのビット数による計算誤差が生じます。現実のデータと照らし合わせて検証・改善することが重要です。`
+      }
+    ];
+
+    // ---------- Application State ----------
+    const appState = {
+      codeStep: 0,
+      targetFace: 1,
+      totalRolls: 0,
+      counts: [0, 0, 0, 0, 0, 0],
+      recentRolls: [],
+      historyPoints: [], // [{ x: trialNum, y: relativeFreqAtTargetFace }]
+      allFaceHistory: [], // [{ x: trialNum, counts: [...] }] for recalculating when targetFace changes
+      realityMode: `fair`,
+      realityObservedHits: 169,
+      quizAnswers: {} // { q1: 1, ... }
+    };
+
+    let convChart = null;
+    let distChart = null;
+    let saveTimer = null;
+
+    // ---------- Color Token Reader ----------
+    function getCssVar(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    function hexToRgba(hex, alpha) {
+      const clean = hex.replace('#', '');
+      if (clean.length !== 6) return hex;
+      const r = parseInt(clean.slice(0, 2), 16);
+      const g = parseInt(clean.slice(2, 4), 16);
+      const b = parseInt(clean.slice(4, 6), 16);
+      return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+    }
+
+    // ---------- Persistence ----------
+    function scheduleSaveState() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== 'function') return;
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(async () => {
+        try {
+          await window.notebookAppApi.setAppState({
+            targetFace: appState.targetFace,
+            totalRolls: appState.totalRolls,
+            counts: appState.counts,
+            recentRolls: appState.recentRolls,
+            allFaceHistory: appState.allFaceHistory.slice(-80),
+            realityMode: appState.realityMode,
+            realityObservedHits: appState.realityObservedHits,
+            quizAnswers: appState.quizAnswers
+          });
+        } catch (err) {
+          // Ignore persistence errors in standalone preview
+        }
+      }, 250);
+    }
+
+    // ---------- Section 1: Scenario Switcher ----------
+    function selectScenario(key) {
+      const data = SCENARIOS[key];
+      if (!data) return;
+
+      const tabs = ['dice', 'crash', 'weather'];
+      tabs.forEach((id) => {
+        const el = document.getElementById(`tab-${id}`);
+        if (el) el.classList.toggle('active', id === key);
+      });
+
+      const modelEl = document.getElementById('sc-model');
+      const paramEl = document.getElementById('sc-param');
+      const outEl = document.getElementById('sc-outcome');
+      if (modelEl) modelEl.textContent = data.model;
+      if (paramEl) paramEl.textContent = data.param;
+      if (outEl) outEl.textContent = data.outcome;
+    }
+
+    // ---------- Section 2: Python Code Walkthrough ----------
+    function selectCodeStep(idx) {
+      if (idx < 0 || idx >= CODE_STEPS.length) return;
+      appState.codeStep = idx;
+
+      for (let i = 0; i < CODE_STEPS.length; i++) {
+        const btn = document.getElementById(`code-line-${i}`);
+        if (btn) btn.classList.toggle('active', i === idx);
+      }
+
+      const step = CODE_STEPS[idx];
+      const badgeEl = document.getElementById('explain-badge');
+      const titleEl = document.getElementById('explain-title');
+      const bodyEl = document.getElementById('explain-body');
+
+      if (badgeEl) badgeEl.textContent = step.badge;
+      if (titleEl) titleEl.textContent = step.title;
+      if (bodyEl) bodyEl.textContent = step.body;
+    }
+
+    function stepCode(delta) {
+      const next = (appState.codeStep + delta + CODE_STEPS.length) % CODE_STEPS.length;
+      selectCodeStep(next);
+    }
+
+    // ---------- Section 2: Dice Simulation Logic ----------
+    function getSampleStepSize(totalPlanned) {
+      if (totalPlanned <= 100) return 2;
+      if (totalPlanned <= 1000) return 20;
+      return 200;
+    }
+
+    function rollChunk(n, resetFirst) {
+      if (resetFirst) {
+        appState.totalRolls = 0;
+        appState.counts = [0, 0, 0, 0, 0, 0];
+        appState.recentRolls = [];
+        appState.allFaceHistory = [];
+      }
+
+      const targetTotal = appState.totalRolls + n;
+      const stepSize = getSampleStepSize(targetTotal);
+
+      for (let i = 0; i < n; i++) {
+        const face = Math.floor(Math.random() * 6) + 1;
+        appState.totalRolls += 1;
+        appState.counts[face - 1] += 1;
+        appState.recentRolls.push(face);
+        if (appState.recentRolls.length > 10) {
+          appState.recentRolls.shift();
+        }
+
+        const isCheckpoint =
+          appState.totalRolls === 1 ||
+          appState.totalRolls % stepSize === 0 ||
+          i === n - 1;
+
+        if (isCheckpoint) {
+          appState.allFaceHistory.push({
+            x: appState.totalRolls,
+            counts: appState.counts.slice()
+          });
+        }
+      }
+
+      // Thin out history if cumulative rolls made it too dense
+      if (appState.allFaceHistory.length > 90) {
+        const stride = Math.ceil(appState.allFaceHistory.length / 75);
+        const thinned = [];
+        for (let i = 0; i < appState.allFaceHistory.length; i++) {
+          if (i === 0 || i === appState.allFaceHistory.length - 1 || i % stride === 0) {
+            thinned.push(appState.allFaceHistory[i]);
+          }
+        }
+        appState.allFaceHistory = thinned;
+      }
+
+      renderSimulator();
+      scheduleSaveState();
+    }
+
+    function runFreshSimulation(n) {
+      rollChunk(n, true);
+    }
+
+    function addRolls(n) {
+      rollChunk(n, false);
+    }
+
+    function resetSimulation() {
+      appState.totalRolls = 0;
+      appState.counts = [0, 0, 0, 0, 0, 0];
+      appState.recentRolls = [];
+      appState.allFaceHistory = [];
+      renderSimulator();
+      scheduleSaveState();
+    }
+
+    function setTargetFace(face) {
+      if (face < 1 || face > 6) return;
+      appState.targetFace = face;
+      for (let f = 1; f <= 6; f++) {
+        const btn = document.getElementById(`pick-face-${f}`);
+        if (btn) btn.classList.toggle('active', f === face);
+      }
+      renderSimulator();
+      scheduleSaveState();
+    }
+
+    // ---------- Die Face SVG Renderer ----------
+    function renderDieSvg(face) {
+      const svg = document.getElementById('latest-die-svg');
+      if (!svg) return;
+
+      const pipCoords = {
+        1: [[24, 24]],
+        2: [[15, 15], [33, 33]],
+        3: [[15, 15], [24, 24], [33, 33]],
+        4: [[15, 15], [33, 15], [15, 33], [33, 33]],
+        5: [[15, 15], [33, 15], [24, 24], [15, 33], [33, 33]],
+        6: [[15, 14], [33, 14], [15, 24], [33, 24], [15, 34], [33, 34]]
+      };
+
+      const pips = face >= 1 && face <= 6 ? pipCoords[face] : [];
+      const pipHtml = pips
+        .map(([cx, cy]) => `<circle cx="${cx}" cy="${cy}" r="3.6" fill="currentColor"></circle>`)
+        .join('');
+
+      svg.innerHTML = `<rect x="3" y="3" width="42" height="42" rx="10" fill="none" stroke="currentColor" stroke-width="3"></rect>${pipHtml}`;
+    }
+
+    // ---------- Charts & Simulator UI ----------
+    function renderSimulator() {
+      const N = appState.totalRolls;
+      const face = appState.targetFace;
+      const hits = appState.counts[face - 1];
+      const freq = N > 0 ? hits / N : 0;
+      const theoretical = 1 / 6;
+      const diff = N > 0 ? freq - theoretical : 0;
+
+      const statusBadge = document.getElementById('sim-status-badge');
+      if (statusBadge) {
+        statusBadge.textContent = N > 0 ? `現在の実験：${N.toLocaleString('ja-JP')}回` : `実験待機中（0回）`;
+      }
+
+      const kpiTotal = document.getElementById('kpi-total');
+      const kpiHitLabel = document.getElementById('kpi-hit-label');
+      const kpiHits = document.getElementById('kpi-hits');
+      const kpiFreq = document.getElementById('kpi-freq');
+      const kpiPct = document.getElementById('kpi-pct');
+      const kpiDiff = document.getElementById('kpi-diff');
+      const convTitle = document.getElementById('conv-chart-title');
+
+      if (kpiTotal) kpiTotal.textContent = N.toLocaleString('ja-JP');
+      if (kpiHitLabel) kpiHitLabel.textContent = `${face}の目が出た回数 (cnt)`;
+      if (kpiHits) kpiHits.textContent = hits.toLocaleString('ja-JP');
+      if (kpiFreq) kpiFreq.textContent = N > 0 ? freq.toFixed(4) : `0.0000`;
+      if (kpiPct) kpiPct.textContent = N > 0 ? `${(freq * 100).toFixed(2)}%` : `0.00%`;
+      if (kpiDiff) {
+        if (N === 0) {
+          kpiDiff.textContent = `0.0000`;
+        } else {
+          const sign = diff >= 0 ? `+` : ``;
+          kpiDiff.textContent = `${sign}${diff.toFixed(4)}`;
+        }
+      }
+      if (convTitle) {
+        convTitle.textContent = `試行回数と「${face}の目」の相対度数の収束（大数の法則）`;
+      }
+
+      // Recent rolls & die SVG
+      const lastRoll = appState.recentRolls.length > 0 ? appState.recentRolls[appState.recentRolls.length - 1] : 1;
+      renderDieSvg(lastRoll);
+
+      const recentWrap = document.getElementById('recent-rolls-list');
+      if (recentWrap) {
+        if (appState.recentRolls.length === 0) {
+          recentWrap.innerHTML = `<span style="font-size:0.875rem;color:var(--on-surface-variant);">上のボタンでサイコロを振ってみましょう</span>`;
+        } else {
+          recentWrap.innerHTML = appState.recentRolls
+            .map((val) => `<span class="roll-dot ${val === face ? 'hit' : ''}">${val}</span>`)
+            .join('');
+        }
+      }
+
+      // Observation note
+      const obsHead = document.getElementById('obs-headline');
+      const obsText = document.getElementById('obs-text');
+      if (obsHead && obsText) {
+        if (N === 0) {
+          obsHead.textContent = `まずは100回・1,000回・10,000回を順番に試してみよう`;
+          obsText.textContent = `上のボタンをクリックすると、ブラウザ上で乱数を使ってサイコロを振り、グラフがリアルタイムに描かれます。`;
+        } else if (N < 300) {
+          obsHead.textContent = `試行回数が少ない（${N}回）ときの観察ポイント`;
+          obsText.textContent = `今の相対度数は ${freq.toFixed(4)}（${(freq * 100).toFixed(2)}%）です。回数が少ないうちは、数回の出目でグラフが上下に大きくブレやすいことがわかります。次は「1,000回振る」や「10,000回振る」を試して違いを比べましょう。`;
+        } else if (N < 3000) {
+          obsHead.textContent = `中規模の試行（${N.toLocaleString('ja-JP')}回）での変化`;
+          obsText.textContent = `相対度数は ${freq.toFixed(4)}（理論値 0.1667 との差 ${diff >= 0 ? '+' : ''}${diff.toFixed(4)}）になりました。100回のときよりギザギザが落ち着き、1/6 の破線に近づき始めています。`;
+        } else {
+          obsHead.textContent = `大量試行（${N.toLocaleString('ja-JP')}回）による「大数の法則」の確認`;
+          obsText.textContent = `相対度数は ${freq.toFixed(4)}（${(freq * 100).toFixed(2)}%）となり、理論上の確率 1/6（約 0.1667）にかなり安定して収束しました！1〜6の各目の棒グラフもほぼ同じ高さ（約16.7%）にそろっています。`;
+        }
+      }
+
+      updateCharts();
+    }
+
+    function updateCharts() {
+      if (typeof Chart === 'undefined') return;
+
+      const cPrimary = getCssVar('--data-1');
+      const cGrape = getCssVar('--data-2');
+      const cSky = getCssVar('--data-3');
+      const cContext = getCssVar('--data-context');
+      const cText = getCssVar('--on-surface');
+      const cMuted = getCssVar('--on-surface-variant');
+      const cGrid = getCssVar('--outline-variant');
+
+      const N = appState.totalRolls;
+      const face = appState.targetFace;
+
+      // 1. Convergence Line Chart
+      const labels = appState.allFaceHistory.map((pt) => pt.x);
+      const seriesData = appState.allFaceHistory.map((pt) => Number((pt.counts[face - 1] / pt.x).toFixed(4)));
+      const refData = appState.allFaceHistory.map(() => Number((1 / 6).toFixed(4)));
+
+      const convCanvas = document.getElementById('convergence-chart');
+      if (convCanvas) {
+        if (!convChart) {
+          convChart = new Chart(convCanvas.getContext('2d'), {
+            type: 'line',
+            data: {
+              labels: labels,
+              datasets: [
+                {
+                  label: `${face}の目の相対度数`,
+                  data: seriesData,
+                  borderColor: cPrimary,
+                  backgroundColor: hexToRgba(cPrimary, 0.15),
+                  borderWidth: 3.5,
+                  tension: 0.2,
+                  fill: true,
+                  pointRadius: 0,
+                  pointHoverRadius: 5,
+                  borderCapStyle: 'round',
+                  borderJoinStyle: 'round'
+                },
+                {
+                  label: `理論確率 (1/6 ≒ 0.1667)`,
+                  data: refData,
+                  borderColor: cGrape,
+                  borderWidth: 2,
+                  borderDash: [6, 6],
+                  pointRadius: 0,
+                  fill: false
+                }
+              ]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              animation: { duration: 220 },
+              interaction: { mode: 'index', intersect: false },
+              plugins: {
+                legend: {
+                  labels: { color: cText, font: { weight: '700' } }
+                },
+                tooltip: {
+                  callbacks: {
+                    title: (items) => items.length ? `${Number(items[0].label).toLocaleString('ja-JP')} 回目` : ``
+                  }
+                }
+              },
+              scales: {
+                x: {
+                  title: { display: true, text: `試行回数（回）`, color: cMuted },
+                  ticks: { color: cMuted, maxTicksLimit: 6 },
+                  grid: { display: false }
+                },
+                y: {
+                  min: 0,
+                  max: 0.45,
+                  title: { display: true, text: `相対度数`, color: cMuted },
+                  ticks: { color: cMuted },
+                  grid: { color: cGrid }
+                }
+              }
+            }
+          });
+        } else {
+          convChart.data.labels = labels;
+          convChart.data.datasets[0].label = `${face}の目の相対度数`;
+          convChart.data.datasets[0].data = seriesData;
+          convChart.data.datasets[1].data = refData;
+          convChart.update();
+        }
+      }
+
+      // 2. Distribution Bar Chart (1-6)
+      const pcts = appState.counts.map((c) => (N > 0 ? Number(((c / N) * 100).toFixed(2)) : 0));
+      const barColors = [1, 2, 3, 4, 5, 6].map((f) => (f === face ? cPrimary : cSky));
+
+      const distCanvas = document.getElementById('distribution-chart');
+      if (distCanvas) {
+        if (!distChart) {
+          distChart = new Chart(distCanvas.getContext('2d'), {
+            type: 'bar',
+            data: {
+              labels: ['1の目', '2の目', '3の目', '4の目', '5の目', '6の目'],
+              datasets: [
+                {
+                  label: `出現割合 (%)`,
+                  data: pcts,
+                  backgroundColor: barColors,
+                  borderRadius: 999,
+                  borderSkipped: false
+                }
+              ]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              animation: { duration: 220 },
+              plugins: {
+                legend: { display: false },
+                tooltip: {
+                  callbacks: {
+                    label: (ctx) => {
+                      const idx = ctx.dataIndex;
+                      const cnt = appState.counts[idx];
+                      return ` ${ctx.parsed.y}% (${cnt.toLocaleString('ja-JP')} 回)`;
+                    }
+                  }
+                }
+              },
+              scales: {
+                x: {
+                  ticks: { color: cText, font: { weight: '700' } },
+                  grid: { display: false }
+                },
+                y: {
+                  min: 0,
+                  max: 35,
+                  ticks: {
+                    color: cMuted,
+                    callback: (v) => `${v}%`
+                  },
+                  grid: { color: cGrid }
+                }
+              }
+            }
+          });
+        } else {
+          distChart.data.datasets[0].data = pcts;
+          distChart.data.datasets[0].backgroundColor = barColors;
+          distChart.update();
+        }
+      }
+    }
+
+    // ---------- Section 3: Reality vs Model Mini-Lab ----------
+    function sampleRealityCount(mode) {
+      const p = mode === 'biased' ? 0.25 : 1 / 6;
+      let hits = 0;
+      for (let i = 0; i < 1000; i++) {
+        if (Math.random() < p) hits++;
+      }
+      return hits;
+    }
+
+    function setRealityMode(mode) {
+      appState.realityMode = mode;
+      appState.realityObservedHits = sampleRealityCount(mode);
+      renderRealityComparison();
+      scheduleSaveState();
+    }
+
+    function rerunRealitySample() {
+      appState.realityObservedHits = sampleRealityCount(appState.realityMode);
+      renderRealityComparison();
+      scheduleSaveState();
+    }
+
+    function renderRealityComparison() {
+      const isFair = appState.realityMode === 'fair';
+      const fairBtn = document.getElementById('btn-reality-fair');
+      const biasedBtn = document.getElementById('btn-reality-biased');
+      if (fairBtn) fairBtn.classList.toggle('active', isFair);
+      if (biasedBtn) biasedBtn.classList.toggle('active', !isFair);
+
+      const realPct = (appState.realityObservedHits / 1000) * 100;
+      const realValEl = document.getElementById('cmp-real-val');
+      const realBarEl = document.getElementById('cmp-real-bar');
+      const realNoteEl = document.getElementById('cmp-real-note');
+
+      if (realValEl) realValEl.textContent = `${realPct.toFixed(1)}% (${appState.realityObservedHits} / 1,000回)`;
+      if (realBarEl) realBarEl.style.width = `${Math.min(100, realPct * 2)}%`;
+
+      const modelBarEl = document.getElementById('cmp-model-bar');
+      if (modelBarEl) modelBarEl.style.width = `${16.7 * 2}%`;
+
+      if (realNoteEl) {
+        if (isFair) {
+          realNoteEl.textContent = `モデル予測（16.7%）と現実の観測値が近く、モデルの前提が現実をよく表していることが確認できます。`;
+        } else {
+          realNoteEl.textContent = `理想モデルの予測（16.7%）より大きくズレています！現実のサイコロの偏りを考慮して、モデル（確率のパラメータ）を修正する必要があります。`;
+        }
+      }
+    }
+
+    // ---------- Section 4: Comprehension Quiz ----------
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      if (!container) return;
+
+      const letters = ['A', 'B', 'C', 'D'];
+      container.innerHTML = QUIZ_DATA.map((q, qIdx) => {
+        const chosen = appState.quizAnswers[q.id];
+        const isAnswered = typeof chosen === 'number';
+        const isCorrect = chosen === q.answerIndex;
+
+        const optionsHtml = q.options.map((opt, oIdx) => {
+          let stateClass = '';
+          if (isAnswered) {
+            if (oIdx === q.answerIndex) {
+              stateClass = 'selected-correct';
+            } else if (oIdx === chosen) {
+              stateClass = 'selected-wrong';
+            }
+          }
+          return `
+            <button type="button"
+              class="quiz-option-btn ${stateClass}"
+              onclick="answerQuiz('${q.id}', ${oIdx})"
+              ${isAnswered ? 'disabled' : ''}>
+              <span class="opt-letter">${letters[oIdx]}</span>
+              <span>${opt}</span>
+            </button>
+          `;
+        }).join('');
+
+        const feedbackClass = isAnswered ? (isCorrect ? 'show correct' : 'show wrong') : '';
+        const feedbackTitle = isCorrect ? '正解！' : '惜しい！';
+
+        return `
+          <article class="quiz-card">
+            <div class="quiz-q-header">
+              <span class="quiz-num">Q${qIdx + 1}</span>
+              <p class="quiz-q-text">${q.question}</p>
+            </div>
+            <div class="quiz-options">
+              ${optionsHtml}
+            </div>
+            <div class="quiz-feedback ${feedbackClass}" role="status">
+              <strong>${feedbackTitle}</strong> ${q.explanation}
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      updateQuizSummary();
+    }
+
+    function answerQuiz(qId, optIdx) {
+      if (typeof appState.quizAnswers[qId] === 'number') return;
+      appState.quizAnswers[qId] = optIdx;
+      renderQuiz();
+      scheduleSaveState();
+    }
+
+    function updateQuizSummary() {
+      const total = QUIZ_DATA.length;
+      let answeredCount = 0;
+      let correctCount = 0;
+
+      QUIZ_DATA.forEach((q) => {
+        const ans = appState.quizAnswers[q.id];
+        if (typeof ans === 'number') {
+          answeredCount++;
+          if (ans === q.answerIndex) correctCount++;
+        }
+      });
+
+      const scoreText = document.getElementById('quiz-score-text');
+      const fillEl = document.getElementById('quiz-progress-fill');
+
+      if (scoreText) {
+        const remaining = total - answeredCount;
+        scoreText.textContent = remaining > 0
+          ? `現在のスコア：${correctCount} / ${total} 問正解（残り ${remaining} 問）`
+          : `全問完了！スコア：${correctCount} / ${total} 問正解`;
+      }
+      if (fillEl) {
+        fillEl.style.width = `${(answeredCount / total) * 100}%`;
+      }
+    }
+
+    function resetQuiz(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `もう一度押してリセット`;
+        setTimeout(() => {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.textContent = `リセット`;
+          }
+        }, 3000);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.textContent = `リセット`;
+      }
+      appState.quizAnswers = {};
+      renderQuiz();
+      scheduleSaveState();
+    }
+
+    // ---------- Scroll Reveal ----------
+    function setupRevealObserver() {
+      const els = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        els.forEach((el) => el.classList.add('visible'));
+        return;
+      }
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+
+      els.forEach((el) => observer.observe(el));
+    }
+
+    // ---------- Initialization ----------
+    async function initApp() {
+      if (typeof lucide !== 'undefined') {
+        lucide.createIcons();
+      }
+
+      setupRevealObserver();
+      selectCodeStep(0);
+
+      let restored = false;
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (typeof saved.targetFace === 'number') appState.targetFace = saved.targetFace;
+            if (typeof saved.totalRolls === 'number') appState.totalRolls = saved.totalRolls;
+            if (Array.isArray(saved.counts) && saved.counts.length === 6) appState.counts = saved.counts;
+            if (Array.isArray(saved.recentRolls)) appState.recentRolls = saved.recentRolls;
+            if (Array.isArray(saved.allFaceHistory)) appState.allFaceHistory = saved.allFaceHistory;
+            if (saved.realityMode === 'fair' || saved.realityMode === 'biased') appState.realityMode = saved.realityMode;
+            if (typeof saved.realityObservedHits === 'number') appState.realityObservedHits = saved.realityObservedHits;
+            if (saved.quizAnswers && typeof saved.quizAnswers === 'object') appState.quizAnswers = saved.quizAnswers;
+            restored = appState.totalRolls > 0;
+          }
+        } catch (err) {
+          restored = false;
+        }
+      }
+
+      // Open on a live 100-roll demonstration if no prior state exists
+      if (!restored) {
+        rollChunk(100, true);
+      } else {
+        setTargetFace(appState.targetFace);
+      }
+
+      renderRealityComparison();
+      renderQuiz();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

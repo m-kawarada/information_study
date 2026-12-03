@@ -1,0 +1,2373 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="sticker">
+  <title>第3章 28 発展的なプログラム｜情報Ⅰ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..900;1,9..40,400..900&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Sticker base) */
+      --background: #fef7ff;
+      --surface-container-low: #ffffff;
+      --surface-container: #f8eef8;
+      --surface-container-high: #f2e8f2;
+
+      /* Ink */
+      --on-surface: #2e1a28;
+      --on-surface-variant: #604868;
+
+      /* Rules */
+      --outline: #907898;
+      --outline-variant: #dcc8e0;
+
+      /* Accents */
+      --primary: #c2207f;
+      --primary-hover: #a8186c;
+      --on-primary: #ffffff;
+      --primary-container: #f080c0;
+      --primary-soft: #fde7f4;
+      --on-primary-container: #2e1a28;
+      --secondary: #7c52aa;
+      --secondary-hover: #674192;
+      --on-secondary: #ffffff;
+      --secondary-soft: #efe8f8;
+      --tertiary: #0096cc;
+      --tertiary-soft: #e0f5fc;
+      --error: #c53030;
+      --error-soft: #fde8e8;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #15803d;
+      --positive-soft: #dcfce7;
+      --warning: #b45309;
+      --warning-soft: #fef3c7;
+
+      /* Code surface tokens */
+      --code-bg: #261824;
+      --code-fg: #fdf4fc;
+      --code-comment: #c4a6c0;
+      --code-keyword: #ff8ad4;
+      --code-string: #7dd3fc;
+      --code-number: #fcd34d;
+      --code-fn: #c4b5fd;
+
+      /* Data series */
+      --data-1: #c2207f;
+      --data-2: #7c52aa;
+      --data-3: #0096cc;
+      --data-4: #d96a00;
+      --data-context: #c8b8d0;
+
+      /* Focus ring */
+      --focus: #c2207f;
+
+      /* Fonts */
+      --font-headline: 'Noto Sans JP', 'DM Sans', sans-serif;
+      --font-body: 'Noto Sans JP', 'DM Sans', sans-serif;
+      --font-label: 'Noto Sans JP', 'DM Sans', sans-serif;
+      --font-mono: 'JetBrains Mono', 'Noto Sans JP', monospace;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2rem, 1.35rem + 2.8vw, 3.25rem);
+      --headline-size: clamp(1.5rem, 1.2rem + 1.3vw, 2.125rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Shape */
+      --rounded-sm: 0.625rem;
+      --rounded: 1rem;
+      --rounded-lg: 2rem;
+      --rounded-full: 9999px;
+
+      /* Style effects (tinted shadows, no grey shadows) */
+      --shadow-pink: 0 4px 16px rgb(224 64 160 / 0.18);
+      --shadow-pink-deep: 0 10px 28px rgb(224 64 160 / 0.30);
+      --shadow-grape: 0 4px 16px rgb(124 82 170 / 0.18);
+      --shadow-grape-deep: 0 10px 28px rgb(124 82 170 / 0.28);
+      --shadow-sky: 0 4px 16px rgb(0 150 204 / 0.18);
+      --shadow-sky-deep: 0 10px 28px rgb(0 150 204 / 0.28);
+      --pop-scale: scale(1.03);
+      --lift: translateY(-4px);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Page layout */
+    .page-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: var(--space-lg) var(--space-lg) var(--space-3xl);
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Top Header (lesson-21 style structure adapted to Sticker) */
+    .lesson-header {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-xl);
+      margin-bottom: var(--space-2xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .header-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .chapter-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+    }
+
+    .lesson-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: var(--label-size);
+      font-weight: 700;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .nav-pill:hover {
+      background: var(--primary);
+      color: var(--on-primary);
+      transform: var(--pop-scale);
+      box-shadow: var(--shadow-pink);
+    }
+    .nav-pill--quiz {
+      background: var(--secondary-soft);
+      color: var(--secondary);
+    }
+    .nav-pill--quiz:hover {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+
+    .hero-block {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+
+    .display-title {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      line-height: 1.12;
+      margin: 0 0 var(--space-md);
+      color: var(--on-surface);
+      letter-spacing: -0.01em;
+    }
+    .display-title em {
+      font-style: normal;
+      color: var(--primary);
+    }
+
+    .hero-lede {
+      font-size: var(--subhead-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+      max-width: 54ch;
+      line-height: 1.55;
+    }
+
+    .hero-summary-pills {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-sm);
+    }
+
+    .summary-chip {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+    }
+    .summary-chip--sky { background: var(--tertiary-soft); }
+    .summary-chip--grape { background: var(--secondary-soft); }
+    .summary-chip--pink { background: var(--primary-soft); }
+
+    .summary-chip-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--rounded-full);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+    .summary-chip-icon--sky { color: var(--on-surface); box-shadow: var(--shadow-sky); }
+    .summary-chip-icon--grape { color: var(--secondary); box-shadow: var(--shadow-grape); }
+    .summary-chip-icon--pink { color: var(--primary); box-shadow: var(--shadow-pink); }
+
+    .summary-chip-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+      display: block;
+    }
+    .summary-chip-desc {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: block;
+    }
+
+    /* Sections */
+    .lesson-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+      background: var(--secondary-soft);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      margin-bottom: var(--space-xs);
+    }
+    .section-kicker--pink {
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .section-kicker--sky {
+      color: var(--on-surface);
+      background: var(--tertiary-soft);
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .section-title em {
+      font-style: normal;
+      color: var(--primary);
+    }
+
+    .prose-lead {
+      margin: 0;
+      max-width: 65ch;
+      color: var(--on-surface-variant);
+    }
+
+    /* Cards & asymmetric grids */
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg);
+    }
+    .card--sky { box-shadow: var(--shadow-sky); }
+    .card--grape { box-shadow: var(--shadow-grape); }
+    .card--lg {
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+    }
+
+    .two-col-asymmetric {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+
+    .three-col-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .card-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--subhead-size);
+      margin: 0 0 var(--space-sm);
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .tag-pill {
+      display: inline-flex;
+      align-items: center;
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--secondary-soft);
+      color: var(--secondary);
+    }
+    .tag-pill--pink {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .tag-pill--sky {
+      background: var(--tertiary-soft);
+      color: var(--on-surface);
+    }
+
+    /* Code blocks */
+    .code-card {
+      background: var(--code-bg);
+      color: var(--code-fg);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      line-height: 1.6;
+      overflow-x: auto;
+      margin: var(--space-sm) 0;
+    }
+    .code-card pre {
+      margin: 0;
+      font-family: inherit;
+      white-space: pre;
+    }
+    .tok-comment { color: var(--code-comment); }
+    .tok-kw { color: var(--code-keyword); font-weight: 700; }
+    .tok-str { color: var(--code-string); }
+    .tok-num { color: var(--code-number); font-weight: 700; }
+    .tok-fn { color: var(--code-fn); font-weight: 700; }
+
+    .inline-code {
+      font-family: var(--font-mono);
+      font-size: 0.9em;
+      background: var(--surface-container);
+      color: var(--primary);
+      padding: 0.1em 0.45em;
+      border-radius: var(--rounded-full);
+      font-weight: 600;
+    }
+
+    /* Buttons & Controls */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: 0;
+      font-size: 0.9375rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) { transform: var(--pop-scale); }
+    .btn:active:not(:disabled) { transform: scale(0.97); }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      box-shadow: var(--shadow-pink-deep);
+    }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--secondary-hover);
+      box-shadow: var(--shadow-grape-deep);
+    }
+
+    .btn-soft {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .btn-soft:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Segmented control */
+    .segmented {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      padding: var(--space-xs);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-high);
+    }
+    .seg-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: 0;
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out),
+                  transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .seg-btn:hover { color: var(--on-surface); }
+    .seg-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+
+    /* Interactive Lab Container Queries */
+    .lab-wrapper {
+      container-type: inline-size;
+    }
+
+    .lab-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    @container (min-width: 720px) {
+      .lab-split {
+        grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      }
+    }
+
+    .lab-well {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    /* Dice & Janken Visuals */
+    .dice-stage {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-lg);
+    }
+
+    .dice-svg-box {
+      width: 96px;
+      height: 96px;
+      flex-shrink: 0;
+      transition: transform var(--dur-short) var(--ease-bounce);
+    }
+    .dice-svg-box.is-popping {
+      transform: scale(1.12) rotate(-6deg);
+    }
+
+    .kpi-pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .kpi-pill {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-width: 100px;
+    }
+    .kpi-label {
+      display: block;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 700;
+    }
+    .kpi-value {
+      display: block;
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
+    .kpi-value--plum { color: var(--on-surface); }
+    .kpi-value--grape { color: var(--secondary); }
+
+    .chart-box {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-height: 240px;
+    }
+
+    /* Janken Arena */
+    .janken-arena {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: center;
+      text-align: center;
+    }
+    .janken-fighter {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .janken-hand-badge {
+      width: 72px;
+      height: 72px;
+      border-radius: var(--rounded-full);
+      background: var(--tertiary-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--on-surface);
+    }
+    .janken-hand-badge--cpu {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .janken-verdict {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-weight: 800;
+      font-size: 1.05rem;
+      display: inline-block;
+    }
+    .verdict-win { background: var(--positive-soft); color: var(--positive); }
+    .verdict-lose { background: var(--error-soft); color: var(--error); }
+    .verdict-draw { background: var(--warning-soft); color: var(--warning); }
+
+    /* Form Controls */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: var(--space-md);
+    }
+    .pill-input {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 1rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      width: 120px;
+    }
+    .pill-input:focus {
+      border-color: var(--primary);
+      outline: 3px solid var(--primary-soft);
+      outline-offset: 1px;
+    }
+    .pill-select {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-xl) var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .pill-range {
+      flex: 1 1 160px;
+      accent-color: var(--primary);
+      min-height: 44px;
+      cursor: pointer;
+    }
+
+    /* Function step trace */
+    .trace-steps {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-sm);
+    }
+    .trace-step {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background: var(--surface-container-low);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+    }
+    .trace-step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: var(--rounded-full);
+      background: var(--secondary-soft);
+      color: var(--secondary);
+      font-weight: 800;
+      font-size: var(--label-size);
+      flex-shrink: 0;
+    }
+    .trace-step-label {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 700;
+    }
+    .trace-step-val {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--on-surface);
+      text-align: right;
+    }
+    .trace-step-val--accent {
+      color: var(--primary);
+      font-size: 1.15rem;
+    }
+
+    .fn-visual-stage {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 200px;
+      gap: var(--space-sm);
+    }
+
+    /* API Interactive Explorer */
+    .api-flow-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: center;
+    }
+    .api-node {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .api-node--highlight {
+      background: var(--tertiary-soft);
+    }
+    .api-response-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-sky);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: center;
+    }
+    .api-status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--positive-soft);
+      color: var(--positive);
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+    }
+
+    /* Quiz Section */
+    .quiz-score-banner {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-grape);
+      padding: var(--space-lg) var(--space-xl);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .progress-track {
+      width: 100%;
+      max-width: 320px;
+      height: 12px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-high);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    .quiz-list {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+
+    .quiz-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .quiz-card:nth-child(3n+2) { box-shadow: var(--shadow-sky); }
+    .quiz-card:nth-child(3n+3) { box-shadow: var(--shadow-grape); }
+
+    .quiz-q-header {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+    .quiz-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 34px;
+      height: 34px;
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 900;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+    .quiz-q-text {
+      margin: 0;
+      font-weight: 700;
+      font-size: 1.05rem;
+      line-height: 1.5;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .quiz-opt-btn {
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out);
+    }
+    .quiz-opt-btn:hover:not(:disabled) {
+      transform: var(--pop-scale);
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .quiz-opt-btn.is-correct {
+      background: var(--positive-soft);
+      border-color: var(--positive);
+      color: var(--positive);
+      font-weight: 700;
+    }
+    .quiz-opt-btn.is-wrong {
+      background: var(--error-soft);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .quiz-opt-btn.is-dimmed {
+      opacity: 0.65;
+    }
+
+    .quiz-feedback {
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-size: 0.9375rem;
+      display: none;
+    }
+    .quiz-feedback.is-visible { display: block; }
+    .quiz-feedback--correct {
+      background: var(--positive-soft);
+      color: var(--on-surface);
+    }
+    .quiz-feedback--wrong {
+      background: var(--error-soft);
+      color: var(--on-surface);
+    }
+
+    /* Footer */
+    .page-footer {
+      margin-top: var(--space-2xl);
+      padding: var(--space-lg);
+      text-align: center;
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+    }
+
+    /* Scroll reveal */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity var(--dur-long) var(--ease-out),
+                  transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 820px) {
+      .hero-block {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .two-col-asymmetric {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-shell {
+        padding: var(--space-sm) var(--space-sm) var(--space-2xl);
+      }
+      .lesson-header {
+        padding: var(--space-lg) var(--space-md);
+        border-radius: var(--rounded);
+      }
+      .card--lg {
+        padding: var(--space-lg) var(--space-md);
+        border-radius: var(--rounded);
+      }
+      .quiz-score-banner {
+        padding: var(--space-md);
+        border-radius: var(--rounded);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-item {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <!-- Top Header (lesson-21 style) -->
+    <header class="lesson-header">
+      <div class="header-top-row">
+        <span class="chapter-badge">
+          <i data-lucide="sparkles" width="16" height="16" aria-hidden="true"></i>
+          情報Ⅰ｜第3章 28
+        </span>
+        <nav class="lesson-nav" aria-label="ページ内ナビゲーション">
+          <a class="nav-pill" href="#section-random">1. 乱数の活用</a>
+          <a class="nav-pill" href="#section-function">2. 関数の仕組み</a>
+          <a class="nav-pill" href="#section-api">3. 外部連携（API）</a>
+          <a class="nav-pill nav-pill--quiz" href="#section-quiz">理解度チェック</a>
+        </nav>
+      </div>
+
+      <div class="hero-block">
+        <div>
+          <h1 class="display-title">発展的な<em>プログラム</em></h1>
+          <p class="hero-lede">
+            順次・分岐・反復という基本の3構造をマスターしたら、次は「動き」と「整理術」を身につけよう。不規則な値を生む<strong>乱数</strong>、処理を部品化する<strong>関数</strong>、そして外部とつながる<strong>API</strong>の仕組みを体験しながら学びます。
+          </p>
+        </div>
+        <div class="hero-summary-pills" aria-label="この単元の3つのポイント">
+          <div class="summary-chip summary-chip--pink">
+            <span class="summary-chip-icon summary-chip-icon--pink">
+              <i data-lucide="dices" width="20" height="20" aria-hidden="true"></i>
+            </span>
+            <div>
+              <span class="summary-chip-title">1. 乱数（random）</span>
+              <span class="summary-chip-desc">ゲームやシミュレーションに偶然性を取り入れる</span>
+            </div>
+          </div>
+          <div class="summary-chip summary-chip--grape">
+            <span class="summary-chip-icon summary-chip-icon--grape">
+              <i data-lucide="blocks" width="20" height="20" aria-hidden="true"></i>
+            </span>
+            <div>
+              <span class="summary-chip-title">2. 関数（def / return）</span>
+              <span class="summary-chip-desc">機能ごとに分割して整理・再利用できるようにする</span>
+            </div>
+          </div>
+          <div class="summary-chip summary-chip--sky">
+            <span class="summary-chip-icon summary-chip-icon--sky">
+              <i data-lucide="globe" width="20" height="20" aria-hidden="true"></i>
+            </span>
+            <div>
+              <span class="summary-chip-title">3. 外部連携（API / WebAPI）</span>
+              <span class="summary-chip-desc">天気や地図などの外部データをプログラムで活用する</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-grid">
+      <!-- Section 1: 乱数の活用 -->
+      <section id="section-random" class="lesson-section reveal-item" aria-labelledby="heading-random">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker section-kicker--pink">SECTION 01</span>
+            <h2 id="heading-random" class="section-title">1. <em>乱数</em>の活用：偶然をプログラムでつくる</h2>
+          </div>
+        </div>
+        <p class="prose-lead">
+          <strong>乱数</strong>とは、指定した範囲内ですべての数が不規則に（偏りなく）発生するようにした数のことです。サイコロを振るゲームや、コンピュータとのじゃんけん、さらに気象や待ち行列などのシミュレーションに活用されます。
+        </p>
+
+        <div class="two-col-asymmetric">
+          <article class="card">
+            <h3 class="card-title">
+              <span class="tag-pill tag-pill--pink">例1</span>
+              サイコロ（1〜6の整数）
+            </h3>
+            <p>
+              Pythonで乱数を使うときは、まず <code class="inline-code">import random</code> で乱数機能（モジュール）を読み込みます。<code class="inline-code">random.randint(1, 6)</code> は「1以上6以下の整数」をランダムに1つ返します。
+            </p>
+            <div class="code-card" aria-label="サイコロのPythonコード">
+<pre><span class="tok-comment"># さいころの例（1～6の整数の乱数）</span>
+<span class="tok-kw">import</span> random
+r = random.<span class="tok-fn">randint</span>(<span class="tok-num">1</span>, <span class="tok-num">6</span>)
+<span class="tok-fn">print</span>(r)</pre>
+            </div>
+          </article>
+
+          <article class="card card--sky">
+            <h3 class="card-title">
+              <span class="tag-pill tag-pill--sky">例2</span>
+              じゃんけん（リスト × 乱数）
+            </h3>
+            <p>
+              文字列を直接ランダムに選ぶ代わりに、リスト <code class="inline-code">te</code> を用意して添え字（<code class="inline-code">0</code>, <code class="inline-code">1</code>, <code class="inline-code">2</code>）を <code class="inline-code">randint(0, 2)</code> で選びます。先頭要素の添え字が <strong>0</strong> になるのがポイントです。
+            </p>
+            <div class="code-card" aria-label="じゃんけんのPythonコード">
+<pre><span class="tok-comment"># じゃんけんの例</span>
+<span class="tok-kw">import</span> random
+te = [<span class="tok-str">'gu'</span>, <span class="tok-str">'tyoki'</span>, <span class="tok-str">'pa'</span>]
+a = random.<span class="tok-fn">randint</span>(<span class="tok-num">0</span>, <span class="tok-num">2</span>)
+<span class="tok-fn">print</span>(te[a])</pre>
+            </div>
+          </article>
+        </div>
+
+        <!-- 体験ラボ①：乱数シミュレーター -->
+        <div class="card card--lg card--grape lab-wrapper">
+          <div class="section-head" style="margin-bottom: var(--space-md);">
+            <div>
+              <h3 class="card-title" style="margin-bottom: var(--space-xs);">
+                <i data-lucide="flask-conical" width="22" height="22" aria-hidden="true"></i>
+                体験ラボ①：乱数シミュレーター
+              </h3>
+              <p class="prose-lead" style="font-size: 0.95rem;">
+                実際に乱数を発生させて、出た目のばらつきや回数が増えたときの傾向を確かめよう。
+              </p>
+            </div>
+            <div class="segmented" role="group" aria-label="シミュレーターのモード切替">
+              <button type="button" class="seg-btn" id="mode-dice-btn" aria-pressed="true" onclick="switchRandomMode('dice')">サイコロ (1〜6)</button>
+              <button type="button" class="seg-btn" id="mode-janken-btn" aria-pressed="false" onclick="switchRandomMode('janken')">じゃんけん (0〜2)</button>
+            </div>
+          </div>
+
+          <!-- Dice Mode -->
+          <div id="random-lab-dice" class="lab-split">
+            <div class="lab-well">
+              <div class="dice-stage">
+                <div id="dice-visual" class="dice-svg-box" aria-live="polite" aria-label="サイコロの目: 1">
+                  <!-- Rendered via JS -->
+                </div>
+                <div class="kpi-pill-row">
+                  <div class="kpi-pill">
+                    <span class="kpi-label">今回の r</span>
+                    <span id="dice-current-val" class="kpi-value">-</span>
+                  </div>
+                  <div class="kpi-pill">
+                    <span class="kpi-label">合計回数</span>
+                    <span id="dice-total-rolls" class="kpi-value kpi-value--plum">0</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="code-card" id="dice-trace-code" style="margin: 0;">
+<pre><span class="tok-comment"># ボタンを押して実行してみよう</span>
+r = random.<span class="tok-fn">randint</span>(<span class="tok-num">1</span>, <span class="tok-num">6</span>)
+<span class="tok-fn">print</span>(r)</pre>
+              </div>
+
+              <div class="btn-row">
+                <button type="button" class="btn btn-primary" onclick="rollDice(1)">
+                  <i data-lucide="dices" width="18" height="18" aria-hidden="true"></i>
+                  1回振る
+                </button>
+                <button type="button" class="btn btn-secondary" onclick="rollDice(100)">
+                  100回まとめて振る
+                </button>
+                <button type="button" class="btn btn-soft" onclick="resetDiceLab()">
+                  リセット
+                </button>
+              </div>
+            </div>
+
+            <div class="chart-box">
+              <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: var(--space-xs); margin-bottom: var(--space-sm);">
+                <strong style="font-size: 0.95rem;">出た目の回数と割合（理論値 16.7%）</strong>
+                <span id="dice-chart-note" style="font-size: var(--label-size); color: var(--on-surface-variant);">回数を増やすと約1/6に近づきます</span>
+              </div>
+              <svg id="dice-chart-svg" viewBox="0 0 420 200" width="100%" height="200" role="img" aria-label="サイコロの出た目分布グラフ"></svg>
+            </div>
+          </div>
+
+          <!-- Janken Mode -->
+          <div id="random-lab-janken" class="lab-split" style="display: none;">
+            <div class="lab-well">
+              <p style="margin: 0; font-weight: 700; font-size: 0.95rem;">
+                あなたの手を選んで対戦しよう（相手は <code class="inline-code">random.randint(0, 2)</code> で決定）
+              </p>
+              <div class="btn-row">
+                <button type="button" class="btn btn-primary" onclick="playJanken(0)">グー (0)</button>
+                <button type="button" class="btn btn-secondary" onclick="playJanken(1)">チョキ (1)</button>
+                <button type="button" class="btn btn-primary" onclick="playJanken(2)">パー (2)</button>
+                <button type="button" class="btn btn-soft" onclick="resetJankenLab()">記録リセット</button>
+              </div>
+              <div class="code-card" id="janken-trace-code" style="margin: 0;">
+<pre>te = [<span class="tok-str">'gu'</span>, <span class="tok-str">'tyoki'</span>, <span class="tok-str">'pa'</span>]
+a = random.<span class="tok-fn">randint</span>(<span class="tok-num">0</span>, <span class="tok-num">2</span>)  <span class="tok-comment"># まだ実行していません</span>
+<span class="tok-fn">print</span>(te[a])</pre>
+              </div>
+            </div>
+
+            <div class="lab-well" style="background: var(--surface-container-low);">
+              <div class="janken-arena">
+                <div class="janken-fighter">
+                  <span class="kpi-label">あなた</span>
+                  <div id="janken-player-icon" class="janken-hand-badge" aria-hidden="true"></div>
+                  <strong id="janken-player-label">未選択</strong>
+                </div>
+                <div>
+                  <span id="janken-result-badge" class="janken-verdict verdict-draw">手を選んでスタート</span>
+                </div>
+                <div class="janken-fighter">
+                  <span class="kpi-label">コンピュータ (te[a])</span>
+                  <div id="janken-cpu-icon" class="janken-hand-badge janken-hand-badge--cpu" aria-hidden="true"></div>
+                  <strong id="janken-cpu-label">待機中</strong>
+                </div>
+              </div>
+              <div class="kpi-pill-row" style="justify-content: center;">
+                <div class="kpi-pill" style="background: var(--surface-container);">
+                  <span class="kpi-label">勝ち</span>
+                  <span id="janken-wins" class="kpi-value" style="color: var(--positive);">0</span>
+                </div>
+                <div class="kpi-pill" style="background: var(--surface-container);">
+                  <span class="kpi-label">あいこ</span>
+                  <span id="janken-draws" class="kpi-value kpi-value--plum">0</span>
+                </div>
+                <div class="kpi-pill" style="background: var(--surface-container);">
+                  <span class="kpi-label">負け</span>
+                  <span id="janken-losses" class="kpi-value kpi-value--grape">0</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: 関数の仕組み -->
+      <section id="section-function" class="lesson-section reveal-item" aria-labelledby="heading-function">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">SECTION 02</span>
+            <h2 id="heading-function" class="section-title">2. <em>関数</em>の仕組み：処理を部品にして再利用する</h2>
+          </div>
+        </div>
+        <p class="prose-lead">
+          複雑なプログラムは、機能ごとに<strong>関数</strong>という単位で分割して整理・再利用できます。数学の関数 y = f(x) と同じように、f を<strong>関数名</strong>、x を<strong>引数（ひきすう）</strong>、計算結果の y を<strong>戻り値（もどりち）</strong>と呼びます。
+        </p>
+
+        <div class="two-col-asymmetric">
+          <article class="card card--grape">
+            <h3 class="card-title">
+              <span class="tag-pill">定義と呼び出し</span>
+              円の面積を求める関数 <code class="inline-code">circle(r)</code>
+            </h3>
+            <p>
+              Pythonでは <code class="inline-code">def 関数名(引数):</code> で関数を作り、<code class="inline-code">return</code> で呼び出し元に結果（戻り値）を返します。
+            </p>
+            <div class="code-card" aria-label="円の面積を求める関数のPythonコード">
+<pre><span class="tok-comment"># 円の面積を求める関数</span>
+<span class="tok-kw">def</span> <span class="tok-fn">circle</span>(r):
+    <span class="tok-kw">return</span> r * r * <span class="tok-num">3.14</span>
+
+r = <span class="tok-fn">int</span>(<span class="tok-fn">input</span>(<span class="tok-str">'hanki??'</span>))
+area = <span class="tok-fn">circle</span>(r)
+<span class="tok-fn">print</span>(area)</pre>
+            </div>
+          </article>
+
+          <article class="card card--sky">
+            <h3 class="card-title">数学の y = f(x) との対応図</h3>
+            <p style="font-size: 0.95rem; color: var(--on-surface-variant); margin-top: 0;">
+              材料（引数）を渡すと、決まった手順で処理して結果（戻り値）を返す「箱」とイメージすると分かりやすいです。
+            </p>
+            <svg viewBox="0 0 380 170" width="100%" height="170" role="img" aria-label="引数xが関数fに入り戻り値yが出力される仕組み図">
+              <!-- Input pill -->
+              <rect x="8" y="48" width="94" height="64" rx="20" fill="var(--primary-soft)" />
+              <text x="55" y="74" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">引数 (x)</text>
+              <text x="55" y="96" text-anchor="middle" font-size="14" font-weight="800" fill="var(--on-surface)">r = 5</text>
+
+              <!-- Arrow 1 -->
+              <line x1="106" y1="80" x2="134" y2="80" stroke="var(--secondary)" stroke-width="3" stroke-linecap="round" />
+              <polygon points="134,74 144,80 134,86" fill="var(--secondary)" />
+
+              <!-- Function Box -->
+              <rect x="148" y="28" width="106" height="104" rx="24" fill="var(--secondary)" />
+              <text x="201" y="58" text-anchor="middle" font-size="12" font-weight="700" fill="var(--secondary-soft)">関数名 (f)</text>
+              <text x="201" y="82" text-anchor="middle" font-size="15" font-weight="900" fill="var(--on-secondary)">circle(r)</text>
+              <text x="201" y="108" text-anchor="middle" font-size="11" font-weight="600" fill="var(--secondary-soft)">r * r * 3.14</text>
+
+              <!-- Arrow 2 -->
+              <line x1="258" y1="80" x2="282" y2="80" stroke="var(--tertiary)" stroke-width="3" stroke-linecap="round" />
+              <polygon points="282,74 292,80 282,86" fill="var(--tertiary)" />
+
+              <!-- Output pill -->
+              <rect x="296" y="48" width="76" height="64" rx="20" fill="var(--tertiary-soft)" />
+              <text x="334" y="74" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-surface)">戻り値 (y)</text>
+              <text x="334" y="96" text-anchor="middle" font-size="14" font-weight="900" fill="var(--on-surface)">78.5</text>
+            </svg>
+          </article>
+        </div>
+
+        <!-- 関数化のメリット -->
+        <div class="three-col-grid">
+          <div class="card">
+            <h3 class="card-title" style="font-size: 1.05rem;">
+              <span class="summary-chip-icon summary-chip-icon--pink" style="width: 34px; height: 34px;">
+                <i data-lucide="layers" width="18" height="18" aria-hidden="true"></i>
+              </span>
+              1. 整理されて読みやすい
+            </h3>
+            <p style="margin: 0; font-size: 0.94rem; color: var(--on-surface-variant);">
+              処理ごとに意味のある名前（<code class="inline-code">circle</code> など）をつけることで、全体の流れがひと目で理解できるようになります。
+            </p>
+          </div>
+          <div class="card card--sky">
+            <h3 class="card-title" style="font-size: 1.05rem;">
+              <span class="summary-chip-icon summary-chip-icon--sky" style="width: 34px; height: 34px;">
+                <i data-lucide="repeat" width="18" height="18" aria-hidden="true"></i>
+              </span>
+              2. 何度でも再利用できる
+            </h3>
+            <p style="margin: 0; font-size: 0.94rem; color: var(--on-surface-variant);">
+              一度定義すれば、引数を変えて <code class="inline-code">circle(3)</code>、<code class="inline-code">circle(10)</code> のように同じ計算を何度でも呼び出せます。
+            </p>
+          </div>
+          <div class="card card--grape">
+            <h3 class="card-title" style="font-size: 1.05rem;">
+              <span class="summary-chip-icon summary-chip-icon--grape" style="width: 34px; height: 34px;">
+                <i data-lucide="wrench" width="18" height="18" aria-hidden="true"></i>
+              </span>
+              3. 修正が1か所で済む
+            </h3>
+            <p style="margin: 0; font-size: 0.94rem; color: var(--on-surface-variant);">
+              円周率を <code class="inline-code">3.14159</code> に変えたいときも、関数定義の中身を1か所直すだけで、すべての呼び出し箇所が更新されます。
+            </p>
+          </div>
+        </div>
+
+        <!-- 体験ラボ②：インタラクティブ関数ラボ -->
+        <div class="card card--lg lab-wrapper">
+          <div class="section-head" style="margin-bottom: var(--space-md);">
+            <div>
+              <h3 class="card-title" style="margin-bottom: var(--space-xs);">
+                <i data-lucide="cpu" width="22" height="22" aria-hidden="true"></i>
+                体験ラボ②：インタラクティブ関数ラボ（引数 → return）
+              </h3>
+              <p class="prose-lead" style="font-size: 0.95rem;">
+                引数の値を変えて、関数の中身がどう計算され、どんな戻り値が返ってくるか観察しよう。
+              </p>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="fn-preset-select">試す関数を選ぶ</label>
+              <select id="fn-preset-select" class="pill-select" onchange="changeFnPreset(this.value)">
+                <option value="circle">circle(r) — 円の面積（教科書例）</option>
+                <option value="triangle">triangle(a, h) — 三角形の面積（引数2つ）</option>
+                <option value="tax">price_with_tax(p) — 税込価格 10%</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="lab-split">
+            <div class="lab-well">
+              <div id="fn-arg1-group" class="field-group">
+                <label class="field-label" id="fn-arg1-label" for="fn-arg1-num">引数 r（半径）</label>
+                <div class="control-row">
+                  <input type="range" id="fn-arg1-range" class="pill-range" min="1" max="20" step="1" value="5" oninput="syncFnArg1FromSlider(this.value)">
+                  <input type="number" id="fn-arg1-num" class="pill-input" min="1" max="100" step="1" value="5" oninput="syncFnArg1FromNumber(this.value)">
+                </div>
+              </div>
+
+              <div id="fn-arg2-group" class="field-group" style="display: none;">
+                <label class="field-label" id="fn-arg2-label" for="fn-arg2-num">引数 h（高さ）</label>
+                <div class="control-row">
+                  <input type="range" id="fn-arg2-range" class="pill-range" min="1" max="20" step="1" value="8" oninput="syncFnArg2FromSlider(this.value)">
+                  <input type="number" id="fn-arg2-num" class="pill-input" min="1" max="100" step="1" value="8" oninput="syncFnArg2FromNumber(this.value)">
+                </div>
+              </div>
+
+              <div class="code-card" id="fn-live-code" style="margin: 0;"></div>
+
+              <div class="fn-visual-stage">
+                <svg id="fn-preview-svg" viewBox="0 0 260 150" width="260" height="150" role="img" aria-label="関数の計算イメージ図"></svg>
+                <span id="fn-visual-caption" style="font-size: var(--label-size); color: var(--on-surface-variant); font-weight: 700;"></span>
+              </div>
+            </div>
+
+            <div class="lab-well">
+              <strong style="font-size: 0.95rem;">関数の処理ステップ（実行トレース）</strong>
+              <div class="trace-steps">
+                <div class="trace-step">
+                  <div style="display: flex; align-items: center; gap: var(--space-sm);">
+                    <span class="trace-step-num">1</span>
+                    <span class="trace-step-label">関数を呼び出す</span>
+                  </div>
+                  <span id="trace-step-call" class="trace-step-val">circle(5)</span>
+                </div>
+                <div class="trace-step">
+                  <div style="display: flex; align-items: center; gap: var(--space-sm);">
+                    <span class="trace-step-num">2</span>
+                    <span class="trace-step-label">引数を受け取る</span>
+                  </div>
+                  <span id="trace-step-args" class="trace-step-val">r = 5</span>
+                </div>
+                <div class="trace-step">
+                  <div style="display: flex; align-items: center; gap: var(--space-sm);">
+                    <span class="trace-step-num">3</span>
+                    <span class="trace-step-label">関数内の式を計算</span>
+                  </div>
+                  <span id="trace-step-expr" class="trace-step-val">5 * 5 * 3.14</span>
+                </div>
+                <div class="trace-step" style="background: var(--primary-soft);">
+                  <div style="display: flex; align-items: center; gap: var(--space-sm);">
+                    <span class="trace-step-num" style="background: var(--primary); color: var(--on-primary);">4</span>
+                    <span class="trace-step-label" style="color: var(--on-surface);">戻り値（return）</span>
+                  </div>
+                  <span id="trace-step-ret" class="trace-step-val trace-step-val--accent">78.5</span>
+                </div>
+              </div>
+
+              <div style="background: var(--surface-container-low); border-radius: var(--rounded); padding: var(--space-md);">
+                <span class="kpi-label">変数に代入して print() で出力した結果</span>
+                <div id="fn-console-out" style="font-family: var(--font-mono); font-weight: 800; font-size: 1.25rem; color: var(--on-surface); margin-top: var(--space-xs);">
+                  &gt;&gt;&gt; 78.5
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: 外部連携（API） -->
+      <section id="section-api" class="lesson-section reveal-item" aria-labelledby="heading-api">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker section-kicker--sky">SECTION 03</span>
+            <h2 id="heading-api" class="section-title">3. 外部プログラムとの連携（API / WebAPI）</h2>
+          </div>
+        </div>
+        <p class="prose-lead">
+          自分で一からすべてのプログラムを書かなくても、外部のプログラムやサービスが提供する機能を呼び出して自分のプログラムに組み込むことができます。そのための「窓口」となる仕組みが <strong>API</strong> です。
+        </p>
+
+        <div class="two-col-asymmetric">
+          <article class="card card--sky">
+            <h3 class="card-title">
+              <span class="tag-pill tag-pill--sky">API</span>
+              Application Programming Interface
+            </h3>
+            <p style="margin-bottom: 0;">
+              異なるプログラムどうしを結びつけ、外部のプログラムの機能を連携して動作させるための規約や仕組みのことです。ボタンや画面が人との窓口（UI）であるのに対し、APIは<strong>プログラムどうしの窓口</strong>と言えます。
+            </p>
+          </article>
+
+          <article class="card">
+            <h3 class="card-title">
+              <span class="tag-pill tag-pill--pink">WebAPI</span>
+              リアルタイム情報を手に入れる
+            </h3>
+            <p style="margin-bottom: 0;">
+              <strong>WebAPI</strong> とは、Web上に公開され、外部からインターネット経由で呼び出して利用できるAPIのことです。天気予報や地図、乗換案内、翻訳などの<strong>リアルタイム情報</strong>を自分のプログラムに組み込むことができます。
+            </p>
+          </article>
+        </div>
+
+        <!-- インタラクティブ WebAPI 呼び出しイメージ体験 -->
+        <div class="card card--lg card--sky">
+          <h3 class="card-title" style="margin-bottom: var(--space-xs);">
+            <i data-lucide="plug-zap" width="22" height="22" aria-hidden="true"></i>
+            WebAPI 連携イメージ体験（学習用シミュレーション）
+          </h3>
+          <p class="prose-lead" style="font-size: 0.95rem; margin-bottom: var(--space-md);">
+            サービスの種類と条件（リクエスト）を選んで、WebAPIからどんなデータが返ってくるか試してみよう。
+          </p>
+
+          <div class="control-row" style="margin-bottom: var(--space-lg);">
+            <div class="field-group">
+              <label class="field-label" for="api-service-select">利用するWebAPI</label>
+              <select id="api-service-select" class="pill-select" onchange="updateApiCityOptions()">
+                <option value="weather">天気予報 WebAPI</option>
+                <option value="map">地図・距離検索 WebAPI</option>
+                <option value="translate">多言語翻訳 WebAPI</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" id="api-param-label" for="api-param-select">取得する都市・条件</label>
+              <select id="api-param-select" class="pill-select"></select>
+            </div>
+            <button type="button" class="btn btn-primary" onclick="runApiSimulation()">
+              <i data-lucide="send" width="18" height="18" aria-hidden="true"></i>
+              WebAPIを呼び出す
+            </button>
+          </div>
+
+          <div class="api-flow-bar" style="margin-bottom: var(--space-md);">
+            <div class="api-node">
+              <span class="kpi-label">1. 自分のプログラム（リクエスト）</span>
+              <span id="api-req-text" style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--primary); font-weight: 700;">get_weather(city='Tokyo')</span>
+            </div>
+            <div class="api-node api-node--highlight">
+              <span class="kpi-label">2. WebAPI（外部との窓口）</span>
+              <span style="font-size: 0.9rem; font-weight: 700;">条件を受け取り、外部サーバーへ照会</span>
+            </div>
+            <div class="api-node">
+              <span class="kpi-label">3. 外部サービスの最新データ</span>
+              <span id="api-server-text" style="font-size: 0.9rem; font-weight: 700;">気象データベースから返却</span>
+            </div>
+          </div>
+
+          <div class="api-response-card" aria-live="polite">
+            <div>
+              <div style="display: flex; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-sm);">
+                <span class="api-status-badge">200 OK（模擬レスポンス）</span>
+              </div>
+              <div id="api-human-summary" style="font-weight: 800; font-size: 1.15rem; color: var(--on-surface);"></div>
+              <p id="api-human-detail" style="margin: var(--space-xs) 0 0; font-size: 0.92rem; color: var(--on-surface-variant);"></p>
+            </div>
+            <div class="code-card" id="api-json-output" style="margin: 0;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: 理解度チェック -->
+      <section id="section-quiz" class="lesson-section reveal-item" aria-labelledby="heading-quiz">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker section-kicker--pink">CHECK QUIZ</span>
+            <h2 id="heading-quiz" class="section-title">理解度チェック（即時採点）</h2>
+          </div>
+        </div>
+        <p class="prose-lead">
+          ここまでの内容を5問のクイズで確認しよう。選択肢をクリックするとすぐに正誤と解説が表示されます。
+        </p>
+
+        <div class="quiz-score-banner" aria-live="polite">
+          <div>
+            <span class="kpi-label">現在のスコア</span>
+            <div style="display: flex; align-items: baseline; gap: var(--space-sm);">
+              <span id="quiz-score-val" class="kpi-value" style="font-size: 2rem;">0 / 5</span>
+              <span id="quiz-answered-count" style="font-size: 0.92rem; color: var(--on-surface-variant); font-weight: 700;">（0問回答済み）</span>
+            </div>
+          </div>
+          <div class="progress-track" aria-label="正答率プログレスバー">
+            <div id="quiz-progress-fill" class="progress-fill"></div>
+          </div>
+          <button type="button" class="btn btn-soft" id="quiz-reset-btn" onclick="resetQuiz(this)">
+            <i data-lucide="rotate-ccw" width="17" height="17" aria-hidden="true"></i>
+            やり直す
+          </button>
+        </div>
+
+        <div id="quiz-container" class="quiz-list"></div>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <p style="margin: 0;">情報Ⅰ 第3章 コンピュータを活用する — 28 発展的なプログラム（教科書本文に基づく学習用インタラクティブ教材）</p>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    /* State */
+    const appState = {
+      randomMode: 'dice',
+      dice: {
+        lastRoll: null,
+        total: 0,
+        counts: [0, 0, 0, 0, 0, 0]
+      },
+      janken: {
+        player: null,
+        cpu: null,
+        verdict: null,
+        wins: 0,
+        draws: 0,
+        losses: 0
+      },
+      fn: {
+        preset: 'circle',
+        arg1: 5,
+        arg2: 8
+      },
+      api: {
+        service: 'weather',
+        paramIdx: 0
+      },
+      quizAnswers: {}
+    };
+
+    const JANKEN_HANDS = [
+      { idx: 0, code: `gu`, label: `グー` },
+      { idx: 1, code: `tyoki`, label: `チョキ` },
+      { idx: 2, code: `pa`, label: `パー` }
+    ];
+
+    const FN_PRESETS = {
+      circle: {
+        name: `circle`,
+        arg1Label: `引数 r（半径）`,
+        arg1Min: 1,
+        arg1Max: 20,
+        hasArg2: false,
+        codeHtml: (a1) => `<pre><span class="tok-kw">def</span> <span class="tok-fn">circle</span>(r):\n    <span class="tok-kw">return</span> r * r * <span class="tok-num">3.14</span>\n\narea = <span class="tok-fn">circle</span>(<span class="tok-num">${a1}</span>)\n<span class="tok-fn">print</span>(area)</pre>`,
+        compute: (a1) => {
+          const val = Number((a1 * a1 * 3.14).toFixed(2));
+          return {
+            call: `circle(${a1})`,
+            args: `r = ${a1}`,
+            expr: `${a1} * ${a1} * 3.14`,
+            ret: `${val}`,
+            caption: `半径 ${a1} の円の面積 = ${val}`
+          };
+        }
+      },
+      triangle: {
+        name: `triangle`,
+        arg1Label: `引数 a（底辺）`,
+        arg1Min: 1,
+        arg1Max: 20,
+        hasArg2: true,
+        arg2Label: `引数 h（高さ）`,
+        arg2Min: 1,
+        arg2Max: 20,
+        codeHtml: (a1, a2) => `<pre><span class="tok-kw">def</span> <span class="tok-fn">triangle</span>(a, h):\n    <span class="tok-kw">return</span> a * h / <span class="tok-num">2</span>\n\narea = <span class="tok-fn">triangle</span>(<span class="tok-num">${a1}</span>, <span class="tok-num">${a2}</span>)\n<span class="tok-fn">print</span>(area)</pre>`,
+        compute: (a1, a2) => {
+          const val = Number(((a1 * a2) / 2).toFixed(2));
+          return {
+            call: `triangle(${a1}, ${a2})`,
+            args: `a = ${a1}, h = ${a2}`,
+            expr: `${a1} * ${a2} / 2`,
+            ret: `${val}`,
+            caption: `底辺 ${a1}・高さ ${a2} の三角形の面積 = ${val}`
+          };
+        }
+      },
+      tax: {
+        name: `price_with_tax`,
+        arg1Label: `引数 p（税抜価格・円）`,
+        arg1Min: 100,
+        arg1Max: 5000,
+        hasArg2: false,
+        codeHtml: (a1) => `<pre><span class="tok-kw">def</span> <span class="tok-fn">price_with_tax</span>(p):\n    <span class="tok-kw">return</span> <span class="tok-fn">int</span>(p * <span class="tok-num">1.1</span>)\n\ntotal = <span class="tok-fn">price_with_tax</span>(<span class="tok-num">${a1}</span>)\n<span class="tok-fn">print</span>(total)</pre>`,
+        compute: (a1) => {
+          const val = Math.floor(a1 * 1.1);
+          return {
+            call: `price_with_tax(${a1})`,
+            args: `p = ${a1}`,
+            expr: `int(${a1} * 1.1)`,
+            ret: `${val}`,
+            caption: `税抜 ${a1} 円 → 税込（10%） ${val} 円`
+          };
+        }
+      }
+    };
+
+    const API_DATA = {
+      weather: {
+        paramLabel: `取得する都市`,
+        serverNote: `気象観測データから現在の予報を取得`,
+        items: [
+          {
+            label: `東京 (Tokyo)`,
+            req: `get_weather(city='Tokyo')`,
+            summary: `東京：晴れ（気温 18℃・降水確率 10%）`,
+            detail: `気象サービスのWebAPIから取得した最新の天気情報です。`,
+            json: `{\n  "city": "Tokyo",\n  "weather": "Sunny",\n  "temp_c": 18,\n  "rain_prob": 10\n}`
+          },
+          {
+            label: `札幌 (Sapporo)`,
+            req: `get_weather(city='Sapporo')`,
+            summary: `札幌：雪のち曇り（気温 1℃・降水確率 60%）`,
+            detail: `遠方の都市でも同じ関数・API呼び出し形式でリアルタイム情報を取得できます。`,
+            json: `{\n  "city": "Sapporo",\n  "weather": "Snow",\n  "temp_c": 1,\n  "rain_prob": 60\n}`
+          },
+          {
+            label: `那覇 (Naha)`,
+            req: `get_weather(city='Naha')`,
+            summary: `那覇：くもり（気温 24℃・降水確率 30%）`,
+            detail: `取得したJSON形式のデータをプログラム内の変数に読み込んで画面に表示できます。`,
+            json: `{\n  "city": "Naha",\n  "weather": "Cloudy",\n  "temp_c": 24,\n  "rain_prob": 30\n}`
+          }
+        ]
+      },
+      map: {
+        paramLabel: `ルート検索区間`,
+        serverNote: `地図・交通経路データベースから計算`,
+        items: [
+          {
+            label: `東京駅 → 渋谷駅`,
+            req: `search_route(from='Tokyo', to='Shibuya')`,
+            summary: `距離 約 6.8 km｜電車で約 19 分`,
+            detail: `自分で地図を描画したり道路網データを管理したりしなくても、地図WebAPIで経路を取得できます。`,
+            json: `{\n  "origin": "Tokyo",\n  "dest": "Shibuya",\n  "distance_km": 6.8,\n  "minutes": 19\n}`
+          },
+          {
+            label: `名古屋駅 → 京都駅`,
+            req: `search_route(from='Nagoya', to='Kyoto')`,
+            summary: `距離 約 134 km｜新幹線で約 34 分`,
+            detail: `出発地と目的地の引数を変えるだけで、最新の所要時間と距離が返ってきます。`,
+            json: `{\n  "origin": "Nagoya",\n  "dest": "Kyoto",\n  "distance_km": 134.0,\n  "minutes": 34\n}`
+          }
+        ]
+      },
+      translate: {
+        paramLabel: `翻訳するフレーズ`,
+        serverNote: `外部の自然言語処理エンジンで翻訳`,
+        items: [
+          {
+            label: `「プログラミングは楽しい」→ 英語`,
+            req: `translate(text='プログラミングは楽しい', to='en')`,
+            summary: `翻訳結果：Programming is fun.`,
+            detail: `高度なAI翻訳機能をWebAPI経由で呼び出すことで、自分のアプリにすぐ組み込めます。`,
+            json: `{\n  "source_lang": "ja",\n  "target_lang": "en",\n  "translated": "Programming is fun."\n}`
+          },
+          {
+            label: `「関数の戻り値」→ 英語`,
+            req: `translate(text='関数の戻り値', to='en')`,
+            summary: `翻訳結果：Return value of a function`,
+            detail: `言語コード（to='en' など）を変えるだけで多言語対応が実現します。`,
+            json: `{\n  "source_lang": "ja",\n  "target_lang": "en",\n  "translated": "Return value of a function"\n}`
+          }
+        ]
+      }
+    };
+
+    const QUIZ_QUESTIONS = [
+      {
+        id: `q1`,
+        text: `Pythonで 1 から 6 までの整数の乱数を発生させる正しい記述はどれですか？`,
+        options: [
+          `random.randint(1, 6)`,
+          `random.randint(0, 5)`,
+          `random.range(1, 6)`,
+          `def random(1, 6)`
+        ],
+        correct: 0,
+        explanation: `random.randint(a, b) は a 以上 b 以下の整数を不規則に生成します。サイコロ（1〜6）なら random.randint(1, 6) を使います。`
+      },
+      {
+        id: `q2`,
+        text: `じゃんけんのプログラムで te = ['gu', 'tyoki', 'pa'] としたとき、random.randint(0, 2) を使う理由は何ですか？`,
+        options: [
+          `リストの先頭要素の添え字が 1 だから`,
+          `リストの先頭要素の添え字が 0 で、3つの要素が 0, 1, 2 になるから`,
+          `randint は 0 からしか乱数を作れないから`,
+          `'gu' が 2文字だから`
+        ],
+        correct: 1,
+        explanation: `リスト（配列）の先頭要素の添え字（インデックス）は 0 から始まります。3つの要素には 0, 1, 2 の添え字が割り当てられるため、randint(0, 2) を使います。`
+      },
+      {
+        id: `q3`,
+        text: `関数を数学の y = f(x) にたとえたとき、x と y はそれぞれ何と呼ばれますか？`,
+        options: [
+          `x が戻り値、y が引数`,
+          `x が関数名、y がモジュール`,
+          `x が引数、y が戻り値`,
+          `x が変数、y が乱数`
+        ],
+        correct: 2,
+        explanation: `f が「関数名」、関数に渡す入力 x が「引数（ひきすう）」、処理結果として返される出力 y が「戻り値（もどりち）」です。`
+      },
+      {
+        id: `q4`,
+        text: `プログラムを機能ごとに「関数」として分割するメリットとして、適切でないものはどれですか？`,
+        options: [
+          `同じ処理を何度でも再利用しやすくなる`,
+          `プログラム全体が整理され、見通しが良くなる`,
+          `計算式を修正するときに直す場所を限定できる`,
+          `機械語への変換が不要になり、電気を使わずに動く`
+        ],
+        correct: 3,
+        explanation: `関数は人間がプログラムを整理・再利用しやすくするための仕組みです。ハードウェアが機械語で動く点や電力を消費する点は変わりません。`
+      },
+      {
+        id: `q5`,
+        text: `Web上に公開され、外部から呼び出して天気や地図などのリアルタイム情報を自分のプログラムに組み込める仕組みは何と呼ばれますか？`,
+        options: [
+          `WebAPI`,
+          `GUI`,
+          `フローチャート`,
+          `OS（基本ソフトウェア）`
+        ],
+        correct: 0,
+        explanation: `外部プログラムの機能と連携する仕組みが API で、そのうちWeb上に公開されて外部から呼び出して利用できるものを WebAPI と呼びます。`
+      }
+    ];
+
+    /* Persistence Helpers */
+    async function saveAppState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          /* Ignore persistence errors in standalone preview */
+        }
+      }
+    }
+
+    async function loadAppState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (saved.randomMode) appState.randomMode = saved.randomMode;
+            if (saved.dice) appState.dice = saved.dice;
+            if (saved.janken) appState.janken = saved.janken;
+            if (saved.fn) appState.fn = saved.fn;
+            if (saved.api) appState.api = saved.api;
+            if (saved.quizAnswers) appState.quizAnswers = saved.quizAnswers;
+          }
+        } catch (err) {
+          /* Ignore persistence errors in standalone preview */
+        }
+      }
+    }
+
+    /* Dice SVG Renderer */
+    function renderDiceSvg(value) {
+      const box = document.getElementById('dice-visual');
+      if (!box) return;
+      const val = value || 1;
+      const pipsMap = {
+        1: [[48, 48]],
+        2: [[28, 28], [68, 68]],
+        3: [[28, 28], [48, 48], [68, 68]],
+        4: [[28, 28], [68, 28], [28, 68], [68, 68]],
+        5: [[28, 28], [68, 28], [48, 48], [28, 68], [68, 68]],
+        6: [[28, 24], [68, 24], [28, 48], [68, 48], [28, 72], [68, 72]]
+      };
+      const pips = pipsMap[val] || pipsMap[1];
+      const circles = pips.map(([cx, cy]) => {
+        const fill = val === 1 ? 'var(--primary)' : 'var(--on-surface)';
+        const r = val === 1 ? 10 : 7.5;
+        return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" />`;
+      }).join('');
+      box.innerHTML = `<svg viewBox="0 0 96 96" width="96" height="96" aria-hidden="true">
+        <rect x="4" y="4" width="88" height="88" rx="22" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="4" />
+        ${circles}
+      </svg>`;
+      box.setAttribute('aria-label', `サイコロの目: ${val}`);
+    }
+
+    function renderDiceChart() {
+      const svg = document.getElementById('dice-chart-svg');
+      if (!svg) return;
+      const total = appState.dice.total;
+      const counts = appState.dice.counts;
+      const maxCount = Math.max(1, ...counts);
+      const chartHeight = 130;
+      const baseY = 158;
+      const colors = ['var(--data-1)', 'var(--data-2)', 'var(--data-3)', 'var(--data-1)', 'var(--data-2)', 'var(--data-3)'];
+
+      let html = '';
+      /* Reference line at 1/6 if total > 0 */
+      if (total > 0) {
+        const expected = total / 6;
+        const refRatio = Math.min(1, expected / maxCount);
+        const refY = baseY - refRatio * chartHeight;
+        html += `<line x1="28" y1="${refY.toFixed(1)}" x2="404" y2="${refY.toFixed(1)}" stroke="var(--outline)" stroke-width="1.5" stroke-dasharray="5 4" />`;
+        html += `<text x="404" y="${(refY - 5).toFixed(1)}" text-anchor="end" font-size="10" font-weight="700" fill="var(--on-surface-variant)">理論値 ${(100 / 6).toFixed(1)}%</text>`;
+      } else {
+        html += `<line x1="28" y1="${baseY}" x2="404" y2="${baseY}" stroke="var(--outline-variant)" stroke-width="1.5" />`;
+      }
+
+      counts.forEach((cnt, idx) => {
+        const x = 44 + idx * 60;
+        const barW = 34;
+        const barH = total > 0 ? Math.max(cnt > 0 ? 8 : 0, (cnt / maxCount) * chartHeight) : 0;
+        const y = baseY - barH;
+        const pct = total > 0 ? ((cnt / total) * 100).toFixed(1) : '0.0';
+        const color = colors[idx];
+        html += `
+          <rect x="${x}" y="26" width="${barW}" height="${chartHeight}" rx="17" fill="var(--surface-container)" />
+          ${barH > 0 ? `<rect x="${x}" y="${y.toFixed(1)}" width="${barW}" height="${barH.toFixed(1)}" rx="17" fill="${color}" />` : ''}
+          <text x="${x + barW / 2}" y="18" text-anchor="middle" font-size="11" font-weight="800" fill="var(--on-surface)">${cnt}回</text>
+          <text x="${x + barW / 2}" y="178" text-anchor="middle" font-size="13" font-weight="900" fill="var(--on-surface)">${idx + 1}</text>
+          <text x="${x + barW / 2}" y="194" text-anchor="middle" font-size="10" font-weight="700" fill="var(--on-surface-variant)">${pct}%</text>
+        `;
+      });
+
+      svg.innerHTML = html;
+    }
+
+    function updateDiceUi() {
+      const valEl = document.getElementById('dice-current-val');
+      const totalEl = document.getElementById('dice-total-rolls');
+      const codeEl = document.getElementById('dice-trace-code');
+
+      if (valEl) valEl.textContent = appState.dice.lastRoll ? `${appState.dice.lastRoll}` : `-`;
+      if (totalEl) totalEl.textContent = `${appState.dice.total}`;
+      if (codeEl) {
+        if (appState.dice.lastRoll) {
+          codeEl.innerHTML = `<pre><span class="tok-kw">import</span> random\nr = random.<span class="tok-fn">randint</span>(<span class="tok-num">1</span>, <span class="tok-num">6</span>)  <span class="tok-comment"># 結果: ${appState.dice.lastRoll}</span>\n<span class="tok-fn">print</span>(r)  <span class="tok-comment"># -&gt; ${appState.dice.lastRoll}</span></pre>`;
+        } else {
+          codeEl.innerHTML = `<pre><span class="tok-comment"># ボタンを押して実行してみよう</span>\nr = random.<span class="tok-fn">randint</span>(<span class="tok-num">1</span>, <span class="tok-num">6</span>)\n<span class="tok-fn">print</span>(r)</pre>`;
+        }
+      }
+      renderDiceSvg(appState.dice.lastRoll || 1);
+      renderDiceChart();
+    }
+
+    function rollDice(times) {
+      let last = 1;
+      for (let i = 0; i < times; i++) {
+        last = Math.floor(Math.random() * 6) + 1;
+        appState.dice.counts[last - 1] += 1;
+        appState.dice.total += 1;
+      }
+      appState.dice.lastRoll = last;
+      updateDiceUi();
+      const box = document.getElementById('dice-visual');
+      if (box) {
+        box.classList.add('is-popping');
+        setTimeout(() => box.classList.remove('is-popping'), 220);
+      }
+      saveAppState();
+    }
+
+    function resetDiceLab() {
+      appState.dice = { lastRoll: null, total: 0, counts: [0, 0, 0, 0, 0, 0] };
+      updateDiceUi();
+      saveAppState();
+    }
+
+    /* Janken Lab */
+    function getHandSvg(idx) {
+      if (idx === 0) {
+        /* Rock (Fist) */
+        return `<svg viewBox="0 0 48 48" width="36" height="36" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="11" y="14" width="26" height="22" rx="10" />
+          <line x1="17" y1="14" x2="17" y2="23" />
+          <line x1="24" y1="14" x2="24" y2="23" />
+          <line x1="31" y1="14" x2="31" y2="23" />
+        </svg>`;
+      }
+      if (idx === 1) {
+        /* Scissors (V sign) */
+        return `<svg viewBox="0 0 48 48" width="36" height="36" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 24 L14 8" />
+          <path d="M27 24 L32 8" />
+          <rect x="14" y="23" width="20" height="15" rx="8" />
+        </svg>`;
+      }
+      if (idx === 2) {
+        /* Paper (Open hand) */
+        return `<svg viewBox="0 0 48 48" width="36" height="36" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M13 24 V12 M19 22 V8 M25 22 V8 M31 24 V11" />
+          <path d="M13 24 C13 35 17 39 24 39 C31 39 35 35 35 24 L31 24" />
+        </svg>`;
+      }
+      return `<svg viewBox="0 0 48 48" width="32" height="32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="10" /><path d="M21 21 C22 18 27 18 27 22 C27 24 24 25 24 27" /><circle cx="24" cy="31" r="1" fill="currentColor" /></svg>`;
+    }
+
+    function updateJankenUi() {
+      const pIcon = document.getElementById('janken-player-icon');
+      const cIcon = document.getElementById('janken-cpu-icon');
+      const pLabel = document.getElementById('janken-player-label');
+      const cLabel = document.getElementById('janken-cpu-label');
+      const badge = document.getElementById('janken-result-badge');
+      const trace = document.getElementById('janken-trace-code');
+      const wins = document.getElementById('janken-wins');
+      const draws = document.getElementById('janken-draws');
+      const losses = document.getElementById('janken-losses');
+
+      if (wins) wins.textContent = `${appState.janken.wins}`;
+      if (draws) draws.textContent = `${appState.janken.draws}`;
+      if (losses) losses.textContent = `${appState.janken.losses}`;
+
+      if (appState.janken.player === null) {
+        if (pIcon) pIcon.innerHTML = getHandSvg(-1);
+        if (cIcon) cIcon.innerHTML = getHandSvg(-1);
+        if (pLabel) pLabel.textContent = `未選択`;
+        if (cLabel) cLabel.textContent = `待機中`;
+        if (badge) {
+          badge.textContent = `手を選んでスタート`;
+          badge.className = `janken-verdict verdict-draw`;
+        }
+        if (trace) {
+          trace.innerHTML = `<pre>te = [<span class="tok-str">'gu'</span>, <span class="tok-str">'tyoki'</span>, <span class="tok-str">'pa'</span>]\na = random.<span class="tok-fn">randint</span>(<span class="tok-num">0</span>, <span class="tok-num">2</span>)  <span class="tok-comment"># まだ実行していません</span>\n<span class="tok-fn">print</span>(te[a])</pre>`;
+        }
+        return;
+      }
+
+      const pHand = JANKEN_HANDS[appState.janken.player];
+      const cHand = JANKEN_HANDS[appState.janken.cpu];
+      if (pIcon) pIcon.innerHTML = getHandSvg(pHand.idx);
+      if (cIcon) cIcon.innerHTML = getHandSvg(cHand.idx);
+      if (pLabel) pLabel.textContent = `${pHand.label} (${pHand.idx})`;
+      if (cLabel) cLabel.textContent = `${cHand.label} ('${cHand.code}')`;
+
+      if (badge) {
+        if (appState.janken.verdict === 'win') {
+          badge.textContent = `あなたの勝ち！`;
+          badge.className = `janken-verdict verdict-win`;
+        } else if (appState.janken.verdict === 'lose') {
+          badge.textContent = `コンピュータの勝ち`;
+          badge.className = `janken-verdict verdict-lose`;
+        } else {
+          badge.textContent = `あいこ！`;
+          badge.className = `janken-verdict verdict-draw`;
+        }
+      }
+
+      if (trace) {
+        trace.innerHTML = `<pre>te = [<span class="tok-str">'gu'</span>, <span class="tok-str">'tyoki'</span>, <span class="tok-str">'pa'</span>]\na = random.<span class="tok-fn">randint</span>(<span class="tok-num">0</span>, <span class="tok-num">2</span>)  <span class="tok-comment"># a = ${cHand.idx}</span>\n<span class="tok-fn">print</span>(te[a])  <span class="tok-comment"># -&gt; ${cHand.code}</span></pre>`;
+      }
+    }
+
+    function playJanken(playerIdx) {
+      const cpuIdx = Math.floor(Math.random() * 3);
+      appState.janken.player = playerIdx;
+      appState.janken.cpu = cpuIdx;
+      if (playerIdx === cpuIdx) {
+        appState.janken.verdict = 'draw';
+        appState.janken.draws += 1;
+      } else if ((playerIdx === 0 && cpuIdx === 1) || (playerIdx === 1 && cpuIdx === 2) || (playerIdx === 2 && cpuIdx === 0)) {
+        appState.janken.verdict = 'win';
+        appState.janken.wins += 1;
+      } else {
+        appState.janken.verdict = 'lose';
+        appState.janken.losses += 1;
+      }
+      updateJankenUi();
+      saveAppState();
+    }
+
+    function resetJankenLab() {
+      appState.janken = { player: null, cpu: null, verdict: null, wins: 0, draws: 0, losses: 0 };
+      updateJankenUi();
+      saveAppState();
+    }
+
+    function switchRandomMode(mode) {
+      appState.randomMode = mode;
+      const diceBtn = document.getElementById('mode-dice-btn');
+      const jankenBtn = document.getElementById('mode-janken-btn');
+      const dicePane = document.getElementById('random-lab-dice');
+      const jankenPane = document.getElementById('random-lab-janken');
+
+      if (diceBtn) diceBtn.setAttribute('aria-pressed', mode === 'dice' ? 'true' : 'false');
+      if (jankenBtn) jankenBtn.setAttribute('aria-pressed', mode === 'janken' ? 'true' : 'false');
+      if (dicePane) dicePane.style.display = mode === 'dice' ? 'grid' : 'none';
+      if (jankenPane) jankenPane.style.display = mode === 'janken' ? 'grid' : 'none';
+      saveAppState();
+    }
+
+    /* Function Lab */
+    function renderFnVisual(presetKey, a1, a2, retVal) {
+      const svg = document.getElementById('fn-preview-svg');
+      const cap = document.getElementById('fn-visual-caption');
+      if (!svg) return;
+
+      if (presetKey === 'circle') {
+        const radiusPx = 14 + (Math.min(20, Math.max(1, a1)) / 20) * 48;
+        svg.innerHTML = `
+          <circle cx="130" cy="75" r="${radiusPx.toFixed(1)}" fill="var(--primary-soft)" stroke="var(--primary)" stroke-width="3.5" />
+          <line x1="130" y1="75" x2="${(130 + radiusPx).toFixed(1)}" y2="75" stroke="var(--secondary)" stroke-width="2.5" stroke-linecap="round" />
+          <circle cx="130" cy="75" r="3.5" fill="var(--secondary)" />
+          <text x="130" y="67" text-anchor="middle" font-size="11" font-weight="800" fill="var(--secondary)">r=${a1}</text>
+        `;
+      } else if (presetKey === 'triangle') {
+        const w = 40 + (Math.min(20, Math.max(1, a1)) / 20) * 140;
+        const h = 30 + (Math.min(20, Math.max(1, a2)) / 20) * 85;
+        const x1 = 130 - w / 2;
+        const x2 = 130 + w / 2;
+        const yBottom = 130;
+        const yTop = yBottom - h;
+        svg.innerHTML = `
+          <polygon points="${x1.toFixed(1)},${yBottom} ${x2.toFixed(1)},${yBottom} 130,${yTop.toFixed(1)}" fill="var(--tertiary-soft)" stroke="var(--tertiary)" stroke-width="3.5" stroke-linejoin="round" />
+          <line x1="130" y1="${yTop.toFixed(1)}" x2="130" y2="${yBottom}" stroke="var(--secondary)" stroke-width="2" stroke-dasharray="4 3" />
+          <text x="130" y="145" text-anchor="middle" font-size="11" font-weight="800" fill="var(--on-surface)">底辺 a=${a1} / 高さ h=${a2}</text>
+        `;
+      } else {
+        svg.innerHTML = `
+          <rect x="42" y="28" width="176" height="94" rx="22" fill="var(--secondary-soft)" stroke="var(--secondary)" stroke-width="3" />
+          <text x="130" y="62" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface-variant)">税抜 ${a1} 円 + 税10%</text>
+          <text x="130" y="96" text-anchor="middle" font-size="22" font-weight="900" fill="var(--primary)">${retVal} 円</text>
+        `;
+      }
+      if (cap) cap.textContent = FN_PRESETS[presetKey].compute(a1, a2).caption;
+    }
+
+    function updateFnLabUi() {
+      const preset = FN_PRESETS[appState.fn.preset] || FN_PRESETS.circle;
+      const selectEl = document.getElementById('fn-preset-select');
+      const arg1Label = document.getElementById('fn-arg1-label');
+      const arg1Range = document.getElementById('fn-arg1-range');
+      const arg1Num = document.getElementById('fn-arg1-num');
+      const arg2Group = document.getElementById('fn-arg2-group');
+      const arg2Label = document.getElementById('fn-arg2-label');
+      const arg2Range = document.getElementById('fn-arg2-range');
+      const arg2Num = document.getElementById('fn-arg2-num');
+      const codeBox = document.getElementById('fn-live-code');
+
+      if (selectEl) selectEl.value = appState.fn.preset;
+      if (arg1Label) arg1Label.textContent = preset.arg1Label;
+      if (arg1Range) {
+        arg1Range.min = preset.arg1Min;
+        arg1Range.max = preset.arg1Max;
+        arg1Range.step = appState.fn.preset === 'tax' ? '100' : '1';
+        arg1Range.value = appState.fn.arg1;
+      }
+      if (arg1Num) {
+        arg1Num.min = preset.arg1Min;
+        arg1Num.max = preset.arg1Max;
+        arg1Num.value = appState.fn.arg1;
+      }
+
+      if (arg2Group) arg2Group.style.display = preset.hasArg2 ? 'flex' : 'none';
+      if (preset.hasArg2) {
+        if (arg2Label) arg2Label.textContent = preset.arg2Label;
+        if (arg2Range) {
+          arg2Range.min = preset.arg2Min;
+          arg2Range.max = preset.arg2Max;
+          arg2Range.value = appState.fn.arg2;
+        }
+        if (arg2Num) {
+          arg2Num.min = preset.arg2Min;
+          arg2Num.max = preset.arg2Max;
+          arg2Num.value = appState.fn.arg2;
+        }
+      }
+
+      if (codeBox) codeBox.innerHTML = preset.codeHtml(appState.fn.arg1, appState.fn.arg2);
+
+      const res = preset.compute(appState.fn.arg1, appState.fn.arg2);
+      const stepCall = document.getElementById('trace-step-call');
+      const stepArgs = document.getElementById('trace-step-args');
+      const stepExpr = document.getElementById('trace-step-expr');
+      const stepRet = document.getElementById('trace-step-ret');
+      const outEl = document.getElementById('fn-console-out');
+
+      if (stepCall) stepCall.textContent = res.call;
+      if (stepArgs) stepArgs.textContent = res.args;
+      if (stepExpr) stepExpr.textContent = res.expr;
+      if (stepRet) stepRet.textContent = res.ret;
+      if (outEl) outEl.textContent = `>>> ${res.ret}`;
+
+      renderFnVisual(appState.fn.preset, appState.fn.arg1, appState.fn.arg2, res.ret);
+    }
+
+    function changeFnPreset(presetKey) {
+      appState.fn.preset = presetKey;
+      if (presetKey === 'tax') {
+        appState.fn.arg1 = 1200;
+      } else {
+        appState.fn.arg1 = 5;
+        appState.fn.arg2 = 8;
+      }
+      updateFnLabUi();
+      saveAppState();
+    }
+
+    function syncFnArg1FromSlider(val) {
+      const n = Number(val);
+      if (!Number.isFinite(n)) return;
+      appState.fn.arg1 = n;
+      const numInput = document.getElementById('fn-arg1-num');
+      if (numInput) numInput.value = n;
+      updateFnLabUi();
+      saveAppState();
+    }
+
+    function syncFnArg1FromNumber(val) {
+      const preset = FN_PRESETS[appState.fn.preset] || FN_PRESETS.circle;
+      let n = Number(val);
+      if (!Number.isFinite(n)) return;
+      n = Math.max(preset.arg1Min, Math.min(preset.arg1Max, n));
+      appState.fn.arg1 = n;
+      const sliderInput = document.getElementById('fn-arg1-range');
+      if (sliderInput) sliderInput.value = n;
+      updateFnLabUi();
+      saveAppState();
+    }
+
+    function syncFnArg2FromSlider(val) {
+      const n = Number(val);
+      if (!Number.isFinite(n)) return;
+      appState.fn.arg2 = n;
+      const numInput = document.getElementById('fn-arg2-num');
+      if (numInput) numInput.value = n;
+      updateFnLabUi();
+      saveAppState();
+    }
+
+    function syncFnArg2FromNumber(val) {
+      const preset = FN_PRESETS[appState.fn.preset] || FN_PRESETS.triangle;
+      let n = Number(val);
+      if (!Number.isFinite(n)) return;
+      n = Math.max(preset.arg2Min || 1, Math.min(preset.arg2Max || 20, n));
+      appState.fn.arg2 = n;
+      const sliderInput = document.getElementById('fn-arg2-range');
+      if (sliderInput) sliderInput.value = n;
+      updateFnLabUi();
+      saveAppState();
+    }
+
+    /* API Simulator */
+    function updateApiCityOptions() {
+      const serviceSelect = document.getElementById('api-service-select');
+      const paramSelect = document.getElementById('api-param-select');
+      const paramLabel = document.getElementById('api-param-label');
+      if (!serviceSelect || !paramSelect) return;
+
+      const serviceKey = serviceSelect.value;
+      appState.api.service = serviceKey;
+      const data = API_DATA[serviceKey] || API_DATA.weather;
+      if (paramLabel) paramLabel.textContent = data.paramLabel;
+
+      paramSelect.innerHTML = data.items.map((item, idx) => `<option value="${idx}">${item.label}</option>`).join('');
+      if (appState.api.paramIdx >= data.items.length) appState.api.paramIdx = 0;
+      paramSelect.value = `${appState.api.paramIdx}`;
+      runApiSimulation();
+    }
+
+    function runApiSimulation() {
+      const serviceSelect = document.getElementById('api-service-select');
+      const paramSelect = document.getElementById('api-param-select');
+      const serviceKey = serviceSelect ? serviceSelect.value : appState.api.service;
+      const paramIdx = paramSelect ? Number(paramSelect.value) : 0;
+
+      appState.api.service = serviceKey;
+      appState.api.paramIdx = Number.isFinite(paramIdx) ? paramIdx : 0;
+
+      const data = API_DATA[serviceKey] || API_DATA.weather;
+      const item = data.items[appState.api.paramIdx] || data.items[0];
+
+      const reqEl = document.getElementById('api-req-text');
+      const srvEl = document.getElementById('api-server-text');
+      const sumEl = document.getElementById('api-human-summary');
+      const detEl = document.getElementById('api-human-detail');
+      const jsonEl = document.getElementById('api-json-output');
+
+      if (reqEl) reqEl.textContent = item.req;
+      if (srvEl) srvEl.textContent = data.serverNote;
+      if (sumEl) sumEl.textContent = item.summary;
+      if (detEl) detEl.textContent = item.detail;
+      if (jsonEl) jsonEl.innerHTML = `<pre>${item.json}</pre>`;
+
+      saveAppState();
+    }
+
+    /* Quiz */
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      if (!container) return;
+
+      let correctCount = 0;
+      let answeredCount = 0;
+
+      const html = QUIZ_QUESTIONS.map((q, qIdx) => {
+        const chosen = appState.quizAnswers[q.id];
+        const hasAnswered = chosen !== undefined && chosen !== null;
+        if (hasAnswered) {
+          answeredCount += 1;
+          if (chosen === q.correct) correctCount += 1;
+        }
+
+        const optionsHtml = q.options.map((optText, oIdx) => {
+          let cls = 'quiz-opt-btn';
+          if (hasAnswered) {
+            if (oIdx === q.correct) cls += ' is-correct';
+            else if (oIdx === chosen) cls += ' is-wrong';
+            else cls += ' is-dimmed';
+          }
+          const letter = ['A', 'B', 'C', 'D'][oIdx];
+          return `<button type="button" class="${cls}" ${hasAnswered ? 'disabled' : ''} onclick="answerQuiz('${q.id}', ${oIdx})">
+            <span style="font-weight: 900; min-width: 20px;">${letter}.</span>
+            <span>${optText}</span>
+          </button>`;
+        }).join('');
+
+        const fbClass = hasAnswered
+          ? (chosen === q.correct ? 'quiz-feedback is-visible quiz-feedback--correct' : 'quiz-feedback is-visible quiz-feedback--wrong')
+          : 'quiz-feedback';
+        const fbPrefix = hasAnswered
+          ? (chosen === q.correct ? '<strong>正解！</strong> ' : '<strong>惜しい！</strong> ')
+          : '';
+
+        return `
+          <article class="quiz-card">
+            <div class="quiz-q-header">
+              <span class="quiz-num">Q${qIdx + 1}</span>
+              <p class="quiz-q-text">${q.text}</p>
+            </div>
+            <div class="quiz-options">${optionsHtml}</div>
+            <div class="${fbClass}">${fbPrefix}${q.explanation}</div>
+          </article>
+        `;
+      }).join('');
+
+      container.innerHTML = html;
+
+      const scoreEl = document.getElementById('quiz-score-val');
+      const countEl = document.getElementById('quiz-answered-count');
+      const fillEl = document.getElementById('quiz-progress-fill');
+      if (scoreEl) scoreEl.textContent = `${correctCount} / ${QUIZ_QUESTIONS.length}`;
+      if (countEl) countEl.textContent = `（${answeredCount}問回答済み）`;
+      if (fillEl) fillEl.style.width = `${(correctCount / QUIZ_QUESTIONS.length) * 100}%`;
+    }
+
+    function answerQuiz(qId, optIdx) {
+      if (appState.quizAnswers[qId] !== undefined) return;
+      appState.quizAnswers[qId] = optIdx;
+      renderQuiz();
+      saveAppState();
+    }
+
+    function resetQuiz(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `もう一度押してリセット`;
+        setTimeout(() => {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.innerHTML = `<i data-lucide="rotate-ccw" width="17" height="17" aria-hidden="true"></i> やり直す`;
+            if (window.lucide) window.lucide.createIcons();
+          }
+        }, 3500);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.innerHTML = `<i data-lucide="rotate-ccw" width="17" height="17" aria-hidden="true"></i> やり直す`;
+      }
+      appState.quizAnswers = {};
+      renderQuiz();
+      if (window.lucide) window.lucide.createIcons();
+      saveAppState();
+    }
+
+    /* Scroll Reveal */
+    function initScrollReveal() {
+      const items = document.querySelectorAll('.reveal-item');
+      if (!('IntersectionObserver' in window)) {
+        items.forEach((el) => el.classList.add('is-visible'));
+        return;
+      }
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      items.forEach((el) => observer.observe(el));
+    }
+
+    /* App Init */
+    async function initApp() {
+      await loadAppState();
+
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+
+      switchRandomMode(appState.randomMode);
+      updateDiceUi();
+      updateJankenUi();
+      updateFnLabUi();
+
+      const apiSvc = document.getElementById('api-service-select');
+      if (apiSvc) apiSvc.value = appState.api.service || 'weather';
+      updateApiCityOptions();
+
+      renderQuiz();
+      initScrollReveal();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

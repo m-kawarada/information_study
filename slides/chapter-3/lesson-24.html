@@ -1,0 +1,2634 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="sticker">
+  <title>24 アルゴリズムの表現｜情報Ⅰ 学習ポータル</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..900;1,9..40,400..900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js" defer></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Sticker) */
+      --background: #fef7ff;
+      --surface-container-low: #ffffff;
+      --surface-container: #f8eef8;
+      --surface-container-high: #f2e8f2;
+
+      /* Ink */
+      --on-surface: #2e1a28;
+      --on-surface-variant: #604868;
+
+      /* Rules */
+      --outline: #907898;
+      --outline-variant: #dcc8e0;
+
+      /* Accents */
+      --primary: #c2207f;
+      --on-primary: #ffffff;
+      --primary-container: #f080c0;
+      --on-primary-container: #2e1a28;
+      --secondary: #7c52aa;
+      --on-secondary: #ffffff;
+      --secondary-container: #efe7fa;
+      --tertiary: #0096cc;
+      --tertiary-container: #e0f4fc;
+      --error: #c53030;
+      --on-error: #ffffff;
+      --error-container: #fee2e2;
+
+      /* Data series */
+      --data-1: #c2207f;
+      --data-2: #7c52aa;
+      --data-3: #0096cc;
+      --data-4: #d96a00;
+      --data-context: #c8b8d0;
+
+      /* Fonts (Japanese + DM Sans) */
+      --font-headline: 'Noto Sans JP', 'DM Sans', sans-serif;
+      --font-body: 'Noto Sans JP', 'DM Sans', sans-serif;
+      --font-label: 'Noto Sans JP', 'DM Sans', sans-serif;
+
+      /* Shape */
+      --rounded: 1rem;
+      --rounded-lg: 2rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --shadow-pink: 0 4px 16px rgb(224 64 160 / 0.2);
+      --shadow-pink-deep: 0 10px 28px rgb(224 64 160 / 0.32);
+      --shadow-grape: 0 4px 16px rgb(124 82 170 / 0.2);
+      --shadow-grape-deep: 0 10px 28px rgb(124 82 170 / 0.3);
+      --shadow-sky: 0 4px 16px rgb(0 150 204 / 0.2);
+      --shadow-sky-deep: 0 10px 28px rgb(0 150 204 / 0.28);
+      --pop-scale: scale(1.03);
+      --press-scale: scale(0.97);
+      --lift: translateY(-4px);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+      /* Shared tokens */
+      --positive: #15803d;
+      --positive-container: #dcfce7;
+      --warning: #b45309;
+      --warning-container: #fef3c7;
+      --focus: #c2207f;
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2.125rem, 1.35rem + 2.8vw, 3.5rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.25rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Page Grid */
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Portal Top Bar */
+    .portal-header {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-sky);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .portal-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .portal-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-weight: 800;
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+      letter-spacing: -0.02em;
+    }
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.25rem;
+      height: 2.25rem;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+      flex-shrink: 0;
+    }
+    .progress-pill-wrap {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background: var(--surface-container);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+    }
+    .progress-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .progress-track {
+      width: 110px;
+      height: 10px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    /* Lesson Sequence Strip */
+    .lesson-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .lesson-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+    .lesson-pill.is-current {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: var(--shadow-pink);
+    }
+    .lesson-pill.is-done {
+      background: var(--secondary-container);
+      color: var(--secondary);
+    }
+
+    /* Section Jump Nav */
+    .section-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .nav-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: var(--label-size);
+      font-weight: 700;
+      transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-short) var(--ease-out);
+    }
+    .nav-chip:hover {
+      background: var(--surface-container-high);
+      transform: var(--pop-scale);
+    }
+
+    /* Typography */
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .display em, .section-title em {
+      font-style: normal;
+      color: var(--primary);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--headline-size);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .subhead {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--subhead-size);
+      line-height: 1.3;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      margin-bottom: var(--space-md);
+    }
+    .kicker.is-grape {
+      background: var(--secondary-container);
+      color: var(--secondary);
+    }
+    .kicker.is-sky {
+      background: var(--tertiary-container);
+      color: var(--on-surface);
+    }
+    .prose {
+      max-width: 65ch;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .prose-muted {
+      max-width: 65ch;
+      margin: 0;
+      color: var(--on-surface-variant);
+    }
+
+    /* Hero */
+    .hero-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-2xl) var(--space-xl);
+      display: grid;
+      gap: var(--space-xl);
+    }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .stat-tile {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .stat-tile.is-sky { background: var(--tertiary-container); }
+    .stat-tile.is-grape { background: var(--secondary-container); }
+    .stat-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .stat-figure {
+      font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.35rem);
+      font-weight: 900;
+      line-height: 1.1;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+    .stat-figure.is-pink { color: var(--primary); }
+    .stat-figure.is-grape { color: var(--secondary); }
+    .stat-caption {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Sections */
+    .lesson-section {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .section-header {
+      display: grid;
+      gap: var(--space-xs);
+      justify-items: start;
+    }
+
+    /* Cards */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .card:nth-child(3n+2) { box-shadow: var(--shadow-sky); }
+    .card:nth-child(3n+3) { box-shadow: var(--shadow-grape); }
+
+    .lab-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-sky);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .lab-panel.is-pink { box-shadow: var(--shadow-pink); }
+    .lab-panel.is-grape { box-shadow: var(--shadow-grape); }
+
+    .lab-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .lab-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--tertiary-container);
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .lab-badge.is-done {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+
+    /* Buttons & Segmented Controls */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border: 0;
+      border-radius: var(--rounded-full);
+      font-size: var(--body-size);
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) { transform: var(--pop-scale); }
+    .btn:active:not(:disabled) { transform: var(--press-scale); }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .btn-primary:hover:not(:disabled) { box-shadow: var(--shadow-pink-deep); }
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+    .btn-secondary:hover:not(:disabled) { box-shadow: var(--shadow-grape-deep); }
+    .btn-soft {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .btn-soft:hover:not(:disabled) { background: var(--surface-container-high); }
+    .btn-quiet {
+      background: transparent;
+      color: var(--primary);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .btn-quiet:hover:not(:disabled) { background: var(--surface-container); }
+
+    .btn-sm {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: var(--label-size);
+    }
+
+    .segmented {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      background: var(--surface-container-high);
+      padding: var(--space-xs);
+      border-radius: var(--rounded-full);
+    }
+    .seg-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: 0;
+      border-radius: var(--rounded-full);
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+    .seg-btn:hover { transform: var(--pop-scale); color: var(--on-surface); }
+    .seg-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+
+    /* Inputs */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .input-pill {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      width: 120px;
+      transition: border-color var(--dur-micro) var(--ease-out);
+    }
+    .input-pill:focus {
+      border-color: var(--primary);
+    }
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: var(--space-md);
+    }
+
+    /* Lab 1: Sort Challenge */
+    .sort-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .sort-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .sort-item.is-selected {
+      background: var(--primary-container);
+      box-shadow: var(--shadow-pink);
+    }
+    .sort-item.is-correct {
+      background: var(--positive-container);
+    }
+    .sort-item.is-wrong {
+      background: var(--error-container);
+    }
+    .sort-item-main {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      flex: 1;
+      cursor: pointer;
+      min-height: 44px;
+    }
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2rem;
+      height: 2rem;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 900;
+      font-size: var(--label-size);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+    .sort-text {
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .sort-actions {
+      display: inline-flex;
+      gap: var(--space-xs);
+      flex-shrink: 0;
+    }
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border: 0;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-short) var(--ease-out);
+    }
+    .icon-btn:hover:not(:disabled) {
+      background: var(--primary);
+      color: var(--on-primary);
+      transform: var(--pop-scale);
+    }
+    .icon-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    /* Feedback Banner */
+    .feedback-box {
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .feedback-box.is-success {
+      background: var(--positive-container);
+      color: var(--on-surface);
+    }
+    .feedback-box.is-error {
+      background: var(--error-container);
+      color: var(--on-surface);
+    }
+    .feedback-box.is-warning {
+      background: var(--warning-container);
+      color: var(--on-surface);
+    }
+    .feedback-title {
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    /* Section 2: JIS Symbol Encyclopedia */
+    .jis-explorer {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+    .jis-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(175px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .jis-card-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: var(--space-sm);
+      padding: var(--space-lg) var(--space-md);
+      border: 0;
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      box-shadow: var(--shadow-sky);
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .jis-card-btn:hover {
+      transform: var(--lift);
+      box-shadow: var(--shadow-sky-deep);
+    }
+    .jis-card-btn.is-active {
+      background: var(--primary-container);
+      box-shadow: var(--shadow-pink-deep);
+      transform: var(--lift);
+    }
+    .jis-name {
+      font-weight: 800;
+      font-size: var(--body-size);
+    }
+    .jis-role-tag {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      background: var(--surface-container-low);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+    }
+    .jis-detail-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg);
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+    .jis-detail-preview {
+      width: 150px;
+      height: 110px;
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-sm);
+    }
+    .jis-examples {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+    .example-chip {
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--secondary-container);
+      color: var(--secondary);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+
+    /* Lab 2: Flowchart Simulator */
+    .sim-wrapper {
+      container-type: inline-size;
+    }
+    .sim-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    @container (max-width: 760px) {
+      .sim-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    .flow-canvas-box {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 380px;
+    }
+    .flow-svg {
+      width: 100%;
+      max-width: 440px;
+      height: auto;
+      display: block;
+    }
+    .flow-node-shape {
+      fill: var(--surface-container-low);
+      stroke: var(--outline);
+      stroke-width: 2.5;
+      transition: fill var(--dur-short) var(--ease-out), stroke var(--dur-short) var(--ease-out), stroke-width var(--dur-short) var(--ease-out);
+    }
+    .flow-node.is-active .flow-node-shape {
+      fill: var(--primary-container);
+      stroke: var(--primary);
+      stroke-width: 4;
+    }
+    .flow-node.is-visited .flow-node-shape {
+      fill: var(--tertiary-container);
+      stroke: var(--tertiary);
+      stroke-width: 3;
+    }
+    .flow-node-text {
+      fill: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 700;
+      text-anchor: middle;
+      dominant-baseline: central;
+    }
+    .flow-edge {
+      color: var(--outline);
+      stroke: var(--outline);
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+      transition: color var(--dur-short) var(--ease-out), stroke var(--dur-short) var(--ease-out), stroke-width var(--dur-short) var(--ease-out);
+    }
+    .flow-edge.is-active {
+      color: var(--primary);
+      stroke: var(--primary);
+      stroke-width: 4;
+    }
+    .flow-edge-label {
+      fill: var(--secondary);
+      font-family: var(--font-label);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .trace-panel {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .var-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(90px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .var-box {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      text-align: center;
+    }
+    .var-name {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .var-val {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+    .trace-log {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-height: 110px;
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+    .trace-step-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .trace-step-pill.is-latest {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .output-pill {
+      background: var(--secondary-container);
+      color: var(--secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Section 3: Activity Diagram & Comparison */
+    .activity-stage {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .activity-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .time-readout {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background: var(--surface-container-low);
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      box-shadow: var(--shadow-grape);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .time-readout strong {
+      color: var(--primary);
+      font-size: 1.25rem;
+    }
+    .activity-svg {
+      width: 100%;
+      max-width: 780px;
+      height: auto;
+      margin: 0 auto;
+      display: block;
+    }
+    .act-bar {
+      fill: var(--on-surface);
+      rx: 4;
+    }
+    .act-node {
+      fill: var(--surface-container-low);
+      stroke: var(--outline);
+      stroke-width: 2.5;
+      transition: fill var(--dur-short) var(--ease-out), stroke var(--dur-short) var(--ease-out);
+    }
+    .act-node.is-running {
+      fill: var(--primary-container);
+      stroke: var(--primary);
+      stroke-width: 3.5;
+    }
+    .act-node.is-finished {
+      fill: var(--tertiary-container);
+      stroke: var(--tertiary);
+      stroke-width: 3;
+    }
+    .act-progress-track {
+      fill: var(--surface-container-high);
+    }
+    .act-progress-fill {
+      fill: var(--tertiary);
+      transition: width var(--dur-micro) linear;
+    }
+
+    /* Comparison Table */
+    .table-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-grape);
+      padding: var(--space-lg);
+      overflow-x: auto;
+    }
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 520px;
+    }
+    .compare-table th {
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 800;
+      text-align: left;
+      padding: var(--space-md);
+    }
+    .compare-table th:first-child { border-radius: var(--rounded) 0 0 var(--rounded); }
+    .compare-table th:last-child { border-radius: 0 var(--rounded) var(--rounded) 0; }
+    .compare-table td {
+      padding: var(--space-md);
+      vertical-align: top;
+      color: var(--on-surface);
+    }
+    .compare-table tbody tr:nth-child(even) td {
+      background: var(--surface-container);
+    }
+    .compare-table tbody tr:nth-child(even) td:first-child { border-radius: var(--rounded) 0 0 var(--rounded); }
+    .compare-table tbody tr:nth-child(even) td:last-child { border-radius: 0 var(--rounded) var(--rounded) 0; }
+
+    /* Section 4: 3 Conditions & Bug Fix Lab */
+    .conditions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .condition-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 900;
+      font-size: 1.125rem;
+      box-shadow: var(--shadow-pink);
+    }
+    .card:nth-child(2) .condition-num {
+      background: var(--secondary);
+      box-shadow: var(--shadow-grape);
+    }
+    .card:nth-child(3) .condition-num {
+      background: var(--on-surface);
+      box-shadow: var(--shadow-sky);
+    }
+
+    .bug-code-box {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .bug-line {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      font-weight: 700;
+    }
+    .bug-line.is-suspect {
+      background: var(--warning-container);
+    }
+    .bug-line.is-fixed {
+      background: var(--positive-container);
+    }
+    .fix-options {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .fix-btn {
+      width: 100%;
+      justify-content: flex-start;
+      text-align: left;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+    }
+    .fix-btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .fix-btn.is-correct {
+      background: var(--positive-container);
+    }
+    .fix-btn.is-wrong {
+      background: var(--error-container);
+    }
+
+    /* Section 5: Quiz */
+    .quiz-list {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .quiz-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-grape);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .quiz-opt-btn {
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      border: 0;
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-short) var(--ease-out);
+    }
+    .quiz-opt-btn:hover {
+      transform: var(--pop-scale);
+      background: var(--surface-container-high);
+    }
+    .quiz-opt-btn.is-correct {
+      background: var(--positive-container);
+      color: var(--on-surface);
+    }
+    .quiz-opt-btn.is-wrong {
+      background: var(--error-container);
+      color: var(--on-surface);
+    }
+
+    /* Footer */
+    .portal-footer {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-xl);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .source-note {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Entrance Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-bounce);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-xl);
+      }
+      .hero-panel, .lab-panel {
+        padding: var(--space-lg) var(--space-md);
+      }
+      .jis-detail-card {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .jis-detail-preview {
+        width: 100%;
+      }
+      .sort-item {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .sort-actions {
+        justify-content: flex-end;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- Portal Navigation & Progress -->
+    <header class="portal-header">
+      <div class="portal-top-row">
+        <div class="portal-brand">
+          <span class="brand-mark" aria-hidden="true">
+            <i data-lucide="cpu" width="18" height="18"></i>
+          </span>
+          <span>情報Ⅰ 学習ポータル｜第3章 コンピュータを活用する</span>
+        </div>
+        <div class="progress-pill-wrap" aria-live="polite">
+          <span class="progress-label" id="mastery-text">体験ラボ進捗 0 / 4</span>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="mastery-bar"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lesson-strip" aria-label="第3章の単元構成">
+        <span class="lesson-pill is-done">21 コンピュータとは何か</span>
+        <span class="lesson-pill is-done">22 ソフトウェアの仕組み</span>
+        <span class="lesson-pill is-done">23 演算の仕組み</span>
+        <span class="lesson-pill is-current" aria-current="step">24 アルゴリズムの表現</span>
+        <span class="lesson-pill">25 プログラムの基本構造 1</span>
+      </div>
+
+      <nav class="section-nav" aria-label="ページ内目次">
+        <a class="nav-chip" href="#sec-algo">1. 手順を明確にする</a>
+        <a class="nav-chip" href="#sec-flow">2. フローチャートとJIS記号</a>
+        <a class="nav-chip" href="#sec-activity">3. アクティビティ図と並行処理</a>
+        <a class="nav-chip" href="#sec-conditions">4. コンピュータと3大条件</a>
+        <a class="nav-chip" href="#sec-quiz">5. 理解度チェック</a>
+      </nav>
+    </header>
+
+    <!-- Hero Panel -->
+    <section class="hero-panel reveal">
+      <div>
+        <span class="kicker">Lesson 24 ・ プログラム設計の第一歩</span>
+        <h1 class="display">手順を<em>見える化</em>する アルゴリズムの表現</h1>
+        <p class="prose-muted" style="margin-top: var(--space-md);">
+          前の単元（21〜23）でコンピュータの仕組みと0・1の計算を学びました。次は、いよいよ問題を解決する「手順」を組み立てる番です。誰が読んでも迷わない図解のルールを、動かしながら身につけましょう。
+        </p>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat-tile">
+          <span class="stat-label">JIS標準の主な記号</span>
+          <span class="stat-figure is-pink">5種類</span>
+          <span class="stat-caption">端子・処理・判断・入出力・ループ端</span>
+        </div>
+        <div class="stat-tile is-sky">
+          <span class="stat-label">代表的な図解手法</span>
+          <span class="stat-figure">2通り</span>
+          <span class="stat-caption">フローチャートとアクティビティ図</span>
+        </div>
+        <div class="stat-tile is-grape">
+          <span class="stat-label">コンピュータが動かす必須条件</span>
+          <span class="stat-figure is-grape">3つの原則</span>
+          <span class="stat-caption">効率・必ず終了・曖昧さゼロ</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: 手順を明確にする -->
+    <section id="sec-algo" class="lesson-section reveal">
+      <div class="section-header">
+        <span class="kicker">1. 手順を明確にする</span>
+        <h2 class="section-title">問題解決の手順が<em>アルゴリズム</em></h2>
+        <p class="prose">
+          ある問題を解決するための明確な手順のことを<strong>アルゴリズム</strong>といいます。たとえば料理のレシピや電車の乗り換え案内もアルゴリズムの一種です。相手に手順を正確に伝えるには、<strong>文章で表現する方法</strong>と、矢印や記号で<strong>図解する方法</strong>があります。
+        </p>
+      </div>
+
+      <div class="card-grid">
+        <article class="card">
+          <h3 class="subhead">文章での表現</h3>
+          <p class="prose-muted">
+            「1. お湯を沸かす → 2. 麺を入れる → 3. 3分待つ」のように番号つきで書きます。気軽ですが、条件分岐が増えると長くなり見落としやすくなります。
+          </p>
+        </article>
+        <article class="card">
+          <h3 class="subhead">図解での表現</h3>
+          <p class="prose-muted">
+            処理の向きや条件の分かれ道を線と図形で表します。全体の流れや分岐・繰り返しの構造を一目で把握できるのが強みです。
+          </p>
+        </article>
+        <article class="card">
+          <h3 class="subhead">なぜ「明確さ」が必要？</h3>
+          <p class="prose-muted">
+            人間なら「いい感じに」で通じても、コンピュータは空気を読めません。次の単元でプログラミング言語を書く前に、手順の抜けや順番ミスをなくす必要があります。
+          </p>
+        </article>
+      </div>
+
+      <!-- Lab 1: Procedure Ordering Mini-game -->
+      <div class="lab-panel is-pink">
+        <div class="lab-header">
+          <div>
+            <span class="kicker">体験ラボ 1 ・ 手順並べ替えチャレンジ</span>
+            <h3 class="subhead" style="margin-bottom: 0;">正しい順番に並べ替えてアルゴリズムを完成させよう</h3>
+          </div>
+          <span class="lab-badge" id="badge-lab1">未クリア</span>
+        </div>
+
+        <div class="controls-row">
+          <div class="field-group">
+            <span class="field-label">テーマを選ぶ</span>
+            <div class="segmented" role="group" aria-label="並べ替えテーマ選択">
+              <button type="button" class="seg-btn is-active" data-sort-scenario="vending" onclick="selectSortScenario('vending')">自動販売機で飲み物を買う</button>
+              <button type="button" class="seg-btn" data-sort-scenario="grade" onclick="selectSortScenario('grade')">テストの合否判定</button>
+              <button type="button" class="seg-btn" data-sort-scenario="morning" onclick="selectSortScenario('morning')">朝の通学準備</button>
+            </div>
+          </div>
+        </div>
+
+        <p class="prose-muted" id="sort-instruction">
+          右側の「上へ・下へ」ボタン（または2つのカードを順にタップして入れ替え）で、問題が解決する正しい手順に並べ替えてください。
+        </p>
+
+        <div class="sort-list" id="sort-list"></div>
+
+        <div class="controls-row">
+          <button type="button" class="btn btn-primary" onclick="checkSortOrder()">
+            <i data-lucide="check-circle-2" width="18" height="18" aria-hidden="true"></i>
+            <span>手順をチェックする</span>
+          </button>
+          <button type="button" class="btn btn-soft" onclick="shuffleCurrentSort()">
+            <i data-lucide="shuffle" width="18" height="18" aria-hidden="true"></i>
+            <span>シャッフルし直す</span>
+          </button>
+        </div>
+
+        <div class="feedback-box" id="sort-feedback" aria-live="polite">
+          <div class="feedback-title">ヒント</div>
+          <p class="prose-muted" style="margin: 0;">スタートからゴールまで、前提条件がそろってから次の操作に進むのがポイントです。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: フローチャート（流れ図） -->
+    <section id="sec-flow" class="lesson-section reveal">
+      <div class="section-header">
+        <span class="kicker is-sky">2. フローチャート（流れ図）</span>
+        <h2 class="section-title">JIS標準記号で<em>処理の流れ</em>を描く</h2>
+        <p class="prose">
+          <strong>フローチャート（流れ図）</strong>は、JIS（日本産業規格）などで定められた記号と流れ線を使って処理手順を図解したものです。単純な手順を分かりやすく表せる一方、<strong>複数の作業を同時進行（並行処理）で表すのは苦手</strong>という特徴があります。
+        </p>
+      </div>
+
+      <!-- JIS Standard Symbols Explorer -->
+      <div class="jis-explorer">
+        <div class="jis-cards" role="tablist" aria-label="JIS標準記号一覧">
+          <button type="button" class="jis-card-btn is-active" role="tab" aria-selected="true" data-jis="terminal" onclick="selectJisSymbol('terminal')">
+            <svg width="110" height="54" viewBox="0 0 110 54" aria-hidden="true">
+              <rect x="10" y="9" width="90" height="36" rx="18" fill="var(--tertiary-container)" stroke="var(--on-surface)" stroke-width="2.5" />
+              <text x="55" y="27" fill="var(--on-surface)" font-size="13" font-weight="800" text-anchor="middle" dominant-baseline="central">開始 / 終了</text>
+            </svg>
+            <span class="jis-name">端子</span>
+            <span class="jis-role-tag">開始・終了</span>
+          </button>
+
+          <button type="button" class="jis-card-btn" role="tab" aria-selected="false" data-jis="process" onclick="selectJisSymbol('process')">
+            <svg width="110" height="54" viewBox="0 0 110 54" aria-hidden="true">
+              <rect x="12" y="9" width="86" height="36" rx="4" fill="var(--surface-container)" stroke="var(--on-surface)" stroke-width="2.5" />
+              <text x="55" y="27" fill="var(--on-surface)" font-size="13" font-weight="800" text-anchor="middle" dominant-baseline="central">計算・代入</text>
+            </svg>
+            <span class="jis-name">処理</span>
+            <span class="jis-role-tag">計算や作業</span>
+          </button>
+
+          <button type="button" class="jis-card-btn" role="tab" aria-selected="false" data-jis="decision" onclick="selectJisSymbol('decision')">
+            <svg width="110" height="54" viewBox="0 0 110 54" aria-hidden="true">
+              <polygon points="55,5 102,27 55,49 8,27" fill="var(--primary-container)" stroke="var(--on-surface)" stroke-width="2.5" />
+              <text x="55" y="27" fill="var(--on-surface)" font-size="12" font-weight="800" text-anchor="middle" dominant-baseline="central">条件？</text>
+            </svg>
+            <span class="jis-name">判断</span>
+            <span class="jis-role-tag">条件分岐</span>
+          </button>
+
+          <button type="button" class="jis-card-btn" role="tab" aria-selected="false" data-jis="io" onclick="selectJisSymbol('io')">
+            <svg width="110" height="54" viewBox="0 0 110 54" aria-hidden="true">
+              <polygon points="22,9 100,9 88,45 10,45" fill="var(--secondary-container)" stroke="var(--on-surface)" stroke-width="2.5" />
+              <text x="55" y="27" fill="var(--on-surface)" font-size="12" font-weight="800" text-anchor="middle" dominant-baseline="central">入力・表示</text>
+            </svg>
+            <span class="jis-name">データ</span>
+            <span class="jis-role-tag">入出力</span>
+          </button>
+
+          <button type="button" class="jis-card-btn" role="tab" aria-selected="false" data-jis="loop" onclick="selectJisSymbol('loop')">
+            <svg width="110" height="54" viewBox="0 0 110 54" aria-hidden="true">
+              <polygon points="22,5 88,5 98,14 98,23 12,23 12,14" fill="var(--warning-container)" stroke="var(--on-surface)" stroke-width="2.2" />
+              <polygon points="12,31 98,31 98,40 88,49 22,49 12,40" fill="var(--warning-container)" stroke="var(--on-surface)" stroke-width="2.2" />
+              <text x="55" y="15" fill="var(--on-surface)" font-size="10" font-weight="800" text-anchor="middle" dominant-baseline="central">ループ開始</text>
+              <text x="55" y="40" fill="var(--on-surface)" font-size="10" font-weight="800" text-anchor="middle" dominant-baseline="central">ループ終了</text>
+            </svg>
+            <span class="jis-name">ループ端</span>
+            <span class="jis-role-tag">繰り返し</span>
+          </button>
+        </div>
+
+        <div class="jis-detail-card" id="jis-detail-card" aria-live="polite">
+          <div class="jis-detail-preview" id="jis-detail-svg"></div>
+          <div>
+            <h3 class="subhead" id="jis-detail-title">端子（開始・終了）</h3>
+            <p class="prose" id="jis-detail-desc"></p>
+            <div class="jis-examples" id="jis-detail-examples"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lab 2: Flowchart Simulator -->
+      <div class="lab-panel sim-wrapper">
+        <div class="lab-header">
+          <div>
+            <span class="kicker is-sky">体験ラボ 2 ・ フローチャート・シミュレーター</span>
+            <h3 class="subhead" style="margin-bottom: 0;">値を変えて1ステップずつ動きを追跡してみよう</h3>
+          </div>
+          <span class="lab-badge" id="badge-lab2">未実行</span>
+        </div>
+
+        <div class="controls-row">
+          <div class="field-group">
+            <span class="field-label">アルゴリズム例を選ぶ</span>
+            <div class="segmented" role="group" aria-label="フローチャート例選択">
+              <button type="button" class="seg-btn is-active" data-sim="evenodd" onclick="selectSimPreset('evenodd')">偶数・奇数判定</button>
+              <button type="button" class="seg-btn" data-sim="passfail" onclick="selectSimPreset('passfail')">テスト合否判定</button>
+              <button type="button" class="seg-btn" data-sim="sumloop" onclick="selectSimPreset('sumloop')">1〜Nの合計（ループ）</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="sim-input-val" id="sim-input-label">入力する整数 x</label>
+            <input class="input-pill" type="number" id="sim-input-val" value="15" min="1" max="999" oninput="onSimInputChange(this.value)">
+          </div>
+        </div>
+
+        <div class="sim-layout">
+          <div class="flow-canvas-box">
+            <svg class="flow-svg" id="flow-sim-svg" viewBox="0 0 420 420" role="img" aria-label="選択中のアルゴリズムのフローチャート"></svg>
+          </div>
+
+          <div class="trace-panel">
+            <div class="controls-row">
+              <button type="button" class="btn btn-primary btn-sm" id="btn-sim-step" onclick="stepSimulator()">
+                <i data-lucide="step-forward" width="16" height="16" aria-hidden="true"></i>
+                <span>1ステップ進む</span>
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-sim-auto" onclick="toggleAutoSimulator()">
+                <i data-lucide="play" width="16" height="16" aria-hidden="true"></i>
+                <span id="btn-sim-auto-label">自動再生</span>
+              </button>
+              <button type="button" class="btn btn-soft btn-sm" onclick="resetSimulator()">
+                <i data-lucide="rotate-ccw" width="16" height="16" aria-hidden="true"></i>
+                <span>リセット</span>
+              </button>
+            </div>
+
+            <div>
+              <span class="field-label">変数の状態（メモリの中身）</span>
+              <div class="var-grid" id="sim-vars" style="margin-top: var(--space-xs);"></div>
+            </div>
+
+            <div>
+              <span class="field-label">実行トレース（現在の処理）</span>
+              <div class="trace-log" id="sim-trace-log" style="margin-top: var(--space-xs);" aria-live="polite"></div>
+            </div>
+
+            <div class="output-pill" id="sim-output">出力結果：まだ出力されていません</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: アクティビティ図 -->
+    <section id="sec-activity" class="lesson-section reveal">
+      <div class="section-header">
+        <span class="kicker is-grape">3. アクティビティ図</span>
+        <h2 class="section-title"><em>同時進行</em>の作業を見やすく表す</h2>
+        <p class="prose">
+          <strong>アクティビティ図</strong>も一連の処理手順を図解する図ですが、フローチャートとの大きな違いは<strong>並行した処理（同時進行）を分かりやすく表せる</strong>点です。太い横棒（同期バー）で作業を分岐（フォーク）させ、両方が終わるのを待って合流（ジョイン）させます。
+        </p>
+      </div>
+
+      <!-- Lab 3: Parallel Activity vs Serial Flowchart -->
+      <div class="lab-panel is-grape">
+        <div class="lab-header">
+          <div>
+            <span class="kicker is-grape">体験ラボ 3 ・ 並行処理シミュレーター</span>
+            <h3 class="subhead" style="margin-bottom: 0;">「朝の準備（トースト3分＋着替え3分）」を直列と並行で比べよう</h3>
+          </div>
+          <span class="lab-badge" id="badge-lab3">未体験</span>
+        </div>
+
+        <div class="activity-metrics">
+          <div class="segmented" role="group" aria-label="図の種類を切り替え">
+            <button type="button" class="seg-btn is-active" data-act-mode="activity" onclick="setActivityMode('activity')">アクティビティ図（並行処理）</button>
+            <button type="button" class="seg-btn" data-act-mode="serial" onclick="setActivityMode('serial')">フローチャート（1本道・直列）</button>
+          </div>
+
+          <div class="time-readout" aria-live="polite">
+            <span>経過時間：</span>
+            <strong id="act-timer">0.0 分</strong>
+            <span id="act-total-hint" class="prose-muted" style="font-size: var(--label-size);">（合計 3.0分）</span>
+          </div>
+        </div>
+
+        <div class="activity-stage">
+          <svg class="activity-svg" id="activity-svg" viewBox="0 0 760 280" role="img" aria-label="直列処理と並行処理の比較図"></svg>
+          <div class="controls-row" style="justify-content: space-between;">
+            <div style="display: flex; gap: var(--space-sm); flex-wrap: wrap;">
+              <button type="button" class="btn btn-primary" id="btn-act-play" onclick="playActivityDemo()">
+                <i data-lucide="play" width="18" height="18" aria-hidden="true"></i>
+                <span>シミュレーション再生</span>
+              </button>
+              <button type="button" class="btn btn-soft" onclick="resetActivityDemo()">
+                <i data-lucide="rotate-ccw" width="18" height="18" aria-hidden="true"></i>
+                <span>リセット</span>
+              </button>
+            </div>
+            <p class="prose-muted" id="act-caption" style="font-size: var(--label-size);">
+              フォーク（分岐バー）で2つのレーンに分かれ、ジョイン（同期バー）で両方の完了を待ちます。
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Comparison Table -->
+      <div class="table-card">
+        <h3 class="subhead">フローチャートとアクティビティ図の違い</h3>
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>比較ポイント</th>
+              <th>フローチャート（流れ図）</th>
+              <th>アクティビティ図</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>得意な表現</strong></td>
+              <td>順番に1つずつ進める単純な手順、条件分岐やループ</td>
+              <td>複数の作業を同時に進めるワークフローやシステム全体の流れ</td>
+            </tr>
+            <tr>
+              <td><strong>並行処理の表現</strong></td>
+              <td>1本の流れで描くため同時進行の表現が難しい</td>
+              <td>フォーク・ジョイン（同期バー）で同時進行を直感的に描ける</td>
+            </tr>
+            <tr>
+              <td><strong>主な記号</strong></td>
+              <td>JIS記号（端子・処理・判断・データ・ループ端）</td>
+              <td>開始ノード・アクション・フォーク／ジョイン・終了ノード</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 4: コンピュータとアルゴリズムの3大条件 -->
+    <section id="sec-conditions" class="lesson-section reveal">
+      <div class="section-header">
+        <span class="kicker">4. コンピュータとアルゴリズム</span>
+        <h2 class="section-title">コンピュータで動かすための<em>3つの条件</em></h2>
+        <p class="prose">
+          プログラムとは、アルゴリズムをプログラミング言語で記述したものです。コンピュータに正しく仕事をさせるには、アルゴリズム自体が次の3つの条件を満たしていなければなりません。
+        </p>
+      </div>
+
+      <div class="conditions-grid">
+        <article class="card">
+          <span class="condition-num">1</span>
+          <h3 class="subhead">容量や時間を考慮する</h3>
+          <p class="prose-muted">
+            命令を記録するメモリ容量や、実行にかかる時間が現実的であることが大切です。同じ答えが出るなら、より少ない回数・少ない容量で済む工夫が必要です。
+          </p>
+        </article>
+        <article class="card">
+          <span class="condition-num">2</span>
+          <h3 class="subhead">必ず終了する</h3>
+          <p class="prose-muted">
+            何回繰り返しても構いませんが、条件を満たして<strong>必ず終了</strong>しなければなりません。終わりがないと「無限ループ」になり、フリーズの原因になります。
+          </p>
+        </article>
+        <article class="card">
+          <span class="condition-num">3</span>
+          <h3 class="subhead">曖昧さがなく迷わない</h3>
+          <p class="prose-muted">
+            「だいたい」「適当に」といった曖昧な表現をなくし、誰が・どのコンピュータが実行しても同じ判断・同じ結果になるように定義します。
+          </p>
+        </article>
+      </div>
+
+      <!-- Lab 4: Bug Inspector & Fixer -->
+      <div class="lab-panel is-pink">
+        <div class="lab-header">
+          <div>
+            <span class="kicker">体験ラボ 4 ・ ダメなアルゴリズム添削ラボ</span>
+            <h3 class="subhead" style="margin-bottom: 0;">3つの失敗ケースをテスト実行して、正しい手順に直そう</h3>
+          </div>
+          <span class="lab-badge" id="badge-lab4">修正 0 / 3</span>
+        </div>
+
+        <div class="segmented" role="group" aria-label="失敗ケース選択">
+          <button type="button" class="seg-btn is-active" data-bug="0" onclick="selectBugCase(0)">ケースA：終わらない計算</button>
+          <button type="button" class="seg-btn" data-bug="1" onclick="selectBugCase(1)">ケースB：曖昧なレシピ</button>
+          <button type="button" class="seg-btn" data-bug="2" onclick="selectBugCase(2)">ケースC：ムダが多すぎる探索</button>
+        </div>
+
+        <div class="bug-code-box" id="bug-code-box"></div>
+
+        <div class="controls-row">
+          <button type="button" class="btn btn-secondary" onclick="runBugTest()">
+            <i data-lucide="bug" width="18" height="18" aria-hidden="true"></i>
+            <span>このままテスト実行してみる</span>
+          </button>
+        </div>
+
+        <div class="feedback-box" id="bug-test-result" aria-live="polite">
+          <div class="feedback-title">実行前の待機状態</div>
+          <p class="prose-muted" style="margin: 0;">上の手順をテスト実行して、どの条件に違反しているか確かめましょう。</p>
+        </div>
+
+        <div>
+          <span class="field-label">修正案を選んで直す</span>
+          <div class="fix-options" id="bug-fix-options" style="margin-top: var(--space-xs);"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: 理解度チェック -->
+    <section id="sec-quiz" class="lesson-section reveal">
+      <div class="section-header">
+        <span class="kicker is-grape">5. 理解度チェック</span>
+        <h2 class="section-title">Lesson 24 <em>まとめクイズ</em></h2>
+        <p class="prose">
+          次の単元「25 プログラムの基本構造 1」へ進む前に、4問のチェックで要点を定着させましょう。
+        </p>
+      </div>
+
+      <div class="quiz-list" id="quiz-list"></div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="portal-footer">
+      <div>
+        <p class="source-note">出典：『新編情報Ⅰ』第3章 コンピュータを活用する（24 アルゴリズムの表現）</p>
+        <p class="source-note" id="reset-status-msg">学習進捗・クイズの回答は自動的に保存されます。</p>
+      </div>
+      <div style="display: flex; gap: var(--space-sm); flex-wrap: wrap; align-items: center;">
+        <button type="button" class="btn btn-soft btn-sm" id="btn-reset-all" onclick="handleResetAll(this)">
+          <i data-lucide="trash-2" width="16" height="16" aria-hidden="true"></i>
+          <span>学習記録をリセット</span>
+        </button>
+        <a class="btn btn-primary btn-sm" href="#sec-algo">
+          <i data-lucide="arrow-up" width="16" height="16" aria-hidden="true"></i>
+          <span>ページ先頭へ戻る</span>
+        </a>
+      </div>
+    </footer>
+
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    /* =========================================
+       State & Persistence
+    ========================================= */
+    const appState = {
+      lab1Done: false,
+      lab2Done: false,
+      lab3Done: false,
+      fixedBugs: [false, false, false],
+      quizAnswers: [null, null, null, null]
+    };
+
+    async function loadSavedState() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.getAppState !== 'function') {
+        return;
+      }
+      try {
+        const saved = await window.notebookAppApi.getAppState();
+        if (saved && typeof saved === 'object') {
+          if (typeof saved.lab1Done === 'boolean') appState.lab1Done = saved.lab1Done;
+          if (typeof saved.lab2Done === 'boolean') appState.lab2Done = saved.lab2Done;
+          if (typeof saved.lab3Done === 'boolean') appState.lab3Done = saved.lab3Done;
+          if (Array.isArray(saved.fixedBugs) && saved.fixedBugs.length === 3) {
+            appState.fixedBugs = saved.fixedBugs.map(Boolean);
+          }
+          if (Array.isArray(saved.quizAnswers) && saved.quizAnswers.length === 4) {
+            appState.quizAnswers = saved.quizAnswers;
+          }
+        }
+      } catch (e) {
+        // Ignore state load error gracefully
+      }
+    }
+
+    async function saveAppState() {
+      updateMasteryUI();
+      if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== 'function') {
+        return;
+      }
+      try {
+        await window.notebookAppApi.setAppState({
+          lab1Done: appState.lab1Done,
+          lab2Done: appState.lab2Done,
+          lab3Done: appState.lab3Done,
+          fixedBugs: appState.fixedBugs,
+          quizAnswers: appState.quizAnswers
+        });
+      } catch (e) {
+        // Ignore save error gracefully
+      }
+    }
+
+    function updateMasteryUI() {
+      const lab4Done = appState.fixedBugs.every(Boolean);
+      const completed = [appState.lab1Done, appState.lab2Done, appState.lab3Done, lab4Done].filter(Boolean).length;
+      const pct = Math.round((completed / 4) * 100);
+
+      const textEl = document.getElementById('mastery-text');
+      const barEl = document.getElementById('mastery-bar');
+      if (textEl) textEl.textContent = `体験ラボ進捗 ${completed} / 4`;
+      if (barEl) barEl.style.width = `${pct}%`;
+
+      const b1 = document.getElementById('badge-lab1');
+      if (b1) {
+        b1.textContent = appState.lab1Done ? `クリア済み` : `未クリア`;
+        b1.classList.toggle('is-done', appState.lab1Done);
+      }
+      const b2 = document.getElementById('badge-lab2');
+      if (b2) {
+        b2.textContent = appState.lab2Done ? `実行済み` : `未実行`;
+        b2.classList.toggle('is-done', appState.lab2Done);
+      }
+      const b3 = document.getElementById('badge-lab3');
+      if (b3) {
+        b3.textContent = appState.lab3Done ? `体験済み` : `未体験`;
+        b3.classList.toggle('is-done', appState.lab3Done);
+      }
+      const fixedCount = appState.fixedBugs.filter(Boolean).length;
+      const b4 = document.getElementById('badge-lab4');
+      if (b4) {
+        b4.textContent = `修正 ${fixedCount} / 3`;
+        b4.classList.toggle('is-done', lab4Done);
+      }
+    }
+
+    /* =========================================
+       Lab 1: Procedure Ordering Mini-Game
+    ========================================= */
+    const SORT_SCENARIOS = {
+      vending: {
+        title: `自動販売機で飲み物を買う`,
+        steps: [
+          { id: 0, text: `飲みたい商品の値段を確認する` },
+          { id: 1, text: `お金（または電子マネー）を投入する` },
+          { id: 2, text: `光っている商品ボタンを押す` },
+          { id: 3, text: `取り出し口から飲み物とおつりを取る` }
+        ],
+        errorHint: `お金を入れる前にボタンを押しても商品は出てきません。値段確認 → 投入 → 選択 → 受け取りの順を確認しましょう。`
+      },
+      grade: {
+        title: `テストの合否判定`,
+        steps: [
+          { id: 0, text: `テストの点数（score）を入力する` },
+          { id: 1, text: `score が 70 以上かどうか判定する` },
+          { id: 2, text: `70以上なら「合格」、未満なら「再テスト」と決める` },
+          { id: 3, text: `判定結果を画面に表示して終了する` }
+        ],
+        errorHint: `点数を入力する前に判定したり、判定する前に結果を表示したりすると正しい結果が出ません。入力 → 判断 → 結果決定 → 表示の順です。`
+      },
+      morning: {
+        title: `朝の通学準備`,
+        steps: [
+          { id: 0, text: `アラームで起きて天気をチェックする` },
+          { id: 1, text: `天気と気温に合わせて制服や持ち物（傘など）を用意する` },
+          { id: 2, text: `朝食をとって歯をみがく` },
+          { id: 3, text: `玄関で忘れ物がないか確認して出発する` }
+        ],
+        errorHint: `出かける前に持ち物を揃え、出発直前に忘れ物チェックをすることで失敗を防げます。`
+      }
+    };
+
+    let currentSortKey = 'vending';
+    let currentSortOrder = [];
+    let selectedSwapIdx = null;
+    let sortCheckedState = null;
+
+    function shuffleOrder(len) {
+      const arr = Array.from({ length: len }, (_, i) => i);
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = arr[i];
+        arr[i] = arr[j];
+        arr[j] = tmp;
+      }
+      if (arr.every((v, idx) => v === idx)) {
+        const tmp = arr[0];
+        arr[0] = arr[1];
+        arr[1] = tmp;
+      }
+      return arr;
+    }
+
+    function selectSortScenario(key) {
+      if (!SORT_SCENARIOS[key]) return;
+      currentSortKey = key;
+      document.querySelectorAll('[data-sort-scenario]').forEach((btn) => {
+        btn.classList.toggle('is-active', btn.dataset.sortScenario === key);
+      });
+      shuffleCurrentSort();
+    }
+
+    function shuffleCurrentSort() {
+      const scenario = SORT_SCENARIOS[currentSortKey];
+      currentSortOrder = shuffleOrder(scenario.steps.length);
+      selectedSwapIdx = null;
+      sortCheckedState = null;
+      renderSortList();
+      const fb = document.getElementById('sort-feedback');
+      if (fb) {
+        fb.className = 'feedback-box';
+        fb.innerHTML = `<div class="feedback-title">シャッフルしました</div><p class="prose-muted" style="margin:0;">「${scenario.title}」を正しい手順に並べ替えてチェックしてください。</p>`;
+      }
+    }
+
+    function moveSortItem(index, dir) {
+      const target = index + dir;
+      if (target < 0 || target >= currentSortOrder.length) return;
+      const tmp = currentSortOrder[index];
+      currentSortOrder[index] = currentSortOrder[target];
+      currentSortOrder[target] = tmp;
+      selectedSwapIdx = null;
+      sortCheckedState = null;
+      renderSortList();
+    }
+
+    function tapSortItem(index) {
+      if (selectedSwapIdx === null) {
+        selectedSwapIdx = index;
+      } else if (selectedSwapIdx === index) {
+        selectedSwapIdx = null;
+      } else {
+        const tmp = currentSortOrder[selectedSwapIdx];
+        currentSortOrder[selectedSwapIdx] = currentSortOrder[index];
+        currentSortOrder[index] = tmp;
+        selectedSwapIdx = null;
+        sortCheckedState = null;
+      }
+      renderSortList();
+    }
+
+    function renderSortList() {
+      const list = document.getElementById('sort-list');
+      if (!list) return;
+      const scenario = SORT_SCENARIOS[currentSortKey];
+      list.innerHTML = currentSortOrder.map((stepId, idx) => {
+        const step = scenario.steps[stepId];
+        let cls = 'sort-item';
+        if (selectedSwapIdx === idx) cls += ' is-selected';
+        if (sortCheckedState) {
+          cls += stepId === idx ? ' is-correct' : ' is-wrong';
+        }
+        return `
+          <div class="${cls}">
+            <div class="sort-item-main" role="button" tabindex="0" onclick="tapSortItem(${idx})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();tapSortItem(${idx});}">
+              <span class="step-num">${idx + 1}</span>
+              <span class="sort-text">${step.text}</span>
+            </div>
+            <div class="sort-actions">
+              <button type="button" class="icon-btn" aria-label="ステップ${idx + 1}を上に移動" onclick="moveSortItem(${idx}, -1)" ${idx === 0 ? 'disabled' : ''}>
+                <i data-lucide="arrow-up" width="18" height="18" aria-hidden="true"></i>
+              </button>
+              <button type="button" class="icon-btn" aria-label="ステップ${idx + 1}を下に移動" onclick="moveSortItem(${idx}, 1)" ${idx === currentSortOrder.length - 1 ? 'disabled' : ''}>
+                <i data-lucide="arrow-down" width="18" height="18" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function checkSortOrder() {
+      const scenario = SORT_SCENARIOS[currentSortKey];
+      const allCorrect = currentSortOrder.every((stepId, idx) => stepId === idx);
+      sortCheckedState = allCorrect ? 'ok' : 'ng';
+      renderSortList();
+
+      const fb = document.getElementById('sort-feedback');
+      if (!fb) return;
+
+      if (allCorrect) {
+        fb.className = 'feedback-box is-success';
+        fb.innerHTML = `
+          <div class="feedback-title">正解！明確なアルゴリズムになりました</div>
+          <p class="prose" style="margin:0;">「${scenario.title}」の順番に矛盾がありません。このように1つずつ手順を確定させることで、文章でも図でも正確に伝えられます。</p>
+        `;
+        if (!appState.lab1Done) {
+          appState.lab1Done = true;
+          saveAppState();
+        }
+      } else {
+        fb.className = 'feedback-box is-error';
+        fb.innerHTML = `
+          <div class="feedback-title">まだ順番にズレがあります</div>
+          <p class="prose" style="margin:0;">${scenario.errorHint}</p>
+        `;
+      }
+    }
+
+    /* =========================================
+       Section 2: JIS Symbol Encyclopedia
+    ========================================= */
+    const JIS_DATA = {
+      terminal: {
+        title: `端子（開始・終了）`,
+        desc: `フローチャートの最初と最後に必ず配置し、「どこから始まり、どこで終わるか」を示します。文字は「開始」「終了」と書きます。`,
+        examples: [`開始`, `終了`],
+        svg: `<svg width="130" height="72" viewBox="0 0 130 72" aria-hidden="true">
+                <rect x="14" y="16" width="102" height="40" rx="20" fill="var(--tertiary-container)" stroke="var(--on-surface)" stroke-width="2.5"/>
+                <text x="65" y="36" fill="var(--on-surface)" font-size="14" font-weight="800" text-anchor="middle" dominant-baseline="central">開始 / 終了</text>
+              </svg>`
+      },
+      process: {
+        title: `処理（長方形）`,
+        desc: `変数への値の代入や四則演算、データの並び替えなど、コンピュータ内部で行う具体的な作業や計算を表します。`,
+        examples: [`sum ← 0`, `x ← x + 1`, `お湯を沸かす`],
+        svg: `<svg width="130" height="72" viewBox="0 0 130 72" aria-hidden="true">
+                <rect x="14" y="16" width="102" height="40" rx="4" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="2.5"/>
+                <text x="65" y="36" fill="var(--on-surface)" font-size="14" font-weight="800" text-anchor="middle" dominant-baseline="central">x ← x + 1</text>
+              </svg>`
+      },
+      decision: {
+        title: `判断（ひし形）`,
+        desc: `条件式を判定して流れを2つ（または複数）に分岐させます。出る流れ線には必ず「Yes / No」や「真 / 偽」などの条件を書きます。`,
+        examples: [`x % 2 == 0 ?`, `点数 >= 70 ?`, `残高は十分か`],
+        svg: `<svg width="130" height="72" viewBox="0 0 130 72" aria-hidden="true">
+                <polygon points="65,8 120,36 65,64 10,36" fill="var(--primary-container)" stroke="var(--on-surface)" stroke-width="2.5"/>
+                <text x="65" y="36" fill="var(--on-surface)" font-size="13" font-weight="800" text-anchor="middle" dominant-baseline="central">x >= 70 ?</text>
+              </svg>`
+      },
+      io: {
+        title: `データ・入出力（平行四辺形）`,
+        desc: `キーボードやセンサーからのデータ入力、ディスプレイへの表示やファイルへの出力など、外部とのやり取りを表します。`,
+        examples: [`x を入力する`, `結果を表示する`, `レシートを印刷`],
+        svg: `<svg width="130" height="72" viewBox="0 0 130 72" aria-hidden="true">
+                <polygon points="26,16 118,16 104,56 12,56" fill="var(--secondary-container)" stroke="var(--on-surface)" stroke-width="2.5"/>
+                <text x="65" y="36" fill="var(--on-surface)" font-size="13" font-weight="800" text-anchor="middle" dominant-baseline="central">入力・表示</text>
+              </svg>`
+      },
+      loop: {
+        title: `ループ端（繰り返しの上下ペア）`,
+        desc: `指定した回数や条件の間、同じ処理を繰り返す範囲を上下のペアで挟んで表します。開始記号に繰り返し条件を記述します。`,
+        examples: [`i を 1 から N まで`, `条件が真の間`, `配列の要素すべて`],
+        svg: `<svg width="130" height="82" viewBox="0 0 130 82" aria-hidden="true">
+                <polygon points="24,6 106,6 118,17 118,32 12,32 12,17" fill="var(--warning-container)" stroke="var(--on-surface)" stroke-width="2.2"/>
+                <text x="65" y="20" fill="var(--on-surface)" font-size="11" font-weight="800" text-anchor="middle" dominant-baseline="central">i: 1 → N</text>
+                <polygon points="12,50 118,50 118,65 106,76 24,76 12,65" fill="var(--warning-container)" stroke="var(--on-surface)" stroke-width="2.2"/>
+                <text x="65" y="63" fill="var(--on-surface)" font-size="11" font-weight="800" text-anchor="middle" dominant-baseline="central">ループ終端</text>
+              </svg>`
+      }
+    };
+
+    function selectJisSymbol(key) {
+      const data = JIS_DATA[key];
+      if (!data) return;
+
+      document.querySelectorAll('[data-jis]').forEach((btn) => {
+        const active = btn.dataset.jis === key;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+
+      const svgEl = document.getElementById('jis-detail-svg');
+      const titleEl = document.getElementById('jis-detail-title');
+      const descEl = document.getElementById('jis-detail-desc');
+      const exEl = document.getElementById('jis-detail-examples');
+
+      if (svgEl) svgEl.innerHTML = data.svg;
+      if (titleEl) titleEl.textContent = data.title;
+      if (descEl) descEl.textContent = data.desc;
+      if (exEl) {
+        exEl.innerHTML = data.examples.map((ex) => `<span class="example-chip">${ex}</span>`).join('');
+      }
+    }
+
+    /* =========================================
+       Lab 2: Interactive Flowchart Simulator
+    ========================================= */
+    const SIM_PRESETS = {
+      evenodd: {
+        label: `入力する整数 x`,
+        defaultVal: 15,
+        min: 1,
+        max: 999,
+        svg: `
+          <g id="edge-s-in" class="flow-edge"><line x1="210" y1="54" x2="210" y2="86" /><polygon points="205,80 215,80 210,88" fill="currentColor" /></g>
+          <g id="edge-in-dec" class="flow-edge"><line x1="210" y1="130" x2="210" y2="162" /><polygon points="205,156 215,156 210,164" fill="currentColor" /></g>
+          <g id="edge-dec-yes" class="flow-edge">
+            <polyline points="140,202 95,202 95,258" />
+            <polygon points="90,252 100,252 95,260" fill="currentColor" />
+            <text x="114" y="192" class="flow-edge-label">Yes</text>
+          </g>
+          <g id="edge-dec-no" class="flow-edge">
+            <polyline points="280,202 325,202 325,258" />
+            <polygon points="320,252 330,252 325,260" fill="currentColor" />
+            <text x="294" y="192" class="flow-edge-label">No</text>
+          </g>
+          <g id="edge-yes-end" class="flow-edge"><polyline points="95,304 95,342 210,342 210,362" /><polygon points="205,356 215,356 210,364" fill="currentColor" /></g>
+          <g id="edge-no-end" class="flow-edge"><polyline points="325,304 325,342 210,342 210,362" /><polygon points="205,356 215,356 210,364" fill="currentColor" /></g>
+
+          <g id="node-start" class="flow-node"><rect class="flow-node-shape" x="155" y="14" width="110" height="40" rx="20"/><text class="flow-node-text" x="210" y="34">開始</text></g>
+          <g id="node-input" class="flow-node"><polygon class="flow-node-shape" points="145,88 290,88 275,130 130,130"/><text class="flow-node-text" x="210" y="109">x を入力</text></g>
+          <g id="node-dec" class="flow-node"><polygon class="flow-node-shape" points="210,164 282,202 210,240 138,202"/><text class="flow-node-text" x="210" y="202">x % 2 == 0 ?</text></g>
+          <g id="node-yes" class="flow-node"><polygon class="flow-node-shape" points="32,260 170,260 158,304 20,304"/><text class="flow-node-text" x="95" y="282">「偶数」を表示</text></g>
+          <g id="node-no" class="flow-node"><polygon class="flow-node-shape" points="262,260 400,260 388,304 250,304"/><text class="flow-node-text" x="325" y="282">「奇数」を表示</text></g>
+          <g id="node-end" class="flow-node"><rect class="flow-node-shape" x="155" y="364" width="110" height="40" rx="20"/><text class="flow-node-text" x="210" y="384">終了</text></g>
+        `,
+        buildTrace(val) {
+          const x = Math.max(1, Math.min(999, Math.floor(Number(val) || 15)));
+          const isEven = x % 2 === 0;
+          return [
+            { node: 'node-start', edge: null, vars: { x: '-' }, msg: `アルゴリズムを開始します`, out: null },
+            { node: 'node-input', edge: 'edge-s-in', vars: { x }, msg: `入力として x = ${x} を受け取りました`, out: null },
+            { node: 'node-dec', edge: 'edge-in-dec', vars: { x }, msg: `${x} ÷ 2 の余り（${x % 2}）が 0 か判定 → ${isEven ? 'Yes' : 'No'}`, out: null },
+            { node: isEven ? 'node-yes' : 'node-no', edge: isEven ? 'edge-dec-yes' : 'edge-dec-no', vars: { x }, msg: isEven ? `「偶数（Guusuu）」を出力します` : `「奇数（Kisuu）」を出力します`, out: isEven ? `${x} は 偶数 です` : `${x} は 奇数 です` },
+            { node: 'node-end', edge: isEven ? 'edge-yes-end' : 'edge-no-end', vars: { x }, msg: `すべての処理が完了し、終了しました`, out: null }
+          ];
+        }
+      },
+      passfail: {
+        label: `テストの点数 score`,
+        defaultVal: 78,
+        min: 0,
+        max: 100,
+        svg: `
+          <g id="edge-s-in" class="flow-edge"><line x1="210" y1="54" x2="210" y2="86" /><polygon points="205,80 215,80 210,88" fill="currentColor" /></g>
+          <g id="edge-in-dec" class="flow-edge"><line x1="210" y1="130" x2="210" y2="162" /><polygon points="205,156 215,156 210,164" fill="currentColor" /></g>
+          <g id="edge-dec-yes" class="flow-edge">
+            <polyline points="138,202 95,202 95,258" />
+            <polygon points="90,252 100,252 95,260" fill="currentColor" />
+            <text x="114" y="192" class="flow-edge-label">Yes</text>
+          </g>
+          <g id="edge-dec-no" class="flow-edge">
+            <polyline points="282,202 325,202 325,258" />
+            <polygon points="320,252 330,252 325,260" fill="currentColor" />
+            <text x="294" y="192" class="flow-edge-label">No</text>
+          </g>
+          <g id="edge-yes-end" class="flow-edge"><polyline points="95,304 95,342 210,342 210,362" /><polygon points="205,356 215,356 210,364" fill="currentColor" /></g>
+          <g id="edge-no-end" class="flow-edge"><polyline points="325,304 325,342 210,342 210,362" /><polygon points="205,356 215,356 210,364" fill="currentColor" /></g>
+
+          <g id="node-start" class="flow-node"><rect class="flow-node-shape" x="155" y="14" width="110" height="40" rx="20"/><text class="flow-node-text" x="210" y="34">開始</text></g>
+          <g id="node-input" class="flow-node"><polygon class="flow-node-shape" points="135,88 298,88 283,130 120,130"/><text class="flow-node-text" x="210" y="109">score を入力</text></g>
+          <g id="node-dec" class="flow-node"><polygon class="flow-node-shape" points="210,164 284,202 210,240 136,202"/><text class="flow-node-text" x="210" y="202">score >= 70 ?</text></g>
+          <g id="node-yes" class="flow-node"><rect class="flow-node-shape" x="25" y="260" width="140" height="44" rx="4"/><text class="flow-node-text" x="95" y="282">判定 ←「合格」</text></g>
+          <g id="node-no" class="flow-node"><rect class="flow-node-shape" x="255" y="260" width="140" height="44" rx="4"/><text class="flow-node-text" x="325" y="282">判定 ←「追試」</text></g>
+          <g id="node-end" class="flow-node"><rect class="flow-node-shape" x="155" y="364" width="110" height="40" rx="20"/><text class="flow-node-text" x="210" y="384">終了</text></g>
+        `,
+        buildTrace(val) {
+          const score = Math.max(0, Math.min(100, Math.floor(Number(val) || 0)));
+          const pass = score >= 70;
+          return [
+            { node: 'node-start', edge: null, vars: { score: '-', 判定: '-' }, msg: `合否判定を開始します`, out: null },
+            { node: 'node-input', edge: 'edge-s-in', vars: { score, 判定: '-' }, msg: `score = ${score} を読み込みました`, out: null },
+            { node: 'node-dec', edge: 'edge-in-dec', vars: { score, 判定: '-' }, msg: `${score} >= 70 か判断 → ${pass ? 'Yes' : 'No'}`, out: null },
+            { node: pass ? 'node-yes' : 'node-no', edge: pass ? 'edge-dec-yes' : 'edge-dec-no', vars: { score, 判定: pass ? '合格' : '追試' }, msg: pass ? `変数「判定」に合格を代入しました` : `変数「判定」に追試を代入しました`, out: `${score}点 → 判定：${pass ? '合格！' : '追試（もう一歩！）'}` },
+            { node: 'node-end', edge: pass ? 'edge-yes-end' : 'edge-no-end', vars: { score, 判定: pass ? '合格' : '追試' }, msg: `判定が完了し、終了しました`, out: null }
+          ];
+        }
+      },
+      sumloop: {
+        label: `足す上限 N (1〜6)`,
+        defaultVal: 4,
+        min: 1,
+        max: 6,
+        svg: `
+          <g id="edge-s-in" class="flow-edge"><line x1="210" y1="48" x2="210" y2="66" /><polygon points="205,60 215,60 210,68" fill="currentColor" /></g>
+          <g id="edge-in-init" class="flow-edge"><line x1="210" y1="106" x2="210" y2="124" /><polygon points="205,118 215,118 210,126" fill="currentColor" /></g>
+          <g id="edge-init-ls" class="flow-edge"><line x1="210" y1="166" x2="210" y2="184" /><polygon points="205,178 215,178 210,186" fill="currentColor" /></g>
+          <g id="edge-ls-proc" class="flow-edge"><line x1="210" y1="226" x2="210" y2="244" /><polygon points="205,238 215,238 210,246" fill="currentColor" /></g>
+          <g id="edge-proc-le" class="flow-edge"><line x1="210" y1="286" x2="210" y2="304" /><polygon points="205,298 215,298 210,306" fill="currentColor" /></g>
+          <g id="edge-le-out" class="flow-edge"><line x1="210" y1="346" x2="210" y2="364" /><polygon points="205,358 215,358 210,366" fill="currentColor" /></g>
+          <g id="edge-loop-back" class="flow-edge">
+            <polyline points="295,326 356,326 356,206 297,206" />
+            <polygon points="303,201 303,211 295,206" fill="currentColor" />
+            <text x="364" y="266" class="flow-edge-label">反復</text>
+          </g>
+
+          <g id="node-start" class="flow-node"><rect class="flow-node-shape" x="155" y="10" width="110" height="38" rx="19"/><text class="flow-node-text" x="210" y="29">開始</text></g>
+          <g id="node-input" class="flow-node"><polygon class="flow-node-shape" points="135,68 298,68 283,106 120,106"/><text class="flow-node-text" x="210" y="87">N を入力</text></g>
+          <g id="node-init" class="flow-node"><rect class="flow-node-shape" x="135" y="126" width="150" height="40" rx="4"/><text class="flow-node-text" x="210" y="146">sum ← 0</text></g>
+          <g id="node-ls" class="flow-node"><polygon points="140,186 280,186 295,198 295,226 125,226 125,198" class="flow-node-shape"/><text class="flow-node-text" x="210" y="206">ループ i: 1 → N</text></g>
+          <g id="node-proc" class="flow-node"><rect class="flow-node-shape" x="125" y="246" width="170" height="40" rx="4"/><text class="flow-node-text" x="210" y="266">sum ← sum + i</text></g>
+          <g id="node-le" class="flow-node"><polygon points="125,306 295,306 295,334 280,346 140,346 125,334" class="flow-node-shape"/><text class="flow-node-text" x="210" y="326">ループ終端 (i+1)</text></g>
+          <g id="node-out" class="flow-node"><polygon class="flow-node-shape" points="135,366 298,366 283,404 120,404"/><text class="flow-node-text" x="210" y="385">sum を表示・終了</text></g>
+        `,
+        buildTrace(val) {
+          const N = Math.max(1, Math.min(6, Math.floor(Number(val) || 4)));
+          const steps = [
+            { node: 'node-start', edge: null, vars: { N: '-', i: '-', sum: '-' }, msg: `合計を求めるループを開始します`, out: null },
+            { node: 'node-input', edge: 'edge-s-in', vars: { N, i: '-', sum: '-' }, msg: `上限 N = ${N} を受け取りました`, out: null },
+            { node: 'node-init', edge: 'edge-in-init', vars: { N, i: '-', sum: 0 }, msg: `合計用変数 sum を 0 に初期化します`, out: null }
+          ];
+          let sum = 0;
+          for (let i = 1; i <= N; i++) {
+            steps.push({
+              node: 'node-ls',
+              edge: i === 1 ? 'edge-init-ls' : 'edge-loop-back',
+              vars: { N, i, sum },
+              msg: `ループ開始（${i}回目：i = ${i} ≤ ${N} なので実行）`,
+              out: null
+            });
+            sum += i;
+            steps.push({
+              node: 'node-proc',
+              edge: 'edge-ls-proc',
+              vars: { N, i, sum },
+              msg: `sum に ${i} を足して sum = ${sum} になりました`,
+              out: null
+            });
+            steps.push({
+              node: 'node-le',
+              edge: 'edge-proc-le',
+              vars: { N, i, sum },
+              msg: i < N ? `ループ終端に到達 → 次の i = ${i + 1} へ戻ります` : `ループ終端に到達 → N = ${N} まで完了！`,
+              out: null
+            });
+          }
+          steps.push({
+            node: 'node-out',
+            edge: 'edge-le-out',
+            vars: { N, i: N, sum },
+            msg: `ループを抜けて合計 sum = ${sum} を表示して終了します`,
+            out: `1 から ${N} までの合計は ${sum} です`
+          });
+          return steps;
+        }
+      }
+    };
+
+    let currentSimKey = 'evenodd';
+    let simTrace = [];
+    let simIndex = -1;
+    let simTimer = null;
+
+    function selectSimPreset(key) {
+      if (!SIM_PRESETS[key]) return;
+      stopAutoSimulator();
+      currentSimKey = key;
+      document.querySelectorAll('[data-sim]').forEach((btn) => {
+        btn.classList.toggle('is-active', btn.dataset.sim === key);
+      });
+      const preset = SIM_PRESETS[key];
+      const lbl = document.getElementById('sim-input-label');
+      const inp = document.getElementById('sim-input-val');
+      if (lbl) lbl.textContent = preset.label;
+      if (inp) {
+        inp.min = String(preset.min);
+        inp.max = String(preset.max);
+        inp.value = String(preset.defaultVal);
+      }
+      const svgEl = document.getElementById('flow-sim-svg');
+      if (svgEl) svgEl.innerHTML = preset.svg;
+      resetSimulator();
+    }
+
+    function onSimInputChange(val) {
+      stopAutoSimulator();
+      resetSimulator();
+    }
+
+    function resetSimulator() {
+      stopAutoSimulator();
+      const preset = SIM_PRESETS[currentSimKey];
+      const inp = document.getElementById('sim-input-val');
+      const val = inp ? inp.value : preset.defaultVal;
+      simTrace = preset.buildTrace(val);
+      simIndex = -1;
+      renderSimState();
+    }
+
+    function stepSimulator() {
+      if (simIndex >= simTrace.length - 1) {
+        stopAutoSimulator();
+        return;
+      }
+      simIndex += 1;
+      renderSimState();
+      if (simIndex === simTrace.length - 1) {
+        stopAutoSimulator();
+        if (!appState.lab2Done) {
+          appState.lab2Done = true;
+          saveAppState();
+        }
+      }
+    }
+
+    function toggleAutoSimulator() {
+      if (simTimer) {
+        stopAutoSimulator();
+        return;
+      }
+      if (simIndex >= simTrace.length - 1) {
+        simIndex = -1;
+        renderSimState();
+      }
+      const lbl = document.getElementById('btn-sim-auto-label');
+      if (lbl) lbl.textContent = `一時停止`;
+      stepSimulator();
+      simTimer = setInterval(() => {
+        if (simIndex >= simTrace.length - 1) {
+          stopAutoSimulator();
+        } else {
+          stepSimulator();
+        }
+      }, 950);
+    }
+
+    function stopAutoSimulator() {
+      if (simTimer) {
+        clearInterval(simTimer);
+        simTimer = null;
+      }
+      const lbl = document.getElementById('btn-sim-auto-label');
+      if (lbl) lbl.textContent = `自動再生`;
+    }
+
+    function renderSimState() {
+      const svgEl = document.getElementById('flow-sim-svg');
+      if (svgEl) {
+        svgEl.querySelectorAll('.flow-node').forEach((n) => {
+          n.classList.remove('is-active', 'is-visited');
+        });
+        svgEl.querySelectorAll('.flow-edge').forEach((e) => {
+          e.classList.remove('is-active');
+        });
+        for (let i = 0; i <= simIndex; i++) {
+          const st = simTrace[i];
+          const nodeEl = svgEl.querySelector(`#${st.node}`);
+          if (nodeEl) {
+            if (i === simIndex) nodeEl.classList.add('is-active');
+            else nodeEl.classList.add('is-visited');
+          }
+          if (i === simIndex && st.edge) {
+            const edgeEl = svgEl.querySelector(`#${st.edge}`);
+            if (edgeEl) edgeEl.classList.add('is-active');
+          }
+        }
+      }
+
+      const varsEl = document.getElementById('sim-vars');
+      const logEl = document.getElementById('sim-trace-log');
+      const outEl = document.getElementById('sim-output');
+
+      const currentVars = simIndex >= 0 ? simTrace[simIndex].vars : simTrace[0].vars;
+      if (varsEl) {
+        varsEl.innerHTML = Object.entries(currentVars).map(([k, v]) => `
+          <div class="var-box">
+            <div class="var-name">${k}</div>
+            <div class="var-val">${v}</div>
+          </div>
+        `).join('');
+      }
+
+      if (logEl) {
+        if (simIndex < 0) {
+          logEl.innerHTML = `<span class="trace-step-pill">「1ステップ進む」または「自動再生」を押して開始してください</span>`;
+        } else {
+          const recent = simTrace.slice(Math.max(0, simIndex - 2), simIndex + 1);
+          const baseIdx = Math.max(0, simIndex - 2);
+          logEl.innerHTML = recent.map((st, idx) => {
+            const isLatest = baseIdx + idx === simIndex;
+            return `<span class="trace-step-pill ${isLatest ? 'is-latest' : ''}">Step ${baseIdx + idx + 1}: ${st.msg}</span>`;
+          }).join('');
+        }
+      }
+
+      if (outEl) {
+        let latestOut = null;
+        for (let i = 0; i <= simIndex; i++) {
+          if (simTrace[i].out) latestOut = simTrace[i].out;
+        }
+        outEl.textContent = latestOut ? `出力結果：${latestOut}` : `出力結果：まだ出力されていません`;
+      }
+    }
+
+    /* =========================================
+       Lab 3: Activity Diagram vs Serial Flowchart
+    ========================================= */
+    let activityMode = 'activity';
+    let actAnimTimer = null;
+    let actElapsed = 0;
+
+    function setActivityMode(mode) {
+      activityMode = mode;
+      document.querySelectorAll('[data-act-mode]').forEach((btn) => {
+        btn.classList.toggle('is-active', btn.dataset.actMode === mode);
+      });
+      resetActivityDemo();
+    }
+
+    function drawActivitySvg(elapsed) {
+      const svg = document.getElementById('activity-svg');
+      if (!svg) return;
+
+      if (activityMode === 'activity') {
+        const pA = Math.min(1, elapsed / 3);
+        const pB = Math.min(1, elapsed / 3);
+        const doneBoth = elapsed >= 3;
+        svg.innerHTML = `
+          <circle cx="48" cy="140" r="14" fill="var(--on-surface)" />
+          <line x1="62" y1="140" x2="120" y2="140" class="flow-edge ${elapsed > 0 ? 'is-active' : ''}" />
+          <!-- Fork bar -->
+          <rect x="120" y="50" width="10" height="180" class="act-bar" />
+          <text x="125" y="34" fill="var(--secondary)" font-size="12" font-weight="800" text-anchor="middle">フォーク（分岐）</text>
+
+          <!-- Lane A -->
+          <polyline points="130,85 200,85" class="flow-edge ${elapsed > 0 ? 'is-active' : ''}" />
+          <rect x="200" y="45" width="260" height="80" rx="18" class="act-node ${pA > 0 && pA < 1 ? 'is-running' : (pA >= 1 ? 'is-finished' : '')}" />
+          <text x="330" y="75" fill="var(--on-surface)" font-size="15" font-weight="800" text-anchor="middle">レーンA：トーストを焼く（3分）</text>
+          <rect x="225" y="96" width="210" height="12" rx="6" class="act-progress-track" />
+          <rect x="225" y="96" width="${Math.round(210 * pA)}" height="12" rx="6" class="act-progress-fill" />
+
+          <!-- Lane B -->
+          <polyline points="130,195 200,195" class="flow-edge ${elapsed > 0 ? 'is-active' : ''}" />
+          <rect x="200" y="155" width="260" height="80" rx="18" class="act-node ${pB > 0 && pB < 1 ? 'is-running' : (pB >= 1 ? 'is-finished' : '')}" />
+          <text x="330" y="185" fill="var(--on-surface)" font-size="15" font-weight="800" text-anchor="middle">レーンB：着替え・準備（3分）</text>
+          <rect x="225" y="206" width="210" height="12" rx="6" class="act-progress-track" />
+          <rect x="225" y="206" width="${Math.round(210 * pB)}" height="12" rx="6" class="act-progress-fill" />
+
+          <!-- Join bar -->
+          <line x1="460" y1="85" x2="530" y2="85" class="flow-edge ${pA >= 1 ? 'is-active' : ''}" />
+          <line x1="460" y1="195" x2="530" y2="195" class="flow-edge ${pB >= 1 ? 'is-active' : ''}" />
+          <rect x="530" y="50" width="10" height="180" class="act-bar" />
+          <text x="535" y="34" fill="var(--secondary)" font-size="12" font-weight="800" text-anchor="middle">ジョイン（同期）</text>
+
+          <!-- Finish -->
+          <line x1="540" y1="140" x2="592" y2="140" class="flow-edge ${doneBoth ? 'is-active' : ''}" />
+          <rect x="592" y="114" width="104" height="52" rx="26" class="act-node ${doneBoth ? 'is-finished' : ''}" />
+          <text x="644" y="140" fill="var(--on-surface)" font-size="14" font-weight="800" text-anchor="middle" dominant-baseline="central">出発！</text>
+          <circle cx="726" cy="140" r="14" fill="none" stroke="var(--on-surface)" stroke-width="3" />
+          <circle cx="726" cy="140" r="8" fill="var(--on-surface)" />
+        `;
+      } else {
+        const pA = Math.min(1, elapsed / 3);
+        const pB = Math.max(0, Math.min(1, (elapsed - 3) / 3));
+        const doneAll = elapsed >= 6;
+        svg.innerHTML = `
+          <rect x="26" y="114" width="90" height="52" rx="26" class="act-node" />
+          <text x="71" y="140" fill="var(--on-surface)" font-size="14" font-weight="800" text-anchor="middle" dominant-baseline="central">開始</text>
+          <line x1="116" y1="140" x2="152" y2="140" class="flow-edge ${elapsed > 0 ? 'is-active' : ''}" />
+
+          <rect x="152" y="98" width="215" height="84" rx="6" class="act-node ${pA > 0 && pA < 1 ? 'is-running' : (pA >= 1 ? 'is-finished' : '')}" />
+          <text x="260" y="128" fill="var(--on-surface)" font-size="14" font-weight="800" text-anchor="middle">1. トーストを焼く（3分）</text>
+          <rect x="172" y="150" width="175" height="12" rx="6" class="act-progress-track" />
+          <rect x="172" y="150" width="${Math.round(175 * pA)}" height="12" rx="6" class="act-progress-fill" />
+
+          <line x1="367" y1="140" x2="404" y2="140" class="flow-edge ${pA >= 1 ? 'is-active' : ''}" />
+
+          <rect x="404" y="98" width="215" height="84" rx="6" class="act-node ${pB > 0 && pB < 1 ? 'is-running' : (pB >= 1 ? 'is-finished' : '')}" />
+          <text x="512" y="128" fill="var(--on-surface)" font-size="14" font-weight="800" text-anchor="middle">2. 着替え・準備（3分）</text>
+          <rect x="424" y="150" width="175" height="12" rx="6" class="act-progress-track" />
+          <rect x="424" y="150" width="${Math.round(175 * pB)}" height="12" rx="6" class="act-progress-fill" />
+
+          <line x1="619" y1="140" x2="650" y2="140" class="flow-edge ${doneAll ? 'is-active' : ''}" />
+          <rect x="650" y="114" width="90" height="52" rx="26" class="act-node ${doneAll ? 'is-finished' : ''}" />
+          <text x="695" y="140" fill="var(--on-surface)" font-size="14" font-weight="800" text-anchor="middle" dominant-baseline="central">出発</text>
+        `;
+      }
+    }
+
+    function resetActivityDemo() {
+      if (actAnimTimer) {
+        clearInterval(actAnimTimer);
+        actAnimTimer = null;
+      }
+      actElapsed = 0;
+      const timerEl = document.getElementById('act-timer');
+      const hintEl = document.getElementById('act-total-hint');
+      const capEl = document.getElementById('act-caption');
+      const isParallel = activityMode === 'activity';
+      if (timerEl) timerEl.textContent = `0.0 分`;
+      if (hintEl) hintEl.textContent = isParallel ? `（合計 3.0分で完了）` : `（合計 6.0分で完了）`;
+      if (capEl) {
+        capEl.textContent = isParallel
+          ? `フォーク（分岐バー）で2つのレーンに分かれ、ジョイン（同期バー）で両方の完了を待ちます。`
+          : `フローチャートでは1本道になるため、トーストが焼き終わるまで着替えを始められません。`;
+      }
+      drawActivitySvg(0);
+    }
+
+    function playActivityDemo() {
+      resetActivityDemo();
+      const target = activityMode === 'activity' ? 3.0 : 6.0;
+      actAnimTimer = setInterval(() => {
+        actElapsed = Math.min(target, actElapsed + 0.1);
+        const timerEl = document.getElementById('act-timer');
+        if (timerEl) timerEl.textContent = `${actElapsed.toFixed(1)} 分`;
+        drawActivitySvg(actElapsed);
+        if (actElapsed >= target) {
+          clearInterval(actAnimTimer);
+          actAnimTimer = null;
+          if (!appState.lab3Done) {
+            appState.lab3Done = true;
+            saveAppState();
+          }
+        }
+      }, 70);
+    }
+
+    /* =========================================
+       Lab 4: 3 Conditions Bug Inspector
+    ========================================= */
+    const BUG_CASES = [
+      {
+        title: `ケースA：終わらない計算（条件2：必ず終了する に違反）`,
+        lines: [
+          `1. k ← 1 とする`,
+          `2. k > 0 の間、以下を繰り返す`,
+          `3.   k ← k + 1`
+        ],
+        suspectIdx: 1,
+        fixedLine: `2. k < 10 の間、以下を繰り返す`,
+        testError: `【無限ループ検出！】k は 1 → 2 → 3 → … と増え続けるため「k > 0」が永遠に成り立ち、コンピュータが止まらなくなります！`,
+        options: [
+          { text: `2行目を「k < 10 の間、繰り返す」に直す`, correct: true, fb: `正解！終了条件に確実に近づくように設定することで、有限回で必ず終了します。` },
+          { text: `3行目を「k ← k + 2」に増やす`, correct: false, fb: `増やし方を変えても k > 0 のままなので、やはり無限に終わりません。` }
+        ]
+      },
+      {
+        title: `ケースB：曖昧なレシピ（条件3：曖昧さがない に違反）`,
+        lines: [
+          `1. フライパンで具材を炒める`,
+          `2. 適当においしい塩加減で味付けする`,
+          `3. お皿に盛り付けて完成`
+        ],
+        suspectIdx: 1,
+        fixedLine: `2. 塩を小さじ 1/2（2.5g）加える`,
+        testError: `【判断不能エラー！】「適当」「おいしい」は人によって基準が異なり、コンピュータが判断できません！`,
+        options: [
+          { text: `2行目を「塩を小さじ 1/2（2.5g）加える」に直す`, correct: true, fb: `正解！数値や明確な基準にすることで、誰が・どの機械が実行しても同じ結果になります。` },
+          { text: `2行目を「いい感じに味付けする」に変える`, correct: false, fb: `「いい感じ」も人によって解釈が分かれる曖昧な表現なのでNGです。` }
+        ]
+      },
+      {
+        title: `ケースC：ムダが多すぎる探索（条件1：容量や時間を考慮 に違反）`,
+        lines: [
+          `1. 100万件の出席番号順に並んだ名簿を用意する`,
+          `2. 先頭から1件ずつ調べ、履歴をすべて別メモリに保存し続ける`,
+          `3. 目的の番号が見つかったら終了`
+        ],
+        suspectIdx: 1,
+        fixedLine: `2. 並んだ順を活かして半分ずつ範囲を絞って調べる（履歴は保持しない）`,
+        testError: `【効率の警告！】毎回すべての履歴を保存しながら1件ずつ探すと、データが大きいときに時間とメモリ容量を無駄遣いしてしまいます！`,
+        options: [
+          { text: `並んだ順を活かして範囲を半分ずつ絞り、不要な履歴を残さない`, correct: true, fb: `正解！限られた時間とメモリ容量を意識して効率よい手順を選ぶことも重要です。` },
+          { text: `名簿を毎回ランダムにシャッフルしてから1件ずつ調べる`, correct: false, fb: `シャッフルする手間が増え、さらに時間と容量がかかってしまいます。` }
+        ]
+      }
+    ];
+
+    let currentBugIdx = 0;
+
+    function selectBugCase(idx) {
+      currentBugIdx = idx;
+      document.querySelectorAll('[data-bug]').forEach((btn) => {
+        btn.classList.toggle('is-active', Number(btn.dataset.bug) === idx);
+      });
+      renderBugCase();
+    }
+
+    function renderBugCase() {
+      const bug = BUG_CASES[currentBugIdx];
+      const isFixed = appState.fixedBugs[currentBugIdx];
+      const codeBox = document.getElementById('bug-code-box');
+      const testRes = document.getElementById('bug-test-result');
+      const optBox = document.getElementById('bug-fix-options');
+
+      if (codeBox) {
+        codeBox.innerHTML = bug.lines.map((line, i) => {
+          const text = isFixed && i === bug.suspectIdx ? bug.fixedLine : line;
+          const cls = i === bug.suspectIdx ? (isFixed ? 'bug-line is-fixed' : 'bug-line is-suspect') : 'bug-line';
+          return `<div class="${cls}">${text}</div>`;
+        }).join('');
+      }
+
+      if (testRes) {
+        if (isFixed) {
+          testRes.className = 'feedback-box is-success';
+          testRes.innerHTML = `<div class="feedback-title">修正済み・テスト通過！</div><p class="prose" style="margin:0;">3大条件を満たす正しいアルゴリズムになりました。</p>`;
+        } else {
+          testRes.className = 'feedback-box';
+          testRes.innerHTML = `<div class="feedback-title">実行前の待機状態</div><p class="prose-muted" style="margin:0;">上の手順をテスト実行して、どの条件に違反しているか確かめましょう。</p>`;
+        }
+      }
+
+      if (optBox) {
+        optBox.innerHTML = bug.options.map((opt, oIdx) => `
+          <button type="button" class="btn fix-btn ${isFixed && opt.correct ? 'is-correct' : ''}" onclick="chooseBugFix(${oIdx})">
+            <span>${opt.text}</span>
+          </button>
+        `).join('');
+      }
+    }
+
+    function runBugTest() {
+      const bug = BUG_CASES[currentBugIdx];
+      const isFixed = appState.fixedBugs[currentBugIdx];
+      const testRes = document.getElementById('bug-test-result');
+      if (!testRes) return;
+      if (isFixed) {
+        testRes.className = 'feedback-box is-success';
+        testRes.innerHTML = `<div class="feedback-title">正常に完了しました！</div><p class="prose" style="margin:0;">問題なく終了し、期待通りの結果が得られました。</p>`;
+      } else {
+        testRes.className = 'feedback-box is-error';
+        testRes.innerHTML = `<div class="feedback-title">エラー発生</div><p class="prose" style="margin:0;">${bug.testError}</p>`;
+      }
+    }
+
+    function chooseBugFix(optIdx) {
+      const bug = BUG_CASES[currentBugIdx];
+      const opt = bug.options[optIdx];
+      const testRes = document.getElementById('bug-test-result');
+      const buttons = document.querySelectorAll('#bug-fix-options .fix-btn');
+
+      buttons.forEach((btn, idx) => {
+        btn.classList.remove('is-correct', 'is-wrong');
+        if (idx === optIdx) {
+          btn.classList.add(opt.correct ? 'is-correct' : 'is-wrong');
+        }
+      });
+
+      if (opt.correct) {
+        appState.fixedBugs[currentBugIdx] = true;
+        saveAppState();
+        renderBugCase();
+      } else if (testRes) {
+        testRes.className = 'feedback-box is-warning';
+        testRes.innerHTML = `<div class="feedback-title">もう一度考えてみよう</div><p class="prose" style="margin:0;">${opt.fb}</p>`;
+      }
+    }
+
+    /* =========================================
+       Section 5: Quiz
+    ========================================= */
+    const QUIZ_DATA = [
+      {
+        q: `Q1. ある問題を解決するための明確な手順のことを何といいますか？`,
+        options: [`コンパイラ`, `アルゴリズム`, `ユーザインタフェース`, `ハードウェア`],
+        answer: 1,
+        explain: `問題解決の手順を「アルゴリズム」と呼び、それをプログラミング言語で記述したものがプログラムです。`
+      },
+      {
+        q: `Q2. フローチャートのJIS記号で、「条件によって流れを分岐させる（判断）」に使う図形はどれですか？`,
+        options: [`長方形`, `ひし形`, `平行四辺形`, `角丸の長方形（端子）`],
+        answer: 1,
+        explain: `「判断」はひし形、「処理」は長方形、「データ（入出力）」は平行四辺形、「端子（開始・終了）」は角丸の長方形を使います。`
+      },
+      {
+        q: `Q3. 複数の処理を同時進行（並行処理）で分かりやすく表したいときに適している図はどれですか？`,
+        options: [`アクティビティ図`, `フローチャート`, `ベン図`, `論理回路図`],
+        answer: 0,
+        explain: `フローチャートは単純な手順に向きますが同時進行の表現が難しく、並行処理にはアクティビティ図が適しています。`
+      },
+      {
+        q: `Q4. コンピュータで利用するアルゴリズムに必要な条件として「誤っている」ものはどれですか？`,
+        options: [
+          `命令を記録する容量や実行時間を考慮する`,
+          `何回繰り返してもよいが、必ず終了する`,
+          `曖昧さがなく、判断に迷わない`,
+          `処理が途中で止まらないよう、あえて終わらない無限ループにする`
+        ],
+        answer: 3,
+        explain: `アルゴリズムは「必ず終了する」必要があります。無限ループはコンピュータが応答不能になるバグの原因です。`
+      }
+    ];
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-list');
+      if (!container) return;
+
+      container.innerHTML = QUIZ_DATA.map((item, qIdx) => {
+        const chosen = appState.quizAnswers[qIdx];
+        const answered = chosen !== null;
+        const isRight = answered && chosen === item.answer;
+
+        return `
+          <article class="quiz-card">
+            <h3 class="subhead" style="margin:0;">${item.q}</h3>
+            <div class="quiz-options">
+              ${item.options.map((opt, oIdx) => {
+                let cls = 'quiz-opt-btn';
+                if (answered) {
+                  if (oIdx === item.answer) cls += ' is-correct';
+                  else if (oIdx === chosen) cls += ' is-wrong';
+                }
+                return `<button type="button" class="${cls}" onclick="answerQuiz(${qIdx}, ${oIdx})">${opt}</button>`;
+              }).join('')}
+            </div>
+            ${answered ? `
+              <div class="feedback-box ${isRight ? 'is-success' : 'is-error'}">
+                <div class="feedback-title">${isRight ? '正解！' : '惜しい！正解は「' + item.options[item.answer] + '」です'}</div>
+                <p class="prose" style="margin:0;">${item.explain}</p>
+              </div>
+            ` : ''}
+          </article>
+        `;
+      }).join('');
+    }
+
+    function answerQuiz(qIdx, oIdx) {
+      appState.quizAnswers[qIdx] = oIdx;
+      saveAppState();
+      renderQuiz();
+    }
+
+    /* =========================================
+       Reset Confirmation (inline 2-step)
+    ========================================= */
+    function handleResetAll(btn) {
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        const span = btn.querySelector('span');
+        if (span) span.textContent = `もう一度押すとリセット確定`;
+        const msg = document.getElementById('reset-status-msg');
+        if (msg) msg.textContent = `本当にリセットする場合は、もう一度ボタンを押してください。`;
+        return;
+      }
+      btn.dataset.armed = 'false';
+      const span = btn.querySelector('span');
+      if (span) span.textContent = `学習記録をリセット`;
+      appState.lab1Done = false;
+      appState.lab2Done = false;
+      appState.lab3Done = false;
+      appState.fixedBugs = [false, false, false];
+      appState.quizAnswers = [null, null, null, null];
+      saveAppState();
+      renderBugCase();
+      renderQuiz();
+      const msg = document.getElementById('reset-status-msg');
+      if (msg) msg.textContent = `学習記録をリセットしました。`;
+    }
+
+    /* =========================================
+       Scroll Reveal & Initialization
+    ========================================= */
+    function initScrollReveal() {
+      const els = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        els.forEach((el) => el.classList.add('is-visible'));
+        return;
+      }
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      els.forEach((el) => io.observe(el));
+    }
+
+    async function initApp() {
+      await loadSavedState();
+      updateMasteryUI();
+      selectSortScenario('vending');
+      selectJisSymbol('terminal');
+      selectSimPreset('evenodd');
+      setActivityMode('activity');
+      selectBugCase(0);
+      renderQuiz();
+      initScrollReveal();
+      if (window.lucide) window.lucide.createIcons();
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
