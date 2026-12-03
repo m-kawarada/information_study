@@ -1,0 +1,2449 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="sticker">
+  <title>情報Ⅰ｜第3章 重要資料1〜5 特設まとめ学習サイト</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..900;1,9..40,400..900&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Sticker palette) */
+      --background: #fef7ff;
+      --surface-container-low: #ffffff;
+      --surface-container: #f8eef8;
+      --surface-container-high: #f2e8f2;
+      --sky-container: #e0f5fc;
+      --grape-container: #efe7f8;
+      --positive-container: #dcfce7;
+      --warning-container: #fef3c7;
+      --error-container: #fee2e2;
+
+      /* Ink */
+      --on-surface: #2e1a28;
+      --on-surface-variant: #604868;
+
+      /* Rules */
+      --outline: #907898;
+      --outline-variant: #dcc8e0;
+
+      /* Accents */
+      --primary: #c2207f;
+      --on-primary: #ffffff;
+      --primary-container: #f080c0;
+      --on-primary-container: #2e1a28;
+      --secondary: #7c52aa;
+      --on-secondary: #ffffff;
+      --tertiary: #0096cc;
+      --error: #c53030;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #15803d;
+      --warning: #b45309;
+      --focus: var(--primary);
+
+      /* Data series */
+      --data-1: #c2207f;
+      --data-2: #7c52aa;
+      --data-3: #0096cc;
+      --data-4: #d96a00;
+      --data-context: #c8b8d0;
+
+      /* Fonts (Japanese + DM Sans + Mono) */
+      --font-headline: 'Noto Sans JP', 'DM Sans', sans-serif;
+      --font-body: 'Noto Sans JP', 'DM Sans', sans-serif;
+      --font-label: 'DM Sans', 'Noto Sans JP', monospace;
+      --font-mono: 'JetBrains Mono', 'Noto Sans JP', monospace;
+
+      /* Shape */
+      --rounded: 1rem;
+      --rounded-lg: 2rem;
+      --rounded-full: 9999px;
+
+      /* Effects */
+      --shadow-pink: 0 4px 16px rgb(224 64 160 / 0.2);
+      --shadow-pink-deep: 0 10px 28px rgb(224 64 160 / 0.32);
+      --shadow-grape: 0 4px 16px rgb(124 82 170 / 0.2);
+      --shadow-grape-deep: 0 10px 28px rgb(124 82 170 / 0.3);
+      --shadow-sky: 0 4px 16px rgb(0 150 204 / 0.2);
+      --shadow-sky-deep: 0 10px 28px rgb(0 150 204 / 0.28);
+      --pop-scale: scale(1.03);
+      --lift: translateY(-4px);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+      /* Type Scale (Narrative) */
+      --display-size: clamp(2rem, 1.35rem + 2.6vw, 3.35rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.15rem);
+      --subhead-size: clamp(1.125rem, 1rem + 0.5vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing Scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 3.75rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1140px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography helpers */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .display {
+      font-weight: 900;
+      font-size: var(--display-size);
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+    .display em, .section-title em {
+      font-style: normal;
+      color: var(--primary);
+    }
+    .section-title {
+      font-weight: 800;
+      font-size: var(--headline-size);
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+    }
+    .card-title {
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.35;
+    }
+    .lede {
+      color: var(--on-surface-variant);
+      max-width: 64ch;
+      margin: var(--space-md) 0 0;
+    }
+    p { margin: 0; max-width: 65ch; }
+
+    .mono-figure {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+    }
+
+    /* Header & Nav */
+    .site-header {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .brand-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .header-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      min-height: 36px;
+    }
+    .progress-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background: var(--sky-container);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      min-height: 36px;
+    }
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: var(--label-size);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .nav-link:hover {
+      background: var(--primary);
+      color: var(--on-primary);
+      transform: var(--pop-scale);
+      box-shadow: var(--shadow-pink);
+    }
+    .nav-link.nav-quiz {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+    .nav-link.nav-quiz:hover {
+      background: var(--primary);
+      box-shadow: var(--shadow-pink);
+    }
+
+    /* Hero */
+    .hero-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-sky);
+      padding: var(--space-2xl) var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      width: fit-content;
+      background: var(--grape-container);
+      color: var(--secondary);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+    }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .stat-pill-card {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .stat-icon-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--rounded-full);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      color: var(--on-primary);
+    }
+    .bg-pink { background: var(--primary); }
+    .bg-grape { background: var(--secondary); }
+    .bg-sky { background: var(--tertiary); color: var(--on-primary); }
+    .stat-num {
+      font-size: 1.35rem;
+      font-weight: 900;
+      line-height: 1.2;
+      color: var(--on-surface);
+    }
+    .stat-label {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+
+    /* Sections */
+    .study-section {
+      display: grid;
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+    }
+    .section-head {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .section-badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      border: 2px solid var(--secondary);
+      color: var(--secondary);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: 2px var(--space-md);
+      border-radius: var(--rounded-full);
+    }
+
+    /* Cards & Grids */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .asymmetric-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+    .card.shadow-sky { box-shadow: var(--shadow-sky); }
+    .card.shadow-grape { box-shadow: var(--shadow-grape); }
+    .card-grid > .card:nth-child(3n+2) { box-shadow: var(--shadow-sky); }
+    .card-grid > .card:nth-child(3n+3) { box-shadow: var(--shadow-grape); }
+
+    .card-header-line {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .icon-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--rounded-full);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .icon-badge.pink { background: var(--surface-container); color: var(--primary); }
+    .icon-badge.grape { background: var(--grape-container); color: var(--secondary); }
+    .icon-badge.sky { background: var(--sky-container); color: var(--on-surface); }
+
+    .key-point-box {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-size: 0.95rem;
+    }
+    .key-point-box strong {
+      color: var(--primary);
+    }
+
+    /* Interactive Lab Panel */
+    .lab-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-grape);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+      container-type: inline-size;
+    }
+    .lab-panel.sky-shadow { box-shadow: var(--shadow-sky); }
+    .lab-panel.pink-shadow { box-shadow: var(--shadow-pink); }
+
+    .lab-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .lab-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    @container (max-width: 720px) {
+      .lab-split { grid-template-columns: 1fr; }
+    }
+
+    /* Buttons, Pills, Segmented Controls */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: none;
+      font-weight: 700;
+      font-size: var(--body-size);
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+    .btn:hover { transform: var(--pop-scale); }
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .btn-primary:hover { box-shadow: var(--shadow-pink-deep); }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+    .btn-secondary:hover { box-shadow: var(--shadow-grape-deep); }
+
+    .btn-soft {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: 2px solid var(--outline-variant);
+    }
+    .btn-soft:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .btn-soft.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-pink);
+    }
+
+    .segmented {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      background: var(--surface-container-high);
+      padding: var(--space-xs);
+      border-radius: var(--rounded-full);
+    }
+    .seg-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: none;
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-weight: 700;
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out);
+    }
+    .seg-btn:hover { color: var(--on-surface); }
+    .seg-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+
+    /* Inputs & Sliders */
+    .control-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .control-label {
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    input[type="range"] {
+      width: 100%;
+      height: 44px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      margin: 0;
+    }
+
+    /* Progress & Meter Bars */
+    .progress-track {
+      width: 100%;
+      height: 14px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .progress-fill.pink { background: var(--primary); }
+    .progress-fill.warn { background: var(--warning); }
+    .progress-fill.danger { background: var(--error); }
+    .progress-fill.ok { background: var(--positive); }
+
+    /* Visual SVG Stage */
+    .svg-stage {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+    .svg-stage svg {
+      width: 100%;
+      height: auto;
+      max-width: 560px;
+      display: block;
+    }
+
+    /* Metric Grid inside Labs */
+    .mini-metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .mini-metric {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: 2px;
+    }
+    .mini-metric .m-label {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 700;
+    }
+    .mini-metric .m-val {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--on-surface);
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      width: fit-content;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .status-ok { background: var(--positive-container); color: var(--positive); }
+    .status-warn { background: var(--warning-container); color: var(--warning); }
+    .status-err { background: var(--error-container); color: var(--error); }
+
+    /* Core Lanes */
+    .core-lanes {
+      display: grid;
+      gap: var(--space-sm);
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+    }
+    .core-lane {
+      display: grid;
+      grid-template-columns: 76px minmax(0, 1fr);
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .core-tag {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+    }
+    .core-track {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      min-height: 32px;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-sm);
+      align-items: center;
+    }
+    .task-chip {
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--on-primary);
+      background: var(--primary);
+      transition: transform var(--dur-short) var(--ease-bounce), opacity var(--dur-short) var(--ease-out);
+    }
+    .task-chip.done { background: var(--tertiary); }
+
+    /* Truth Table */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+    }
+    table.truth-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+    table.truth-table th {
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      padding: var(--space-sm);
+    }
+    table.truth-table th:first-child { border-radius: var(--rounded-full) 0 0 var(--rounded-full); }
+    table.truth-table th:last-child { border-radius: 0 var(--rounded-full) var(--rounded-full) 0; }
+    table.truth-table td {
+      padding: var(--space-sm);
+      font-family: var(--font-mono);
+      font-weight: 700;
+    }
+    table.truth-table tr:nth-child(even) td { background: var(--surface-container); }
+    table.truth-table tr.active-row td {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Bit Switch */
+    .bit-switch-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: center;
+    }
+    .bit-control {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .bit-btn {
+      min-width: 92px;
+      min-height: 48px;
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out);
+    }
+    .bit-btn:hover { transform: var(--pop-scale); }
+    .bit-btn.is-on {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-pink);
+    }
+
+    /* Turing Chat Arena */
+    .turing-arena {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .speaker-box {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+    .speaker-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 700;
+      color: var(--secondary);
+    }
+    .chat-log {
+      display: grid;
+      gap: var(--space-xs);
+      min-height: 140px;
+      align-content: start;
+    }
+    .chat-bubble {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+    .chat-bubble.judge {
+      background: var(--grape-container);
+      color: var(--on-surface);
+      justify-self: end;
+      max-width: 90%;
+    }
+    .chat-bubble.reply {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      justify-self: start;
+      max-width: 95%;
+    }
+
+    /* Quiz */
+    .quiz-list {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .quiz-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .quiz-card:nth-child(3n+2) { box-shadow: var(--shadow-sky); }
+    .quiz-card:nth-child(3n+3) { box-shadow: var(--shadow-grape); }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .quiz-opt {
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      text-align: left;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out);
+    }
+    .quiz-opt:hover:not(:disabled) {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+    .quiz-opt.selected-correct {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+    .quiz-opt.selected-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .quiz-opt.reveal-correct {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+    .quiz-explain {
+      background: var(--sky-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: none;
+      gap: var(--space-xs);
+    }
+    .quiz-explain.show { display: grid; }
+
+    .quiz-summary-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-grape);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    /* Footer */
+    .site-footer {
+      text-align: center;
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      padding: var(--space-lg) 0 var(--space-xl);
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-md); gap: var(--space-lg); }
+      .hero-panel { padding: var(--space-lg); }
+      .lab-panel { padding: var(--space-lg) var(--space-md); }
+      .asymmetric-grid { grid-template-columns: 1fr; }
+      .nav-pills { gap: var(--space-xs); }
+      .nav-link { padding: var(--space-xs) var(--space-sm); font-size: 0.78rem; }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- Header & Smooth Navigation -->
+    <header class="site-header">
+      <div class="header-top">
+        <div class="brand-group">
+          <span class="header-badge">
+            <i data-lucide="cpu" width="16" height="16" aria-hidden="true"></i>
+            情報Ⅰ｜第3章 重要資料
+          </span>
+          <span class="tag">章末重要資料1〜5 完全対応</span>
+        </div>
+        <div class="progress-pill" id="global-progress-pill">
+          <i data-lucide="sparkles" width="16" height="16" aria-hidden="true"></i>
+          <span id="global-progress-text">学習クイズ：0 / 8 問解答済み</span>
+        </div>
+      </div>
+
+      <nav class="nav-pills" aria-label="重要資料セクション移動">
+        <a class="nav-link" href="#sec-1">1. CPUとメモリ</a>
+        <a class="nav-link" href="#sec-2">2. CPUの処理能力</a>
+        <a class="nav-link" href="#sec-3">3. 2進数の足し算回路</a>
+        <a class="nav-link" href="#sec-4">4. チューリングテスト</a>
+        <a class="nav-link" href="#sec-5">5. 完全自動運転</a>
+        <a class="nav-link nav-quiz" href="#sec-quiz">
+          <i data-lucide="check-circle-2" width="16" height="16" aria-hidden="true"></i>
+          理解度チェック
+        </a>
+      </nav>
+    </header>
+
+    <!-- Hero Panel -->
+    <section class="hero-panel" aria-labelledby="hero-title">
+      <span class="hero-kicker">新編情報Ⅰ 第3章 コンピュータを活用する</span>
+      <h1 class="display" id="hero-title">コンピュータの<em>仕組み</em>から未来のAIまで</h1>
+      <p class="lede">
+        コンピュータが「0と1」だけでどうやって計算し、なぜ速く動くのか。そして人間のように対話するAIや自動運転技術はどんな課題に向き合っているのか。第3章の重要資料1〜5を、図解と体験シミュレーターで一気にマスターしよう。
+      </p>
+      <div class="hero-stats">
+        <div class="stat-pill-card">
+          <div class="stat-icon-circle bg-pink">
+            <i data-lucide="layers" width="22" height="22" aria-hidden="true"></i>
+          </div>
+          <div>
+            <div class="stat-num">5つの重要資料</div>
+            <div class="stat-label">ハードウェア〜AI・自動運転</div>
+          </div>
+        </div>
+        <div class="stat-pill-card">
+          <div class="stat-icon-circle bg-sky">
+            <i data-lucide="sliders-horizontal" width="22" height="22" aria-hidden="true"></i>
+          </div>
+          <div>
+            <div class="stat-num">5つの体験ラボ</div>
+            <div class="stat-label">触って試せるシミュレーター</div>
+          </div>
+        </div>
+        <div class="stat-pill-card">
+          <div class="stat-icon-circle bg-grape">
+            <i data-lucide="award" width="22" height="22" aria-hidden="true"></i>
+          </div>
+          <div>
+            <div class="stat-num">全8問クイズ</div>
+            <div class="stat-label">即時採点・全問ていねい解説</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: CPUとメモリ -->
+    <section class="study-section" id="sec-1" aria-labelledby="sec-1-title">
+      <div class="section-head">
+        <div class="section-badge-row">
+          <span class="badge">重要資料 1</span>
+          <span class="tag">ハードウェアの要</span>
+        </div>
+        <h2 class="section-title" id="sec-1-title">1. CPUは「頭脳」、メモリは「机の広さ」</h2>
+        <p class="lede">
+          コンピュータの中核を担うCPUとメモリ（主記憶装置）。それぞれの物理的な特徴と役割、そして発熱対策とメモリ増設の効果を整理しよう。
+        </p>
+      </div>
+
+      <div class="card-grid">
+        <article class="card">
+          <div class="card-header-line">
+            <div class="icon-badge pink"><i data-lucide="cpu" width="20" height="20" aria-hidden="true"></i></div>
+            <h3 class="card-title">CPUとLSI（大規模集積回路）</h3>
+          </div>
+          <p>
+            <strong>CPU（中央処理装置）</strong>はコンピュータの「頭脳」。記憶装置から命令とデータを読み込んで計算（演算）し、すべての装置へ指示（制御）を送ります。
+          </p>
+          <div class="key-point-box">
+            <strong>LSIの仕組み：</strong>数センチ角の小さなシリコン基板の上に、数億〜数百億個もの極小スイッチ（トランジスタ）と電子回路を高密度に集積しています。
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-header-line">
+            <div class="icon-badge sky"><i data-lucide="fan" width="20" height="20" aria-hidden="true"></i></div>
+            <h3 class="card-title">CPUの発熱対策と冷却</h3>
+          </div>
+          <p>
+            LSIの中で膨大な電流が超高速で切り替わるため、CPUは非常に高温になります。熱がこもると誤動作や故障、安全のための速度低下が起きます。
+          </p>
+          <div class="key-point-box">
+            <strong>冷却の2段構え：</strong>金属の羽根で熱を広く逃がす<strong>ヒートシンク</strong>と、風を送って冷やす<strong>冷却ファン</strong>を組み合わせるのが定番です。
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-header-line">
+            <div class="icon-badge grape"><i data-lucide="memory-stick" width="20" height="20" aria-hidden="true"></i></div>
+            <h3 class="card-title">メモリ増設で速くなる理由</h3>
+          </div>
+          <p>
+            <strong>メモリ（主記憶装置）</strong>は「作業机の天板」、SSDやHDDなどの<strong>ストレージ</strong>は「引き出し」に例えられます。
+          </p>
+          <div class="key-point-box">
+            <strong>メモリ増設の効果：</strong>机が狭い（容量が小さい）と引き出しから何度も出し入れが必要になり遅くなります。増設して机を広げると処理速度が向上します。
+          </div>
+        </article>
+      </div>
+
+      <!-- Interactive Lab 1 -->
+      <div class="lab-panel sky-shadow">
+        <div class="lab-top">
+          <div>
+            <span class="badge">体験ラボ 1</span>
+            <h3 class="card-title" style="margin-top: var(--space-xs);">CPU・メモリ・冷却システム シミュレーター</h3>
+          </div>
+          <div class="bit-switch-row">
+            <div class="segmented" role="group" aria-label="メモリ容量選択">
+              <button type="button" class="seg-btn active" id="btn-mem-4" onclick="setMemoryMode(4)">メモリ 4GB（狭い机）</button>
+              <button type="button" class="seg-btn" id="btn-mem-16" onclick="setMemoryMode(16)">メモリ 16GB（広い机）</button>
+            </div>
+            <button type="button" class="btn btn-soft active" id="btn-fan-toggle" onclick="toggleFan()">
+              <i data-lucide="wind" width="18" height="18" aria-hidden="true"></i>
+              <span id="fan-btn-label">冷却ファン：ON</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="lab-split">
+          <div class="svg-stage">
+            <svg viewBox="0 0 500 280" role="img" aria-label="CPU・メモリ・ストレージと冷却装置の動作図">
+              <!-- Storage -->
+              <rect x="20" y="170" width="130" height="86" rx="14" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="2.5"></rect>
+              <text x="85" y="198" text-anchor="middle" font-size="13" font-weight="700" fill="var(--secondary)">ストレージ（引き出し）</text>
+              <text x="85" y="218" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">大容量・出し入れ低速</text>
+              <rect x="42" y="228" width="86" height="14" rx="7" fill="var(--grape-container)"></rect>
+
+              <!-- Swap Arrow -->
+              <path id="lab1-swap-arrow" d="M 155 212 L 195 212" stroke="var(--error)" stroke-width="4" stroke-linecap="round" stroke-dasharray="6 4"></path>
+              <text id="lab1-swap-text" x="175" y="198" text-anchor="middle" font-size="11" font-weight="700" fill="var(--error)">頻繁に往復!</text>
+
+              <!-- Memory Desk -->
+              <rect id="lab1-mem-rect" x="202" y="154" width="140" height="102" rx="16" fill="var(--surface-container-low)" stroke="var(--tertiary)" stroke-width="2.5"></rect>
+              <text x="272" y="178" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">メモリ（作業机）</text>
+              <text id="lab1-mem-cap" x="272" y="198" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">4 GB：空き不足</text>
+              <!-- Task blocks on desk -->
+              <rect x="218" y="212" width="48" height="28" rx="8" fill="var(--primary-container)"></rect>
+              <text x="242" y="230" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-surface)">動画</text>
+              <rect x="274" y="212" width="52" height="28" rx="8" fill="var(--sky-container)"></rect>
+              <text x="300" y="230" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-surface)">検索</text>
+
+              <!-- CPU & Cooling -->
+              <rect x="358" y="34" width="122" height="222" rx="18" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="2.5"></rect>
+              <text x="419" y="60" text-anchor="middle" font-size="13" font-weight="700" fill="var(--primary)">CPU（頭脳）</text>
+              <!-- Heatsink fins -->
+              <g id="lab1-heatsink">
+                <rect x="378" y="72" width="10" height="36" rx="4" fill="var(--outline)"></rect>
+                <rect x="394" y="72" width="10" height="36" rx="4" fill="var(--outline)"></rect>
+                <rect x="410" y="72" width="10" height="36" rx="4" fill="var(--outline)"></rect>
+                <rect x="426" y="72" width="10" height="36" rx="4" fill="var(--outline)"></rect>
+                <rect x="442" y="72" width="10" height="36" rx="4" fill="var(--outline)"></rect>
+              </g>
+              <text x="419" y="126" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">ヒートシンク＋ファン</text>
+              <!-- Fan circle -->
+              <circle cx="419" cy="170" r="28" fill="var(--sky-container)" stroke="var(--tertiary)" stroke-width="2.5"></circle>
+              <text id="lab1-fan-svg-txt" x="419" y="175" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)">FAN ON</text>
+              <!-- CPU Die -->
+              <rect id="lab1-cpu-die" x="378" y="212" width="82" height="30" rx="8" fill="var(--primary)"></rect>
+              <text id="lab1-temp-svg" x="419" y="232" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-primary)">LSI 54℃</text>
+
+              <!-- Bus between Memory and CPU -->
+              <path d="M 344 210 L 356 210" stroke="var(--primary)" stroke-width="4" stroke-linecap="round"></path>
+            </svg>
+          </div>
+
+          <div style="display: grid; gap: var(--space-md);">
+            <div class="mini-metrics">
+              <div class="mini-metric">
+                <span class="m-label">作業効率・処理速度</span>
+                <span class="m-val mono-figure" id="lab1-speed-val">やや遅い</span>
+              </div>
+              <div class="mini-metric">
+                <span class="m-label">CPU温度（予測）</span>
+                <span class="m-val mono-figure" id="lab1-temp-val">54 ℃</span>
+              </div>
+            </div>
+            <div>
+              <span class="status-pill status-warn" id="lab1-status-pill">メモリ不足による待ち時間が発生中</span>
+            </div>
+            <p id="lab1-summary" style="color: var(--on-surface-variant);">
+              メモリが4GBと狭いため、開ききれないデータをストレージ（引き出し）へ頻繁に退避させており、処理速度が低下しています。16GBへ増設すると机が広くなりスムーズに動作します。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: CPUの処理能力 -->
+    <section class="study-section" id="sec-2" aria-labelledby="sec-2-title">
+      <div class="section-head">
+        <div class="section-badge-row">
+          <span class="badge">重要資料 2</span>
+          <span class="tag">高速化の仕組み</span>
+        </div>
+        <h2 class="section-title" id="sec-2-title">2. 1秒間に10億回のリズム：クロックとマルチコア</h2>
+        <p class="lede">
+          CPUの性能を語るうえで欠かせない「クロック周波数」と「マルチコア」。計算イメージと技術的な壁を理解しよう。
+        </p>
+      </div>
+
+      <div class="asymmetric-grid">
+        <article class="card">
+          <div class="card-header-line">
+            <div class="icon-badge pink"><i data-lucide="activity" width="20" height="20" aria-hidden="true"></i></div>
+            <h3 class="card-title">クロック信号と1GHzの計算イメージ</h3>
+          </div>
+          <p>
+            <strong>クロック信号</strong>とは、CPUや各装置が動作のタイミング（歩調）を合わせるための規則正しい電気信号です。1秒間に送る信号の回数を<strong>クロック周波数</strong>（単位：Hz＝ヘルツ）と呼びます。
+          </p>
+          <div class="key-point-box">
+            <strong>1GHz（ギガヘルツ）の場合：</strong><br>
+            1秒間のクロック回数 ＝ <span class="mono-figure">10億回</span>（10⁹ Hz）<br>
+            1クロックにかかる時間 ＝ 1秒 ÷ 10億 ＝ <span class="mono-figure">1ナノ秒</span>（10⁻⁹秒）
+          </div>
+        </article>
+
+        <article class="card shadow-grape">
+          <div class="card-header-line">
+            <div class="icon-badge grape"><i data-lucide="flame" width="20" height="20" aria-hidden="true"></i></div>
+            <h3 class="card-title">発熱の壁とマルチコアによる並列化</h3>
+          </div>
+          <p>
+            クロック周波数を上げるほど速く計算できますが、高くしすぎると<strong>消費電力と発熱が急増し、冷却が追いつかない限界（発熱の壁）</strong>にぶつかります。
+          </p>
+          <div class="key-point-box">
+            <strong>マルチコアの発想：</strong>1つのCPUの中に計算の中核（コア）を複数搭載（2コア、4コア、8コアなど）し、複数の処理を同時に<strong>並列実行</strong>することで全体の処理能力を高めます。
+          </div>
+        </article>
+      </div>
+
+      <!-- Interactive Lab 2 -->
+      <div class="lab-panel pink-shadow">
+        <div class="lab-top">
+          <div>
+            <span class="badge">体験ラボ 2</span>
+            <h3 class="card-title" style="margin-top: var(--space-xs);">クロック周波数＆マルチコア 処理能力ラボ</h3>
+          </div>
+          <button type="button" class="btn btn-primary" onclick="runTaskSim()">
+            <i data-lucide="play" width="18" height="18" aria-hidden="true"></i>
+            8個のタスクを処理してみる
+          </button>
+        </div>
+
+        <div class="lab-split">
+          <div style="display: grid; gap: var(--space-md);">
+            <div class="control-group">
+              <label class="control-label" for="slider-clock">
+                <span>クロック周波数</span>
+                <span class="mono-figure" id="clock-display">2.5 GHz</span>
+              </label>
+              <input type="range" id="slider-clock" min="1.0" max="5.0" step="0.5" value="2.5" oninput="updateClockLab()">
+            </div>
+
+            <div class="control-group">
+              <span class="control-label">コア数（並列処理レーン数）</span>
+              <div class="segmented" role="group" aria-label="CPUコア数選択">
+                <button type="button" class="seg-btn" id="core-btn-1" onclick="setCoreCount(1)">1コア</button>
+                <button type="button" class="seg-btn" id="core-btn-2" onclick="setCoreCount(2)">2コア</button>
+                <button type="button" class="seg-btn active" id="core-btn-4" onclick="setCoreCount(4)">4コア</button>
+                <button type="button" class="seg-btn" id="core-btn-8" onclick="setCoreCount(8)">8コア</button>
+              </div>
+            </div>
+
+            <div class="mini-metrics">
+              <div class="mini-metric">
+                <span class="m-label">1秒間の動作回数</span>
+                <span class="m-val mono-figure" id="lab2-hz">25億回/秒</span>
+              </div>
+              <div class="mini-metric">
+                <span class="m-label">1クロックの時間</span>
+                <span class="m-val mono-figure" id="lab2-ns">0.40 ns</span>
+              </div>
+              <div class="mini-metric">
+                <span class="m-label">8タスク処理目安</span>
+                <span class="m-val mono-figure" id="lab2-time">0.80 秒</span>
+              </div>
+            </div>
+
+            <div style="display: grid; gap: 6px;">
+              <div class="control-label">
+                <span>消費電力・発熱負荷</span>
+                <span id="lab2-heat-label" class="status-pill status-ok">バランス良好</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill ok" id="lab2-heat-bar" style="width: 45%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <div style="display: grid; gap: var(--space-sm);">
+            <div class="control-label">
+              <span>マルチコア並列処理イメージ（全8タスク）</span>
+              <span class="mono-figure" id="lab2-sim-status">待機中</span>
+            </div>
+            <div class="core-lanes" id="core-lanes-container"></div>
+            <p style="font-size: 0.9rem; color: var(--on-surface-variant);">
+              周波数を無理に5.0 GHzへ上げるより、適度な周波数（例：2.5 GHz）で4〜8コアを並列に動かす方が、発熱を抑えつつ多くの仕事を速く終えられます。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: 2進数の足し算回路 -->
+    <section class="study-section" id="sec-3" aria-labelledby="sec-3-title">
+      <div class="section-head">
+        <div class="section-badge-row">
+          <span class="badge">重要資料 3</span>
+          <span class="tag">論理回路と加算器</span>
+        </div>
+        <h2 class="section-title" id="sec-3-title">3. 0と1の論理回路でつくる<em>足し算</em>の仕組み</h2>
+        <p class="lede">
+          コンピュータはすべての計算を2進法の足し算に変換し、AND・OR・NOTという3種類の基本論理回路の組み合わせで実行しています。
+        </p>
+      </div>
+
+      <div class="card-grid">
+        <article class="card">
+          <div class="card-header-line">
+            <div class="icon-badge pink"><i data-lucide="git-merge" width="20" height="20" aria-hidden="true"></i></div>
+            <h3 class="card-title">3つの基本論理回路</h3>
+          </div>
+          <p>
+            <strong>AND回路：</strong>入力が両方「1」のときだけ「1」<br>
+            <strong>OR回路：</strong>どちらか一方でも「1」なら「1」<br>
+            <strong>NOT回路：</strong>入力が「1」なら「0」、「0」なら「1」
+          </p>
+          <div class="key-point-box">
+            <strong>XOR（排他的論理和）：</strong>入力が異なるときだけ「1」を出力する回路も、AND・OR・NOTの組み合わせで作れます。
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-header-line">
+            <div class="icon-badge sky"><i data-lucide="plus-circle" width="20" height="20" aria-hidden="true"></i></div>
+            <h3 class="card-title">半加算器（Half Adder）</h3>
+          </div>
+          <p>
+            2進数1桁の <span class="mono-figure">A</span> と <span class="mono-figure">B</span> を足し算して、<strong>和 <span class="mono-figure">S</span>（Sum）</strong>と<strong>桁上がり <span class="mono-figure">C</span>（Carry）</strong>を出力する回路です（下位からの桁上がりは考えません）。
+          </p>
+          <div class="key-point-box">
+            <span class="mono-figure">S = A XOR B</span> ／ <span class="mono-figure">C = A AND B</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-header-line">
+            <div class="icon-badge grape"><i data-lucide="network" width="20" height="20" aria-hidden="true"></i></div>
+            <h3 class="card-title">全加算器（Full Adder）</h3>
+          </div>
+          <p>
+            下の桁からの桁上がり <strong><span class="mono-figure">C₀</span></strong> も含めた3つの数（<span class="mono-figure">A, B, C₀</span>）を足す回路です。
+          </p>
+          <div class="key-point-box">
+            <strong>半加算器2つ ＋ OR回路1つ</strong>で構成！これを横に何個もつなぐことで、何桁の足し算でも計算できるようになります。
+          </div>
+        </article>
+      </div>
+
+      <!-- Interactive Lab 3: Adder Simulator -->
+      <div class="lab-panel">
+        <div class="lab-top">
+          <div>
+            <span class="badge">体験ラボ 3</span>
+            <h3 class="card-title" style="margin-top: var(--space-xs);">半加算器・全加算器 インタラクティブ回路シミュレーター</h3>
+          </div>
+          <div class="segmented" role="group" aria-label="加算器モード切替">
+            <button type="button" class="seg-btn active" id="mode-half-btn" onclick="setAdderMode('half')">半加算器 (Half Adder)</button>
+            <button type="button" class="seg-btn" id="mode-full-btn" onclick="setAdderMode('full')">全加算器 (Full Adder)</button>
+          </div>
+        </div>
+
+        <div class="bit-switch-row">
+          <div class="bit-control">
+            <span class="control-label">入力 A</span>
+            <button type="button" class="bit-btn" id="bit-btn-a" onclick="toggleBit('A')">A = 0</button>
+          </div>
+          <div class="bit-control">
+            <span class="control-label">入力 B</span>
+            <button type="button" class="bit-btn" id="bit-btn-b" onclick="toggleBit('B')">B = 0</button>
+          </div>
+          <div class="bit-control" id="bit-c0-wrap" style="display: none;">
+            <span class="control-label">下位からの桁上がり C₀</span>
+            <button type="button" class="bit-btn" id="bit-btn-c0" onclick="toggleBit('C0')">C₀ = 0</button>
+          </div>
+          <div class="mini-metric" style="flex: 1; min-width: 220px;">
+            <span class="m-label">2進数の計算結果</span>
+            <span class="m-val mono-figure" id="adder-equation">0 + 0 = 00₂（10進数: 0）</span>
+          </div>
+        </div>
+
+        <div class="lab-split">
+          <div class="svg-stage" id="adder-svg-stage">
+            <!-- SVG injected/updated by JS -->
+          </div>
+          <div style="display: grid; gap: var(--space-md);">
+            <div class="mini-metrics">
+              <div class="mini-metric">
+                <span class="m-label">上位への桁上がり C (Carry)</span>
+                <span class="m-val mono-figure" id="out-c-val">0</span>
+              </div>
+              <div class="mini-metric">
+                <span class="m-label">この桁の和 S (Sum)</span>
+                <span class="m-val mono-figure" id="out-s-val">0</span>
+              </div>
+            </div>
+            <div class="table-wrap" id="truth-table-wrap">
+              <!-- Truth table rendered by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: チューリングテスト -->
+    <section class="study-section" id="sec-4" aria-labelledby="sec-4-title">
+      <div class="section-head">
+        <div class="section-badge-row">
+          <span class="badge">重要資料 4</span>
+          <span class="tag">AIと知能の判定</span>
+        </div>
+        <h2 class="section-title" id="sec-4-title">4. 「機械は思考できるか？」チューリングテスト</h2>
+        <p class="lede">
+          イギリスの数学者アラン・チューリングが1950年に提唱した、コンピュータが知的かどうかを客観的に判定するための有名なテストです。
+        </p>
+      </div>
+
+      <div class="asymmetric-grid">
+        <div class="card shadow-sky">
+          <h3 class="card-title">テストの仕組みと実験図</h3>
+          <div class="svg-stage">
+            <svg viewBox="0 0 480 210" role="img" aria-label="チューリングテストの実験構成図">
+              <!-- Wall -->
+              <line x1="210" y1="16" x2="210" y2="194" stroke="var(--outline)" stroke-width="4" stroke-dasharray="8 6"></line>
+              <text x="210" y="198" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-surface-variant)">姿が見えない仕切り</text>
+
+              <!-- Judge -->
+              <rect x="20" y="64" width="136" height="84" rx="18" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="2.5"></rect>
+              <text x="88" y="96" text-anchor="middle" font-size="14" font-weight="700" fill="var(--primary)">判定員（人間）</text>
+              <text x="88" y="120" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">テキストだけで対話</text>
+
+              <!-- Arrows -->
+              <path d="M 160 92 L 266 56" stroke="var(--primary)" stroke-width="2.5" stroke-linecap="round"></path>
+              <path d="M 160 120 L 266 152" stroke="var(--secondary)" stroke-width="2.5" stroke-linecap="round"></path>
+
+              <!-- Respondent A & B -->
+              <rect x="272" y="20" width="186" height="68" rx="16" fill="var(--surface-container-low)" stroke="var(--tertiary)" stroke-width="2.5"></rect>
+              <text x="365" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">相手A（人間 or 機械）</text>
+              <text x="365" y="68" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">質問に文字で回答</text>
+
+              <rect x="272" y="120" width="186" height="68" rx="16" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="2.5"></rect>
+              <text x="365" y="148" text-anchor="middle" font-size="13" font-weight="700" fill="var(--secondary)">相手B（人間 or 機械）</text>
+              <text x="365" y="168" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">質問に文字で回答</text>
+            </svg>
+          </div>
+          <p>
+            判定員が「人間」と「コンピュータ」の両者と<strong>姿を見ずに文字だけで対話</strong>し、どちらが人間か見分けられなければ、そのコンピュータは「知的である」と判定します。
+          </p>
+        </div>
+
+        <article class="card shadow-grape">
+          <div class="card-header-line">
+            <div class="icon-badge grape"><i data-lucide="bot" width="20" height="20" aria-hidden="true"></i></div>
+            <h3 class="card-title">現代のAI（人工知能）とのつながり</h3>
+          </div>
+          <p>
+            「機械に心があるか」という答えのない問いを、<strong>「人間と区別できない振る舞いができるか」</strong>という観察可能な基準に置き換えたことが大きな功績です。
+          </p>
+          <div class="key-point-box">
+            <strong>生成AI時代の新たな視点：</strong><br>
+            現代の大規模言語モデル（対話型AI）は自然な文章を作り出せますが、「言葉の意味を本当に理解しているのか」「事実と異なる嘘（ハルシネーション）にどう気づくか」といった新しい研究テーマへと発展しています。
+          </div>
+        </article>
+      </div>
+
+      <!-- Interactive Lab 4: Turing Test Mini-Game -->
+      <div class="lab-panel pink-shadow">
+        <div class="lab-top">
+          <div>
+            <span class="badge">体験ラボ 4</span>
+            <h3 class="card-title" style="margin-top: var(--space-xs);">判定員体験！どっちが人間でどっちがAI？</h3>
+          </div>
+          <div class="segmented" role="group" aria-label="対話ラウンド選択">
+            <button type="button" class="seg-btn active" id="turing-tab-0" onclick="selectTuringRound(0)">第1問：放課後の会話</button>
+            <button type="button" class="seg-btn" id="turing-tab-1" onclick="selectTuringRound(1)">第2問：苦手な教科</button>
+            <button type="button" class="seg-btn" id="turing-tab-2" onclick="selectTuringRound(2)">第3問：言い間違いへの反応</button>
+          </div>
+        </div>
+
+        <div style="display: grid; gap: var(--space-sm);">
+          <span class="control-label">ステップ1：質問ボタンをクリックして、XとYの返答を比べてみよう</span>
+          <div class="bit-switch-row" id="turing-prompt-buttons"></div>
+        </div>
+
+        <div class="turing-arena">
+          <div class="speaker-box">
+            <div class="speaker-header">
+              <span>話し手 X</span>
+              <span class="tag" id="turing-badge-x">判定待ち</span>
+            </div>
+            <div class="chat-log" id="turing-chat-x"></div>
+          </div>
+          <div class="speaker-box">
+            <div class="speaker-header">
+              <span>話し手 Y</span>
+              <span class="tag" id="turing-badge-y">判定待ち</span>
+            </div>
+            <div class="chat-log" id="turing-chat-y"></div>
+          </div>
+        </div>
+
+        <div style="display: grid; gap: var(--space-sm);">
+          <span class="control-label">ステップ2：判定員として結論を出そう！</span>
+          <div class="bit-switch-row">
+            <button type="button" class="btn btn-primary" id="verdict-xy" onclick="judgeTuring('X_HUMAN')">Xが人間 ／ YがAI だ！</button>
+            <button type="button" class="btn btn-secondary" id="verdict-yx" onclick="judgeTuring('Y_HUMAN')">XがAI ／ Yが人間 だ！</button>
+          </div>
+          <div class="key-point-box" id="turing-feedback" style="display: none;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: 完全自動運転を目指して -->
+    <section class="study-section" id="sec-5" aria-labelledby="sec-5-title">
+      <div class="section-head">
+        <div class="section-badge-row">
+          <span class="badge">重要資料 5</span>
+          <span class="tag">AIと社会・倫理</span>
+        </div>
+        <h2 class="section-title" id="sec-5-title">5. クルマの「目」と「頭脳」：完全自動運転と社会課題</h2>
+        <p class="lede">
+          自動運転は情報技術が実社会を動かす代表例。技術的な仕組みだけでなく、社会的な意義や解決すべき倫理・法的課題も一緒に押さえよう。
+        </p>
+      </div>
+
+      <div class="card-grid">
+        <article class="card">
+          <div class="card-header-line">
+            <div class="icon-badge sky"><i data-lucide="radar" width="20" height="20" aria-hidden="true"></i></div>
+            <h3 class="card-title">認知・判断・操作の仕組み</h3>
+          </div>
+          <p>
+            <strong>認知：</strong>カメラ（信号・標識・歩行者）、ミリ波レーダー（悪天候でも距離・速度を計測）、LiDAR（レーザーで立体把握）で周囲を観測。<br>
+            <strong>判断・操作：</strong>AIと高精度地図で安全ルートを決め、アクセル・ブレーキ・ハンドルを制御します。
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="card-header-line">
+            <div class="icon-badge pink"><i data-lucide="heart-handshake" width="20" height="20" aria-hidden="true"></i></div>
+            <h3 class="card-title">社会的な意義</h3>
+          </div>
+          <p>
+            ・<strong>過疎地の移動支援：</strong>バスや電車が少ない地域での買い物・通院の足を守る。<br>
+            ・<strong>高齢者の事故防止：</strong>判断や操作の遅れによる交通事故を減らす。<br>
+            ・<strong>労働力不足の解消：</strong>物流トラックやバスの運転手不足を補い、渋滞も緩和する。
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="card-header-line">
+            <div class="icon-badge grape"><i data-lucide="shield-alert" width="20" height="20" aria-hidden="true"></i></div>
+            <h3 class="card-title">技術的・倫理的・法的課題</h3>
+          </div>
+          <p>
+            ・<strong>責任の所在：</strong>自動運転中の事故は運転手・メーカー・AI開発者の誰の責任か。<br>
+            ・<strong>人命判断（トロッコ問題）：</strong>回避不能な緊急時にAIはどう進路を選ぶべきか。<br>
+            ・<strong>サイバーセキュリティ：</strong>ハッキングによる遠隔操作や通信妨害への対策と法整備。
+          </p>
+        </article>
+      </div>
+
+      <!-- Interactive Lab 5: Autonomous Driving Scenario Explorer -->
+      <div class="lab-panel sky-shadow">
+        <div class="lab-top">
+          <div>
+            <span class="badge">体験ラボ 5</span>
+            <h3 class="card-title" style="margin-top: var(--space-xs);">自動運転シーン別 技術＆社会課題エクスプローラー</h3>
+          </div>
+          <div class="segmented" role="group" aria-label="自動運転シナリオ選択">
+            <button type="button" class="seg-btn active" id="ad-btn-0" onclick="selectAdScenario(0)">1. 雨の夜の交差点</button>
+            <button type="button" class="seg-btn" id="ad-btn-1" onclick="selectAdScenario(1)">2. 地方の移動支援</button>
+            <button type="button" class="seg-btn" id="ad-btn-2" onclick="selectAdScenario(2)">3. 緊急回避とセキュリティ</button>
+          </div>
+        </div>
+
+        <div class="lab-split">
+          <div class="svg-stage">
+            <svg viewBox="0 0 480 240" role="img" aria-label="自動運転車のセンサー検知図">
+              <!-- Road -->
+              <rect x="16" y="40" width="448" height="160" rx="18" fill="var(--surface-container-low)"></rect>
+              <line x1="28" y1="120" x2="452" y2="120" stroke="var(--outline-variant)" stroke-width="3" stroke-dasharray="12 10"></line>
+
+              <!-- Sensor Cone 1: Radar -->
+              <polygon id="ad-cone-radar" points="210,120 430,68 430,172" fill="var(--sky-container)" opacity="0.85"></polygon>
+              <!-- Sensor Cone 2: Camera -->
+              <polygon id="ad-cone-cam" points="210,120 380,92 380,148" fill="var(--primary-container)" opacity="0.65"></polygon>
+
+              <!-- Autonomous Car -->
+              <rect x="108" y="96" width="104" height="48" rx="14" fill="var(--primary)"></rect>
+              <rect x="132" y="103" width="54" height="34" rx="8" fill="var(--on-primary)"></rect>
+              <text x="159" y="124" text-anchor="middle" font-size="11" font-weight="700" fill="var(--primary)">AI Car</text>
+
+              <!-- Target Object -->
+              <circle id="ad-target-dot" cx="388" cy="120" r="18" fill="var(--secondary)"></circle>
+              <text id="ad-target-label" x="388" y="156" text-anchor="middle" font-size="12" font-weight="700" fill="var(--secondary)">前方の歩行者</text>
+
+              <!-- Legend -->
+              <rect x="28" y="50" width="12" height="12" rx="4" fill="var(--primary-container)"></rect>
+              <text x="46" y="60" font-size="11" font-weight="700" fill="var(--on-surface)">カメラ（標識・物体認識）</text>
+              <rect x="28" y="70" width="12" height="12" rx="4" fill="var(--tertiary)"></rect>
+              <text x="46" y="80" font-size="11" font-weight="700" fill="var(--on-surface)">ミリ波レーダー／LiDAR</text>
+            </svg>
+          </div>
+
+          <div style="display: grid; gap: var(--space-md);" id="ad-detail-panel">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: 理解度チェック -->
+    <section class="study-section" id="sec-quiz" aria-labelledby="sec-quiz-title">
+      <div class="section-head">
+        <div class="section-badge-row">
+          <span class="badge">総復習</span>
+          <span class="tag">重要資料1〜5 全8問</span>
+        </div>
+        <h2 class="section-title" id="sec-quiz-title">理解度チェック：<em>第3章 重要資料</em>マスタークイズ</h2>
+        <p class="lede">
+          選択肢をクリックすると、その場ですぐに採点＆解説が表示されます。全問正解を目指して挑戦しよう！
+        </p>
+      </div>
+
+      <div class="card shadow-sky" style="gap: var(--space-sm);">
+        <div class="control-label">
+          <span>現在の達成度</span>
+          <span class="mono-figure" id="quiz-score-readout">正解：0 / 8 問（解答済み：0 問）</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="quiz-progress-bar" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <div class="quiz-list" id="quiz-container">
+        <!-- Quiz cards rendered by JS -->
+      </div>
+
+      <div class="quiz-summary-card" id="quiz-summary-card">
+        <div class="lab-top">
+          <div>
+            <span class="badge" id="quiz-rank-badge">チャレンジ中</span>
+            <h3 class="card-title" id="quiz-summary-title" style="margin-top: var(--space-xs);">8問すべてに答えてスコアを確認しよう！</h3>
+          </div>
+          <button type="button" class="btn btn-soft" id="quiz-reset-btn" onclick="resetQuiz(this)">
+            <i data-lucide="rotate-ccw" width="18" height="18" aria-hidden="true"></i>
+            クイズをリセットする
+          </button>
+        </div>
+        <p id="quiz-summary-body" style="color: var(--on-surface-variant);">
+          まだ未解答の問題があります。上の各問題カードから選択肢を選んでみてください。解答状況は自動で保存されます。
+        </p>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <p style="margin: 0 auto;">出典：「新編情報Ⅰ」第3章 コンピュータを活用する（重要資料1〜5）学習用まとめ教材</p>
+    </footer>
+
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =====================================================
+    // App State (persisted via window.notebookAppApi)
+    // =====================================================
+    var appState = {
+      memGb: 4,
+      fanOn: true,
+      clockGhz: 2.5,
+      cores: 4,
+      adderMode: 'half',
+      bitA: 0,
+      bitB: 0,
+      bitC0: 0,
+      turingRound: 0,
+      turingAsked: {},
+      turingVerdicts: {},
+      adScenario: 0,
+      quizAnswers: {}
+    };
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        // Ignore persistence errors in standalone preview
+      }
+    }
+
+    // =====================================================
+    // Lab 1: CPU & Memory Simulator
+    // =====================================================
+    function setMemoryMode(gb) {
+      appState.memGb = gb;
+      renderLab1();
+      persistState();
+    }
+
+    function toggleFan() {
+      appState.fanOn = !appState.fanOn;
+      renderLab1();
+      persistState();
+    }
+
+    function renderLab1() {
+      var btn4 = document.getElementById('btn-mem-4');
+      var btn16 = document.getElementById('btn-mem-16');
+      var fanBtn = document.getElementById('btn-fan-toggle');
+      var fanLabel = document.getElementById('fan-btn-label');
+      var swapArrow = document.getElementById('lab1-swap-arrow');
+      var swapText = document.getElementById('lab1-swap-text');
+      var memCap = document.getElementById('lab1-mem-cap');
+      var fanSvgTxt = document.getElementById('lab1-fan-svg-txt');
+      var cpuDie = document.getElementById('lab1-cpu-die');
+      var tempSvg = document.getElementById('lab1-temp-svg');
+      var speedVal = document.getElementById('lab1-speed-val');
+      var tempVal = document.getElementById('lab1-temp-val');
+      var statusPill = document.getElementById('lab1-status-pill');
+      var summary = document.getElementById('lab1-summary');
+
+      if (!btn4 || !btn16 || !fanBtn) return;
+
+      btn4.classList.toggle('active', appState.memGb === 4);
+      btn16.classList.toggle('active', appState.memGb === 16);
+      fanBtn.classList.toggle('active', appState.fanOn);
+
+      if (fanLabel) fanLabel.textContent = appState.fanOn ? `冷却ファン：ON` : `冷却ファン：OFF`;
+      if (fanSvgTxt) fanSvgTxt.textContent = appState.fanOn ? `FAN ON` : `FAN OFF`;
+
+      var temp = appState.fanOn ? 54 : 92;
+      if (tempVal) tempVal.textContent = temp + ` ℃`;
+      if (tempSvg) tempSvg.textContent = `LSI ` + temp + `℃`;
+      if (cpuDie) cpuDie.setAttribute('fill', appState.fanOn ? 'var(--primary)' : 'var(--error)');
+
+      if (appState.memGb === 4) {
+        if (memCap) {
+          memCap.textContent = `4 GB：空き不足`;
+          memCap.setAttribute('fill', 'var(--primary)');
+        }
+        if (swapArrow) swapArrow.setAttribute('opacity', '1');
+        if (swapText) swapText.setAttribute('opacity', '1');
+      } else {
+        if (memCap) {
+          memCap.textContent = `16 GB：余裕あり`;
+          memCap.setAttribute('fill', 'var(--positive)');
+        }
+        if (swapArrow) swapArrow.setAttribute('opacity', '0.15');
+        if (swapText) swapText.setAttribute('opacity', '0.15');
+      }
+
+      if (!appState.fanOn) {
+        if (speedVal) speedVal.textContent = `大幅に低下`;
+        if (statusPill) {
+          statusPill.className = `status-pill status-err`;
+          statusPill.textContent = `高温警告！熱による速度制限（サーマルスロットリング）発生`;
+        }
+        if (summary) {
+          summary.textContent = `冷却ファンが停止したため、LSIの熱がヒートシンクから逃げず92℃に達しました。故障を防ぐためCPUが自らクロックを落とし、処理速度が大きく低下しています。`;
+        }
+      } else if (appState.memGb === 4) {
+        if (speedVal) speedVal.textContent = `やや遅い`;
+        if (statusPill) {
+          statusPill.className = `status-pill status-warn`;
+          statusPill.textContent = `メモリ不足によるストレージとの往復が発生中`;
+        }
+        if (summary) {
+          summary.textContent = `メモリが4GBと狭いため、開ききれないデータをストレージ（引き出し）へ頻繁に退避させており、処理速度が低下しています。16GBへ増設すると机が広くなりスムーズに動作します。`;
+        }
+      } else {
+        if (speedVal) speedVal.textContent = `とても快適`;
+        if (statusPill) {
+          statusPill.className = `status-pill status-ok`;
+          statusPill.textContent = `広い作業机＋安定冷却で最高パフォーマンス`;
+        }
+        if (summary) {
+          summary.textContent = `16GBのメモリに複数のアプリを余裕で展開でき、ストレージとの待ち時間が激減しました。ヒートシンクと冷却ファンによりCPU温度も安定しています。`;
+        }
+      }
+    }
+
+    // =====================================================
+    // Lab 2: Clock Frequency & Multi-Core
+    // =====================================================
+    var simTimerId = null;
+
+    function updateClockLab() {
+      var slider = document.getElementById('slider-clock');
+      if (slider) {
+        appState.clockGhz = parseFloat(slider.value);
+      }
+      renderLab2();
+      persistState();
+    }
+
+    function setCoreCount(n) {
+      appState.cores = n;
+      renderLab2();
+      persistState();
+    }
+
+    function renderLab2() {
+      var ghz = appState.clockGhz;
+      var cores = appState.cores;
+
+      var slider = document.getElementById('slider-clock');
+      if (slider && parseFloat(slider.value) !== ghz) slider.value = ghz;
+
+      var disp = document.getElementById('clock-display');
+      var hzEl = document.getElementById('lab2-hz');
+      var nsEl = document.getElementById('lab2-ns');
+      var timeEl = document.getElementById('lab2-time');
+      var heatBar = document.getElementById('lab2-heat-bar');
+      var heatLabel = document.getElementById('lab2-heat-label');
+
+      if (disp) disp.textContent = ghz.toFixed(1) + ` GHz`;
+      if (hzEl) hzEl.textContent = Math.round(ghz * 10) + `億回/秒`;
+      var ns = 1.0 / ghz;
+      if (nsEl) nsEl.textContent = ns.toFixed(2) + ` ns`;
+
+      var roundsNeeded = Math.ceil(8 / cores);
+      var estSec = roundsNeeded * (2.5 / ghz) * 0.4;
+      if (timeEl) timeEl.textContent = estSec.toFixed(2) + ` 秒`;
+
+      var coreIds = [1, 2, 4, 8];
+      for (var i = 0; i < coreIds.length; i++) {
+        var b = document.getElementById('core-btn-' + coreIds[i]);
+        if (b) b.classList.toggle('active', cores === coreIds[i]);
+      }
+
+      var heatPct = Math.min(100, Math.round((ghz / 5.0) * 75 + (cores / 8) * 20));
+      if (heatBar) {
+        heatBar.style.width = heatPct + `%`;
+        heatBar.className = 'progress-fill ' + (ghz >= 4.0 ? 'danger' : (ghz >= 3.5 ? 'warn' : 'ok'));
+      }
+      if (heatLabel) {
+        if (ghz >= 4.0) {
+          heatLabel.className = `status-pill status-err`;
+          heatLabel.textContent = `発熱の壁！消費電力・発熱が急増`;
+        } else if (ghz >= 3.5) {
+          heatLabel.className = `status-pill status-warn`;
+          heatLabel.textContent = `発熱やや高め`;
+        } else {
+          heatLabel.className = `status-pill status-ok`;
+          heatLabel.textContent = `バランス良好`;
+        }
+      }
+
+      renderCoreLanes(0);
+    }
+
+    function renderCoreLanes(completedCount) {
+      var container = document.getElementById('core-lanes-container');
+      if (!container) return;
+      var cores = appState.cores;
+      var html = ``;
+      for (var c = 0; c < cores; c++) {
+        html += `<div class="core-lane"><span class="core-tag">CORE ${c + 1}</span><div class="core-track">`;
+        for (var t = c; t < 8; t += cores) {
+          var isDone = t < completedCount;
+          html += `<span class="task-chip ${isDone ? 'done' : ''}">Task ${t + 1}${isDone ? ' 完了' : ''}</span>`;
+        }
+        html += `</div></div>`;
+      }
+      container.innerHTML = html;
+    }
+
+    function runTaskSim() {
+      if (simTimerId) {
+        clearInterval(simTimerId);
+        simTimerId = null;
+      }
+      var statusEl = document.getElementById('lab2-sim-status');
+      var done = 0;
+      var cores = appState.cores;
+      var stepMs = Math.max(180, Math.round(700 / (appState.clockGhz / 2.0)));
+
+      renderCoreLanes(0);
+      if (statusEl) statusEl.textContent = `並列実行中…`;
+
+      simTimerId = setInterval(function () {
+        done = Math.min(8, done + cores);
+        renderCoreLanes(done);
+        if (done >= 8) {
+          clearInterval(simTimerId);
+          simTimerId = null;
+          if (statusEl) statusEl.textContent = `全8タスク完了！`;
+        }
+      }, stepMs);
+    }
+
+    // =====================================================
+    // Lab 3: Half Adder & Full Adder Simulator
+    // =====================================================
+    function setAdderMode(mode) {
+      appState.adderMode = mode;
+      renderLab3();
+      persistState();
+    }
+
+    function toggleBit(which) {
+      if (which === 'A') appState.bitA = appState.bitA ? 0 : 1;
+      if (which === 'B') appState.bitB = appState.bitB ? 0 : 1;
+      if (which === 'C0') appState.bitC0 = appState.bitC0 ? 0 : 1;
+      renderLab3();
+      persistState();
+    }
+
+    function wireColor(val) {
+      return val ? 'var(--primary)' : 'var(--outline-variant)';
+    }
+
+    function renderLab3() {
+      var mode = appState.adderMode;
+      var A = appState.bitA;
+      var B = appState.bitB;
+      var C0 = mode === 'full' ? appState.bitC0 : 0;
+
+      var halfBtn = document.getElementById('mode-half-btn');
+      var fullBtn = document.getElementById('mode-full-btn');
+      var c0Wrap = document.getElementById('bit-c0-wrap');
+      if (halfBtn) halfBtn.classList.toggle('active', mode === 'half');
+      if (fullBtn) fullBtn.classList.toggle('active', mode === 'full');
+      if (c0Wrap) c0Wrap.style.display = mode === 'full' ? 'grid' : 'none';
+
+      var btnA = document.getElementById('bit-btn-a');
+      var btnB = document.getElementById('bit-btn-b');
+      var btnC0 = document.getElementById('bit-btn-c0');
+      if (btnA) { btnA.textContent = `A = ${A}`; btnA.classList.toggle('is-on', A === 1); }
+      if (btnB) { btnB.textContent = `B = ${B}`; btnB.classList.toggle('is-on', B === 1); }
+      if (btnC0) { btnC0.textContent = `C₀ = ${C0}`; btnC0.classList.toggle('is-on', C0 === 1); }
+
+      var S1 = A ^ B;
+      var C1 = A & B;
+      var S = mode === 'half' ? S1 : (S1 ^ C0);
+      var C2 = S1 & C0;
+      var C = mode === 'half' ? C1 : (C1 | C2);
+
+      var total = A + B + C0;
+      var eqEl = document.getElementById('adder-equation');
+      var outC = document.getElementById('out-c-val');
+      var outS = document.getElementById('out-s-val');
+      if (eqEl) {
+        eqEl.textContent = mode === 'half'
+          ? `${A} + ${B} = ${C}${S}₂（10進数: ${total}）`
+          : `${A} + ${B} + ${C0} = ${C}${S}₂（10進数: ${total}）`;
+      }
+      if (outC) outC.textContent = String(C);
+      if (outS) outS.textContent = String(S);
+
+      var stage = document.getElementById('adder-svg-stage');
+      if (stage) {
+        if (mode === 'half') {
+          stage.innerHTML = `
+            <svg viewBox="0 0 460 210" role="img" aria-label="半加算器論理回路図">
+              <!-- Input lines -->
+              <text x="18" y="64" font-size="14" font-weight="700" fill="var(--on-surface)">A=${A}</text>
+              <text x="18" y="148" font-size="14" font-weight="700" fill="var(--on-surface)">B=${B}</text>
+              <line x1="60" y1="60" x2="180" y2="60" stroke="${wireColor(A)}" stroke-width="4" stroke-linecap="round"></line>
+              <line x1="60" y1="144" x2="180" y2="144" stroke="${wireColor(B)}" stroke-width="4" stroke-linecap="round"></line>
+              <!-- Branch to AND -->
+              <polyline points="110,60 110,128 180,128" fill="none" stroke="${wireColor(A)}" stroke-width="3.5" stroke-linejoin="round"></polyline>
+              <polyline points="136,144 136,76 180,76" fill="none" stroke="${wireColor(B)}" stroke-width="3.5" stroke-linejoin="round"></polyline>
+
+              <!-- XOR Gate Box -->
+              <rect x="180" y="42" width="122" height="52" rx="14" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="2.5"></rect>
+              <text x="241" y="65" text-anchor="middle" font-size="13" font-weight="700" fill="var(--secondary)">XOR回路</text>
+              <text x="241" y="83" text-anchor="middle" font-size="10" fill="var(--on-surface-variant)">(AND・OR・NOTで構成)</text>
+
+              <!-- AND Gate Box -->
+              <rect x="180" y="114" width="122" height="52" rx="14" fill="var(--surface-container-low)" stroke="var(--tertiary)" stroke-width="2.5"></rect>
+              <text x="241" y="145" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">AND回路</text>
+
+              <!-- Output wires -->
+              <line x1="302" y1="68" x2="386" y2="68" stroke="${wireColor(S)}" stroke-width="4" stroke-linecap="round"></line>
+              <line x1="302" y1="140" x2="386" y2="140" stroke="${wireColor(C)}" stroke-width="4" stroke-linecap="round"></line>
+
+              <!-- Output Badges -->
+              <rect x="386" y="48" width="58" height="40" rx="12" fill="${S ? 'var(--primary)' : 'var(--surface-container-low)'}" stroke="var(--primary)" stroke-width="2"></rect>
+              <text x="415" y="73" text-anchor="middle" font-size="14" font-weight="700" fill="${S ? 'var(--on-primary)' : 'var(--on-surface)'}">S=${S}</text>
+
+              <rect x="386" y="120" width="58" height="40" rx="12" fill="${C ? 'var(--primary)' : 'var(--surface-container-low)'}" stroke="var(--primary)" stroke-width="2"></rect>
+              <text x="415" y="145" text-anchor="middle" font-size="14" font-weight="700" fill="${C ? 'var(--on-primary)' : 'var(--on-surface)'}">C=${C}</text>
+            </svg>
+          `;
+        } else {
+          stage.innerHTML = `
+            <svg viewBox="0 0 500 230" role="img" aria-label="全加算器論理回路図">
+              <text x="12" y="48" font-size="13" font-weight="700" fill="var(--on-surface)">A=${A}</text>
+              <text x="12" y="88" font-size="13" font-weight="700" fill="var(--on-surface)">B=${B}</text>
+              <text x="12" y="168" font-size="13" font-weight="700" fill="var(--on-surface)">C₀=${C0}</text>
+
+              <line x1="50" y1="44" x2="88" y2="44" stroke="${wireColor(A)}" stroke-width="4" stroke-linecap="round"></line>
+              <line x1="50" y1="84" x2="88" y2="84" stroke="${wireColor(B)}" stroke-width="4" stroke-linecap="round"></line>
+              <polyline points="54,164 214,164 214,104 236,104" fill="none" stroke="${wireColor(C0)}" stroke-width="4" stroke-linejoin="round"></polyline>
+
+              <!-- Half Adder 1 -->
+              <rect x="88" y="30" width="104" height="72" rx="14" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="2.5"></rect>
+              <text x="140" y="62" text-anchor="middle" font-size="13" font-weight="700" fill="var(--secondary)">半加算器 1</text>
+              <text x="140" y="82" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">S₁=${S1} / C₁=${C1}</text>
+
+              <!-- Wires from HA1 -->
+              <line x1="192" y1="54" x2="236" y2="54" stroke="${wireColor(S1)}" stroke-width="4" stroke-linecap="round"></line>
+              <polyline points="192,86 202,86 202,190 356,190" fill="none" stroke="${wireColor(C1)}" stroke-width="3.5" stroke-linejoin="round"></polyline>
+
+              <!-- Half Adder 2 -->
+              <rect x="236" y="42" width="104" height="74" rx="14" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="2.5"></rect>
+              <text x="288" y="74" text-anchor="middle" font-size="13" font-weight="700" fill="var(--secondary)">半加算器 2</text>
+              <text x="288" y="94" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">S=${S} / C₂=${C2}</text>
+
+              <!-- S output -->
+              <line x1="340" y1="64" x2="424" y2="64" stroke="${wireColor(S)}" stroke-width="4" stroke-linecap="round"></line>
+              <rect x="424" y="44" width="60" height="40" rx="12" fill="${S ? 'var(--primary)' : 'var(--surface-container-low)'}" stroke="var(--primary)" stroke-width="2"></rect>
+              <text x="454" y="69" text-anchor="middle" font-size="14" font-weight="700" fill="${S ? 'var(--on-primary)' : 'var(--on-surface)'}">S=${S}</text>
+
+              <!-- C2 to OR -->
+              <polyline points="340,98 348,98 348,162 356,162" fill="none" stroke="${wireColor(C2)}" stroke-width="3.5" stroke-linejoin="round"></polyline>
+
+              <!-- OR Gate -->
+              <rect x="356" y="144" width="54" height="58" rx="14" fill="var(--surface-container-low)" stroke="var(--tertiary)" stroke-width="2.5"></rect>
+              <text x="383" y="178" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">OR</text>
+
+              <!-- C output -->
+              <line x1="410" y1="173" x2="424" y2="173" stroke="${wireColor(C)}" stroke-width="4" stroke-linecap="round"></line>
+              <rect x="424" y="153" width="60" height="40" rx="12" fill="${C ? 'var(--primary)' : 'var(--surface-container-low)'}" stroke="var(--primary)" stroke-width="2"></rect>
+              <text x="454" y="178" text-anchor="middle" font-size="14" font-weight="700" fill="${C ? 'var(--on-primary)' : 'var(--on-surface)'}">C=${C}</text>
+            </svg>
+          `;
+        }
+      }
+
+      // Render Truth Table
+      var ttWrap = document.getElementById('truth-table-wrap');
+      if (ttWrap) {
+        if (mode === 'half') {
+          var rowsH = [
+            [0, 0, 0, 0],
+            [0, 1, 0, 1],
+            [1, 0, 0, 1],
+            [1, 1, 1, 0]
+          ];
+          var hHtml = `<table class="truth-table"><thead><tr><th>A</th><th>B</th><th>桁上がり C</th><th>和 S</th></tr></thead><tbody>`;
+          for (var i = 0; i < rowsH.length; i++) {
+            var r = rowsH[i];
+            var active = (r[0] === A && r[1] === B);
+            hHtml += `<tr class="${active ? 'active-row' : ''}"><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`;
+          }
+          hHtml += `</tbody></table>`;
+          ttWrap.innerHTML = hHtml;
+        } else {
+          var fHtml = `<table class="truth-table"><thead><tr><th>A</th><th>B</th><th>C₀</th><th>桁上がり C</th><th>和 S</th></tr></thead><tbody>`;
+          for (var a = 0; a <= 1; a++) {
+            for (var b = 0; b <= 1; b++) {
+              for (var c0 = 0; c0 <= 1; c0++) {
+                var sum = a + b + c0;
+                var oc = sum >= 2 ? 1 : 0;
+                var os = sum % 2;
+                var isAct = (a === A && b === B && c0 === C0);
+                fHtml += `<tr class="${isAct ? 'active-row' : ''}"><td>${a}</td><td>${b}</td><td>${c0}</td><td>${oc}</td><td>${os}</td></tr>`;
+              }
+            }
+          }
+          fHtml += `</tbody></table>`;
+          ttWrap.innerHTML = fHtml;
+        }
+      }
+    }
+
+    // =====================================================
+    // Lab 4: Turing Test Mini-Game
+    // =====================================================
+    var turingRounds = [
+      {
+        humanIs: 'X',
+        prompts: [
+          {
+            q: `今日の放課後、何をする予定？`,
+            x: `部活の前にコンビニで肉まん買おうか迷ってる。さっきまで小テストで頭使ったから甘いものも欲しいかも。`,
+            y: `放課後の予定は人によって多様ですが、一般的には部活動、学習、友人との交流、または休息に時間を充てることが推奨されます。`
+          },
+          {
+            q: `最近ちょっと失敗したことある？`,
+            x: `朝寝坊して靴下左右ちがうの履いてきちゃった。体育のとき気づいて地味に恥ずかしかった…。`,
+            y: `私は電子的なシステムであるため朝寝坊をすることはありませんが、日常の小さな失敗は誰にでも起こりうる自然な出来事です。`
+          }
+        ],
+        explanation: `正解は「Xが人間・YがAI」！Xは「肉まん」「左右ちがう靴下」など具体的な体験と少し砕けた感情がにじみ出ています。一方Yは一般論や中立的なまとめ方をしており、対話AIの特徴が表れています。`
+      },
+      {
+        humanIs: 'Y',
+        prompts: [
+          {
+            q: `数学と英語、どっちが苦手？理由も教えて！`,
+            x: `どちらもそれぞれに難しさがありますが、数学は論理的思考力が求められ、英語は語彙力と読解力が重要になるため、個人によって得意不得意が分かれます。`,
+            y: `断然英語！単語覚えるのがどうしても続かなくて、テスト前日に詰め込んでは次の週には半分忘れてる（泣）。`
+          },
+          {
+            q: `テスト勉強で眠くなったらどうする？`,
+            x: `集中力を維持するためには、15分程度の仮眠をとる、軽くストレッチを行う、換気をすることなどが効果的とされています。`,
+            y: `一回顔洗って、それでもダメなら10分だけタイマーかけて突っ伏して寝る！起きられないときもあるけど。`
+          }
+        ],
+        explanation: `正解は「XがAI・Yが人間」！Xはどちらの立場にも配慮した優等生的な整理をしていますが、Yは「テスト前日に詰め込む」「起きられないときもある」といった人間らしい失敗や感情表現が自然に出ています。`
+      },
+      {
+        humanIs: 'X',
+        prompts: [
+          {
+            q: `「1234 × 5678」を3秒で暗算してみて！`,
+            x: `えっ無理無理！紙とペンないと絶対ムリ。たしか700万くらい…？くらいしか分からない。`,
+            y: `1234 × 5678 の計算結果は 7,006,652 です。`
+          },
+          {
+            q: `「青天の霹靂」って今日あった？`,
+            x: `あった！雨降らないと思って傘持たずに来たら、帰りぎわに急に土砂降りになってびしょ濡れになった。`,
+            y: `「青天の霹靂」とは晴れ渡った空に突然雷が鳴るように、予想外の出来事が急に起こることを指す四字熟語です。`
+          }
+        ],
+        explanation: `正解は「Xが人間・YがAI」！チューリングが論文の中で挙げた有名なヒントの一つが「計算の速さと正確さ」です。人間は複雑な暗算を間違えたり諦めたりしますが、コンピュータは一瞬で正確な答えを返してしまうため見抜かれることがあります。`
+      }
+    ];
+
+    function selectTuringRound(idx) {
+      appState.turingRound = idx;
+      renderTuringLab();
+      persistState();
+    }
+
+    function askTuringPrompt(pIdx) {
+      var rIdx = appState.turingRound;
+      if (!appState.turingAsked[rIdx]) appState.turingAsked[rIdx] = [];
+      if (appState.turingAsked[rIdx].indexOf(pIdx) === -1) {
+        appState.turingAsked[rIdx].push(pIdx);
+      }
+      renderTuringLab();
+      persistState();
+    }
+
+    function judgeTuring(choice) {
+      var rIdx = appState.turingRound;
+      appState.turingVerdicts[rIdx] = choice;
+      renderTuringLab();
+      persistState();
+    }
+
+    function renderTuringLab() {
+      var rIdx = appState.turingRound;
+      var round = turingRounds[rIdx];
+      if (!round) return;
+
+      for (var i = 0; i < 3; i++) {
+        var tab = document.getElementById('turing-tab-' + i);
+        if (tab) tab.classList.toggle('active', i === rIdx);
+      }
+
+      var pBtns = document.getElementById('turing-prompt-buttons');
+      if (pBtns) {
+        var pHtml = ``;
+        for (var p = 0; p < round.prompts.length; p++) {
+          pHtml += `<button type="button" class="btn btn-soft" onclick="askTuringPrompt(${p})">質問${p + 1}：${round.prompts[p].q}</button>`;
+        }
+        pBtns.innerHTML = pHtml;
+      }
+
+      var asked = appState.turingAsked[rIdx] || [0];
+      var chatX = document.getElementById('turing-chat-x');
+      var chatY = document.getElementById('turing-chat-y');
+      if (chatX && chatY) {
+        var xHtml = ``;
+        var yHtml = ``;
+        for (var k = 0; k < asked.length; k++) {
+          var item = round.prompts[asked[k]];
+          if (!item) continue;
+          xHtml += `<div class="chat-bubble judge">あなた：${item.q}</div><div class="chat-bubble reply">${item.x}</div>`;
+          yHtml += `<div class="chat-bubble judge">あなた：${item.q}</div><div class="chat-bubble reply">${item.y}</div>`;
+        }
+        chatX.innerHTML = xHtml;
+        chatY.innerHTML = yHtml;
+      }
+
+      var verdict = appState.turingVerdicts[rIdx];
+      var badgeX = document.getElementById('turing-badge-x');
+      var badgeY = document.getElementById('turing-badge-y');
+      var fb = document.getElementById('turing-feedback');
+
+      if (verdict) {
+        var userGuessedHuman = verdict === 'X_HUMAN' ? 'X' : 'Y';
+        var isCorrect = userGuessedHuman === round.humanIs;
+        if (badgeX) badgeX.textContent = round.humanIs === 'X' ? '正体：人間' : '正体：AI';
+        if (badgeY) badgeY.textContent = round.humanIs === 'Y' ? '正体：人間' : '正体：AI';
+        if (fb) {
+          fb.style.display = 'block';
+          fb.innerHTML = `<strong>${isCorrect ? '見事、的中！' : '惜しい！AIに見抜かれました'}</strong><br>${round.explanation}`;
+        }
+      } else {
+        if (badgeX) badgeX.textContent = `判定待ち`;
+        if (badgeY) badgeY.textContent = `判定待ち`;
+        if (fb) fb.style.display = 'none';
+      }
+    }
+
+    // =====================================================
+    // Lab 5: Autonomous Driving Scenario Explorer
+    // =====================================================
+    var adScenarios = [
+      {
+        targetLabel: `雨天の歩行者・標識`,
+        targetColor: `var(--secondary)`,
+        title: `悪天候・夜間の「センサーフュージョン」`,
+        points: [
+          { label: `認知技術`, text: `カメラは色や標識・白線の読み取りが得意ですが、豪雨や霧・逆光に弱い弱点があります。そこで電波を使う「ミリ波レーダー」やレーザー光の「LiDAR」を組み合わせ、悪天候でも前方の車や歩行者の距離を正確に測ります。` },
+          { label: `判断・操作`, text: `複数のセンサー情報（センサーフュージョン）と高精度地図をAIが統合し、安全な減速と停止を判断してブレーキを制御します。` }
+        ]
+      },
+      {
+        targetLabel: `地域の高齢者・生活道路`,
+        targetColor: `var(--positive)`,
+        title: `社会的意義：過疎地の移動支援と事故防止`,
+        points: [
+          { label: `移動の自由`, text: `バスの路線減少や運転免許返納が進む過疎地において、自動運転の相乗りサービスは高齢者などの通院や買い物を支える重要なインフラになります。` },
+          { label: `事故・人手不足対策`, text: `人間の見落としや踏み間違いによる高齢者事故を防ぎ、深刻化するトラック・バスの運転手不足や渋滞問題の解消にも貢献します。` }
+        ]
+      },
+      {
+        targetLabel: `回避不能な障害物・外部通信`,
+        targetColor: `var(--error)`,
+        title: `解決すべき倫理・法的・セキュリティ課題`,
+        points: [
+          { label: `責任所在と法整備`, text: `システムが運転を担う「レベル4・5」の自動運転で事故が起きた際、運転手・自動車メーカー・AI開発者の誰が法的責任を負うのか、国際ルールと法整備が不可欠です。` },
+          { label: `人命判断とハッキング対策`, text: `衝突を避けられない極限状況で誰を守るかという「トロッコ問題」的な倫理判断基準や、ネットワーク経由の不正アクセス（ハッキング）を防ぐサイバーセキュリティが大きな課題です。` }
+        ]
+      }
+    ];
+
+    function selectAdScenario(idx) {
+      appState.adScenario = idx;
+      renderLab5();
+      persistState();
+    }
+
+    function renderLab5() {
+      var idx = appState.adScenario;
+      var sc = adScenarios[idx];
+      if (!sc) return;
+
+      for (var i = 0; i < 3; i++) {
+        var btn = document.getElementById('ad-btn-' + i);
+        if (btn) btn.classList.toggle('active', i === idx);
+      }
+
+      var dot = document.getElementById('ad-target-dot');
+      var lbl = document.getElementById('ad-target-label');
+      if (dot) dot.setAttribute('fill', sc.targetColor);
+      if (lbl) {
+        lbl.textContent = sc.targetLabel;
+        lbl.setAttribute('fill', sc.targetColor);
+      }
+
+      var panel = document.getElementById('ad-detail-panel');
+      if (panel) {
+        var html = `<h4 class="card-title">${sc.title}</h4>`;
+        for (var p = 0; p < sc.points.length; p++) {
+          html += `<div class="key-point-box"><strong>${sc.points[p].label}：</strong>${sc.points[p].text}</div>`;
+        }
+        panel.innerHTML = html;
+      }
+    }
+
+    // =====================================================
+    // Section 6: Comprehension Quiz (8 Questions)
+    // =====================================================
+    var quizData = [
+      {
+        tag: `重要資料 1｜CPUとメモリ`,
+        q: `Q1. CPUが高密度なLSI（集積回路）で構成されていることで発生する熱への対策として、適切な組み合わせはどれ？`,
+        options: [
+          `ヒートシンクで熱を広げ、冷却ファンで風を送って冷やす`,
+          `メモリを増設してLSIの電流をゼロにする`,
+          `ストレージの容量を小さくして発熱を抑える`,
+          `周囲を断熱材で覆って外気と遮断する`
+        ],
+        correct: 0,
+        explain: `CPUは極めて小さなシリコン上に膨大な回路を集積しているため高温になります。金属製のヒートシンク（放熱フィン）と冷却ファンで効率よく冷やすことが不可欠です。`
+      },
+      {
+        tag: `重要資料 1｜CPUとメモリ`,
+        q: `Q2. メモリ（主記憶装置）の役割を「作業机の天板」に例えたとき、メモリを増設すると処理速度が上がる主な理由は？`,
+        options: [
+          `CPUのクロック周波数が自動的に2倍になるから`,
+          `作業場が広がり、低速なストレージ（引き出し）との出し入れが減るから`,
+          `電源を切ってもメモリ内のデータが保存され続けるから`,
+          `周辺装置が一切不要になるから`
+        ],
+        correct: 1,
+        explain: `メモリ容量が小さいとデータをストレージへ頻繁に出し入れする必要があり遅くなります。増設して作業机を広げることで、高速な処理が保たれます。`
+      },
+      {
+        tag: `重要資料 2｜CPUの処理能力`,
+        q: `Q3. クロック周波数が「1GHz（ギガヘルツ）」のCPUについて、1秒間のクロック回数と1クロックの時間の正しい組み合わせは？`,
+        options: [
+          `1秒間に100万回 ／ 1クロック＝1マイクロ秒`,
+          `1秒間に10億回 ／ 1クロック＝1ナノ秒`,
+          `1秒間に1,000回 ／ 1クロック＝1ミリ秒`,
+          `1秒間に1兆回 ／ 1クロック＝1ピコ秒`
+        ],
+        correct: 1,
+        explain: `1GHz＝10⁹Hz＝1秒間に10億回動作します。したがって1クロックにかかる時間は 1秒 ÷ 10億 ＝ 10⁻⁹秒 ＝ 1ナノ秒（ns）になります。`
+      },
+      {
+        tag: `重要資料 2｜CPUの処理能力`,
+        q: `Q4. 現在のCPUでクロック周波数を極端に上げ続ける代わりに「マルチコア」が採用されている主な理由は？`,
+        options: [
+          `周波数を上げすぎると消費電力と発熱が限界に達するため、複数のコアで並列処理したいから`,
+          `1つのコアでは足し算しか計算できないため`,
+          `マルチコアにするとメモリを使わなくて済むから`,
+          `1GHzより高いクロック信号は物理的に作れないから`
+        ],
+        correct: 0,
+        explain: `クロック引き上げによる発熱・消費電力の壁を乗り越えるため、1つのCPU内に複数のコアを搭載して処理を並列化（マルチコア化）しています。`
+      },
+      {
+        tag: `重要資料 3｜2進数の足し算回路`,
+        q: `Q5. 半加算器に「A = 1、B = 1」を入力したとき、和 S（Sum）と桁上がり C（Carry）の出力はどれ？`,
+        options: [
+          `S = 1、C = 0`,
+          `S = 0、C = 0`,
+          `S = 0、C = 1`,
+          `S = 1、C = 1`
+        ],
+        correct: 2,
+        explain: `2進数の 1 + 1 = 10₂（十進数の2）です。したがって、この桁の和 S = 0、上位への桁上がり C = 1 が出力されます。`
+      },
+      {
+        tag: `重要資料 3｜2進数の足し算回路`,
+        q: `Q6. 下位からの桁上がり C₀ も含めて加算できる「全加算器」は、どの回路を組み合わせて作られる？`,
+        options: [
+          `NOT回路2つ と AND回路1つ`,
+          `半加算器2つ と OR回路1つ`,
+          `OR回路2つ と NOT回路1つ`,
+          `全加算器1つだけで常に単体動作する`
+        ],
+        correct: 1,
+        explain: `全加算器は「半加算器2つ＋OR回路1つ」で構成されます。AとBを半加算器1で足し、その結果の和と下位からのC₀を半加算器2で足し、2つの桁上がりをOR回路でまとめます。`
+      },
+      {
+        tag: `重要資料 4｜チューリングテスト`,
+        q: `Q7. アラン・チューリングが考案した「チューリングテスト」において、コンピュータが知的であると判定される条件は？`,
+        options: [
+          `人間よりも100倍速く複雑な計算を正確に解けること`,
+          `姿が見えない状態で対話し、判定員が人間とコンピュータを見分けられないこと`,
+          `人間とまったく同じ見た目のロボットであること`,
+          `感情や意識を持っていることを数式で証明できること`
+        ],
+        correct: 1,
+        explain: `チューリングテストは、壁の向こうにいる人間と機械と文字だけで対話し、判定員がどちらが人間かを区別できなければ「知的である」と判定するテストです。`
+      },
+      {
+        tag: `重要資料 5｜完全自動運転`,
+        q: `Q8. 完全自動運転の実現に向けて検討されている「技術的・倫理的・法的課題」に含まれないものはどれ？`,
+        options: [
+          `事故発生時の責任所在（運転手・メーカー・開発者）や法整備`,
+          `回避できない状況における人命判断（トロッコ問題的な倫理基準）`,
+          `外部からの不正アクセス（ハッキング）を防ぐセキュリティ対策`,
+          `すべての道路を1車線にして信号機を完全に撤廃すること`
+        ],
+        correct: 3,
+        explain: `自動運転の重要課題は、責任所在と法整備、緊急時の倫理的判断（トロッコ問題）、そしてサイバーセキュリティ対策などです。信号機撤廃は必須課題ではありません。`
+      }
+    ];
+
+    function selectQuizAnswer(qIdx, optIdx) {
+      appState.quizAnswers[qIdx] = optIdx;
+      renderQuiz();
+      updateGlobalProgress();
+      persistState();
+    }
+
+    function resetQuiz(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `もう一度クリックでリセット確定`;
+        setTimeout(function () {
+          if (btn && btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.innerHTML = `<i data-lucide="rotate-ccw" width="18" height="18" aria-hidden="true"></i> クイズをリセットする`;
+            if (window.lucide) window.lucide.createIcons();
+          }
+        }, 3500);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.innerHTML = `<i data-lucide="rotate-ccw" width="18" height="18" aria-hidden="true"></i> クイズをリセットする`;
+      }
+      appState.quizAnswers = {};
+      renderQuiz();
+      updateGlobalProgress();
+      persistState();
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function renderQuiz() {
+      var container = document.getElementById('quiz-container');
+      if (!container) return;
+
+      var html = ``;
+      var answeredCount = 0;
+      var correctCount = 0;
+
+      for (var i = 0; i < quizData.length; i++) {
+        var q = quizData[i];
+        var userChoice = appState.quizAnswers[i];
+        var hasAnswered = typeof userChoice === 'number';
+        if (hasAnswered) {
+          answeredCount++;
+          if (userChoice === q.correct) correctCount++;
+        }
+
+        html += `<article class="quiz-card">`;
+        html += `<div class="section-badge-row"><span class="tag">${q.tag}</span>`;
+        if (hasAnswered) {
+          html += userChoice === q.correct
+            ? `<span class="status-pill status-ok">正解！</span>`
+            : `<span class="status-pill status-err">不正解</span>`;
+        }
+        html += `</div>`;
+        html += `<h3 class="card-title">${q.q}</h3>`;
+        html += `<div class="quiz-options">`;
+
+        for (var j = 0; j < q.options.length; j++) {
+          var cls = 'quiz-opt';
+          if (hasAnswered) {
+            if (j === q.correct) {
+              cls += userChoice === j ? ' selected-correct' : ' reveal-correct';
+            } else if (userChoice === j) {
+              cls += ' selected-wrong';
+            }
+          }
+          html += `<button type="button" class="${cls}" onclick="selectQuizAnswer(${i}, ${j})"><span class="mono-figure">${j + 1}.</span><span>${q.options[j]}</span></button>`;
+        }
+
+        html += `</div>`;
+        html += `<div class="quiz-explain ${hasAnswered ? 'show' : ''}"><strong>解説：</strong><span>${q.explain}</span></div>`;
+        html += `</article>`;
+      }
+
+      container.innerHTML = html;
+
+      var readout = document.getElementById('quiz-score-readout');
+      var bar = document.getElementById('quiz-progress-bar');
+      var rankBadge = document.getElementById('quiz-rank-badge');
+      var sumTitle = document.getElementById('quiz-summary-title');
+      var sumBody = document.getElementById('quiz-summary-body');
+
+      if (readout) readout.textContent = `正解：${correctCount} / ${quizData.length} 問（解答済み：${answeredCount} 問）`;
+      if (bar) bar.style.width = Math.round((answeredCount / quizData.length) * 100) + `%`;
+
+      if (answeredCount === quizData.length) {
+        if (correctCount === quizData.length) {
+          if (rankBadge) rankBadge.textContent = `パーフェクト達成！`;
+          if (sumTitle) sumTitle.textContent = `全8問正解！第3章 重要資料マスター認定！`;
+          if (sumBody) sumBody.textContent = `CPU・メモリ・論理回路・チューリングテスト・完全自動運転のすべてを完璧に理解できました。定期テスト対策もバッチリです！`;
+        } else if (correctCount >= 6) {
+          if (rankBadge) rankBadge.textContent = `ハイスコア！`;
+          if (sumTitle) sumTitle.textContent = `8問中 ${correctCount}問正解！あと少しで満点です`;
+          if (sumBody) sumBody.textContent = `素晴らしい理解度です。間違えた問題の解説と上の体験ラボをもう一度見直して、満点を目指しましょう！`;
+        } else {
+          if (rankBadge) rankBadge.textContent = `復習チャンス`;
+          if (sumTitle) sumTitle.textContent = `8問中 ${correctCount}問正解！解説を読んでステップアップ`;
+          if (sumBody) sumBody.textContent = `重要なポイントがいくつか見つかりました。各セクションのカードや体験シミュレーターを触り直してから、もう一度挑戦しよう！`;
+        }
+      } else {
+        if (rankBadge) rankBadge.textContent = `チャレンジ中`;
+        if (sumTitle) sumTitle.textContent = `8問すべてに答えてスコアを確認しよう！`;
+        if (sumBody) sumBody.textContent = `現在 ${answeredCount} / 8 問解答済みです。すべての問題に答えると総合評価が表示されます。`;
+      }
+    }
+
+    function updateGlobalProgress() {
+      var ans = 0;
+      for (var i = 0; i < quizData.length; i++) {
+        if (typeof appState.quizAnswers[i] === 'number') ans++;
+      }
+      var el = document.getElementById('global-progress-text');
+      if (el) el.textContent = `学習クイズ：${ans} / ${quizData.length} 問解答済み`;
+    }
+
+    // =====================================================
+    // Initialize App
+    // =====================================================
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          var saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (typeof saved.memGb === 'number') appState.memGb = saved.memGb;
+            if (typeof saved.fanOn === 'boolean') appState.fanOn = saved.fanOn;
+            if (typeof saved.clockGhz === 'number') appState.clockGhz = saved.clockGhz;
+            if (typeof saved.cores === 'number') appState.cores = saved.cores;
+            if (saved.adderMode === 'half' || saved.adderMode === 'full') appState.adderMode = saved.adderMode;
+            if (typeof saved.bitA === 'number') appState.bitA = saved.bitA;
+            if (typeof saved.bitB === 'number') appState.bitB = saved.bitB;
+            if (typeof saved.bitC0 === 'number') appState.bitC0 = saved.bitC0;
+            if (typeof saved.turingRound === 'number') appState.turingRound = saved.turingRound;
+            if (saved.turingAsked && typeof saved.turingAsked === 'object') appState.turingAsked = saved.turingAsked;
+            if (saved.turingVerdicts && typeof saved.turingVerdicts === 'object') appState.turingVerdicts = saved.turingVerdicts;
+            if (typeof saved.adScenario === 'number') appState.adScenario = saved.adScenario;
+            if (saved.quizAnswers && typeof saved.quizAnswers === 'object') appState.quizAnswers = saved.quizAnswers;
+          }
+        }
+      } catch (e) {
+        // Fallback to defaults
+      }
+
+      renderLab1();
+      renderLab2();
+      renderLab3();
+      renderTuringLab();
+      renderLab5();
+      renderQuiz();
+      updateGlobalProgress();
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
