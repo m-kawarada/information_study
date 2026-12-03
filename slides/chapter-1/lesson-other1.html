@@ -1,0 +1,2870 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="sticker">
+  <title>情報Ⅰ｜第1章 重要資料1〜6 学習ガイド</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..900;1,9..40,400..900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js" defer></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Sticker style tokens */
+      --background: #fef7ff;
+      --surface-container-low: #ffffff;
+      --surface-container: #f8eef8;
+      --surface-container-high: #f2e8f2;
+
+      --on-surface: #2e1a28;
+      --on-surface-variant: #604868;
+
+      --outline: #907898;
+      --outline-variant: #dcc8e0;
+
+      --primary: #c2207f;
+      --on-primary: #ffffff;
+      --primary-container: #f080c0;
+      --on-primary-container: #2e1a28;
+      --secondary: #7c52aa;
+      --on-secondary: #ffffff;
+      --tertiary: #0096cc;
+      --error: #c53030;
+      --on-error: #ffffff;
+
+      --data-1: #c2207f;
+      --data-2: #7c52aa;
+      --data-3: #0096cc;
+      --data-4: #d96a00;
+      --data-context: #c8b8d0;
+
+      --font-headline: 'Noto Sans JP', 'DM Sans', sans-serif;
+      --font-body: 'Noto Sans JP', 'DM Sans', sans-serif;
+      --font-label: 'Noto Sans JP', 'DM Sans', sans-serif;
+
+      --rounded: 1rem;
+      --rounded-lg: 2rem;
+      --rounded-full: 9999px;
+
+      --shadow-pink: 0 4px 16px rgb(224 64 160 / 0.2);
+      --shadow-pink-deep: 0 10px 28px rgb(224 64 160 / 0.32);
+      --shadow-grape: 0 4px 16px rgb(124 82 170 / 0.2);
+      --shadow-sky: 0 4px 16px rgb(0 150 204 / 0.2);
+      --shadow-sky-deep: 0 10px 28px rgb(0 150 204 / 0.28);
+      --pop-scale: scale(1.03);
+      --lift: translateY(-4px);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+      /* 2. Harmonized semantic & container tokens */
+      --positive: #16794c;
+      --on-positive: #ffffff;
+      --positive-container: #e6f7ef;
+      --on-positive-container: #0f5434;
+      --warning: #b85300;
+      --warning-container: #fff3e0;
+      --on-warning-container: #7d3700;
+      --error-container: #fdecec;
+      --on-error-container: #8e1b1b;
+      --secondary-container: #efe6fa;
+      --on-secondary-container: #4a2d6e;
+      --tertiary-container: #e0f5fc;
+      --on-tertiary-container: #005778;
+      --primary-soft: #fde8f4;
+
+      --focus: #c2207f;
+
+      /* 3. Type scale (Narrative tuned for Japanese readability) */
+      --display-size: clamp(2rem, 1.35rem + 2.6vw, 3.25rem);
+      --headline-size: clamp(1.45rem, 1.15rem + 1.2vw, 2.05rem);
+      --subhead-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.15vw, 1.0625rem);
+      --label-size: 0.75rem;
+
+      /* 4. Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* 5. Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-lg);
+      max-width: 1160px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography helpers */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .display {
+      font-weight: 900;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+    .display em {
+      font-style: normal;
+      color: var(--primary);
+    }
+    .section-title {
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+    .section-title em {
+      font-style: normal;
+      color: var(--primary);
+    }
+    .subhead {
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.35;
+    }
+    p {
+      margin: 0;
+      max-width: 65ch;
+    }
+    .muted {
+      color: var(--on-surface-variant);
+    }
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Sticker components: Cards & Pills */
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg);
+    }
+    .card-sky { box-shadow: var(--shadow-sky); }
+    .card-grape { box-shadow: var(--shadow-grape); }
+
+    .hero-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      white-space: nowrap;
+    }
+    .badge-grape {
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+    }
+    .badge-sky {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .badge-positive {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+    }
+    .badge-warning {
+      background: var(--warning-container);
+      color: var(--on-warning-container);
+    }
+    .badge-error {
+      background: var(--error-container);
+      color: var(--on-error-container);
+    }
+
+    .tag-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--secondary);
+      color: var(--secondary);
+      background: var(--surface-container-low);
+    }
+
+    /* Buttons & Interactive Pills */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: none;
+      font-weight: 700;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover { transform: var(--pop-scale); }
+    .btn:active { transform: scale(0.97); }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .btn-primary:hover { box-shadow: var(--shadow-pink-deep); }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+
+    .btn-soft {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: 2px solid var(--outline-variant);
+    }
+    .btn-soft:hover {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+    .btn-soft[aria-pressed="true"],
+    .btn-soft.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-pink);
+    }
+
+    .btn-done {
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      border: 2px solid var(--outline-variant);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.875rem;
+    }
+    .btn-done.is-completed {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+      border-color: var(--positive);
+    }
+
+    /* Header & Navigation */
+    .site-header {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .header-top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .header-status-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .progress-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background: var(--surface-container-low);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      box-shadow: var(--shadow-sky);
+      font-size: 0.875rem;
+      font-weight: 700;
+    }
+    .progress-track {
+      width: 96px;
+      height: 10px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    .hero-stats {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .stat-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background: var(--surface-container);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+    }
+    .stat-num {
+      font-weight: 900;
+      font-size: 1.75rem;
+      color: var(--primary);
+      line-height: 1;
+    }
+
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-grape);
+    }
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.875rem;
+      color: var(--on-surface);
+      background: var(--surface-container);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-link:hover {
+      transform: var(--pop-scale);
+      background: var(--surface-container-high);
+    }
+    .nav-link.nav-quiz {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+      margin-left: auto;
+    }
+    .nav-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      color: var(--primary);
+      font-size: 0.75rem;
+      font-weight: 900;
+    }
+
+    /* Section structure */
+    .topic-section {
+      display: grid;
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+    }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .section-head-main {
+      display: grid;
+      gap: var(--space-sm);
+      max-width: 68ch;
+    }
+
+    /* Adaptive Grids */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .card-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .card-grid > .card:nth-child(3n+2) { box-shadow: var(--shadow-sky); }
+    .card-grid > .card:nth-child(3n+3) { box-shadow: var(--shadow-grape); }
+
+    .rule-card {
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+    .rule-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .icon-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: var(--rounded-full);
+      background: var(--primary-soft);
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+    .icon-pill.sky {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .icon-pill.grape {
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+    }
+
+    .ok-ng-mini {
+      display: grid;
+      gap: var(--space-xs);
+      margin-top: var(--space-xs);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      font-size: 0.9rem;
+    }
+    .ok-line { color: var(--on-positive-container); font-weight: 500; }
+    .ng-line { color: var(--on-error-container); font-weight: 500; }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      box-shadow: var(--shadow-grape);
+      padding: var(--space-md);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 560px;
+      font-size: 0.9375rem;
+    }
+    th {
+      text-align: left;
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-sm) var(--space-md);
+    }
+    th:first-child { border-radius: var(--rounded) 0 0 var(--rounded); }
+    th:last-child { border-radius: 0 var(--rounded) var(--rounded) 0; }
+    td {
+      padding: var(--space-md);
+      vertical-align: top;
+    }
+    tbody tr:nth-child(even) td {
+      background: var(--surface-container);
+    }
+    tbody tr.is-highlighted td {
+      background: var(--primary-soft);
+    }
+
+    /* Interactive Tool Wells */
+    .tool-box {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-sky);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .tool-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .tool-split {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .well {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    /* Inputs & Segmented controls */
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .segmented {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      background: var(--surface-container-high);
+      padding: var(--space-xs);
+      border-radius: var(--rounded-full);
+    }
+    .seg-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: none;
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-weight: 700;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  transform var(--dur-short) var(--ease-bounce);
+    }
+    .seg-btn:hover { transform: var(--pop-scale); }
+    .seg-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+
+    .pill-select {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline);
+      background: var(--surface-container);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .pill-select:focus {
+      border-color: var(--primary);
+    }
+
+    .range-slider {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+      min-height: 44px;
+    }
+
+    /* Toggle Switch pills */
+    .check-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: 2px solid var(--outline-variant);
+      border-radius: var(--rounded-full);
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+    .check-pill:hover { transform: var(--pop-scale); }
+    .check-pill input {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* Result Banner */
+    .verdict-card {
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .verdict-card.is-ok {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+    }
+    .verdict-card.is-warn {
+      background: var(--warning-container);
+      color: var(--on-warning-container);
+    }
+    .verdict-card.is-ng {
+      background: var(--error-container);
+      color: var(--on-error-container);
+    }
+
+    /* Quotation Anatomy Visual */
+    .quote-mockup {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      box-shadow: var(--shadow-pink);
+    }
+    .quote-main-text {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 500;
+    }
+    .quote-sub-text {
+      background: var(--primary-soft);
+      color: var(--on-surface);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border-left: 4px solid var(--primary);
+    }
+    .quote-source-line {
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: 0.875rem;
+      font-weight: 700;
+    }
+
+    /* CC License Matrix cards */
+    .cc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .cc-result-tile {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+      border: 2px solid transparent;
+      transition: transform var(--dur-short) var(--ease-bounce);
+    }
+    .cc-result-tile.is-ok {
+      background: var(--positive-container);
+      border-color: var(--positive);
+    }
+    .cc-result-tile.is-warn {
+      background: var(--warning-container);
+      border-color: var(--warning);
+    }
+    .cc-result-tile.is-ng {
+      background: var(--surface-container);
+      opacity: 0.72;
+    }
+
+    /* Interactive Case Cards (Section 1 & Section 4 & Section 5) */
+    .case-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .case-item {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .case-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .case-feedback {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: none;
+      gap: var(--space-xs);
+    }
+    .case-feedback.is-visible { display: grid; }
+
+    /* SVG Diagram wrappers */
+    .diagram-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-grape);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .diagram-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Quiz Section */
+    .quiz-section {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-xl);
+    }
+    .quiz-header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background: var(--surface-container);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+    }
+    .quiz-list {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .quiz-card {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .quiz-opt {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      width: 100%;
+      min-height: 44px;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      cursor: pointer;
+      font-weight: 500;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt:hover:not(:disabled) {
+      transform: var(--pop-scale);
+      border-color: var(--primary);
+    }
+    .quiz-opt.is-correct {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--on-positive-container);
+      font-weight: 700;
+    }
+    .quiz-opt.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--on-error-container);
+      font-weight: 700;
+    }
+    .quiz-opt-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-high);
+      font-weight: 900;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+    .quiz-explanation {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border-left: 4px solid var(--secondary);
+      display: none;
+      gap: var(--space-xs);
+    }
+    .quiz-explanation.is-visible { display: grid; }
+    .quiz-summary {
+      background: var(--primary-soft);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Footer */
+    .site-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-lg) 0 var(--space-xl);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity var(--dur-long) var(--ease-out),
+                  transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 820px) {
+      .hero-panel {
+        grid-template-columns: 1fr;
+        padding: var(--space-lg);
+      }
+      .nav-link.nav-quiz {
+        margin-left: 0;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .tool-box, .quiz-section {
+        padding: var(--space-lg) var(--space-md);
+      }
+      .btn, .seg-btn {
+        width: 100%;
+      }
+      .case-actions .btn {
+        width: auto;
+        flex: 1 1 120px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- ==================== HEADER & NAVIGATION ==================== -->
+    <header class="site-header">
+      <div class="header-top-bar">
+        <div class="header-status-group">
+          <span class="badge">
+            <i data-lucide="book-open" aria-hidden="true" width="16" height="16"></i>
+            情報Ⅰ｜第1章 重要資料
+          </span>
+          <span class="tag-outline">資料1〜6 総合ナビ</span>
+        </div>
+        <div class="header-status-group">
+          <div class="progress-pill" aria-live="polite">
+            <span>学習進捗</span>
+            <div class="progress-track" aria-hidden="true">
+              <div class="progress-fill" id="study-progress-bar"></div>
+            </div>
+            <span class="tabular" id="study-progress-text">0 / 6 完了</span>
+          </div>
+          <div class="progress-pill" id="quiz-mini-status">
+            <span>クイズ: 未挑戦</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-panel">
+        <div class="section-head-main">
+          <h1 class="display">情報社会を生き抜く<em>6つのルールと技術</em></h1>
+          <p class="muted">
+            高校「情報Ⅰ」第1章で学ぶ6つの重要資料（著作権の例外規定・引用・クリエイティブコモンズ・ネット選挙・情報セキュリティポリシー・ディープラーニング）を、図解カード・対比表・体験ツール・全問解説付きクイズで楽しく整理しよう。
+          </p>
+          <div class="header-status-group">
+            <a class="btn btn-primary" href="#sec-1">
+              <i data-lucide="arrow-down-circle" aria-hidden="true" width="18" height="18"></i>
+              資料1から学ぶ
+            </a>
+            <a class="btn btn-secondary" href="#sec-quiz">
+              <i data-lucide="check-circle-2" aria-hidden="true" width="18" height="18"></i>
+              理解度チェックへ
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-row">
+            <div>
+              <div class="field-label">重要資料ガイド</div>
+              <div class="muted" style="font-size: 0.875rem;">法規・マナー・セキュリティ・AI技術</div>
+            </div>
+            <div class="stat-num tabular">6単元</div>
+          </div>
+          <div class="stat-row">
+            <div>
+              <div class="field-label">体験ツール</div>
+              <div class="muted" style="font-size: 0.875rem;">引用判定・CCチェッカー・仕分け等</div>
+            </div>
+            <div class="stat-num tabular">6機能</div>
+          </div>
+          <div class="stat-row">
+            <div>
+              <div class="field-label">理解度チェック</div>
+              <div class="muted" style="font-size: 0.875rem;">全問詳しい解説とスコア表示</div>
+            </div>
+            <div class="stat-num tabular">10問</div>
+          </div>
+        </div>
+      </div>
+
+      <nav class="nav-bar" aria-label="重要資料ナビゲーション">
+        <a class="nav-link" href="#sec-1"><span class="nav-num">1</span>著作権の例外規定</a>
+        <a class="nav-link" href="#sec-2"><span class="nav-num">2</span>引用のルール</a>
+        <a class="nav-link" href="#sec-3"><span class="nav-num">3</span>クリエイティブ・コモンズ</a>
+        <a class="nav-link" href="#sec-4"><span class="nav-num">4</span>インターネットと選挙</a>
+        <a class="nav-link" href="#sec-5"><span class="nav-num">5</span>セキュリティポリシー</a>
+        <a class="nav-link" href="#sec-6"><span class="nav-num">6</span>ディープラーニング</a>
+        <a class="nav-link nav-quiz" href="#sec-quiz">
+          <i data-lucide="award" aria-hidden="true" width="16" height="16"></i>
+          理解度チェック
+        </a>
+      </nav>
+    </header>
+
+    <!-- ==================== SECTION 1: 著作権の例外規定 ==================== -->
+    <section id="sec-1" class="topic-section reveal">
+      <div class="section-head">
+        <div class="section-head-main">
+          <span class="badge">重要資料 1</span>
+          <h2 class="section-title">著作権の例外規定 ― <em>許諾なし</em>でも使える特別なルール</h2>
+          <p class="muted">
+            他人の著作物を利用するときは原則として著作権者の許諾が必要ですが、文化の発展や教育などの公益を守るため、著作権法では「一定の条件を満たせば許諾なく利用できる例外（権利の制限）」が認められています。
+          </p>
+        </div>
+        <button type="button" class="btn btn-done" id="done-btn-1" onclick="toggleSectionDone(1)">
+          <i data-lucide="check" aria-hidden="true" width="16" height="16"></i>
+          <span>学習済みにする</span>
+        </button>
+      </div>
+
+      <div class="card-grid">
+        <article class="card rule-card">
+          <div class="rule-card-top">
+            <div class="icon-pill"><i data-lucide="home" aria-hidden="true" width="20" height="20"></i></div>
+            <span class="badge badge-grape">著作権法第30条</span>
+          </div>
+          <h3 class="subhead">私的使用のための複製</h3>
+          <p class="muted">自分自身や家族など、限られた親密な範囲で楽しむ目的であればコピーできます。</p>
+          <div class="ok-ng-mini">
+            <span class="ok-line">OK：録画したテレビ番組を家族で見る</span>
+            <span class="ng-line">NG：違法アップロードと知りつつDL／コピーガード解除／友人への配布</span>
+          </div>
+        </article>
+
+        <article class="card rule-card">
+          <div class="rule-card-top">
+            <div class="icon-pill sky"><i data-lucide="graduation-cap" aria-hidden="true" width="20" height="20"></i></div>
+            <span class="badge badge-sky">著作権法第35条</span>
+          </div>
+          <h3 class="subhead">教育機関での複製・公衆送信</h3>
+          <p class="muted">学校の授業やオンライン授業の過程で必要な範囲なら、資料をコピー・配信できます。</p>
+          <div class="ok-ng-mini">
+            <span class="ok-line">OK：授業で使う新聞記事をクラス分印刷</span>
+            <span class="ng-line">NG：市販の問題集を全員分コピー／営利目的の学習塾</span>
+          </div>
+        </article>
+
+        <article class="card rule-card">
+          <div class="rule-card-top">
+            <div class="icon-pill grape"><i data-lucide="quote" aria-hidden="true" width="20" height="20"></i></div>
+            <span class="badge badge-grape">著作権法第32条</span>
+          </div>
+          <h3 class="subhead">引用</h3>
+          <p class="muted">自分の意見やレポートの根拠として、公正な慣行のもとで必要な部分を取り入れられます。</p>
+          <div class="ok-ng-mini">
+            <span class="ok-line">OK：「」で区別し出典を明記して考察</span>
+            <span class="ng-line">NG：出典なし・自分の文章より引用が長い（詳細は資料2）</span>
+          </div>
+        </article>
+
+        <article class="card rule-card">
+          <div class="rule-card-top">
+            <div class="icon-pill"><i data-lucide="music" aria-hidden="true" width="20" height="20"></i></div>
+            <span class="badge badge-grape">著作権法第38条</span>
+          </div>
+          <h3 class="subhead">営利を目的としない上演等</h3>
+          <p class="muted">営利目的でなく、観客から料金を取らず、出演者に報酬もない場での上演・演奏です。</p>
+          <div class="ok-ng-mini">
+            <span class="ok-line">OK：入場無料の文化祭で劇やバンド演奏</span>
+            <span class="ng-line">NG：上演を録画して動画サイトで配信（公衆送信は例外外）</span>
+          </div>
+        </article>
+
+        <article class="card rule-card">
+          <div class="rule-card-top">
+            <div class="icon-pill sky"><i data-lucide="file-check" aria-hidden="true" width="20" height="20"></i></div>
+            <span class="badge badge-sky">著作権法第36条</span>
+          </div>
+          <h3 class="subhead">試験問題としての複製</h3>
+          <p class="muted">学校の定期考査や入学試験の問題文として、小説や図表を複製して出題できます。</p>
+          <div class="ok-ng-mini">
+            <span class="ok-line">OK：高校の定期テストで小説の一節を出題</span>
+            <span class="ng-line">NG：営利目的の模擬試験（通常の使用料相当額の補償金が必要）</span>
+          </div>
+        </article>
+
+        <article class="card rule-card">
+          <div class="rule-card-top">
+            <div class="icon-pill grape"><i data-lucide="cpu" aria-hidden="true" width="20" height="20"></i></div>
+            <span class="badge badge-grape">著作権法第30条の4</span>
+          </div>
+          <h3 class="subhead">情報解析（AI学習など）</h3>
+          <p class="muted">人の鑑賞目的ではなく、AIの学習データ解析などのために著作物を処理する場合です。</p>
+          <div class="ok-ng-mini">
+            <span class="ok-line">OK：大量のテキストや画像統計をAIで解析</span>
+            <span class="ng-line">NG：特定作家の作風を狙い撃ちにするなど著作権者の利益を不当に害する利用</span>
+          </div>
+        </article>
+      </div>
+
+      <!-- Interactive Feature 1 -->
+      <div class="tool-box">
+        <div class="tool-head">
+          <div>
+            <span class="badge badge-sky">体験チェック 1</span>
+            <h3 class="subhead" style="margin-top: var(--space-xs);">これって例外規定で「許諾なしOK」？境界線チェック</h3>
+          </div>
+          <span class="muted" style="font-size: 0.875rem;">各ケースの「OK」か「NG」を押して確認しよう</span>
+        </div>
+
+        <div class="case-list" id="sec1-cases"></div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 2: 引用のルール ==================== -->
+    <section id="sec-2" class="topic-section reveal">
+      <div class="section-head">
+        <div class="section-head-main">
+          <span class="badge">重要資料 2</span>
+          <h2 class="section-title">引用のルール ― 「コピペ」と<em>適法な引用</em>のちがい</h2>
+          <p class="muted">
+            レポートやプレゼンで他人の文章・画像・データを引用するときは、著作権法第32条・第48条に基づく厳密なルールをすべて満たす必要があります。1つでも欠けると無断転載（著作権侵害）になります。
+          </p>
+        </div>
+        <button type="button" class="btn btn-done" id="done-btn-2" onclick="toggleSectionDone(2)">
+          <i data-lucide="check" aria-hidden="true" width="16" height="16"></i>
+          <span>学習済みにする</span>
+        </button>
+      </div>
+
+      <div class="card-grid-2">
+        <!-- Diagram Card: Anatomy of a valid quote -->
+        <div class="quote-mockup">
+          <div class="tool-head">
+            <h3 class="subhead">正しい引用のレイアウト図解</h3>
+            <span class="badge badge-positive">OKモデル</span>
+          </div>
+          <div class="quote-main-text">
+            <strong>【主】自分の意見・考察：</strong><br>
+            高校生がSNSを利用する際には、選挙法や著作権のルールを正しく理解することが重要である。総務省の調査でも次のように指摘されている。
+          </div>
+          <div class="quote-sub-text">
+            <strong>【従】引用部分（原文のまま・明瞭に区別）：</strong><br>
+            「満18歳未満の者は、インターネットを利用したものを含め、選挙運動を行うことが禁止されています。」
+          </div>
+          <div class="quote-source-line">
+            【出典明示】出典：総務省『ネット選挙運動の解禁に関する情報』Webサイト（2026年12月閲覧）
+          </div>
+          <p class="muted" style="font-size: 0.9rem;">
+            自分の主張がメイン（主）で、引用はその根拠・補足（従）になっています。カギ括弧や枠線で境界がはっきりし、文章を書き換えず、出典も明記されています。
+          </p>
+        </div>
+
+        <!-- 5 Core Rules Checklist Card -->
+        <div class="card card-grape rule-card">
+          <h3 class="subhead">引用が認められる5つの要件＋出典明示</h3>
+          <div class="well" style="gap: var(--space-sm);">
+            <div><strong>1. 公表された著作物であること</strong><br><span class="muted" style="font-size: 0.9rem;">未公開の日記や下書きは許可なく引用できません。</span></div>
+            <div><strong>2. 引用の必然性・正当な範囲内であること</strong><br><span class="muted" style="font-size: 0.9rem;">報道・批評・研究などの目的に必要な最小限の量にとどめます。</span></div>
+            <div><strong>3. 主従関係が明確であること</strong><br><span class="muted" style="font-size: 0.9rem;">質・量ともに「自分の文章が主」「引用部分が従」である必要があります。</span></div>
+            <div><strong>4. 明瞭区分性（はっきりと区別）</strong><br><span class="muted" style="font-size: 0.9rem;">カギ括弧「」や枠囲み・字下げなどで自分の文と明確に分けます。</span></div>
+            <div><strong>5. 原文のまま（同一性保持）＋出典の明示</strong><br><span class="muted" style="font-size: 0.9rem;">勝手に改変せず、著者名・作品名・出版年・URL等を明記します。</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>チェック観点</th>
+              <th>正しい引用（適法・OK）</th>
+              <th>違法な無断転載・盗用（NG）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>文章の割合・主従</strong></td>
+              <td>自分の考えや考察が中心（例：全体7割以上が自分の文）</td>
+              <td>ネット記事のコピペがほとんどで、自分の感想が数行だけ</td>
+            </tr>
+            <tr>
+              <td><strong>境界の見た目</strong></td>
+              <td>「」や引用ブロックで一目で区別できる</td>
+              <td>自分の文章と他人の文章が境目なくつながっている</td>
+            </tr>
+            <tr>
+              <td><strong>文章の編集</strong></td>
+              <td>原文を一字一句そのまま記載（省略時は「（中略）」等）</td>
+              <td>自分の都合のいいように文末や言葉を勝手に書き換える</td>
+            </tr>
+            <tr>
+              <td><strong>出典の表示</strong></td>
+              <td>著者名・タイトル・出版社（URLと閲覧日）を明記</td>
+              <td>何も書かない、または「ネットから引用」とだけ書く</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Interactive Feature 2: 引用判定シミュレーター -->
+      <div class="tool-box">
+        <div class="tool-head">
+          <div>
+            <span class="badge badge-sky">体験ツール 2</span>
+            <h3 class="subhead" style="margin-top: var(--space-xs);">引用判定シミュレーター</h3>
+          </div>
+          <div class="header-status-group">
+            <button type="button" class="btn btn-soft" onclick="applyQuotePreset('good')">良い例を試す</button>
+            <button type="button" class="btn btn-soft" onclick="applyQuotePreset('copy')">コピペ例</button>
+            <button type="button" class="btn btn-soft" onclick="applyQuotePreset('edit')">改変例</button>
+          </div>
+        </div>
+
+        <div class="tool-split">
+          <div class="well">
+            <div class="field-group">
+              <label class="field-label" for="quote-ratio-slider">
+                自分の文章の割合（主従バランス）：<span class="tabular" id="quote-ratio-label">自分 75% ／ 引用 25%</span>
+              </label>
+              <input type="range" id="quote-ratio-slider" class="range-slider" min="10" max="90" step="5" value="75" oninput="evaluateQuote()">
+            </div>
+
+            <label class="check-pill">
+              <span>1. すでに公表されている著作物である</span>
+              <input type="checkbox" id="q-published" checked onchange="evaluateQuote()">
+            </label>
+            <label class="check-pill">
+              <span>2. 論旨を説明するのに引用する必然性がある</span>
+              <input type="checkbox" id="q-necessary" checked onchange="evaluateQuote()">
+            </label>
+            <label class="check-pill">
+              <span>3. 「」や枠線で自分の文と明瞭に区別した</span>
+              <input type="checkbox" id="q-distinct" checked onchange="evaluateQuote()">
+            </label>
+            <label class="check-pill">
+              <span>4. 原文を勝手に書き換えていない（改変なし）</span>
+              <input type="checkbox" id="q-unmodified" checked onchange="evaluateQuote()">
+            </label>
+            <label class="check-pill">
+              <span>5. 著者名・タイトル・URL等の出典を明記した</span>
+              <input type="checkbox" id="q-source" checked onchange="evaluateQuote()">
+            </label>
+          </div>
+
+          <div class="well">
+            <div class="field-label">判定結果</div>
+            <div id="quote-verdict-box" class="verdict-card is-ok" aria-live="polite"></div>
+            <div class="field-label">バランスプレビュー</div>
+            <div style="display: grid; gap: var(--space-xs);">
+              <div style="display: flex; height: 22px; border-radius: var(--rounded-full); overflow: hidden; background: var(--surface-container-high);">
+                <div id="quote-bar-mine" style="background: var(--tertiary); width: 75%; transition: width var(--dur-short) var(--ease-out);"></div>
+                <div id="quote-bar-theirs" style="background: var(--primary); width: 25%; transition: width var(--dur-short) var(--ease-out);"></div>
+              </div>
+              <div style="display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 700;">
+                <span style="color: var(--on-tertiary-container);">自分の文章（主）</span>
+                <span style="color: var(--primary);">引用部分（従）</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 3: クリエイティブ・コモンズ ==================== -->
+    <section id="sec-3" class="topic-section reveal">
+      <div class="section-head">
+        <div class="section-head-main">
+          <span class="badge">重要資料 3</span>
+          <h2 class="section-title">クリエイティブ・コモンズ ― <em>条件つきで自由</em>に使える仕組み</h2>
+          <p class="muted">
+            クリエイティブ・コモンズ（CC）ライセンスとは、著作権者が「この条件を守れば許可をとらずに自由に使ってよい」とあらかじめ意思表示する国際的なマークです。著作権を放棄せずに、安全な作品の共有を広げます。
+          </p>
+        </div>
+        <button type="button" class="btn btn-done" id="done-btn-3" onclick="toggleSectionDone(3)">
+          <i data-lucide="check" aria-hidden="true" width="16" height="16"></i>
+          <span>学習済みにする</span>
+        </button>
+      </div>
+
+      <!-- 4 Core Conditions Visual Cards with Custom SVGs -->
+      <div class="card-grid">
+        <article class="card rule-card">
+          <div class="rule-card-top">
+            <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true">
+              <circle cx="24" cy="24" r="22" fill="var(--primary-soft)" stroke="var(--primary)" stroke-width="3"></circle>
+              <circle cx="24" cy="17" r="4.5" fill="var(--primary)"></circle>
+              <path d="M16 34v-7a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v7" fill="var(--primary)"></path>
+            </svg>
+            <span class="badge">全CCライセンス必須</span>
+          </div>
+          <h3 class="subhead">BY（表示）</h3>
+          <p class="muted">作品のクレジット（著作者名・タイトル・ライセンス等）を表示すれば利用できます。</p>
+        </article>
+
+        <article class="card rule-card">
+          <div class="rule-card-top">
+            <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true">
+              <circle cx="24" cy="24" r="22" fill="var(--tertiary-container)" stroke="var(--on-tertiary-container)" stroke-width="3"></circle>
+              <text x="24" y="30" text-anchor="middle" font-weight="900" font-size="18" fill="var(--on-tertiary-container)">¥</text>
+              <line x1="11" y1="11" x2="37" y2="37" stroke="var(--error)" stroke-width="3.5" stroke-linecap="round"></line>
+            </svg>
+            <span class="badge badge-sky">NonCommercial</span>
+          </div>
+          <h3 class="subhead">NC（非営利）</h3>
+          <p class="muted">営利目的（利益を得る目的のサイトや有料販売など）での利用を禁止します。</p>
+        </article>
+
+        <article class="card rule-card">
+          <div class="rule-card-top">
+            <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true">
+              <circle cx="24" cy="24" r="22" fill="var(--secondary-container)" stroke="var(--secondary)" stroke-width="3"></circle>
+              <line x1="15" y1="20" x2="33" y2="20" stroke="var(--secondary)" stroke-width="4" stroke-linecap="round"></line>
+              <line x1="15" y1="28" x2="33" y2="28" stroke="var(--secondary)" stroke-width="4" stroke-linecap="round"></line>
+            </svg>
+            <span class="badge badge-grape">NoDerivatives</span>
+          </div>
+          <h3 class="subhead">ND（改変禁止）</h3>
+          <p class="muted">元の作品を加工・編集・翻訳せず、そのままの形でのみ利用できます（SAと同時指定不可）。</p>
+        </article>
+
+        <article class="card rule-card">
+          <div class="rule-card-top">
+            <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true">
+              <circle cx="24" cy="24" r="22" fill="var(--warning-container)" stroke="var(--warning)" stroke-width="3"></circle>
+              <path d="M31 20a8 8 0 1 0 1.5 8.5" fill="none" stroke="var(--warning)" stroke-width="3.5" stroke-linecap="round"></path>
+              <polygon points="33,14 34,23 25,21" fill="var(--warning)"></polygon>
+            </svg>
+            <span class="badge badge-warning">ShareAlike</span>
+          </div>
+          <h3 class="subhead">SA（継承）</h3>
+          <p class="muted">改変した作品を公開する場合、元の作品と同じCCライセンスを継承して公開します。</p>
+        </article>
+      </div>
+
+      <!-- 6 Licenses + CC0 Comparison Table -->
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ライセンス</th>
+              <th>守る条件</th>
+              <th>クレジット表示</th>
+              <th>商用利用</th>
+              <th>改変・加工</th>
+              <th>自由度・特徴</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="badge badge-positive">CC BY</span></td>
+              <td>表示のみ</td>
+              <td>必要</td>
+              <td>OK</td>
+              <td>OK</td>
+              <td>最も自由度が高い標準ライセンス</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-sky">CC BY-SA</span></td>
+              <td>表示・継承</td>
+              <td>必要</td>
+              <td>OK</td>
+              <td>OK（同条件公開）</td>
+              <td>Wikipediaなどで広く採用</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-grape">CC BY-ND</span></td>
+              <td>表示・改変禁止</td>
+              <td>必要</td>
+              <td>OK</td>
+              <td>NG</td>
+              <td>そのまま転載するなら商用も可</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-warning">CC BY-NC</span></td>
+              <td>表示・非営利</td>
+              <td>必要</td>
+              <td>NG</td>
+              <td>OK</td>
+              <td>学校課題や個人サイトなら加工自由</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-warning">CC BY-NC-SA</span></td>
+              <td>表示・非営利・継承</td>
+              <td>必要</td>
+              <td>NG</td>
+              <td>OK（同条件公開）</td>
+              <td>非営利＋改変物も同じ条件に</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-error">CC BY-NC-ND</span></td>
+              <td>表示・非営利・改変禁止</td>
+              <td>必要</td>
+              <td>NG</td>
+              <td>NG</td>
+              <td>6種類の中で最も制限が厳しい</td>
+            </tr>
+            <tr>
+              <td><span class="badge">CC0 / PD</span></td>
+              <td>権利放棄・保護期間満了</td>
+              <td>不要（推奨）</td>
+              <td>OK</td>
+              <td>OK</td>
+              <td>パブリックドメイン相当で完全自由</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Interactive Feature 3: CCライセンス確認ツール -->
+      <div class="tool-box">
+        <div class="tool-head">
+          <div>
+            <span class="badge badge-sky">体験ツール 3</span>
+            <h3 class="subhead" style="margin-top: var(--space-xs);">CCライセンス確認＆ビルダーツール</h3>
+          </div>
+          <div class="segmented" role="tablist" aria-label="CCツールのモード切替">
+            <button type="button" class="seg-btn is-active" id="cc-tab-check" onclick="switchCcMode('check')">利用可否チェッカー</button>
+            <button type="button" class="seg-btn" id="cc-tab-build" onclick="switchCcMode('build')">ライセンス組み立て</button>
+          </div>
+        </div>
+
+        <!-- Mode A: Usage Checker -->
+        <div id="cc-panel-check" class="well">
+          <div class="card-grid-2">
+            <div class="field-group">
+              <label class="field-label" for="cc-purpose">1. あなたの利用目的</label>
+              <select id="cc-purpose" class="pill-select" onchange="updateCcChecker()">
+                <option value="nonprofit">非営利目的（学校の発表・個人の勉強など）</option>
+                <option value="commercial">営利目的（有料販売・広告収益ブログなど）</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="cc-modify">2. 作品の使い方</label>
+              <select id="cc-modify" class="pill-select" onchange="updateCcChecker()">
+                <option value="as-is">そのまま使う（切り取り・編集なし）</option>
+                <option value="modify">改変する（色変更・合成・翻訳など）</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="cc-credit">3. クレジット（著作者名等）の記載</label>
+              <select id="cc-credit" class="pill-select" onchange="updateCcChecker()">
+                <option value="yes">記載する</option>
+                <option value="no">記載しない</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="cc-grid" id="cc-checker-results" aria-live="polite"></div>
+        </div>
+
+        <!-- Mode B: License Builder -->
+        <div id="cc-panel-build" class="well" style="display: none;">
+          <div class="tool-split">
+            <div style="display: grid; gap: var(--space-sm);">
+              <div class="field-label">付けたい条件を選ぼう</div>
+              <div class="check-pill" style="cursor: default; opacity: 0.9;">
+                <span>BY（クレジット表示）※必須固定</span>
+                <span class="badge">必須</span>
+              </div>
+              <label class="check-pill">
+                <span>NC（非営利のみ許可する）</span>
+                <input type="checkbox" id="cc-b-nc" onchange="updateCcBuilder('nc')">
+              </label>
+              <label class="check-pill">
+                <span>ND（改変を禁止する）</span>
+                <input type="checkbox" id="cc-b-nd" onchange="updateCcBuilder('nd')">
+              </label>
+              <label class="check-pill">
+                <span>SA（改変時は同じライセンス継承）</span>
+                <input type="checkbox" id="cc-b-sa" onchange="updateCcBuilder('sa')">
+              </label>
+              <p class="muted" id="cc-builder-note" style="font-size: 0.875rem;">
+                ヒント：ND（改変禁止）とSA（改変時の継承）は性質が矛盾するため同時に選べません。
+              </p>
+            </div>
+            <div id="cc-builder-output" class="verdict-card is-ok" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 4: インターネットと選挙 ==================== -->
+    <section id="sec-4" class="topic-section reveal">
+      <div class="section-head">
+        <div class="section-head-main">
+          <span class="badge">重要資料 4</span>
+          <h2 class="section-title">インターネットと選挙 ― <em>18歳選挙権</em>とSNSのルール</h2>
+          <p class="muted">
+            公職選挙法の改正によりネット選挙運動が解禁されましたが、誰でも何でもできるわけではありません。選挙運動できる期間・手段・年齢のルールを正しく押さえよう。
+          </p>
+        </div>
+        <button type="button" class="btn btn-done" id="done-btn-4" onclick="toggleSectionDone(4)">
+          <i data-lucide="check" aria-hidden="true" width="16" height="16"></i>
+          <span>学習済みにする</span>
+        </button>
+      </div>
+
+      <!-- Timeline Diagram SVG -->
+      <div class="diagram-card">
+        <h3 class="subhead">選挙運動ができる期間タイムライン</h3>
+        <svg class="diagram-svg" viewBox="0 0 820 155" role="img" aria-label="公示日から投票日前日までは選挙運動が可能、投票日当日は禁止">
+          <rect x="20" y="54" width="150" height="36" rx="18" fill="var(--surface-container-high)"></rect>
+          <text x="95" y="77" text-anchor="middle" font-size="14" font-weight="700" fill="var(--on-surface-variant)">公示・告示前</text>
+          <text x="95" y="112" text-anchor="middle" font-size="12" font-weight="700" fill="var(--error)">事前運動は禁止</text>
+
+          <rect x="186" y="48" width="384" height="48" rx="24" fill="var(--positive-container)" stroke="var(--positive)" stroke-width="3"></rect>
+          <text x="378" y="77" text-anchor="middle" font-size="16" font-weight="900" fill="var(--on-positive-container)">選挙運動期間（届出後〜投票日前日 23:59）</text>
+          <text x="378" y="118" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-positive-container)">18歳以上の有権者・候補者はWeb/SNS等で運動OK</text>
+
+          <rect x="586" y="48" width="214" height="48" rx="24" fill="var(--error-container)" stroke="var(--error)" stroke-width="3"></rect>
+          <text x="693" y="77" text-anchor="middle" font-size="15" font-weight="900" fill="var(--on-error-container)">投票日当日（0:00〜）</text>
+          <text x="693" y="118" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-error-container)">投稿・リポストも禁止！</text>
+
+          <circle cx="186" cy="30" r="8" fill="var(--primary)"></circle>
+          <text x="186" y="18" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">公示・告示日</text>
+          <circle cx="578" cy="30" r="8" fill="var(--error)"></circle>
+          <text x="578" y="18" text-anchor="middle" font-size="12" font-weight="700" fill="var(--error)">日付変更 0:00</text>
+        </svg>
+      </div>
+
+      <!-- Comparison Table: 有権者 vs 候補者・政党 vs 18歳未満 -->
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>手段・行為</th>
+              <th>候補者・政党</th>
+              <th>有権者（満18歳以上）</th>
+              <th>18歳未満（未成年）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Webサイト・ブログ・SNS</strong><br><span class="muted" style="font-size: 0.85rem;">X・Instagram・YouTube等の投稿や拡散</span></td>
+              <td><span class="badge badge-positive">OK</span> できる</td>
+              <td><span class="badge badge-positive">OK</span> できる</td>
+              <td><span class="badge badge-error">NG</span> 禁止（投票呼びかけ等）</td>
+            </tr>
+            <tr>
+              <td><strong>電子メール（Eメール・SMS）</strong><br><span class="muted" style="font-size: 0.85rem;">メール送信・転送での選挙運動</span></td>
+              <td><span class="badge badge-warning">条件付きOK</span> 事前同意など必要</td>
+              <td><span class="badge badge-error">NG</span> 送信も転送も禁止</td>
+              <td><span class="badge badge-error">NG</span> 禁止</td>
+            </tr>
+            <tr>
+              <td><strong>有料インターネット広告</strong><br><span class="muted" style="font-size: 0.85rem;">バナー広告・検索連動広告など</span></td>
+              <td><span class="badge badge-warning">政党のみOK</span> 候補者個人はNG</td>
+              <td><span class="badge badge-error">NG</span> 禁止</td>
+              <td><span class="badge badge-error">NG</span> 禁止</td>
+            </tr>
+            <tr>
+              <td><strong>ネットの画面を印刷して配布</strong><br><span class="muted" style="font-size: 0.85rem;">WebやSNS画面のプリントアウト</span></td>
+              <td><span class="badge badge-error">NG</span> 禁止</td>
+              <td><span class="badge badge-error">NG</span> 禁止</td>
+              <td><span class="badge badge-error">NG</span> 禁止</td>
+            </tr>
+            <tr>
+              <td><strong>投票日当日の選挙運動</strong><br><span class="muted" style="font-size: 0.85rem;">投票当日のSNS投稿・シェア等</span></td>
+              <td><span class="badge badge-error">NG</span> 禁止（前日投稿の閲覧は可）</td>
+              <td><span class="badge badge-error">NG</span> 禁止</td>
+              <td><span class="badge badge-error">NG</span> 禁止</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card card-sky">
+        <div class="rule-card-top">
+          <h3 class="subhead">高校生が特に気をつけたい2つのポイント</h3>
+          <span class="badge badge-warning">要注意</span>
+        </div>
+        <ul style="margin: var(--space-sm) 0 0; padding-left: var(--space-lg); display: grid; gap: var(--space-xs);">
+          <li><strong>同じ高校3年生でも18歳未満は選挙運動が禁止：</strong> 満18歳になっていない人は、SNSで特定の候補を応援する投稿や、他人の応援投稿をリポスト（拡散）する行為も選挙運動にあたり違反となります。</li>
+          <li><strong>なりすまし・デマ・誹謗中傷は重い罰則：</strong> 候補者の偽アカウント作成や、落選させる目的でウソの情報を流すことは公職選挙法違反・名誉毀損罪に問われます。</li>
+        </ul>
+      </div>
+
+      <!-- Interactive Feature 4: ネット選挙 OK/NG ジャッジ -->
+      <div class="tool-box">
+        <div class="tool-head">
+          <div>
+            <span class="badge badge-sky">体験チェック 4</span>
+            <h3 class="subhead" style="margin-top: var(--space-xs);">ネット選挙 OK / NG ジャッジメント</h3>
+          </div>
+          <span class="muted" style="font-size: 0.875rem;">公職選挙法に照らし合わせて判定してみよう</span>
+        </div>
+        <div class="case-list" id="sec4-cases"></div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 5: 情報セキュリティポリシー ==================== -->
+    <section id="sec-5" class="topic-section reveal">
+      <div class="section-head">
+        <div class="section-head-main">
+          <span class="badge">重要資料 5</span>
+          <h2 class="section-title">情報セキュリティポリシー ― 組織を守る<em>3層構造とPDCA</em></h2>
+          <p class="muted">
+            学校や企業などの組織が保有する情報資産（個人情報やシステムなど）を守るためには、個人の心がけだけでなく、組織全体で統一されたルール「情報セキュリティポリシー」が必要です。
+          </p>
+        </div>
+        <button type="button" class="btn btn-done" id="done-btn-5" onclick="toggleSectionDone(5)">
+          <i data-lucide="check" aria-hidden="true" width="16" height="16"></i>
+          <span>学習済みにする</span>
+        </button>
+      </div>
+
+      <div class="card-grid-2">
+        <!-- Pyramid SVG Diagram -->
+        <div class="diagram-card">
+          <h3 class="subhead">情報セキュリティポリシーの3層ピラミッド</h3>
+          <svg class="diagram-svg" viewBox="0 0 540 310" role="img" aria-label="最上位が基本方針、中位が対策基準、最下位が実施手順の3層ピラミッド">
+            <!-- Level 1: 基本方針 -->
+            <polygon points="270,18 190,104 350,104" fill="var(--primary)" stroke="var(--surface-container-low)" stroke-width="3"></polygon>
+            <text x="270" y="76" text-anchor="middle" font-size="16" font-weight="900" fill="var(--on-primary)">1. 基本方針</text>
+
+            <!-- Level 2: 対策基準 -->
+            <polygon points="184,112 356,112 422,198 118,198" fill="var(--secondary)" stroke="var(--surface-container-low)" stroke-width="3"></polygon>
+            <text x="270" y="152" text-anchor="middle" font-size="16" font-weight="900" fill="var(--on-secondary)">2. 対策基準（スタンダード）</text>
+            <text x="270" y="176" text-anchor="middle" font-size="12" font-weight="500" fill="var(--on-secondary)">「何を守るか」の具体的なルール・基準</text>
+
+            <!-- Level 3: 実施手順 -->
+            <polygon points="112,206 428,206 495,292 45,292" fill="var(--tertiary-container)" stroke="var(--on-tertiary-container)" stroke-width="3"></polygon>
+            <text x="270" y="246" text-anchor="middle" font-size="16" font-weight="900" fill="var(--on-tertiary-container)">3. 実施手順（プロシージャ）</text>
+            <text x="270" y="270" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-tertiary-container)">「どうやって実行するか」の操作マニュアル・緊急連絡網</text>
+          </svg>
+        </div>
+
+        <!-- PDCA SVG Diagram -->
+        <div class="diagram-card">
+          <h3 class="subhead">作って終わりにしない：PDCAサイクルでの継続改善</h3>
+          <svg class="diagram-svg" viewBox="0 0 540 310" role="img" aria-label="Plan策定、Do運用教育、Check監査点検、Act改善見直しの循環">
+            <circle cx="270" cy="155" r="95" fill="none" stroke="var(--outline-variant)" stroke-width="10" stroke-dasharray="14 8"></circle>
+
+            <!-- P -->
+            <rect x="170" y="20" width="200" height="60" rx="30" fill="var(--primary)"></rect>
+            <text x="270" y="46" text-anchor="middle" font-size="15" font-weight="900" fill="var(--on-primary)">P：Plan（策定・計画）</text>
+            <text x="270" y="66" text-anchor="middle" font-size="12" fill="var(--on-primary)">脅威分析とポリシー策定</text>
+
+            <!-- D -->
+            <rect x="330" y="125" width="195" height="60" rx="30" fill="var(--secondary)"></rect>
+            <text x="427" y="151" text-anchor="middle" font-size="15" font-weight="900" fill="var(--on-secondary)">D：Do（運用・教育）</text>
+            <text x="427" y="171" text-anchor="middle" font-size="12" fill="var(--on-secondary)">職員研修とルール実践</text>
+
+            <!-- C -->
+            <rect x="170" y="230" width="200" height="60" rx="30" fill="var(--tertiary-container)" stroke="var(--on-tertiary-container)" stroke-width="2"></rect>
+            <text x="270" y="256" text-anchor="middle" font-size="15" font-weight="900" fill="var(--on-tertiary-container)">C：Check（監査・点検）</text>
+            <text x="270" y="276" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-tertiary-container)">運用状況・脆弱性の評価</text>
+
+            <!-- A -->
+            <rect x="15" y="125" width="195" height="60" rx="30" fill="var(--positive-container)" stroke="var(--positive)" stroke-width="2"></rect>
+            <text x="112" y="151" text-anchor="middle" font-size="15" font-weight="900" fill="var(--on-positive-container)">A：Act（改善・見直し）</text>
+            <text x="112" y="171" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-positive-container)">新脅威や変化に合わせ改訂</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- 3-Layer Comparison Table -->
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>階層</th>
+              <th>役割・内容</th>
+              <th>具体例</th>
+              <th>公開範囲</th>
+              <th>更新頻度</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="badge">1. 基本方針</span></td>
+              <td>「なぜ・何を守るか」の理念と組織宣言</td>
+              <td>「顧客と生徒の個人情報を最重要資産として保護する」</td>
+              <td>原則公開（対外アピール）</td>
+              <td>低い</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-grape">2. 対策基準</span></td>
+              <td>基本方針を満たすための遵守事項・ルール</td>
+              <td>「パスワードは12文字以上」「USBメモリ持ち出し禁止」</td>
+              <td>原則非公開（組織内）</td>
+              <td>中程度</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-sky">3. 実施手順</span></td>
+              <td>現場で迷わず実行するための操作マニュアル</td>
+              <td>「設定画面の開き方」「感染時のLAN抜線と連絡先」</td>
+              <td>厳重に非公開（攻撃防止）</td>
+              <td>高い（機器変更ごと）</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Interactive Feature 5: 3層仕分けチャレンジ -->
+      <div class="tool-box">
+        <div class="tool-head">
+          <div>
+            <span class="badge badge-sky">体験ツール 5</span>
+            <h3 class="subhead" style="margin-top: var(--space-xs);">3層ピラミッド仕分けチャレンジ</h3>
+          </div>
+          <span class="badge badge-grape tabular" id="sec5-score-badge">判定済み 0 / 5 問</span>
+        </div>
+        <div class="case-list" id="sec5-sorter"></div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 6: ディープラーニング ==================== -->
+    <section id="sec-6" class="topic-section reveal">
+      <div class="section-head">
+        <div class="section-head-main">
+          <span class="badge">重要資料 6</span>
+          <h2 class="section-title">ディープラーニング ― AIが<em>自ら特徴を見抜く</em>技術</h2>
+          <p class="muted">
+            人工知能（AI）の飛躍的な進化を支えているのが「ディープラーニング（深層学習）」です。AI・機械学習との違いと、多層ニューラルネットワークが画像や言葉を認識する仕組みを見てみましょう。
+          </p>
+        </div>
+        <button type="button" class="btn btn-done" id="done-btn-6" onclick="toggleSectionDone(6)">
+          <i data-lucide="check" aria-hidden="true" width="16" height="16"></i>
+          <span>学習済みにする</span>
+        </button>
+      </div>
+
+      <div class="card-grid-2">
+        <!-- Concentric Circles SVG -->
+        <div class="diagram-card">
+          <h3 class="subhead">AI ⊃ 機械学習 ⊃ ディープラーニング</h3>
+          <svg class="diagram-svg" viewBox="0 0 460 300" role="img" aria-label="AIの中に機械学習があり、その中にディープラーニングが含まれる包含図">
+            <ellipse cx="230" cy="150" rx="210" ry="134" fill="var(--tertiary-container)" stroke="var(--on-tertiary-container)" stroke-width="2.5"></ellipse>
+            <text x="230" y="45" text-anchor="middle" font-size="16" font-weight="900" fill="var(--on-tertiary-container)">AI（人工知能）</text>
+            <text x="230" y="65" text-anchor="middle" font-size="12" font-weight="500" fill="var(--on-tertiary-container)">人間の知的作業を再現する技術全般</text>
+
+            <ellipse cx="230" cy="175" rx="160" ry="96" fill="var(--secondary-container)" stroke="var(--secondary)" stroke-width="2.5"></ellipse>
+            <text x="230" y="106" text-anchor="middle" font-size="15" font-weight="900" fill="var(--on-secondary-container)">機械学習（Machine Learning）</text>
+            <text x="230" y="124" text-anchor="middle" font-size="12" font-weight="500" fill="var(--on-secondary-container)">データから規則性を学ぶ（特徴量は人が設計）</text>
+
+            <ellipse cx="230" cy="204" rx="112" ry="54" fill="var(--primary)" stroke="var(--on-primary)" stroke-width="2.5"></ellipse>
+            <text x="230" y="198" text-anchor="middle" font-size="14" font-weight="900" fill="var(--on-primary)">ディープラーニング</text>
+            <text x="230" y="218" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-primary)">多層NNで特徴量も自動抽出！</text>
+          </svg>
+        </div>
+
+        <!-- ML vs DL Comparison Table -->
+        <div class="table-wrap">
+          <table style="min-width: 320px;">
+            <thead>
+              <tr>
+                <th>比較項目</th>
+                <th>従来の機械学習</th>
+                <th>ディープラーニング</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>特徴量の見つけ方</strong></td>
+                <td><strong>人間が指定</strong>（例：耳の形・ひげ）</td>
+                <td><strong>AIが自動抽出</strong>（生データから学習）</td>
+              </tr>
+              <tr>
+                <td><strong>ネットワーク構造</strong></td>
+                <td>比較的浅い・単純な数理モデル</td>
+                <td>多層のニューラルネットワーク</td>
+              </tr>
+              <tr>
+                <td><strong>必要なデータ量</strong></td>
+                <td>中程度でも学習しやすい</td>
+                <td>大量の学習データとGPU計算力が必要</td>
+              </tr>
+              <tr>
+                <td><strong>判断のわかりやすさ</strong></td>
+                <td>根拠を比較的たどりやすい</td>
+                <td>ブラックボックスになりやすい</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Interactive Feature 6: Multi-layer Neural Network Step Simulator -->
+      <div class="tool-box">
+        <div class="tool-head">
+          <div>
+            <span class="badge badge-sky">体験ツール 6</span>
+            <h3 class="subhead" style="margin-top: var(--space-xs);">ニューラルネットワーク層別ステップ体験</h3>
+          </div>
+          <div class="segmented" role="tablist" aria-label="学習方式の比較切替">
+            <button type="button" class="seg-btn is-active" id="nn-mode-dl" onclick="setNnMode('dl')">ディープラーニング（自動抽出）</button>
+            <button type="button" class="seg-btn" id="nn-mode-ml" onclick="setNnMode('ml')">従来の機械学習（人間が設計）</button>
+          </div>
+        </div>
+
+        <div id="nn-dl-panel" class="well">
+          <div class="case-actions">
+            <button type="button" class="btn btn-soft is-active" id="nn-step-btn-1" onclick="setNnStep(1)">1. 入力層</button>
+            <button type="button" class="btn btn-soft" id="nn-step-btn-2" onclick="setNnStep(2)">2. 中間層①（浅い層）</button>
+            <button type="button" class="btn btn-soft" id="nn-step-btn-3" onclick="setNnStep(3)">3. 中間層②（深い層）</button>
+            <button type="button" class="btn btn-soft" id="nn-step-btn-4" onclick="setNnStep(4)">4. 出力層（判定）</button>
+          </div>
+
+          <svg id="nn-svg" class="diagram-svg" viewBox="0 0 760 230" role="img" aria-label="入力層から複数の中間層を経て出力層に至るニューラルネットワーク図">
+            <!-- Connections -->
+            <g stroke="var(--outline-variant)" stroke-width="2">
+              <line x1="110" y1="65" x2="280" y2="55"></line><line x1="110" y1="65" x2="280" y2="115"></line><line x1="110" y1="65" x2="280" y2="175"></line>
+              <line x1="110" y1="115" x2="280" y2="55"></line><line x1="110" y1="115" x2="280" y2="115"></line><line x1="110" y1="115" x2="280" y2="175"></line>
+              <line x1="110" y1="165" x2="280" y2="55"></line><line x1="110" y1="165" x2="280" y2="115"></line><line x1="110" y1="165" x2="280" y2="175"></line>
+
+              <line x1="280" y1="55" x2="460" y2="55"></line><line x1="280" y1="55" x2="460" y2="115"></line><line x1="280" y1="55" x2="460" y2="175"></line>
+              <line x1="280" y1="115" x2="460" y2="55"></line><line x1="280" y1="115" x2="460" y2="115"></line><line x1="280" y1="115" x2="460" y2="175"></line>
+              <line x1="280" y1="175" x2="460" y2="55"></line><line x1="280" y1="175" x2="460" y2="115"></line><line x1="280" y1="175" x2="460" y2="175"></line>
+
+              <line x1="460" y1="55" x2="640" y2="75"></line><line x1="460" y1="55" x2="640" y2="155"></line>
+              <line x1="460" y1="115" x2="640" y2="75"></line><line x1="460" y1="115" x2="640" y2="155"></line>
+              <line x1="460" y1="175" x2="640" y2="75"></line><line x1="460" y1="175" x2="640" y2="155"></line>
+            </g>
+
+            <!-- Layer 1: Input -->
+            <g id="nn-layer-1">
+              <circle cx="110" cy="65" r="16" fill="var(--primary)" stroke="var(--surface-container-low)" stroke-width="3"></circle>
+              <circle cx="110" cy="115" r="16" fill="var(--primary)" stroke="var(--surface-container-low)" stroke-width="3"></circle>
+              <circle cx="110" cy="165" r="16" fill="var(--primary)" stroke="var(--surface-container-low)" stroke-width="3"></circle>
+              <text x="110" y="210" text-anchor="middle" font-size="13" font-weight="900" fill="var(--on-surface)">入力層（画素）</text>
+            </g>
+
+            <!-- Layer 2: Hidden 1 -->
+            <g id="nn-layer-2">
+              <circle cx="280" cy="55" r="16" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="2.5"></circle>
+              <circle cx="280" cy="115" r="16" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="2.5"></circle>
+              <circle cx="280" cy="175" r="16" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="2.5"></circle>
+              <text x="280" y="210" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface-variant)">中間層①（線・輪郭）</text>
+            </g>
+
+            <!-- Layer 3: Hidden 2 -->
+            <g id="nn-layer-3">
+              <circle cx="460" cy="55" r="16" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="2.5"></circle>
+              <circle cx="460" cy="115" r="16" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="2.5"></circle>
+              <circle cx="460" cy="175" r="16" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="2.5"></circle>
+              <text x="460" y="210" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface-variant)">中間層②（耳・目・パーツ）</text>
+            </g>
+
+            <!-- Layer 4: Output -->
+            <g id="nn-layer-4">
+              <circle cx="640" cy="75" r="20" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="2.5"></circle>
+              <text x="640" y="80" text-anchor="middle" font-size="12" font-weight="900" fill="var(--on-surface)">猫 92%</text>
+              <circle cx="640" cy="155" r="20" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="2.5"></circle>
+              <text x="640" y="160" text-anchor="middle" font-size="12" font-weight="900" fill="var(--on-surface)">犬 8%</text>
+              <text x="640" y="210" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface-variant)">出力層（確率判定）</text>
+            </g>
+          </svg>
+
+          <div id="nn-step-desc" class="verdict-card is-ok" aria-live="polite"></div>
+        </div>
+
+        <div id="nn-ml-panel" class="well" style="display: none;">
+          <div class="verdict-card is-warn">
+            <strong>従来の機械学習では「人間による特徴量設計」がカギ</strong>
+            <p>
+              たとえば猫と犬を見分けるとき、従来の機械学習ではまず人間が「耳の角度」「鼻の長さ」「ひげの有無」などの<strong>特徴量</strong>を定義・数値化してコンピュータに渡します。ルール化された数値の境界線を学習するのには向いていますが、複雑な写真や音声をそのまま扱うのは苦手でした。
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- AI Risks & Ethics Cards -->
+      <div class="card-grid">
+        <article class="card rule-card">
+          <span class="badge badge-warning">課題 1</span>
+          <h3 class="subhead">ブラックボックス問題</h3>
+          <p class="muted">多層に重なった重みの計算が複雑すぎて、「なぜAIがその結論を出したのか」を人間が説明しにくい課題があります。</p>
+        </article>
+        <article class="card rule-card">
+          <span class="badge badge-error">課題 2</span>
+          <h3 class="subhead">データの偏り（バイアス）</h3>
+          <p class="muted">学習データに偏りがあると、特定の属性に対して不公平な判定や誤認識（例：特定の人種や服装の誤認）をしてしまいます。</p>
+        </article>
+        <article class="card rule-card">
+          <span class="badge badge-grape">課題 3</span>
+          <h3 class="subhead">生成AIとハルシネーション</h3>
+          <p class="muted">もっともらしいウソ（ハルシネーション）を出力することがあるため、人間が事実確認（ファクトチェック）を行うことが不可欠です。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== QUIZ: 理解度チェック ==================== -->
+    <section id="sec-quiz" class="quiz-section reveal">
+      <div class="section-head">
+        <div class="section-head-main">
+          <span class="badge">総まとめ</span>
+          <h2 class="section-title">全問解説付き｜第1章 <em>理解度チェッククイズ</em></h2>
+          <p class="muted">重要資料1〜6から10問を出題！選択肢を選ぶとすぐに正誤と詳しい解説が表示されます。</p>
+        </div>
+        <button type="button" class="btn btn-soft" id="quiz-reset-btn" onclick="resetQuizInline(this)">
+          <i data-lucide="rotate-ccw" aria-hidden="true" width="16" height="16"></i>
+          <span>クイズをやり直す</span>
+        </button>
+      </div>
+
+      <div class="quiz-header-bar">
+        <div class="header-status-group">
+          <span class="badge badge-sky tabular" id="quiz-answered-badge">回答済み 0 / 10 問</span>
+          <span class="badge badge-positive tabular" id="quiz-score-badge">正解 0 問</span>
+        </div>
+        <div class="progress-track" style="width: 180px;" aria-hidden="true">
+          <div class="progress-fill" id="quiz-progress-bar"></div>
+        </div>
+      </div>
+
+      <div class="quiz-list" id="quiz-container"></div>
+
+      <div class="quiz-summary" id="quiz-summary-box" aria-live="polite">
+        <div>
+          <div class="subhead" id="quiz-summary-title">全10問に挑戦してスコアを確認しよう！</div>
+          <p class="muted" id="quiz-summary-desc">各問題の選択肢をクリックすると、その場で解説を確認できます。</p>
+        </div>
+        <div class="stat-num tabular" id="quiz-final-score">0 / 10</div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <span>高校「情報Ⅰ」第1章（情報社会の問題解決）重要資料1〜6 学習ガイド</span>
+      <button type="button" class="btn btn-soft" id="reset-all-btn" onclick="resetAllProgress(this)">
+        学習記録をリセット
+      </button>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // ==================== DATA DEFINITIONS (Backtick literals for safety) ====================
+    const sec1Cases = [
+      {
+        id: `s1c1`,
+        text: `好きなアーティストのPVを、違法アップロードされた海賊版動画と知りながら、自分のスマホに保存した。`,
+        answer: `ng`,
+        title: `NG：著作権侵害（違法ダウンロード）`,
+        detail: `私的使用目的であっても、違法にアップロードされた著作物と知りながらダウンロード（録音・録画・保存）する行為は著作権法で禁止されています。`
+      },
+      {
+        id: `s1c2`,
+        text: `情報Ⅰの授業で使うため、先生が新聞記事1ページを生徒30人分印刷して配布した。`,
+        answer: `ok`,
+        title: `OK：教育機関における複製（第35条）`,
+        detail: `学校などの非営利教育機関で、授業の過程において必要な限度であれば許諾なく複製できます。ただし市販の問題集・ワークブックを全員分コピーするなど著作権者の利益を不当に害する場合はNGです。`
+      },
+      {
+        id: `s1c3`,
+        text: `文化祭のクラス劇で、入場料無料・出演者への報酬もなしで、市販の戯曲を上演した。`,
+        answer: `ok`,
+        title: `OK：営利を目的としない上演等（第38条）`,
+        detail: `「営利目的でない」「観客から料金を取らない」「出演者に報酬を出さない」の3つをすべて満たす上演・演奏は許諾不要です。ただし録画をネット公開する行為は対象外です。`
+      },
+      {
+        id: `s1c4`,
+        text: `友人が買ったマンガの単行本を借りて、自分も読みたいのでコンビニで全ページコピーした。`,
+        answer: `ng`,
+        title: `NG：私的使用の範囲に注意（他人のコピーや過度な複製）`,
+        detail: `コピー機を借りて自分で1部コピーする行為は議論があるものの、さらに友人に渡したり全巻を無断配布したりすると完全に違反となります。特に他人のためにコピーを代行することは私的使用にあたりません。`
+      }
+    ];
+
+    const sec4Cases = [
+      {
+        id: `s4c1`,
+        text: `17歳の高校生が、応援したい立候補者のSNS投稿を「この人に投票しよう！」とコメントを付けてリポスト（拡散）した。`,
+        answer: `ng`,
+        title: `NG：18歳未満の選挙運動禁止`,
+        detail: `満18歳未満の者は、インターネットを使ったものを含め「選挙運動」そのものが禁止されています。特定候補への投票を呼びかける拡散も選挙運動とみなされます。`
+      },
+      {
+        id: `s4c2`,
+        text: `満18歳の高校生が、選挙運動期間中に自分のブログやSNSで特定候補の政策を紹介し、投票を呼びかけた。`,
+        answer: `ok`,
+        title: `OK：18歳以上の有権者によるSNS・Web選挙運動`,
+        detail: `満18歳以上の有権者は、公示・告示後の選挙運動期間中（投票日前日まで）であれば、WebサイトやSNSで選挙運動を行うことができます。`
+      },
+      {
+        id: `s4c3`,
+        text: `満18歳の有権者が、候補者から届いた応援のお願いメールを、そのまま友だち5人に転送した。`,
+        answer: `ng`,
+        title: `NG：有権者による電子メールの選挙運動は禁止`,
+        detail: `電子メールを使った選挙運動は候補者・政党にのみ（事前同意など厳格な条件で）認められており、一般の有権者がメールを送信・転送することは禁止されています。`
+      },
+      {
+        id: `s4c4`,
+        text: `満18歳の有権者が、投票日の当日の朝8時に「今日投票日！○○候補に入れよう」とSNSへ投稿した。`,
+        answer: `ng`,
+        title: `NG：投票日当日の選挙運動は禁止`,
+        detail: `選挙運動ができるのは投票日の前日（23:59）までです。投票日当日に新たな投稿やリポスト等で投票を呼びかけることはできません。`
+      },
+      {
+        id: `s4c5`,
+        text: `候補者の公式Webサイトのページを家庭用プリンタで印刷して、近所のポストに配布した。`,
+        answer: `ng`,
+        title: `NG：ネット画面の印刷・頒布は禁止`,
+        detail: `選挙で配れる紙のビラやポスターには厳格な枚数制限と証紙のルールがあるため、WebサイトやSNS画面を印刷して配布することは禁止されています。`
+      }
+    ];
+
+    const sec5Items = [
+      {
+        id: `s5i1`,
+        text: `「本校は、生徒・保護者の個人情報を最重要の情報資産と位置づけ、組織全体で保護に取り組むことを宣言する。」`,
+        answer: `policy`,
+        explain: `組織トップの理念や基本姿勢（「なぜ・何を守るか」）を示すものなので「基本方針」です。`
+      },
+      {
+        id: `s5i2`,
+        text: `「業務・授業用パソコンのログインパスワードは、英大小文字・数字を含む12文字以上を設定しなければならない。」`,
+        answer: `standard`,
+        explain: `基本方針を実現するための具体的なルール・遵守基準なので「対策基準（スタンダード）」です。`
+      },
+      {
+        id: `s5i3`,
+        text: `「パスワード変更手順：①スタートメニューから『設定』を開く ②『アカウント』→『サインインオプション』を選ぶ ③…」`,
+        answer: `procedure`,
+        explain: `現場の担当者が操作に迷わないよう具体的な手順を示したマニュアルなので「実施手順（プロシージャ）」です。`
+      },
+      {
+        id: `s5i4`,
+        text: `「不審な添付ファイルを開いてしまった場合は、直ちにPCのLANケーブルを抜き、情報管理主任（内線123）へ連絡する。」`,
+        answer: `procedure`,
+        explain: `緊急時の具体的な行動ステップと連絡先を書いたマニュアルなので「実施手順（プロシージャ）」です。`
+      },
+      {
+        id: `s5i5`,
+        text: `「校外への未許可USBメモリによる生徒成績データの持ち出しは原則として禁止する。」`,
+        answer: `standard`,
+        explain: `組織内で全員が守るべき禁止・許可のルール基準なので「対策基準（スタンダード）」です。`
+      }
+    ];
+
+    const nnSteps = {
+      1: {
+        title: `Step 1：入力層 ― データを数値（画素など）として受け取る`,
+        desc: `画像データであれば、縦×横の細かなピクセル（画素）ごとの明るさや色の数値が入力層に入ります。この段階ではまだ「線」や「猫」という意味はわかりません。`
+      },
+      2: {
+        title: `Step 2：中間層①（浅い層）― エッジ・線・色の濃淡を自動抽出`,
+        desc: `入力された画素の並びから、「斜めの線」「角」「色の境目（エッジ）」といった単純で局所的なパターンを自動的に見つけ出します。`
+      },
+      3: {
+        title: `Step 3：中間層②（深い層）― パーツや全体の構造へ抽象化`,
+        desc: `浅い層で見つけた線や角を組み合わせて、「とがった耳」「丸い瞳」「ひげ」といった高度なパーツを捉え、動物全体の特徴へと統合していきます。`
+      },
+      4: {
+        title: `Step 4：出力層 ― 学習した重みをもとに確率で最終判定`,
+        desc: `多層の中間層で抽出された特徴量から、「猫である確率92%、犬である確率8%」のように最も当てはまる分類結果を出力します。`
+      }
+    };
+
+    const ccLicensesData = [
+      { code: `CC BY`, nc: false, nd: false, sa: false, by: true, note: `クレジット表示のみで商用・改変も自由` },
+      { code: `CC BY-SA`, nc: false, nd: false, sa: true, by: true, note: `改変した場合は同じCC BY-SAで公開が必要` },
+      { code: `CC BY-ND`, nc: false, nd: true, sa: false, by: true, note: `改変せずそのまま使うなら商用も可` },
+      { code: `CC BY-NC`, nc: true, nd: false, sa: false, by: true, note: `非営利目的なら改変も自由` },
+      { code: `CC BY-NC-SA`, nc: true, nd: false, sa: true, by: true, note: `非営利＋改変物は同じCC BY-NC-SAで公開` },
+      { code: `CC BY-NC-ND`, nc: true, nd: true, sa: false, by: true, note: `非営利でそのまま使う場合のみ可` },
+      { code: `CC0 / PD`, nc: false, nd: false, sa: false, by: false, note: `権利放棄・保護期間満了で完全自由` }
+    ];
+
+    const quizQuestions = [
+      {
+        id: 1,
+        topic: `資料1：著作権の例外規定`,
+        q: `著作権法第35条（教育機関における複製等）について、許諾なしで利用できる「正しい例」はどれか？`,
+        options: [
+          `営利目的の学習塾が、受講生全員分の市販問題集をコピーして配った`,
+          `高校の情報の授業で、先生が授業資料として新聞記事をクラス分印刷した`,
+          `文化祭の劇を生徒が撮影し、誰でも見られる動画サイトに無断で公開した`,
+          `友人にプレゼントするため、買ったCDをコピーして渡した`
+        ],
+        correct: 1,
+        explain: `学校などの非営利教育機関で授業に必要な範囲の複製は第35条で認められています。営利目的の塾、市販問題集の全員分コピー、文化祭劇の一般向けネット配信などは認められません。`
+      },
+      {
+        id: 2,
+        topic: `資料1：著作権の例外規定`,
+        q: `私的使用のための複製（著作権法第30条）として、法律上「認められていない（違法となる）」行為はどれか？`,
+        options: [
+          `家族だけで楽しむために、自宅でテレビ番組を録画した`,
+          `自分で購入した音楽CDの曲を、自分のスマートフォンに取り込んだ`,
+          `違法にアップロードされた動画と知りながら、自分のPCにダウンロードした`,
+          `自分で使うメモとして、図書館の蔵書の一部を規定内でコピーした`
+        ],
+        correct: 2,
+        explain: `たとえ個人的に楽しむ「私的使用」であっても、違法アップロードと知りながら録音・録画（ダウンロード）することや、コピーガードを解除して複製することは禁止されています。`
+      },
+      {
+        id: 3,
+        topic: `資料2：引用のルール`,
+        q: `レポートで他人の文章を「引用」するとき、著作権法上「守らなければならない条件」の組み合わせとして正しいものはどれか？`,
+        options: [
+          `未公表の作品でも可 ／ 自分の文と区別不要 ／ 出典は書かなくてもよい`,
+          `主従関係が明確（自分が主） ／ 「」等で明瞭に区別 ／ 原文のまま改変せず出典を明記`,
+          `引用文のほうが長くてもよい ／ 読みやすく語尾を書き換えてよい`,
+          `引用部分が全体の9割を占め、最後に「ネットより」とだけ書いておけばよい`
+        ],
+        correct: 1,
+        explain: `適法な引用には①公表済み、②引用の必然性、③主従関係（自分の文が主、引用が従）、④明瞭区分性、⑤改変禁止（同一性保持）および出典明示のすべてを満たす必要があります。`
+      },
+      {
+        id: 4,
+        topic: `資料2：引用のルール`,
+        q: `出典の記載方法について、最も適切なものはどれか？`,
+        options: [
+          `「インターネットで検索した記事より」とだけ記載した`,
+          `URLだけを貼り付け、サイト名や閲覧日・著者名は省略した`,
+          `著者名・記事タイトル・Webサイト名・URL・閲覧年月日を明記した`,
+          `自分の言葉に言い換えて書いたため、出典の記載は不要と判断した`
+        ],
+        correct: 2,
+        explain: `出典の明示では、読者が元の著作物にたどり着けるよう、著者名・作品（記事）名・出版社やWebサイト名・URL・閲覧日などを具体的に記載することが基本です。`
+      },
+      {
+        id: 5,
+        topic: `資料3：クリエイティブ・コモンズ`,
+        q: `クリエイティブ・コモンズ（CC）の4つの条件のうち、すべてのCCライセンス（6種類すべて）に必ず含まれる条件はどれか？`,
+        options: [
+          `NC（非営利）`,
+          `ND（改変禁止）`,
+          `SA（継承）`,
+          `BY（表示）`
+        ],
+        correct: 3,
+        explain: `CCライセンス（CC BY〜CC BY-NC-NDの6種類）では、必ず著作者等のクレジットを表示する「BY（表示）」が含まれます。クレジットも不要なのはCC0（権利放棄）です。`
+      },
+      {
+        id: 6,
+        topic: `資料3：クリエイティブ・コモンズ`,
+        q: `「CC BY-NC-SA」が付いた画像をトリミング・色加工して自分の作品に使い、非営利の文化祭ホームページに載せたい。正しい対応はどれか？`,
+        options: [
+          `加工したので「ND」違反となり一切使えない`,
+          `非営利なら加工OK。クレジットを表示し、公開作品にも同じ「CC BY-NC-SA」を付ける`,
+          `非営利ならクレジット表示は省略して公開してよい`,
+          `有料の文化祭パンフレット（営利）にもそのまま販売用として載せてよい`
+        ],
+        correct: 1,
+        explain: `CC BY-NC-SAは「ND（改変禁止）」がないため加工OKです。ただしNC（非営利のみ）、BY（クレジット表示）、SA（改変物を同じライセンスで公開）の3条件を守る必要があります。`
+      },
+      {
+        id: 7,
+        topic: `資料4：インターネットと選挙`,
+        q: `日本の公職選挙法における「インターネットを使った選挙運動」について、正しい記述はどれか？`,
+        options: [
+          `一般の有権者（18歳以上）も、候補者からの応援メールを友人に転送してよい`,
+          `18歳未満の高校生でも、SNSで特定候補を応援する投稿をリポストするだけなら許可されている`,
+          `満18歳以上の有権者であっても、投票日当日にSNSで投票を呼びかける投稿をしてはならない`,
+          `候補者の公式Webサイト画面をプリントアウトして駅前で配ることは認められている`
+        ],
+        correct: 2,
+        explain: `選挙運動は投票日前日（23:59）までであり、投票日当日の投稿・拡散は禁止です。また、有権者のメール選挙運動（転送含む）、18歳未満の選挙運動、Web画面の印刷配布はいずれも禁止されています。`
+      },
+      {
+        id: 8,
+        topic: `資料4：インターネットと選挙`,
+        q: `満18歳以上の有権者が、選挙運動期間中（公示日〜投票日前日）にできる行為はどれか？`,
+        options: [
+          `自分のSNSやブログで、特定の候補者の政策を評価し投票を呼びかける`,
+          `特定の候補者を応援する有料のバナー広告を自分のお金でWebに出す`,
+          `候補者になりすましたSNSアカウントを作って応援する`,
+          `選挙運動の電子メールを一斉送信する`
+        ],
+        correct: 0,
+        explain: `18歳以上の有権者は、SNSやブログ等のWebサービスを使って選挙運動を行うことができます。有料広告や電子メール送信、なりすましは禁止です。`
+      },
+      {
+        id: 9,
+        topic: `資料5：情報セキュリティポリシー`,
+        q: `情報セキュリティポリシーの3層構造において、「不審メールを開いた際のLAN抜線手順や連絡先」などの現場マニュアルが該当する層と、ポリシー運用の考え方の組み合わせはどれか？`,
+        options: [
+          `基本方針 ／ 一度作ったら変更しない`,
+          `対策基準 ／ 全世界にWebで公開する`,
+          `実施手順 ／ PDCAサイクルを回して継続的に見直す`,
+          `実施手順 ／ 経営理念なので更新頻度は最も低い`
+        ],
+        correct: 2,
+        explain: `具体的な操作・対応マニュアルは最下層の「実施手順（プロシージャ）」です（悪用を防ぐため厳重に非公開）。またセキュリティポリシーはPDCAサイクルで継続的に見直すことが重要です。`
+      },
+      {
+        id: 10,
+        topic: `資料6：ディープラーニング`,
+        q: `従来の機械学習と比較したときの「ディープラーニング（深層学習）」の最大の特徴はどれか？`,
+        options: [
+          `少量のデータだけでも、人間が必ずすべての特徴量を定義して学習させる`,
+          `多層のニューラルネットワークを用い、データから特徴量をコンピュータが自動で抽出できる`,
+          `計算過程がすべて人間にとって完全に透明で、ブラックボックスにならない`,
+          `AIや機械学習とはまったく別の独立した技術分野である`
+        ],
+        correct: 1,
+        explain: `ディープラーニングは機械学習の一部であり、多層のニューラルネットワークによって画像や音声などの生データから「特徴量」を自動抽出できる点が画期的です。`
+      }
+    ];
+
+    // ==================== STATE MANAGEMENT ====================
+    let appState = {
+      completedSections: [],
+      sec1Answered: {},
+      sec4Answered: {},
+      sec5Answered: {},
+      quizAnswers: {},
+      quoteSettings: {
+        ratio: 75,
+        published: true,
+        necessary: true,
+        distinct: true,
+        unmodified: true,
+        source: true
+      },
+      ccSettings: {
+        mode: `check`,
+        purpose: `nonprofit`,
+        modify: `as-is`,
+        credit: `yes`,
+        nc: false,
+        nd: false,
+        sa: false
+      },
+      nnMode: `dl`,
+      nnStep: 1
+    };
+
+    async function saveState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        // Ignore persistence errors gracefully in standalone preview
+      }
+    }
+
+    // ==================== SECTION PROGRESS ====================
+    function toggleSectionDone(num) {
+      const idx = appState.completedSections.indexOf(num);
+      if (idx >= 0) {
+        appState.completedSections.splice(idx, 1);
+      } else {
+        appState.completedSections.push(num);
+      }
+      renderSectionDoneUI();
+      saveState();
+    }
+
+    function renderSectionDoneUI() {
+      for (let i = 1; i <= 6; i++) {
+        const btn = document.getElementById(`done-btn-` + i);
+        if (!btn) continue;
+        const span = btn.querySelector(`span`);
+        const isDone = appState.completedSections.includes(i);
+        btn.classList.toggle(`is-completed`, isDone);
+        if (span) {
+          span.textContent = isDone ? `学習済み（完了）` : `学習済みにする`;
+        }
+      }
+      const count = appState.completedSections.length;
+      const bar = document.getElementById(`study-progress-bar`);
+      const text = document.getElementById(`study-progress-text`);
+      if (bar) bar.style.width = `${Math.round((count / 6) * 100)}%`;
+      if (text) text.textContent = `${count} / 6 完了`;
+    }
+
+    // ==================== SECTION 1 & 4 CASE CHECKS ====================
+    function renderCases(containerId, items, stateMap, sectionKey) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      container.innerHTML = items.map((item, idx) => {
+        const chosen = stateMap[item.id] || ``;
+        const isAnswered = chosen !== ``;
+        const isCorrect = chosen === item.answer;
+        const fbClass = isAnswered ? (item.answer === `ok` ? `is-ok` : `is-ng`) : ``;
+        const statusLabel = isAnswered ? (isCorrect ? `正解！ ` : `もう一度確認！ `) : ``;
+        return `
+          <div class="case-item">
+            <div><strong>ケース${idx + 1}：</strong>${item.text}</div>
+            <div class="case-actions">
+              <button type="button" class="btn btn-soft ${chosen === `ok` ? `is-active` : ``}" onclick="answerCase('${sectionKey}', '${item.id}', 'ok')">OK（許諾なし可）</button>
+              <button type="button" class="btn btn-soft ${chosen === `ng` ? `is-active` : ``}" onclick="answerCase('${sectionKey}', '${item.id}', 'ng')">NG（違反・不可）</button>
+            </div>
+            <div class="case-feedback ${isAnswered ? `is-visible` : ``}">
+              <div class="verdict-card ${fbClass}" style="padding: var(--space-sm) var(--space-md);">
+                <strong>${statusLabel}${item.title}</strong>
+                <span style="font-size: 0.9rem;">${item.detail}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    function answerCase(sectionKey, itemId, choice) {
+      if (sectionKey === `sec1`) {
+        appState.sec1Answered[itemId] = choice;
+        renderCases(`sec1-cases`, sec1Cases, appState.sec1Answered, `sec1`);
+      } else if (sectionKey === `sec4`) {
+        appState.sec4Answered[itemId] = choice;
+        renderCases(`sec4-cases`, sec4Cases, appState.sec4Answered, `sec4`);
+      }
+      saveState();
+    }
+
+    // ==================== SECTION 2: QUOTATION EVALUATOR ====================
+    function applyQuotePreset(preset) {
+      const slider = document.getElementById(`quote-ratio-slider`);
+      const pub = document.getElementById(`q-published`);
+      const nec = document.getElementById(`q-necessary`);
+      const dis = document.getElementById(`q-distinct`);
+      const unm = document.getElementById(`q-unmodified`);
+      const src = document.getElementById(`q-source`);
+      if (!slider || !pub || !nec || !dis || !unm || !src) return;
+
+      if (preset === `good`) {
+        slider.value = 75;
+        pub.checked = true;
+        nec.checked = true;
+        dis.checked = true;
+        unm.checked = true;
+        src.checked = true;
+      } else if (preset === `copy`) {
+        slider.value = 20;
+        pub.checked = true;
+        nec.checked = false;
+        dis.checked = false;
+        unm.checked = true;
+        src.checked = false;
+      } else if (preset === `edit`) {
+        slider.value = 70;
+        pub.checked = true;
+        nec.checked = true;
+        dis.checked = true;
+        unm.checked = false;
+        src.checked = true;
+      }
+      evaluateQuote();
+    }
+
+    function evaluateQuote() {
+      const slider = document.getElementById(`quote-ratio-slider`);
+      const ratioLabel = document.getElementById(`quote-ratio-label`);
+      const barMine = document.getElementById(`quote-bar-mine`);
+      const barTheirs = document.getElementById(`quote-bar-theirs`);
+      const box = document.getElementById(`quote-verdict-box`);
+      const pub = document.getElementById(`q-published`);
+      const nec = document.getElementById(`q-necessary`);
+      const dis = document.getElementById(`q-distinct`);
+      const unm = document.getElementById(`q-unmodified`);
+      const src = document.getElementById(`q-source`);
+
+      if (!slider || !box || !pub || !nec || !dis || !unm || !src) return;
+
+      const ratio = Number(slider.value);
+      const quoteRatio = 100 - ratio;
+      if (ratioLabel) ratioLabel.textContent = `自分 ${ratio}% ／ 引用 ${quoteRatio}%`;
+      if (barMine) barMine.style.width = `${ratio}%`;
+      if (barTheirs) barTheirs.style.width = `${quoteRatio}%`;
+
+      appState.quoteSettings = {
+        ratio,
+        published: pub.checked,
+        necessary: nec.checked,
+        distinct: dis.checked,
+        unmodified: unm.checked,
+        source: src.checked
+      };
+
+      const issues = [];
+      if (!pub.checked) issues.push(`未公表の著作物は原則として引用できません。`);
+      if (!nec.checked) issues.push(`自分の主張と無関係な引用など、必然性がありません。`);
+      if (ratio <= 50) issues.push(`自分の文章より引用が同等以上あり、「主従関係（自分＝主）」が崩れています。`);
+      if (!dis.checked) issues.push(`カギ括弧「」や枠囲みで自分の文章と明瞭に区別されていません。`);
+      if (!unm.checked) issues.push(`原文の改変は著作者人格権（同一性保持権）の侵害にあたります。`);
+      if (!src.checked) issues.push(`出典（著者名・作品名・URL等）の明記が必須です。`);
+
+      box.classList.remove(`is-ok`, `is-ng`);
+      if (issues.length === 0) {
+        box.classList.add(`is-ok`);
+        box.innerHTML = `
+          <strong>適法な「引用」の条件をすべて満たしています！</strong>
+          <span>自分の文章が中心（${ratio}%）で、明瞭区分・改変なし・出典明示がそろっている理想的な状態です。</span>
+        `;
+      } else {
+        box.classList.add(`is-ng`);
+        box.innerHTML = `
+          <strong>著作権侵害（ルール違反）になるおそれがあります（問題点 ${issues.length} 件）</strong>
+          <ul style="margin: var(--space-xs) 0 0; padding-left: var(--space-lg);">
+            ${issues.map((m) => `<li>${m}</li>`).join(``)}
+          </ul>
+        `;
+      }
+      saveState();
+    }
+
+    // ==================== SECTION 3: CREATIVE COMMONS TOOLS ====================
+    function switchCcMode(mode) {
+      appState.ccSettings.mode = mode;
+      const tabCheck = document.getElementById(`cc-tab-check`);
+      const tabBuild = document.getElementById(`cc-tab-build`);
+      const panelCheck = document.getElementById(`cc-panel-check`);
+      const panelBuild = document.getElementById(`cc-panel-build`);
+      if (!tabCheck || !tabBuild || !panelCheck || !panelBuild) return;
+
+      const isCheck = mode === `check`;
+      tabCheck.classList.toggle(`is-active`, isCheck);
+      tabBuild.classList.toggle(`is-active`, !isCheck);
+      panelCheck.style.display = isCheck ? `grid` : `none`;
+      panelBuild.style.display = isCheck ? `none` : `grid`;
+      saveState();
+    }
+
+    function updateCcChecker() {
+      const purposeEl = document.getElementById(`cc-purpose`);
+      const modifyEl = document.getElementById(`cc-modify`);
+      const creditEl = document.getElementById(`cc-credit`);
+      const container = document.getElementById(`cc-checker-results`);
+      if (!purposeEl || !modifyEl || !creditEl || !container) return;
+
+      const purpose = purposeEl.value;
+      const modify = modifyEl.value;
+      const credit = creditEl.value;
+
+      appState.ccSettings.purpose = purpose;
+      appState.ccSettings.modify = modify;
+      appState.ccSettings.credit = credit;
+
+      const isCommercial = purpose === `commercial`;
+      const isModified = modify === `modify`;
+      const hasCredit = credit === `yes`;
+
+      container.innerHTML = ccLicensesData.map((lic) => {
+        const failReasons = [];
+        if (lic.by && !hasCredit) failReasons.push(`クレジット表記が必要`);
+        if (lic.nc && isCommercial) failReasons.push(`営利目的は禁止(NC)`);
+        if (lic.nd && isModified) failReasons.push(`改変は禁止(ND)`);
+
+        let statusClass = `is-ok`;
+        let badgeHtml = `<span class="badge badge-positive">利用OK</span>`;
+        let msg = lic.note;
+
+        if (failReasons.length > 0) {
+          statusClass = `is-ng`;
+          badgeHtml = `<span class="badge badge-error">利用NG</span>`;
+          msg = `理由：${failReasons.join(`／`)}`;
+        } else if (lic.sa && isModified) {
+          statusClass = `is-warn`;
+          badgeHtml = `<span class="badge badge-warning">条件付きOK</span>`;
+          msg = `改変後の作品も同じ「${lic.code}」で公開することが条件です。`;
+        }
+
+        return `
+          <div class="cc-result-tile ${statusClass}">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: var(--space-xs);">
+              <strong>${lic.code}</strong>
+              ${badgeHtml}
+            </div>
+            <span style="font-size: 0.85rem;">${msg}</span>
+          </div>
+        `;
+      }).join(``);
+      saveState();
+    }
+
+    function updateCcBuilder(changed) {
+      const ncEl = document.getElementById(`cc-b-nc`);
+      const ndEl = document.getElementById(`cc-b-nd`);
+      const saEl = document.getElementById(`cc-b-sa`);
+      const outEl = document.getElementById(`cc-builder-output`);
+      if (!ncEl || !ndEl || !saEl || !outEl) return;
+
+      if (changed === `nd` && ndEl.checked && saEl.checked) {
+        saEl.checked = false;
+      } else if (changed === `sa` && saEl.checked && ndEl.checked) {
+        ndEl.checked = false;
+      }
+
+      appState.ccSettings.nc = ncEl.checked;
+      appState.ccSettings.nd = ndEl.checked;
+      appState.ccSettings.sa = saEl.checked;
+
+      const parts = [`BY`];
+      if (ncEl.checked) parts.push(`NC`);
+      if (ndEl.checked) parts.push(`ND`);
+      if (saEl.checked) parts.push(`SA`);
+      const code = `CC ` + parts.join(`-`);
+
+      const rules = [
+        `クレジット（著作者名・タイトル等）を表示すること`,
+        ncEl.checked ? `営利目的（収益化・販売など）には使わないこと` : `営利目的での利用もOK`,
+        ndEl.checked ? `作品を加工・翻訳せず、そのまま使うこと` : `作品の改変・加工もOK`,
+        saEl.checked ? `改変した作品も同じ「${code}」ライセンスで公開すること` : `改変時のライセンス継承義務なし`
+      ];
+
+      outEl.innerHTML = `
+        <span class="badge" style="width: fit-content;">組み立て結果</span>
+        <div style="font-size: 1.75rem; font-weight: 900;">${code}</div>
+        <ul style="margin: 0; padding-left: var(--space-lg); display: grid; gap: var(--space-xs);">
+          ${rules.map((r) => `<li>${r}</li>`).join(``)}
+        </ul>
+      `;
+      saveState();
+    }
+
+    // ==================== SECTION 5: SECURITY POLICY SORTER ====================
+    function renderSec5Sorter() {
+      const container = document.getElementById(`sec5-sorter`);
+      const scoreBadge = document.getElementById(`sec5-score-badge`);
+      if (!container) return;
+
+      let correctCount = 0;
+      let answeredCount = 0;
+
+      container.innerHTML = sec5Items.map((item, idx) => {
+        const chosen = appState.sec5Answered[item.id] || ``;
+        const isAns = chosen !== ``;
+        const isCorrect = chosen === item.answer;
+        if (isAns) answeredCount++;
+        if (isCorrect) correctCount++;
+
+        const labelMap = { policy: `基本方針`, standard: `対策基準`, procedure: `実施手順` };
+        return `
+          <div class="case-item">
+            <div><strong>文例${idx + 1}：</strong>${item.text}</div>
+            <div class="case-actions">
+              <button type="button" class="btn btn-soft ${chosen === `policy` ? `is-active` : ``}" onclick="answerSec5('${item.id}', 'policy')">1. 基本方針</button>
+              <button type="button" class="btn btn-soft ${chosen === `standard` ? `is-active` : ``}" onclick="answerSec5('${item.id}', 'standard')">2. 対策基準</button>
+              <button type="button" class="btn btn-soft ${chosen === `procedure` ? `is-active` : ``}" onclick="answerSec5('${item.id}', 'procedure')">3. 実施手順</button>
+            </div>
+            <div class="case-feedback ${isAns ? `is-visible` : ``}">
+              <div class="verdict-card ${isCorrect ? `is-ok` : `is-ng`}" style="padding: var(--space-sm) var(--space-md);">
+                <strong>${isCorrect ? `正解！` : `惜しい！正解は「${labelMap[item.answer]}」`}</strong>
+                <span style="font-size: 0.9rem;">${item.explain}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join(``);
+
+      if (scoreBadge) {
+        scoreBadge.textContent = `正解 ${correctCount} / ${sec5Items.length} 問（回答 ${answeredCount}件）`;
+      }
+    }
+
+    function answerSec5(itemId, choice) {
+      appState.sec5Answered[itemId] = choice;
+      renderSec5Sorter();
+      saveState();
+    }
+
+    // ==================== SECTION 6: NEURAL NETWORK SIMULATOR ====================
+    function setNnMode(mode) {
+      appState.nnMode = mode;
+      const dlBtn = document.getElementById(`nn-mode-dl`);
+      const mlBtn = document.getElementById(`nn-mode-ml`);
+      const dlPanel = document.getElementById(`nn-dl-panel`);
+      const mlPanel = document.getElementById(`nn-ml-panel`);
+      if (!dlBtn || !mlBtn || !dlPanel || !mlPanel) return;
+
+      const isDl = mode === `dl`;
+      dlBtn.classList.toggle(`is-active`, isDl);
+      mlBtn.classList.toggle(`is-active`, !isDl);
+      dlPanel.style.display = isDl ? `grid` : `none`;
+      mlPanel.style.display = isDl ? `none` : `grid`;
+      saveState();
+    }
+
+    function setNnStep(step) {
+      appState.nnStep = step;
+      for (let i = 1; i <= 4; i++) {
+        const btn = document.getElementById(`nn-step-btn-` + i);
+        if (btn) btn.classList.toggle(`is-active`, i === step);
+
+        const layer = document.getElementById(`nn-layer-` + i);
+        if (layer) {
+          const circles = layer.querySelectorAll(`circle`);
+          circles.forEach((c) => {
+            if (i === step) {
+              c.setAttribute(`fill`, `var(--primary)`);
+              c.setAttribute(`stroke`, `var(--on-primary)`);
+            } else if (i < step) {
+              c.setAttribute(`fill`, `var(--tertiary-container)`);
+              c.setAttribute(`stroke`, `var(--on-tertiary-container)`);
+            } else {
+              c.setAttribute(`fill`, `var(--surface-container-high)`);
+              c.setAttribute(`stroke`, `var(--outline)`);
+            }
+          });
+          const labels = layer.querySelectorAll(`text`);
+          labels.forEach((t, tIdx) => {
+            if (i === 4 && tIdx < 2) {
+              t.setAttribute(`fill`, i === step ? `var(--on-primary)` : `var(--on-surface)`);
+            } else {
+              t.setAttribute(`fill`, i === step ? `var(--primary)` : `var(--on-surface-variant)`);
+            }
+          });
+        }
+      }
+
+      const descBox = document.getElementById(`nn-step-desc`);
+      const info = nnSteps[step];
+      if (descBox && info) {
+        descBox.innerHTML = `<strong>${info.title}</strong><span>${info.desc}</span>`;
+      }
+      saveState();
+    }
+
+    // ==================== QUIZ RENDERING & LOGIC ====================
+    function renderQuiz() {
+      const container = document.getElementById(`quiz-container`);
+      if (!container) return;
+
+      const letters = [`A`, `B`, `C`, `D`];
+      let answeredCount = 0;
+      let correctCount = 0;
+
+      container.innerHTML = quizQuestions.map((q) => {
+        const userChoice = appState.quizAnswers[q.id];
+        const isAnswered = typeof userChoice === `number`;
+        if (isAnswered) {
+          answeredCount++;
+          if (userChoice === q.correct) correctCount++;
+        }
+
+        const optionsHtml = q.options.map((optText, oIdx) => {
+          let cls = `quiz-opt`;
+          if (isAnswered) {
+            if (oIdx === q.correct) cls += ` is-correct`;
+            else if (oIdx === userChoice) cls += ` is-wrong`;
+          }
+          return `
+            <button type="button" class="${cls}" onclick="selectQuizAnswer(${q.id}, ${oIdx})">
+              <span class="quiz-opt-letter">${letters[oIdx]}</span>
+              <span>${optText}</span>
+            </button>
+          `;
+        }).join(``);
+
+        const verdictText = isAnswered
+          ? (userChoice === q.correct ? `正解！` : `不正解（正解は ${letters[q.correct]}）`)
+          : ``;
+
+        return `
+          <article class="quiz-card">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm);">
+              <span class="badge badge-grape">Q${q.id}｜${q.topic}</span>
+              ${isAnswered ? `<span class="badge ${userChoice === q.correct ? `badge-positive` : `badge-error`}">${verdictText}</span>` : ``}
+            </div>
+            <h3 class="subhead">${q.q}</h3>
+            <div class="quiz-options">${optionsHtml}</div>
+            <div class="quiz-explanation ${isAnswered ? `is-visible` : ``}">
+              <strong>解説：${verdictText}</strong>
+              <span>${q.explain}</span>
+            </div>
+          </article>
+        `;
+      }).join(``);
+
+      const answeredBadge = document.getElementById(`quiz-answered-badge`);
+      const scoreBadge = document.getElementById(`quiz-score-badge`);
+      const progressBar = document.getElementById(`quiz-progress-bar`);
+      const miniStatus = document.getElementById(`quiz-mini-status`);
+      const finalScore = document.getElementById(`quiz-final-score`);
+      const sumTitle = document.getElementById(`quiz-summary-title`);
+      const sumDesc = document.getElementById(`quiz-summary-desc`);
+
+      if (answeredBadge) answeredBadge.textContent = `回答済み ${answeredCount} / ${quizQuestions.length} 問`;
+      if (scoreBadge) scoreBadge.textContent = `正解 ${correctCount} 問`;
+      if (progressBar) progressBar.style.width = `${Math.round((answeredCount / quizQuestions.length) * 100)}%`;
+      if (miniStatus) {
+        miniStatus.innerHTML = answeredCount === 0
+          ? `<span>クイズ: 未挑戦</span>`
+          : `<span class="tabular">クイズ: ${correctCount}/${quizQuestions.length}問正解</span>`;
+      }
+      if (finalScore) finalScore.textContent = `${correctCount} / ${quizQuestions.length}`;
+
+      if (sumTitle && sumDesc) {
+        if (answeredCount < quizQuestions.length) {
+          sumTitle.textContent = `現在 ${answeredCount} / ${quizQuestions.length} 問回答済みです`;
+          sumDesc.textContent = `残りの問題にも答えて、第1章の理解度を確かめよう！`;
+        } else if (correctCount === quizQuestions.length) {
+          sumTitle.textContent = `満点達成！情報Ⅰ 第1章マスター！`;
+          sumDesc.textContent = `6つの重要資料を完璧に理解できています。この調子で定期テスト・実生活にも活かそう！`;
+        } else if (correctCount >= 7) {
+          sumTitle.textContent = `ナイスチャレンジ！あと少しで満点！`;
+          sumDesc.textContent = `よく理解できています。解説を確認して間違えた単元の重要ポイントを見直そう。`;
+        } else {
+          sumTitle.textContent = `復習のチャンス！重要資料を見直そう`;
+          sumDesc.textContent = `各セクションの図解と体験ツールをもう一度触ってから再挑戦すると定着します！`;
+        }
+      }
+    }
+
+    function selectQuizAnswer(qId, optIdx) {
+      appState.quizAnswers[qId] = optIdx;
+      renderQuiz();
+      saveState();
+    }
+
+    function resetQuizInline(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        const sp = btn.querySelector(`span`);
+        if (sp) sp.textContent = `もう一度クリックしてリセット`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        const sp = btn.querySelector(`span`);
+        if (sp) sp.textContent = `クイズをやり直す`;
+      }
+      appState.quizAnswers = {};
+      renderQuiz();
+      saveState();
+    }
+
+    function resetAllProgress(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `本当にリセットする（再クリック）`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `学習記録をリセット`;
+      }
+      appState = {
+        completedSections: [],
+        sec1Answered: {},
+        sec4Answered: {},
+        sec5Answered: {},
+        quizAnswers: {},
+        quoteSettings: {
+          ratio: 75,
+          published: true,
+          necessary: true,
+          distinct: true,
+          unmodified: true,
+          source: true
+        },
+        ccSettings: {
+          mode: `check`,
+          purpose: `nonprofit`,
+          modify: `as-is`,
+          credit: `yes`,
+          nc: false,
+          nd: false,
+          sa: false
+        },
+        nnMode: `dl`,
+        nnStep: 1
+      };
+      restoreUI();
+      saveState();
+    }
+
+    function restoreUI() {
+      renderSectionDoneUI();
+      renderCases(`sec1-cases`, sec1Cases, appState.sec1Answered, `sec1`);
+      renderCases(`sec4-cases`, sec4Cases, appState.sec4Answered, `sec4`);
+      renderSec5Sorter();
+
+      // Quote controls
+      const qs = appState.quoteSettings;
+      const slider = document.getElementById(`quote-ratio-slider`);
+      const pub = document.getElementById(`q-published`);
+      const nec = document.getElementById(`q-necessary`);
+      const dis = document.getElementById(`q-distinct`);
+      const unm = document.getElementById(`q-unmodified`);
+      const src = document.getElementById(`q-source`);
+      if (slider) slider.value = qs.ratio;
+      if (pub) pub.checked = qs.published;
+      if (nec) nec.checked = qs.necessary;
+      if (dis) dis.checked = qs.distinct;
+      if (unm) unm.checked = qs.unmodified;
+      if (src) src.checked = qs.source;
+      evaluateQuote();
+
+      // CC controls
+      const cs = appState.ccSettings;
+      const purposeEl = document.getElementById(`cc-purpose`);
+      const modifyEl = document.getElementById(`cc-modify`);
+      const creditEl = document.getElementById(`cc-credit`);
+      const ncEl = document.getElementById(`cc-b-nc`);
+      const ndEl = document.getElementById(`cc-b-nd`);
+      const saEl = document.getElementById(`cc-b-sa`);
+      if (purposeEl) purposeEl.value = cs.purpose;
+      if (modifyEl) modifyEl.value = cs.modify;
+      if (creditEl) creditEl.value = cs.credit;
+      if (ncEl) ncEl.checked = cs.nc;
+      if (ndEl) ndEl.checked = cs.nd;
+      if (saEl) saEl.checked = cs.sa;
+      switchCcMode(cs.mode || `check`);
+      updateCcChecker();
+      updateCcBuilder(``);
+
+      // NN Simulator
+      setNnMode(appState.nnMode || `dl`);
+      setNnStep(appState.nnStep || 1);
+
+      // Quiz
+      renderQuiz();
+    }
+
+    function initScrollReveal() {
+      const nodes = document.querySelectorAll(`.reveal`);
+      if (!(`IntersectionObserver` in window)) {
+        nodes.forEach((n) => n.classList.add(`is-visible`));
+        return;
+      }
+      const obs = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`is-visible`);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      nodes.forEach((n) => obs.observe(n));
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const loaded = await window.notebookAppApi.getAppState();
+          if (loaded && typeof loaded === `object`) {
+            appState = {
+              completedSections: Array.isArray(loaded.completedSections) ? loaded.completedSections : [],
+              sec1Answered: loaded.sec1Answered || {},
+              sec4Answered: loaded.sec4Answered || {},
+              sec5Answered: loaded.sec5Answered || {},
+              quizAnswers: loaded.quizAnswers || {},
+              quoteSettings: loaded.quoteSettings || appState.quoteSettings,
+              ccSettings: loaded.ccSettings || appState.ccSettings,
+              nnMode: loaded.nnMode || `dl`,
+              nnStep: loaded.nnStep || 1
+            };
+          }
+        }
+      } catch (e) {
+        // Fallback to default state
+      }
+
+      restoreUI();
+      initScrollReveal();
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

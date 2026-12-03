@@ -1,0 +1,2237 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="riso">
+  <title>情報モラル・個人情報と権利（著作権・肖像権）｜情報Ⅰ 第1章 04-07</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400..900;1,400..900&family=Noto+Sans+JP:wght@400;500;700;900&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&family=Work+Sans:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Riso) */
+      --background: #f7f3ea;               /* warm uncoated paper */
+      --surface-container-low: #ffffff;    /* bright white stock, for cards */
+      --surface-container: #efe8d8;        /* darker paper, for a recessed panel */
+      --surface-container-high: #fff8b3;   /* pale yellow stock, the alternate card */
+
+      /* Ink */
+      --on-surface: #1d2a5a;               /* navy drum: all body text */
+      --on-surface-variant: #3d4775;       /* lighter navy: captions, secondary text */
+
+      /* Rules */
+      --outline: #1d2a5a;                  /* navy: 2px block borders and rules */
+      --outline-variant: #c3c6d9;          /* pale navy: hairline dividers, never text */
+
+      /* Accents */
+      --primary: #006aa8;                  /* riso blue: headlines, links, fills */
+      --on-primary: #ffffff;
+      --primary-container: #ffe800;        /* yellow flood: highlights, secondary button */
+      --on-primary-container: #1d2a5a;
+      --secondary: #ff52b4;                /* fluoro pink: fills, offsets, misregistration; never text */
+      --tertiary: #d00074;                 /* magenta: kickers, deltas, small emphasis text */
+      --error: #c0262d;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #0078bf;
+      --data-2: #d00074;
+      --data-3: #1d2a5a;
+      --data-4: #d9531e;
+      --data-context: #b4b8cc;
+
+      /* Semantic tokens harmonized with Riso */
+      --positive: #136f45;
+      --positive-bg: #e3f5ec;
+      --warning: #945200;
+      --warning-bg: #fff3d6;
+      --error-bg: #fde8ea;
+      --focus: #006aa8;
+
+      /* Fonts (Noto Sans JP first for non-Latin coverage) */
+      --font-headline: 'Noto Sans JP', 'Archivo', sans-serif;
+      --font-body: 'Noto Sans JP', 'Work Sans', sans-serif;
+      --font-label: 'Space Mono', 'Noto Sans JP', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.5rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --misregister: 3px 2px 0 rgb(255 82 180 / 0.85);
+      --ink-border: 2px solid var(--outline);
+      --offset-pink: 5px 5px 0 var(--secondary);
+      --offset-blue: 5px 5px 0 var(--primary);
+      --offset-sm: 3px 3px 0 var(--primary);
+      --offset-sm-pink: 3px 3px 0 var(--secondary);
+      --halftone: radial-gradient(rgb(29 42 90 / 0.08) 1px, transparent 1.2px);
+      --halftone-size: 6px 6px;
+      --pink-tint-bg: rgb(255 82 180 / 0.14);
+      --blue-tint-bg: rgb(0 106 168 / 0.10);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2rem, 1.35rem + 2.8vw, 3.35rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.25rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      background-image: var(--halftone);
+      background-size: var(--halftone-size);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Page layout */
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Top Site Header */
+    .site-header {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-blue);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .header-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .badge-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .stamp {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      background: var(--primary);
+      color: var(--on-primary);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      letter-spacing: 0.02em;
+    }
+
+    .stamp.is-yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: var(--ink-border);
+    }
+
+    .stamp.is-pink {
+      background: var(--secondary);
+      color: var(--on-surface);
+      border: var(--ink-border);
+    }
+
+    .progress-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: var(--ink-border);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hero-block {
+      display: grid;
+      gap: var(--space-md);
+      padding-block: var(--space-xs);
+    }
+
+    .misregister {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      color: var(--primary);
+      text-shadow: var(--misregister);
+      line-height: 1.15;
+      margin: 0;
+    }
+
+    .hero-title {
+      font-size: var(--display-size);
+    }
+
+    .hero-lede {
+      margin: 0;
+      max-width: 64ch;
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+
+    /* Navigation links */
+    .lesson-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: 2px solid var(--outline-variant);
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      box-shadow: var(--offset-sm);
+      transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .nav-pill:hover {
+      background: var(--surface-container-high);
+      transform: translate(1px, 1px);
+      box-shadow: 2px 2px 0 var(--primary);
+    }
+
+    .nav-pill:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 var(--primary);
+    }
+
+    .nav-pill.is-quiz {
+      background: var(--primary-container);
+      box-shadow: var(--offset-sm-pink);
+    }
+
+    .nav-pill.is-quiz:hover {
+      background: var(--secondary);
+      box-shadow: 2px 2px 0 var(--primary);
+    }
+
+    /* Section framing */
+    .lesson-section {
+      display: grid;
+      gap: var(--space-lg);
+      padding-top: var(--space-lg);
+      border-top: 2px solid var(--outline);
+      scroll-margin-top: var(--space-lg);
+    }
+
+    .section-header {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .section-kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--tertiary);
+      letter-spacing: 0.04em;
+    }
+
+    .section-title {
+      font-size: var(--headline-size);
+    }
+
+    .section-intro {
+      margin: 0;
+      max-width: 65ch;
+      color: var(--on-surface);
+    }
+
+    .highlight-yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: 0 var(--space-xs);
+      font-weight: 700;
+      border-radius: var(--rounded);
+    }
+
+    /* Riso Ink Blocks & Grids */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .card-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .ink-block {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-pink);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+
+    .ink-block.is-alt {
+      background: var(--surface-container-high);
+      box-shadow: var(--offset-blue);
+    }
+
+    .ink-block.is-paper {
+      background: var(--surface-container);
+      box-shadow: var(--offset-blue);
+    }
+
+    .card-head {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+
+    .icon-badge {
+      flex-shrink: 0;
+      width: 40px;
+      height: 40px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--rounded);
+      border: var(--ink-border);
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .icon-badge.is-pink {
+      background: var(--secondary);
+      color: var(--on-surface);
+    }
+
+    .icon-badge.is-yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .card-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 800;
+      color: var(--on-surface);
+      line-height: 1.3;
+    }
+
+    .card-body {
+      margin: 0;
+      color: var(--on-surface);
+      font-size: 0.96rem;
+    }
+
+    .card-note {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--tertiary);
+      font-weight: 700;
+    }
+
+    /* Section complete toggle button */
+    .read-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: var(--ink-border);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+
+    .read-toggle:hover {
+      background: var(--surface-container-high);
+    }
+
+    .read-toggle[aria-pressed="true"] {
+      background: var(--positive-bg);
+      color: var(--positive);
+      border-color: var(--positive);
+    }
+
+    /* Callout / Point banner */
+    .point-banner {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-blue);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .point-banner-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .steps-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .step-box {
+      background: var(--surface-container);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .step-num {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+    }
+
+    /* Container query wrapper for split illustration + prose panels */
+    .split-wrapper {
+      container-type: inline-size;
+    }
+
+    .split-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+
+    @container (min-width: 680px) {
+      .split-panel {
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      }
+    }
+
+    .diagram-box {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-pink);
+      padding: var(--space-md);
+      overflow: hidden;
+    }
+
+    .diagram-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .diagram-caption {
+      margin: var(--space-sm) 0 0;
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+
+    /* Tables (Riso style: 2px navy header rule, hairlines between rows) */
+    .table-wrap {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-blue);
+      padding: var(--space-md);
+      overflow-x: auto;
+    }
+
+    .riso-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+      min-width: 480px;
+    }
+
+    .riso-table th {
+      text-align: left;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 2px solid var(--outline);
+      color: var(--on-surface);
+    }
+
+    .riso-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+
+    .riso-table tr.is-highlight td {
+      background: var(--surface-container-high);
+      font-weight: 500;
+    }
+
+    .riso-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    /* Bullet lists inside cards */
+    .clean-list {
+      margin: 0;
+      padding-left: 1.25rem;
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .clean-list li::marker {
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    /* Creative Commons Grid */
+    .cc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .cc-card {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-sm);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .cc-head {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .cc-badge-svg {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+    }
+
+    /* Interactive Lab */
+    .lab-shell {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-pink);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-xl);
+    }
+
+    .lab-subblock {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .lab-subblock + .lab-subblock {
+      padding-top: var(--space-lg);
+      border-top: 2px solid var(--outline-variant);
+    }
+
+    .scenario-selector {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .scenario-tab {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .scenario-tab:hover {
+      background: var(--surface-container-high);
+    }
+
+    .scenario-tab[aria-selected="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--offset-sm-pink);
+    }
+
+    .scenario-stage {
+      background: var(--surface-container);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .scenario-prompt {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .judge-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .btn-riso {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--offset-sm);
+      transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-riso:hover {
+      transform: translate(1px, 1px);
+      box-shadow: 2px 2px 0 var(--primary);
+    }
+
+    .btn-riso:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 var(--primary);
+    }
+
+    .btn-ok { background: var(--positive-bg); color: var(--positive); }
+    .btn-warn { background: var(--warning-bg); color: var(--warning); }
+    .btn-ng { background: var(--error-bg); color: var(--error); }
+    .btn-primary { background: var(--secondary); color: var(--on-surface); }
+    .btn-secondary { background: var(--primary-container); color: var(--on-primary-container); }
+
+    .btn-riso.is-chosen {
+      outline: 3px solid var(--outline);
+      outline-offset: 2px;
+    }
+
+    .verdict-panel {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .verdict-panel[data-status="ok"] { border-left: 6px solid var(--positive); }
+    .verdict-panel[data-status="warn"] { border-left: 6px solid var(--warning); }
+    .verdict-panel[data-status="ng"] { border-left: 6px solid var(--error); }
+
+    .verdict-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      font-weight: 800;
+    }
+
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+
+    .status-chip.is-ok { background: var(--positive-bg); color: var(--positive); }
+    .status-chip.is-warn { background: var(--warning-bg); color: var(--warning); }
+    .status-chip.is-ng { background: var(--error-bg); color: var(--error); }
+
+    /* Self-check 5 items */
+    .checklist-grid {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      cursor: pointer;
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .meter-bar-wrap {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .meter-track {
+      height: 18px;
+      background: var(--surface-container);
+      border: var(--ink-border);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+
+    .meter-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+
+    /* Quiz Section */
+    .quiz-shell {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .quiz-summary-bar {
+      background: var(--surface-container-high);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-blue);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .quiz-score-num {
+      font-family: var(--font-label);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .quiz-card {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-pink);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .quiz-q-title {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 800;
+    }
+
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .quiz-opt-btn {
+      min-height: 46px;
+      width: 100%;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+
+    .quiz-opt-btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+
+    .quiz-opt-btn.is-correct {
+      background: var(--positive-bg);
+      color: var(--positive);
+      border-color: var(--positive);
+    }
+
+    .quiz-opt-btn.is-wrong {
+      background: var(--error-bg);
+      color: var(--error);
+      border-color: var(--error);
+    }
+
+    .quiz-opt-letter {
+      font-family: var(--font-label);
+      font-weight: 700;
+      width: 28px;
+      height: 28px;
+      border-radius: var(--rounded-full);
+      border: var(--ink-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .quiz-feedback {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--ink-border);
+      background: var(--surface-container);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .quiz-feedback.is-ok {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+    }
+
+    .quiz-feedback.is-ng {
+      background: var(--error-bg);
+      border-color: var(--error);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 2px solid var(--outline);
+      padding-block: var(--space-lg) var(--space-2xl);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+    }
+
+    /* Scroll reveal animation */
+    .reveal-item {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .site-header,
+      .ink-block,
+      .lab-shell,
+      .quiz-card,
+      .point-banner {
+        padding: var(--space-md);
+      }
+      .nav-pill {
+        width: 100%;
+        justify-content: flex-start;
+      }
+      .judge-buttons {
+        flex-direction: column;
+      }
+      .btn-riso {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- HEADER -->
+    <header class="site-header">
+      <div class="header-meta-row">
+        <div class="badge-group">
+          <span class="stamp">情報Ⅰ｜第1章 04-07</span>
+          <span class="stamp is-yellow">第2弾：モラル・個人情報・権利</span>
+        </div>
+        <div class="progress-pill" id="header-progress-pill">
+          <i data-lucide="check-circle-2" width="16" height="16" aria-hidden="true"></i>
+          <span id="header-progress-text">学習進捗：0/4 セクション・クイズ 0/5</span>
+        </div>
+      </div>
+
+      <div class="hero-block">
+        <h1 class="misregister hero-title">情報モラル・個人情報と権利</h1>
+        <p class="hero-lede">
+          SNSでの発信、写真に写る見えないデータ、ネット上のコミュニケーションの落とし穴、そして著作権・肖像権まで。
+          毎日のスマホ利用と高校の探究・授業に直結するルールを、図解とシミュレーターでしっかり身につけよう。
+        </p>
+      </div>
+
+      <nav class="lesson-nav" aria-label="章内ナビゲーション">
+        <a class="nav-pill" href="#sec-moral">
+          <i data-lucide="shield-alert" width="16" height="16" aria-hidden="true"></i>
+          <span>1. 情報モラルとマナー</span>
+        </a>
+        <a class="nav-pill" href="#sec-privacy">
+          <i data-lucide="lock" width="16" height="16" aria-hidden="true"></i>
+          <span>2. 個人情報とプライバシー</span>
+        </a>
+        <a class="nav-pill" href="#sec-comm">
+          <i data-lucide="message-circle" width="16" height="16" aria-hidden="true"></i>
+          <span>3. ネット上のコミュニケーション</span>
+        </a>
+        <a class="nav-pill" href="#sec-ip">
+          <i data-lucide="copyright" width="16" height="16" aria-hidden="true"></i>
+          <span>4. 知的財産権と著作権</span>
+        </a>
+        <a class="nav-pill" href="#sec-lab">
+          <i data-lucide="sliders-horizontal" width="16" height="16" aria-hidden="true"></i>
+          <span>判定シミュレーター</span>
+        </a>
+        <a class="nav-pill is-quiz" href="#sec-quiz">
+          <i data-lucide="sparkles" width="16" height="16" aria-hidden="true"></i>
+          <span>理解度チェック</span>
+        </a>
+      </nav>
+    </header>
+
+    <!-- SECTION 1: 情報モラル (04) -->
+    <section id="sec-moral" class="lesson-section">
+      <div class="section-header">
+        <div class="section-kicker-row">
+          <span class="kicker">CHAPTER 01 — SECTION 04 / INFORMATION MORALS</span>
+          <button type="button" class="read-toggle" data-section="moral" aria-pressed="false" onclick="toggleSectionRead('moral')">
+            <i data-lucide="bookmark-check" width="16" height="16" aria-hidden="true"></i>
+            <span>学習完了にする</span>
+          </button>
+        </div>
+        <h2 class="misregister section-title">1. 情報モラルとマナー：発信の「光と影」を知ろう</h2>
+        <p class="section-intro">
+          インターネットやSNSは誰もが簡単に情報を発信・共有できる便利な道具（光）である一方、使い方を誤ると自分や他人を深く傷つける危険（影）があります。
+          法律やマナー（ネチケット）を踏まえ、適切に判断・行動する態度を <span class="highlight-yellow">情報モラル</span> といいます。
+        </p>
+      </div>
+
+      <div class="card-grid">
+        <article class="ink-block">
+          <div class="card-head">
+            <span class="icon-badge is-pink"><i data-lucide="message-square-warning" width="20" height="20" aria-hidden="true"></i></span>
+            <h3 class="card-title">誹謗中傷</h3>
+          </div>
+          <p class="card-body">
+            根拠のない悪口や人格を否定する言葉を書き込む行為です。匿名アカウントであっても、<strong>発信者情報開示請求</strong>によって個人は特定され、侮辱罪・名誉毀損罪などの刑事罰や損害賠償請求の対象になります。
+          </p>
+          <p class="card-note">ポイント：「匿名＝バレない」は大きな誤解</p>
+        </article>
+
+        <article class="ink-block is-alt">
+          <div class="card-head">
+            <span class="icon-badge"><i data-lucide="flame" width="20" height="20" aria-hidden="true"></i></span>
+            <h3 class="card-title">炎上</h3>
+          </div>
+          <p class="card-body">
+            非常識な行動の動画や誤解を招く発言がSNSで拡散され、批判や非難が殺到する現象です。軽い冗談のつもりでも、本人だけでなく学校やアルバイト先、家族にまで被害や責任が広がることがあります。
+          </p>
+          <p class="card-note">ポイント：仲間内のウケ狙いが全国へ拡散</p>
+        </article>
+
+        <article class="ink-block">
+          <div class="card-head">
+            <span class="icon-badge is-yellow"><i data-lucide="newspaper" width="20" height="20" aria-hidden="true"></i></span>
+            <h3 class="card-title">フェイクニュース・デマ</h3>
+          </div>
+          <p class="card-body">
+            人をだます目的で作られた虚偽のニュースや、災害時などに広がる根拠のない噂です。真偽を確かめずに「良かれと思って」リポスト・共有した人も、デマの拡散に加担してしまいます。
+          </p>
+          <p class="card-note">ポイント：一次情報・公的機関の発表を確認</p>
+        </article>
+
+        <article class="ink-block is-alt">
+          <div class="card-head">
+            <span class="icon-badge is-pink"><i data-lucide="footprints" width="20" height="20" aria-hidden="true"></i></span>
+            <h3 class="card-title">デジタルタトゥー</h3>
+          </div>
+          <p class="card-body">
+            一度ネット上に公開された写真や書き込みは、他人に保存（スクリーンショット）されたり転載・アーカイブされたりするため、元の投稿を消しても<strong>完全に削除することはほぼ不可能</strong>で、半永久的に残り続けます。
+          </p>
+          <p class="card-note">ポイント：「消せばなかったことになる」は通用しない</p>
+        </article>
+      </div>
+
+      <div class="point-banner">
+        <div class="point-banner-head">
+          <span class="stamp">重要ポイント</span>
+          <h3 class="card-title">投稿ボタンを押す前の「立ち止まり3ステップ」</h3>
+        </div>
+        <p class="card-body">
+          インターネットへの情報発信は、世界中の人に向けて公開する行為と同じです。発信者としての責任を果たすために、送信する直前に次の3つを確認する習慣をつけましょう。
+        </p>
+        <div class="steps-row">
+          <div class="step-box">
+            <span class="step-num">STEP 01 / 根拠</span>
+            <strong>その情報は事実か？</strong>
+            <span class="card-body">噂や切り取り画像ではなく、公式サイトや信頼できる情報源で確認できているか。</span>
+          </div>
+          <div class="step-box">
+            <span class="step-num">STEP 02 / 相手</span>
+            <strong>誰かを傷つけないか？</strong>
+            <span class="card-body">悪口や差別、友達・他人のプライバシーや権利を侵害する内容が含まれていないか。</span>
+          </div>
+          <div class="step-box">
+            <span class="step-num">STEP 03 / 未来</span>
+            <strong>数年後も胸を張れるか？</strong>
+            <span class="card-body">親・先生・将来の進学先や就職先の人に見られても問題ない内容と言えるか。</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: 個人情報とプライバシー (05) -->
+    <section id="sec-privacy" class="lesson-section">
+      <div class="section-header">
+        <div class="section-kicker-row">
+          <span class="kicker">CHAPTER 01 — SECTION 05 / PRIVACY &amp; PERSONAL DATA</span>
+          <button type="button" class="read-toggle" data-section="privacy" aria-pressed="false" onclick="toggleSectionRead('privacy')">
+            <i data-lucide="bookmark-check" width="16" height="16" aria-hidden="true"></i>
+            <span>学習完了にする</span>
+          </button>
+        </div>
+        <h2 class="misregister section-title">2. 個人情報とプライバシー：見えないデータ流出を防ぐ</h2>
+        <p class="section-intro">
+          名前や住所を直接書いていなくても、スマホ写真に埋め込まれたデータや背景の写り込みから居場所が特定されることがあります。
+          法律上の <span class="highlight-yellow">個人情報</span> の意味と、安全な守り方を押さえましょう。
+        </p>
+      </div>
+
+      <div class="card-grid-2">
+        <article class="ink-block">
+          <div class="card-head">
+            <span class="icon-badge"><i data-lucide="id-card" width="20" height="20" aria-hidden="true"></i></span>
+            <h3 class="card-title">個人情報保護法の基本（個人識別性）</h3>
+          </div>
+          <p class="card-body">
+            個人情報とは、生存する個人に関する情報で、<strong>特定の個人を識別できるもの</strong>を指します。
+          </p>
+          <ul class="clean-list">
+            <li><strong>基本情報</strong>：氏名、生年月日、住所、電話番号、メールアドレス、顔写真や動画・音声など。</li>
+            <li><strong>照合による識別</strong>：単体では特定できなくても、他の情報と容易に照合して個人を特定できるものも含む。</li>
+            <li><strong>個人識別符号</strong>：マイナンバー、パスポート番号、運転免許証番号、指紋やDNAデータなど。</li>
+            <li><strong>要配慮個人情報</strong>：病歴・信条・犯罪歴など、不当な差別が生じないよう特に慎重な扱い（原則本人の同意）が必要な情報。</li>
+          </ul>
+        </article>
+
+        <article class="ink-block is-alt">
+          <div class="card-head">
+            <span class="icon-badge is-yellow"><i data-lucide="eye-off" width="20" height="20" aria-hidden="true"></i></span>
+            <h3 class="card-title">プライバシーの権利と流出の被害</h3>
+          </div>
+          <p class="card-body">
+            私生活をみだりに公開されない権利を<strong>プライバシーの権利</strong>といい、自分の情報を自分でコントロールする権利（自己情報コントロール権）も含まれます。
+          </p>
+          <ul class="clean-list">
+            <li><strong>なりすまし</strong>：盗まれた氏名・写真・IDを使い、本人を装ってSNS投稿や契約を行う。</li>
+            <li><strong>アカウント乗っ取り</strong>：不正ログインにより連絡先・DMの盗み見や、詐欺リンクの一斉送信に悪用される。</li>
+            <li><strong>詐欺被害</strong>：フィッシング詐欺（偽サイトへ誘導）や架空請求、空き巣・ストーカー等のリアルな被害につながる。</li>
+          </ul>
+        </article>
+      </div>
+
+      <!-- Visual Diagram: EXIF & Background Risk -->
+      <div class="split-wrapper">
+        <div class="split-panel">
+          <div class="diagram-box">
+            <svg class="diagram-svg" viewBox="0 0 540 340" role="img" aria-label="スマホ写真に潜むEXIF位置情報と背景からの特定リスクの図解" xmlns="http://www.w3.org/2000/svg">
+              <!-- Phone / Photo frame -->
+              <rect x="16" y="16" width="268" height="308" rx="12" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="3"/>
+              <!-- Sky & Window scene -->
+              <rect x="28" y="28" width="244" height="190" rx="6" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="2"/>
+              <!-- Buildings & utility pole -->
+              <rect x="46" y="110" width="52" height="108" fill="var(--blue-tint-bg)" stroke="var(--primary)" stroke-width="2"/>
+              <rect x="112" y="132" width="64" height="86" fill="var(--pink-tint-bg)" stroke="var(--tertiary)" stroke-width="2"/>
+              <line x1="220" y1="54" x2="220" y2="218" stroke="var(--outline)" stroke-width="4"/>
+              <rect x="206" y="122" width="28" height="44" rx="2" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2"/>
+              <text x="220" y="148" text-anchor="middle" font-size="10" font-weight="700" fill="var(--on-surface)">住所板</text>
+              <!-- Manhole / reflection -->
+              <circle cx="88" cy="186" r="18" fill="var(--secondary)" fill-opacity="0.35" stroke="var(--outline)" stroke-width="2"/>
+              <text x="88" y="190" text-anchor="middle" font-size="10" font-weight="700" fill="var(--on-surface)">校章</text>
+              <!-- Caption bar inside photo -->
+              <text x="34" y="246" font-size="13" font-weight="700" fill="var(--on-surface)">何気ない通学路の1枚でも…</text>
+              <text x="34" y="268" font-size="11" fill="var(--on-surface-variant)">電柱の町名・店の看板・マンホール模様・</text>
+              <text x="34" y="286" font-size="11" fill="var(--on-surface-variant)">瞳の映り込み・制服から自宅や学校を特定！</text>
+              <rect x="34" y="296" width="118" height="18" rx="9" fill="var(--primary)"/>
+              <text x="93" y="309" text-anchor="middle" font-size="10" font-weight="700" fill="var(--on-primary)">背景リスクに注意</text>
+
+              <!-- Right side: EXIF Data card -->
+              <rect x="304" y="24" width="220" height="292" rx="10" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="3"/>
+              <rect x="304" y="24" width="220" height="40" rx="8" fill="var(--primary)"/>
+              <text x="414" y="49" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-primary)">EXIFデータ（見えない情報）</text>
+
+              <rect x="320" y="80" width="188" height="52" rx="6" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2"/>
+              <text x="330" y="100" font-size="11" font-weight="700" fill="var(--tertiary)">GPS位置情報（ジオタグ）</text>
+              <text x="330" y="119" font-size="11" font-family="monospace" fill="var(--on-surface)">35.6812° N, 139.7671° E</text>
+
+              <rect x="320" y="144" width="188" height="48" rx="6" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2"/>
+              <text x="330" y="164" font-size="11" font-weight="700" fill="var(--primary)">撮影日時</text>
+              <text x="330" y="182" font-size="11" font-family="monospace" fill="var(--on-surface)">2026-12-02 16:42:10</text>
+
+              <rect x="320" y="204" width="188" height="48" rx="6" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2"/>
+              <text x="330" y="224" font-size="11" font-weight="700" fill="var(--primary)">カメラ機種・設定</text>
+              <text x="330" y="242" font-size="11" font-family="monospace" fill="var(--on-surface)">Smartphone / f1.8 / 1/120</text>
+
+              <rect x="320" y="264" width="188" height="38" rx="6" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2"/>
+              <text x="414" y="287" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-primary-container)">メール添付や共有時はそのまま残る！</text>
+            </svg>
+            <p class="diagram-caption">SNSアプリはEXIFを自動削除する場合もありますが、メール添付やクラウド共有・一部掲示板ではGPS座標がそのまま残るため、位置情報の設定見直しが不可欠です。</p>
+          </div>
+
+          <div class="point-banner">
+            <div class="point-banner-head">
+              <span class="stamp is-pink">守るための4対策</span>
+              <h3 class="card-title">プライバシーとアカウントを守る基本設定</h3>
+            </div>
+            <ul class="clean-list">
+              <li>
+                <strong>強力なパスワード管理</strong>：推測されやすい誕生日や同じパスワードの使い回しは絶対NG。英大文字・小文字・数字・記号を組み合わせた長い文字列にし、サービスごとに変えましょう（パスワードマネージャーの活用が有効）。
+              </li>
+              <li>
+                <strong>多要素認証（MFA）を有効化</strong>：「知識情報（パスワード）」＋「所持情報（スマホのSMSや認証アプリ）」＋「生体情報（指紋・顔認証）」のうち<strong>2つ以上</strong>を組み合わせ、乗っ取りを防ぎます。
+              </li>
+              <li>
+                <strong>アクセス権限と公開範囲の確認</strong>：SNSの公開範囲を限定（鍵アカウント等）し、不要なアプリに位置情報や連絡先・カメラへのアクセス許可を与えない設定にします。
+              </li>
+              <li>
+                <strong>投稿前の写り込み＆ジオタグ点検</strong>：カメラの位置情報保存をOFFにし、駅名・電柱の住所・学校の制服や名札が背景に写り込んでいないか確認します。
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: ネット上のコミュニケーション (06) -->
+    <section id="sec-comm" class="lesson-section">
+      <div class="section-header">
+        <div class="section-kicker-row">
+          <span class="kicker">CHAPTER 01 — SECTION 06 / ONLINE COMMUNICATION</span>
+          <button type="button" class="read-toggle" data-section="comm" aria-pressed="false" onclick="toggleSectionRead('comm')">
+            <i data-lucide="bookmark-check" width="16" height="16" aria-hidden="true"></i>
+            <span>学習完了にする</span>
+          </button>
+        </div>
+        <h2 class="misregister section-title">3. ネット上のコミュニケーション：傷つかない・傷つけないために</h2>
+        <p class="section-intro">
+          メッセージアプリやSNSでのやりとりは、対面と違って表情や声のトーンが伝わりません。
+          さらにSNSの仕組みそのものが、私たちの考え方を偏らせることもあるため、その特性を知っておくことが大切です。
+        </p>
+      </div>
+
+      <!-- Table: Face-to-face vs Online -->
+      <div class="table-wrap">
+        <table class="riso-table">
+          <thead>
+            <tr>
+              <th>比較項目</th>
+              <th>対面コミュニケーション</th>
+              <th>非対面（ネット・SNS）コミュニケーション</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="is-highlight">
+              <td><strong>情報の手がかり</strong></td>
+              <td>言葉に加え、表情・声のトーン・視線・身振り（非言語情報）が同時に伝わる。</td>
+              <td>主にテキストやスタンプのみ。感情やニュアンスが欠落し、冷たく受け取られやすい。</td>
+            </tr>
+            <tr>
+              <td><strong>タイミング</strong></td>
+              <td>その場ですぐ反応し、誤解があれば即座に表情や言葉で訂正できる。</td>
+              <td>時間差（非同期）があり、「既読スルー」や返信速度への誤解・プレッシャーが生まれやすい。</td>
+            </tr>
+            <tr>
+              <td><strong>記録と範囲</strong></td>
+              <td>会話はその場で消え、聞いている相手も目の前の人に限られる。</td>
+              <td>ログとして残り、スクリーンショットや転載で想定外の人にも広がり得る。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- SVG diagram + 3 phenomenon cards -->
+      <div class="split-wrapper">
+        <div class="split-panel">
+          <div class="diagram-box">
+            <svg class="diagram-svg" viewBox="0 0 500 320" role="img" aria-label="フィルターバブルとエコーチェンバー現象の過刷りイメージ図" xmlns="http://www.w3.org/2000/svg">
+              <!-- Outer unfiltered world -->
+              <rect x="14" y="14" width="472" height="292" rx="12" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="2" stroke-dasharray="6 4"/>
+              <text x="28" y="40" font-size="12" font-weight="700" fill="var(--on-surface-variant)">世の中の多様な意見・反対の視点（見えにくくなる情報）</text>
+
+              <!-- Overprint Riso Circles: Filter Bubble & Echo Chamber -->
+              <circle cx="190" cy="175" r="105" fill="var(--data-1)" fill-opacity="0.22" stroke="var(--primary)" stroke-width="3" style="mix-blend-mode: multiply;"/>
+              <circle cx="315" cy="175" r="105" fill="var(--secondary)" fill-opacity="0.25" stroke="var(--tertiary)" stroke-width="3" style="mix-blend-mode: multiply;"/>
+
+              <!-- Labels -->
+              <text x="155" y="130" text-anchor="middle" font-size="13" font-weight="700" fill="var(--primary)">フィルターバブル</text>
+              <text x="155" y="152" text-anchor="middle" font-size="11" fill="var(--on-surface)">AI・アルゴリズムが</text>
+              <text x="155" y="168" text-anchor="middle" font-size="11" fill="var(--on-surface)">「見たい情報」だけを</text>
+              <text x="155" y="184" text-anchor="middle" font-size="11" fill="var(--on-surface)">選んで表示する泡</text>
+
+              <text x="345" y="130" text-anchor="middle" font-size="13" font-weight="700" fill="var(--tertiary)">エコーチェンバー</text>
+              <text x="345" y="152" text-anchor="middle" font-size="11" fill="var(--on-surface)">同じ意見の仲間内で</text>
+              <text x="345" y="168" text-anchor="middle" font-size="11" fill="var(--on-surface)">声が反響（エコー）し</text>
+              <text x="345" y="184" text-anchor="middle" font-size="11" fill="var(--on-surface)">考えが極端化する</text>
+
+              <!-- Center intersection -->
+              <rect x="195" y="216" width="115" height="54" rx="8" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2"/>
+              <text x="252" y="238" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-primary-container)">意識的に異なる視点も</text>
+              <text x="252" y="256" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-primary-container)">確認することが大切！</text>
+            </svg>
+            <p class="diagram-caption">リソグラフの2色刷りが重なるように、アルゴリズム（フィルターバブル）と人間関係（エコーチェンバー）が重なると視野が狭くなりやすい。</p>
+          </div>
+
+          <div class="card-grid" style="grid-template-columns: 1fr;">
+            <article class="ink-block">
+              <div class="card-head">
+                <span class="icon-badge is-pink"><i data-lucide="users" width="20" height="20" aria-hidden="true"></i></span>
+                <h3 class="card-title">同調圧力</h3>
+              </div>
+              <p class="card-body">
+                「いいね」の数やタイムラインの空気に流されて、本当は疑問に思っているのに賛同したり、誰かへの攻撃に加わってしまったりする心理的な圧力です。多数派の意見が常に正しいとは限りません。
+              </p>
+            </article>
+
+            <article class="ink-block is-alt">
+              <div class="card-head">
+                <span class="icon-badge"><i data-lucide="filter" width="20" height="20" aria-hidden="true"></i></span>
+                <h3 class="card-title">フィルターバブル ＆ エコーチェンバー</h3>
+              </div>
+              <p class="card-body">
+                検索・視聴履歴に応じて好みの情報ばかり届く<strong>フィルターバブル</strong>と、似た価値観の人同士で同じ意見が増幅される<strong>エコーチェンバー現象</strong>により、「自分の考えこそ世間の常識だ」と錯覚しやすくなります。
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <!-- Support & Coping -->
+      <div class="point-banner">
+        <div class="point-banner-head">
+          <span class="stamp">トラブル時の行動指針</span>
+          <h3 class="card-title">ネットいじめやトラブルに巻き込まれたときの対処法・相談窓口</h3>
+        </div>
+        <div class="card-grid-2">
+          <div>
+            <p class="card-body"><strong>1. すぐに行うべき3つの対処</strong></p>
+            <ul class="clean-list">
+              <li><strong>反応・反論しない</strong>：挑発に乗ると相手を勢いづけ、さらなる攻撃や炎上を招きます。</li>
+              <li><strong>証拠を保存する</strong>：投稿内容・アカウントID・URL・日時がわかるようにスクリーンショットを撮って残します。</li>
+              <li><strong>機能を頼る</strong>：SNSのブロック、ミュート、通報（削除依頼）機能を使って距離を置きます。</li>
+            </ul>
+          </div>
+          <div>
+            <p class="card-body"><strong>2. ひとりで抱え込まず相談できる窓口</strong></p>
+            <ul class="clean-list">
+              <li><strong>身近な大人</strong>：保護者、担任の先生、保健室の先生、スクールカウンセラー。</li>
+              <li><strong>警察の窓口</strong>：都道府県警察の「サイバー犯罪相談窓口」（緊急時は110番）。</li>
+              <li><strong>専門相談機関</strong>：総務省「違法・有害情報相談センター」、法務省「みんなの人権110番」、NPO法人「チャイルドライン」など。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: 知的財産権と著作権・肖像権 (07) -->
+    <section id="sec-ip" class="lesson-section">
+      <div class="section-header">
+        <div class="section-kicker-row">
+          <span class="kicker">CHAPTER 01 — SECTION 07 / INTELLECTUAL PROPERTY</span>
+          <button type="button" class="read-toggle" data-section="ip" aria-pressed="false" onclick="toggleSectionRead('ip')">
+            <i data-lucide="bookmark-check" width="16" height="16" aria-hidden="true"></i>
+            <span>学習完了にする</span>
+          </button>
+        </div>
+        <h2 class="misregister section-title">4. 知的財産権と著作権・肖像権：創る人・写る人を守るルール</h2>
+        <p class="section-intro">
+          イラスト、音楽、プログラム、新しい技術の発明など、人の知的な創作活動から生まれた財産を守る権利を <span class="highlight-yellow">知的財産権</span> といいます。
+          高校生が授業やSNSで特に関わる「著作権」と「肖像権」のルールを整理しましょう。
+        </p>
+      </div>
+
+      <!-- Intellectual Property Taxonomy Diagram -->
+      <div class="diagram-box">
+        <svg class="diagram-svg" viewBox="0 0 820 280" role="img" aria-label="知的財産権の体系図：著作権（無方式主義）と産業財産権4種類（特許権・実用新案権・意匠権・商標権）" xmlns="http://www.w3.org/2000/svg">
+          <!-- Root node -->
+          <rect x="290" y="14" width="240" height="44" rx="8" fill="var(--on-surface)"/>
+          <text x="410" y="42" text-anchor="middle" font-size="16" font-weight="700" fill="var(--on-primary)">知的財産権</text>
+
+          <!-- Branch lines -->
+          <path d="M410 58 L410 82 L200 82 L200 104" fill="none" stroke="var(--outline)" stroke-width="2.5"/>
+          <path d="M410 82 L610 82 L610 104" fill="none" stroke="var(--outline)" stroke-width="2.5"/>
+
+          <!-- Left Branch: Copyright -->
+          <rect x="40" y="104" width="320" height="52" rx="8" fill="var(--primary)" stroke="var(--outline)" stroke-width="2"/>
+          <text x="200" y="127" text-anchor="middle" font-size="15" font-weight="700" fill="var(--on-primary)">著作権（文化的な創作物）</text>
+          <text x="200" y="146" text-anchor="middle" font-size="11" fill="var(--on-primary)">無方式主義：創作した瞬間に自動発生</text>
+
+          <rect x="40" y="170" width="152" height="92" rx="6" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2"/>
+          <text x="116" y="193" text-anchor="middle" font-size="12" font-weight="700" fill="var(--tertiary)">著作者人格権</text>
+          <text x="116" y="212" text-anchor="middle" font-size="10.5" fill="var(--on-surface)">譲渡不可・心を守る</text>
+          <text x="116" y="230" text-anchor="middle" font-size="10" fill="var(--on-surface-variant)">公表権 / 氏名表示権</text>
+          <text x="116" y="246" text-anchor="middle" font-size="10" fill="var(--on-surface-variant)">同一性保持権</text>
+
+          <rect x="208" y="170" width="152" height="92" rx="6" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="2"/>
+          <text x="284" y="193" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">著作財産権</text>
+          <text x="284" y="212" text-anchor="middle" font-size="10.5" fill="var(--on-surface)">譲渡や許諾が可能</text>
+          <text x="284" y="230" text-anchor="middle" font-size="10" fill="var(--on-surface-variant)">複製権 / 公衆送信権</text>
+          <text x="284" y="246" text-anchor="middle" font-size="10" fill="var(--on-surface-variant)">翻案権（死後70年）</text>
+
+          <!-- Right Branch: Industrial Property -->
+          <rect x="400" y="104" width="400" height="52" rx="8" fill="var(--secondary)" stroke="var(--outline)" stroke-width="2"/>
+          <text x="600" y="127" text-anchor="middle" font-size="15" font-weight="700" fill="var(--on-surface)">産業財産権（産業の発達に関わる権利）</text>
+          <text x="600" y="146" text-anchor="middle" font-size="11" fill="var(--on-surface)">方式主義：特許庁へ出願・登録が必要</text>
+
+          <rect x="400" y="170" width="92" height="92" rx="6" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2"/>
+          <text x="446" y="193" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">特許権</text>
+          <text x="446" y="213" text-anchor="middle" font-size="10" fill="var(--on-surface)">高度な発明</text>
+          <text x="446" y="231" text-anchor="middle" font-size="10" fill="var(--on-surface-variant)">出願から</text>
+          <text x="446" y="247" text-anchor="middle" font-size="10" font-weight="700" fill="var(--on-surface)">原則20年</text>
+
+          <rect x="502" y="170" width="92" height="92" rx="6" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2"/>
+          <text x="548" y="193" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">実用新案権</text>
+          <text x="548" y="213" text-anchor="middle" font-size="10" fill="var(--on-surface)">物品の形状</text>
+          <text x="548" y="231" text-anchor="middle" font-size="10" fill="var(--on-surface-variant)">出願から</text>
+          <text x="548" y="247" text-anchor="middle" font-size="10" font-weight="700" fill="var(--on-surface)">10年</text>
+
+          <rect x="604" y="170" width="92" height="92" rx="6" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2"/>
+          <text x="650" y="193" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">意匠権</text>
+          <text x="650" y="213" text-anchor="middle" font-size="10" fill="var(--on-surface)">製品のデザイン</text>
+          <text x="650" y="231" text-anchor="middle" font-size="10" fill="var(--on-surface-variant)">出願から</text>
+          <text x="650" y="247" text-anchor="middle" font-size="10" font-weight="700" fill="var(--on-surface)">最長25年</text>
+
+          <rect x="706" y="170" width="94" height="92" rx="6" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2"/>
+          <text x="753" y="193" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">商標権</text>
+          <text x="753" y="213" text-anchor="middle" font-size="10" fill="var(--on-surface)">ロゴ・名称</text>
+          <text x="753" y="231" text-anchor="middle" font-size="10" fill="var(--on-surface-variant)">登録から10年</text>
+          <text x="753" y="247" text-anchor="middle" font-size="10" font-weight="700" fill="var(--tertiary)">更新可能</text>
+        </svg>
+        <p class="diagram-caption">著作権は「無方式主義」（申請不要・作った瞬間に発生）、産業財産権は「方式主義」（特許庁での登録が必要）という大きな違いがあります。</p>
+      </div>
+
+      <!-- Exceptions: Private Use, School Education, Citation -->
+      <div class="card-grid">
+        <article class="ink-block">
+          <div class="card-head">
+            <span class="icon-badge"><i data-lucide="home" width="20" height="20" aria-hidden="true"></i></span>
+            <h3 class="card-title">例外1：私的使用のための複製</h3>
+          </div>
+          <p class="card-body">
+            自分自身や家族など、ごく限られた範囲で楽しむ目的であれば、著作者の許可なくコピー（複製）できます。
+          </p>
+          <p class="card-note">注意：コピーガード解除や、違法アップロードと知りながらのダウンロードは私的使用でも違法です。</p>
+        </article>
+
+        <article class="ink-block is-alt">
+          <div class="card-head">
+            <span class="icon-badge is-yellow"><i data-lucide="graduation-cap" width="20" height="20" aria-hidden="true"></i></span>
+            <h3 class="card-title">例外2：学校教育における利用</h3>
+          </div>
+          <p class="card-body">
+            学校などの授業の過程で必要な限度であれば、資料の複製やオンライン授業での送信が可能です（著作権法第35条）。
+          </p>
+          <p class="card-note">注意：市販の問題集やワークブックをコピーして配るなど、著作権者の利益を不当に害する利用はNG。</p>
+        </article>
+
+        <article class="ink-block">
+          <div class="card-head">
+            <span class="icon-badge is-pink"><i data-lucide="quote" width="20" height="20" aria-hidden="true"></i></span>
+            <h3 class="card-title">例外3：引用の4要件（32条）</h3>
+          </div>
+          <p class="card-body">
+            レポートやプレゼンで他人の文章・図表を引用するときは、次の4要件をすべて満たす必要があります。
+          </p>
+          <ul class="clean-list">
+            <li>① すでに<strong>公表された</strong>著作物であること</li>
+            <li>② 自分の文章が「主」、引用が「従」の<strong>主従関係と必然性</strong>があること</li>
+            <li>③ カギ括弧や枠で自分の文章と<strong>明確に区別</strong>されていること</li>
+            <li>④ 著者名・作品名・URL等の<strong>出所を明記</strong>すること（改変しない）</li>
+          </ul>
+        </article>
+      </div>
+
+      <!-- Portrait rights & Publicity rights -->
+      <div class="card-grid-2">
+        <article class="ink-block is-paper">
+          <div class="card-head">
+            <span class="icon-badge is-pink"><i data-lucide="camera" width="20" height="20" aria-hidden="true"></i></span>
+            <h3 class="card-title">肖像権（すべての人の容姿を守る）</h3>
+          </div>
+          <p class="card-body">
+            自分の顔や姿をみだりに撮影されたり、無断で公表・SNS投稿されたりしない権利です。一般の人にも当然認められており、友達との記念写真や背景に写り込んだ他人の顔にモザイク等をかけずSNSへ投稿すると、肖像権侵害になる恐れがあります。
+          </p>
+        </article>
+
+        <article class="ink-block is-paper">
+          <div class="card-head">
+            <span class="icon-badge"><i data-lucide="star" width="20" height="20" aria-hidden="true"></i></span>
+            <h3 class="card-title">パブリシティ権（有名人の経済的価値）</h3>
+          </div>
+          <p class="card-body">
+            アイドル・俳優・スポーツ選手などの氏名や肖像には、商品の売れ行きを高める強い力（<strong>顧客吸引力</strong>）があります。この経済的価値を本人の許可なくポスターやグッズ、宣伝などに無断利用されない権利をパブリシティ権といいます。
+          </p>
+        </article>
+      </div>
+
+      <!-- Creative Commons -->
+      <div class="point-banner">
+        <div class="point-banner-head">
+          <span class="stamp">CCライセンス</span>
+          <h3 class="card-title">クリエイティブ・コモンズ（4つの基本マークと意味）</h3>
+        </div>
+        <p class="card-body">
+          著作者が「この条件を守れば、いちいち問い合わせなくても自由に利用してOK」と意思表示する仕組みです。4つのマークを組み合わせて条件を示します。
+        </p>
+
+        <div class="cc-grid">
+          <div class="cc-card">
+            <div class="cc-head">
+              <svg class="cc-badge-svg" viewBox="0 0 48 48" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="24" cy="24" r="21" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2.5"/>
+                <circle cx="24" cy="16" r="4.5" fill="var(--on-surface)"/>
+                <path d="M17 23 C17 21 31 21 31 23 L30 31 L27 31 L27 38 L21 38 L21 31 L18 31 Z" fill="var(--on-surface)"/>
+              </svg>
+              <div>
+                <div class="kicker">BY</div>
+                <strong>表示（Attribution）</strong>
+              </div>
+            </div>
+            <p class="card-body">作品のタイトル・作者名などの<strong>クレジットを表示</strong>すれば利用できます（すべてのCCライセンスに共通）。</p>
+          </div>
+
+          <div class="cc-card">
+            <div class="cc-head">
+              <svg class="cc-badge-svg" viewBox="0 0 48 48" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="24" cy="24" r="21" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="2.5"/>
+                <text x="24" y="31" text-anchor="middle" font-size="22" font-weight="900" fill="var(--on-surface)">¥</text>
+                <line x1="10" y1="10" x2="38" y2="38" stroke="var(--tertiary)" stroke-width="3.5"/>
+              </svg>
+              <div>
+                <div class="kicker">NC</div>
+                <strong>非営利（Non-Commercial）</strong>
+              </div>
+            </div>
+            <p class="card-body">収益を得る目的（広告収入や販売など）での<strong>営利利用は禁止</strong>です。学校の課題や非営利紹介ならOK。</p>
+          </div>
+
+          <div class="cc-card">
+            <div class="cc-head">
+              <svg class="cc-badge-svg" viewBox="0 0 48 48" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="24" cy="24" r="21" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="2.5"/>
+                <rect x="14" y="17" width="20" height="4.5" rx="1" fill="var(--on-surface)"/>
+                <rect x="14" y="26.5" width="20" height="4.5" rx="1" fill="var(--on-surface)"/>
+              </svg>
+              <div>
+                <div class="kicker">ND</div>
+                <strong>改変禁止（No Derivatives）</strong>
+              </div>
+            </div>
+            <p class="card-body">トリミング・色調変更・翻訳・リミックスなどの<strong>加工をせず、そのままの形</strong>でのみ利用できます。</p>
+          </div>
+
+          <div class="cc-card">
+            <div class="cc-head">
+              <svg class="cc-badge-svg" viewBox="0 0 48 48" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="24" cy="24" r="21" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2.5"/>
+                <path d="M24 13 A11 11 0 1 1 13.5 27" fill="none" stroke="var(--on-surface)" stroke-width="3.5" stroke-linecap="round"/>
+                <polygon points="10,24 17,24 13.5,31" fill="var(--on-surface)"/>
+              </svg>
+              <div>
+                <div class="kicker">SA</div>
+                <strong>継承（Share-Alike）</strong>
+              </div>
+            </div>
+            <p class="card-body">元の作品を改変して新しい作品を作った場合、<strong>元と同じCCライセンス</strong>を付けて公開する必要があります。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: INTERACTIVE LAB -->
+    <section id="sec-lab" class="lesson-section">
+      <div class="section-header">
+        <div class="section-kicker-row">
+          <span class="kicker">INTERACTIVE LAB / SAFE POST SIMULATOR</span>
+          <span class="stamp is-pink">体験ラボ</span>
+        </div>
+        <h2 class="misregister section-title">SNS投稿・権利セーフ判定シミュレーター</h2>
+        <p class="section-intro">
+          高校生活でよくあるシチュエーションを選んで、「OK」「注意（条件付きOK）」「NG」のどれに当てはまるか予想してみよう。クリックすると法的・モラル的な根拠を確認できます。
+        </p>
+      </div>
+
+      <div class="lab-shell">
+        <!-- Part A: Scenario Judge -->
+        <div class="lab-subblock">
+          <h3 class="card-title">Part A：シチュエーション別 セーフ判定（6ケース）</h3>
+          <div class="scenario-selector" id="scenario-selector" role="tablist" aria-label="シチュエーション一覧">
+            <!-- Rendered by JS -->
+          </div>
+
+          <div class="scenario-stage" id="scenario-stage">
+            <div class="header-meta-row">
+              <span class="stamp" id="scenario-category-tag">ケース 01</span>
+              <span class="kicker" id="scenario-progress-label">予想を選んで判定しよう</span>
+            </div>
+            <p class="scenario-prompt" id="scenario-prompt">読み込み中…</p>
+
+            <div class="judge-buttons" role="group" aria-label="判定を選択">
+              <button type="button" class="btn-riso btn-ok" id="judge-btn-ok" onclick="submitScenarioGuess('ok')">
+                <i data-lucide="check-circle" width="18" height="18" aria-hidden="true"></i>
+                <span>OK（セーフ）</span>
+              </button>
+              <button type="button" class="btn-riso btn-warn" id="judge-btn-warn" onclick="submitScenarioGuess('warn')">
+                <i data-lucide="alert-triangle" width="18" height="18" aria-hidden="true"></i>
+                <span>注意（条件付きOK）</span>
+              </button>
+              <button type="button" class="btn-riso btn-ng" id="judge-btn-ng" onclick="submitScenarioGuess('ng')">
+                <i data-lucide="x-octagon" width="18" height="18" aria-hidden="true"></i>
+                <span>NG（アウト）</span>
+              </button>
+            </div>
+
+            <div class="verdict-panel" id="scenario-verdict" hidden>
+              <div class="verdict-head">
+                <span class="status-chip" id="verdict-chip">判定</span>
+                <span id="verdict-title"></span>
+              </div>
+              <p class="card-body" id="verdict-reason"></p>
+              <p class="card-note" id="verdict-action"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Part B: Pre-post 5-point self checker -->
+        <div class="lab-subblock">
+          <div class="header-meta-row">
+            <h3 class="card-title">Part B：あなたの投稿前 5項目セルフチェッカー</h3>
+            <span class="stamp is-yellow" id="checker-score-badge">安全確認：0 / 5</span>
+          </div>
+
+          <div class="meter-bar-wrap">
+            <div class="meter-track" aria-hidden="true">
+              <div class="meter-fill" id="checker-meter-fill"></div>
+            </div>
+            <p class="card-body" id="checker-status-text">投稿前の確認項目にチェックを入れて、発信準備が整っているか診断しよう。</p>
+          </div>
+
+          <div class="checklist-grid" id="prepost-checklist">
+            <label class="check-item" for="chk-0">
+              <input type="checkbox" id="chk-0" onchange="togglePrecheck(0)">
+              <span><strong>他人の顔・名前・個人情報</strong>が写り込んでいない（または事前の許可・モザイク処理済み）</span>
+            </label>
+            <label class="check-item" for="chk-1">
+              <input type="checkbox" id="chk-1" onchange="togglePrecheck(1)">
+              <span><strong>位置情報（EXIF）</strong>がOFFで、電柱の住所や制服・景色から居場所が特定されない</span>
+            </label>
+            <label class="check-item" for="chk-2">
+              <input type="checkbox" id="chk-2" onchange="togglePrecheck(2)">
+              <span><strong>他人の画像・音楽・スクショ</strong>を無断転載していない（適法な引用またはCC条件を遵守）</span>
+            </label>
+            <label class="check-item" for="chk-3">
+              <input type="checkbox" id="chk-3" onchange="togglePrecheck(3)">
+              <span><strong>事実確認</strong>を済ませており、誰かを傷つける誹謗中傷や誤情報ではない</span>
+            </label>
+            <label class="check-item" for="chk-4">
+              <input type="checkbox" id="chk-4" onchange="togglePrecheck(4)">
+              <span><strong>デジタルタトゥー</strong>になっても困らない（数年後に先生や採用担当者が見ても問題ない）</span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: QUIZ -->
+    <section id="sec-quiz" class="lesson-section">
+      <div class="section-header">
+        <div class="section-kicker-row">
+          <span class="kicker">CHECK QUIZ / 5 QUESTIONS</span>
+          <span class="stamp">全5問・即時解説</span>
+        </div>
+        <h2 class="misregister section-title">理解度チェッククイズ</h2>
+        <p class="section-intro">
+          第1章 04〜07の重要ポイントを4択クイズで確認しましょう。選択肢をクリックするとすぐに正解と解説が表示されます。
+        </p>
+      </div>
+
+      <div class="quiz-summary-bar">
+        <div>
+          <div class="kicker">YOUR SCORE</div>
+          <div class="quiz-score-num" id="quiz-score-display">0 / 5 問正解（回答済み 0 問）</div>
+        </div>
+        <button type="button" class="btn-riso btn-secondary" id="quiz-reset-btn" onclick="resetQuiz(this)">
+          <i data-lucide="rotate-ccw" width="16" height="16" aria-hidden="true"></i>
+          <span>クイズをやり直す</span>
+        </button>
+      </div>
+
+      <div class="quiz-shell" id="quiz-container">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <div>
+        <strong>情報Ⅰ｜第1章 04-07 学習ノート</strong><br>
+        <span>出典：高等学校「情報Ⅰ」（新編情報Ⅰ 第1章 情報社会・情報モラル・個人情報と権利）の学習内容をもとに構成</span>
+      </div>
+      <button type="button" class="btn-riso btn-primary" id="all-reset-btn" onclick="resetAllProgress(this)">
+        <i data-lucide="trash-2" width="16" height="16" aria-hidden="true"></i>
+        <span>すべての学習記録をリセット</span>
+      </button>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const SCENARIOS = [
+      {
+        id: `s1`,
+        label: `01 文化祭の写真投稿`,
+        category: `肖像権・プライバシー`,
+        prompt: `文化祭で友達と撮った写真（背景に他のクラスメイトの顔や校名入りの看板もはっきり写っている）を、そのまま公開設定のSNSに投稿した。`,
+        answer: `ng`,
+        title: `NG：肖像権やプライバシーを侵害する恐れがあります`,
+        reason: `友達だけでなく背景に写り込んだ他の生徒にも「肖像権」があります。無断で顔が判別できる写真を公開SNSへ載せるとトラブルの原因になり、さらに校名入り看板から学校も特定されてしまいます。`,
+        action: `対策：投稿前に写っている全員に許可を取るか、写り込んだ人の顔や学校名がわかる部分にモザイク・ぼかし処理を施しましょう。`
+      },
+      {
+        id: `s2`,
+        label: `02 アニメのSNSアイコン`,
+        category: `著作権（複製権・公衆送信権）`,
+        prompt: `大好きなアニメキャラクターの公式イラストをネットから保存し、自分のSNSアカウントのプロフィールアイコンに設定した。`,
+        answer: `ng`,
+        title: `NG：原則として著作権侵害（無断複製・公衆送信）にあたります`,
+        reason: `公式のアニメやマンガのイラストには著作権があり、SNSのアイコンに設定して不特定多数の人が見られる状態にすることは「私的使用の範囲」を超えた公衆送信にあたります。`,
+        action: `対策：公式サイトで「SNSアイコン配布」として利用許可が出ている素材や、自分で描いたオリジナル画像、利用許諾のあるフリー素材を使いましょう。`
+      },
+      {
+        id: `s3`,
+        label: `03 レポートでの引用`,
+        category: `著作権法第32条（引用）`,
+        prompt: `総合的な探究の時間のレポートで、自分の考察の裏付けとして新聞記事の必要な一文だけを「　」で囲み、新聞社名・記事タイトル・掲載日・URLを明記して掲載した。`,
+        answer: `ok`,
+        title: `OK：引用の4要件を満たした適法な引用です`,
+        reason: `すでに公表された著作物から、自分の考察（主）を補足するための必然的な範囲（従）で切り出し、「　」で明確に区別して出典を明記しているため、著作権法第32条の「引用」が成立します。`,
+        action: `ポイント：引用した文章の方がレポート全体より長くなって主従が逆転したり、文章を勝手に書き換えたりしないよう注意しましょう。`
+      },
+      {
+        id: `s4`,
+        label: `04 自宅ベランダの夕焼け`,
+        category: `位置情報（EXIF）と背景特定`,
+        prompt: `自宅のベランダから撮ったきれいな夕焼け写真を、スマホカメラの位置情報記録をONにしたままSNSに投稿した。`,
+        answer: `warn`,
+        title: `注意（条件付きOK）：EXIFデータと背景からの自宅特定リスクがあります`,
+        reason: `大手SNSの多くは投稿時にEXIFの位置情報を自動削除しますが、一部のサービスや元ファイル共有ではGPS座標が残ります。さらに、手前の電柱や特徴的な建物のシルエットから自宅の場所が特定される危険もあります。`,
+        action: `対策：カメラの位置情報保存は普段からOFFにし、自宅周辺の風景を載せるときは時間差で投稿する、背景が特定されない構図にするなどの工夫が必要です。`
+      },
+      {
+        id: `s5`,
+        label: `05 CCライセンスBGM利用`,
+        category: `クリエイティブ・コモンズ`,
+        prompt: `「CC BY-NC」と表示されたフリーBGMを、収益化していない高校の部活動紹介動画のBGMとして使用し、動画の最後に作曲者名と曲名を表示した。`,
+        answer: `ok`,
+        title: `OK：CCライセンスの指定条件を正しく守っています`,
+        reason: `「BY（表示）」はクレジットの明記、「NC（非営利）」は営利目的の禁止を意味します。部活紹介動画は非営利であり、かつ作者名と曲名を表示しているため、個別の問い合わせなしに適法に利用できます。`,
+        action: `注意：もし「ND（改変禁止）」も付いていた場合は、曲のテンポを変えたり途中をカット編集したりせず、原曲のまま使う必要があります。`
+      },
+      {
+        id: `s6`,
+        label: `06 友達のノートをクラス共有`,
+        category: `著作権（私的使用の範囲）`,
+        prompt: `テスト前に友達がわかりやすくまとめたノートをスマホで撮影し、クラス全員が入っているグループチャットに無断で共有した。`,
+        answer: `ng`,
+        title: `NG：「私的使用の範囲」を超えており、作成者の許諾が必要です`,
+        reason: `自分でテスト勉強するために自分用にコピーするなら「私的使用のための複製」になりますが、クラス全員という広い範囲に共有・送信する行為は私的使用の範囲外となり、ノート作成者の著作権（複製権・公衆送信権）に関わります。`,
+        action: `対策：クラス全体に共有したい場合は、必ずノートを書いた本人に「グループに送っていいか」の許可を得てから共有しましょう。`
+      }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        id: `q1`,
+        topic: `第1章 04：情報モラル`,
+        question: `一度インターネット上に公開・拡散された写真や書き込みが、元の投稿を削除しても他人の端末やサーバーに残り続け、半永久的に消すことが困難になる現象を何と呼ぶか。`,
+        options: [
+          `フィルターバブル`,
+          `デジタルタトゥー`,
+          `ソーシャルエンジニアリング`,
+          `ワンクリック詐欺`
+        ],
+        correct: 1,
+        explanation: `ネット上の情報や画像はコピーやスクリーンショットによって拡散されるため、後から完全に消し去ることが極めて困難であり、入れ墨（タトゥー）のように消えないという意味で「デジタルタトゥー」と呼ばれます。`
+      },
+      {
+        id: `q2`,
+        topic: `第1章 05：個人情報とセキュリティ`,
+        question: `アカウント乗っ取りを防ぐための「多要素認証」の説明として、最も適切なものはどれか。`,
+        options: [
+          `同じパスワードを複数のサービスで使い回して記憶しやすくする方法`,
+          `写真に撮影日時やGPS位置情報を自動的に埋め込む機能`,
+          `「知識情報（パスワード）」「所持情報（スマホ等）」「生体情報（指紋等）」のうち2つ以上を組み合わせて認証する方法`,
+          `SNSのプロフィール欄に氏名や学校名を詳しく公開しておく設定`
+        ],
+        correct: 2,
+        explanation: `多要素認証（MFA）は、知識・所持・生体の3つの要素のうち異なる2種類以上を組み合わせることで、万一パスワードが流出しても不正ログインを防ぐ強力な対策です。`
+      },
+      {
+        id: `q3`,
+        topic: `第1章 06：ネット上のコミュニケーション`,
+        question: `SNS上で自分と似た意見や価値観を持つ人同士ばかりがつながり、同じ意見が反響し合うことで、特定の考えが極端化・過信されていく現象はどれか。`,
+        options: [
+          `エコーチェンバー現象`,
+          `無方式主義`,
+          `パブリシティ権`,
+          `ネチケット`
+        ],
+        correct: 0,
+        explanation: `閉じた部屋で声が反響（エコー）するように、同じ意見ばかりが返ってくる環境で自分の意見が絶対的に正しいと信じ込んでしまう現象を「エコーチェンバー現象」といいます。`
+      },
+      {
+        id: `q4`,
+        topic: `第1章 07：著作権のルール`,
+        question: `著作権の発生と「引用」のルールに関する記述として、正しいものはどれか。`,
+        options: [
+          `著作権は特許庁に出願して登録が認められたときに初めて発生する`,
+          `「©」マークを付けていないイラストや文章には著作権が発生しない`,
+          `レポートで他人の文章を引用するときは、出所を明記すれば自分の文章と区別する必要はない`,
+          `著作権は申請不要で創作した瞬間に発生し（無方式主義）、引用には主従関係・明確な区別・出所の明記などが必要である`
+        ],
+        correct: 3,
+        explanation: `著作権は登録不要の「無方式主義」で、作品を創った瞬間に発生します。また、引用（著作権法第32条）には、①公表済み、②主従関係と必然性、③明確な区別、④出所の明記が必要です。`
+      },
+      {
+        id: `q5`,
+        topic: `第1章 07：CCライセンスと肖像権`,
+        question: `クリエイティブ・コモンズ・ライセンスのマーク「CC BY-NC-ND」が付いたイラストを利用する際、守らなければならない条件の正しい組み合わせはどれか。`,
+        options: [
+          `クレジット表示 ＋ 営利利用OK ＋ 改変OK`,
+          `クレジット表示 ＋ 非営利のみ ＋ 改変禁止`,
+          `クレジット不要 ＋ 非営利のみ ＋ 同じライセンスで継承`,
+          `クレジット表示 ＋ 営利利用OK ＋ 改変禁止`
+        ],
+        correct: 1,
+        explanation: `BY＝原作者のクレジット表示、NC＝非営利（営利目的禁止）、ND＝改変禁止（トリミングや加工をせずそのまま使う）を意味します。`
+      }
+    ];
+
+    let appState = {
+      readSections: {},
+      activeScenarioIndex: 0,
+      scenarioGuesses: {},
+      precheck: [false, false, false, false, false],
+      quizAnswers: {}
+    };
+
+    function safeGetEl(id) {
+      return document.getElementById(id);
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Ignore persistence errors in restricted preview
+        }
+      }
+      updateHeaderProgress();
+    }
+
+    function updateHeaderProgress() {
+      const readCount = ['moral', 'privacy', 'comm', 'ip'].filter(
+        (key) => Boolean(appState.readSections[key])
+      ).length;
+      const quizCorrectCount = QUIZ_QUESTIONS.filter(
+        (q) => appState.quizAnswers[q.id] === q.correct
+      ).length;
+
+      const textEl = safeGetEl('header-progress-text');
+      if (textEl) {
+        textEl.textContent = `学習進捗：${readCount}/4 セクション・クイズ ${quizCorrectCount}/${QUIZ_QUESTIONS.length}`;
+      }
+    }
+
+    function renderSectionToggles() {
+      const buttons = document.querySelectorAll('.read-toggle');
+      buttons.forEach((btn) => {
+        const key = btn.getAttribute('data-section');
+        if (!key) return;
+        const done = Boolean(appState.readSections[key]);
+        btn.setAttribute('aria-pressed', done ? 'true' : 'false');
+        const label = btn.querySelector('span');
+        if (label) {
+          label.textContent = done ? `学習済み（完了）` : `学習完了にする`;
+        }
+      });
+    }
+
+    function toggleSectionRead(sectionKey) {
+      appState.readSections[sectionKey] = !appState.readSections[sectionKey];
+      renderSectionToggles();
+      persistState();
+    }
+
+    function renderScenarioSelector() {
+      const container = safeGetEl('scenario-selector');
+      if (!container) return;
+      container.innerHTML = '';
+
+      SCENARIOS.forEach((sc, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'scenario-tab';
+        btn.setAttribute('role', 'tab');
+        btn.setAttribute('aria-selected', idx === appState.activeScenarioIndex ? 'true' : 'false');
+        btn.onclick = function () { selectScenario(idx); };
+
+        const labelSpan = document.createElement('span');
+        labelSpan.textContent = sc.label;
+        btn.appendChild(labelSpan);
+
+        const guess = appState.scenarioGuesses[sc.id];
+        if (guess) {
+          const mark = document.createElement('span');
+          mark.className = 'kicker';
+          mark.style.color = idx === appState.activeScenarioIndex ? 'var(--on-primary)' : 'var(--tertiary)';
+          mark.textContent = guess === sc.answer ? `○` : `済`;
+          btn.appendChild(mark);
+        }
+
+        container.appendChild(btn);
+      });
+    }
+
+    function renderActiveScenario() {
+      const sc = SCENARIOS[appState.activeScenarioIndex] || SCENARIOS[0];
+      const tagEl = safeGetEl('scenario-category-tag');
+      const progEl = safeGetEl('scenario-progress-label');
+      const promptEl = safeGetEl('scenario-prompt');
+      const verdictEl = safeGetEl('scenario-verdict');
+      const chipEl = safeGetEl('verdict-chip');
+      const titleEl = safeGetEl('verdict-title');
+      const reasonEl = safeGetEl('verdict-reason');
+      const actionEl = safeGetEl('verdict-action');
+
+      if (tagEl) tagEl.textContent = sc.category;
+      if (promptEl) promptEl.textContent = sc.prompt;
+
+      const guess = appState.scenarioGuesses[sc.id];
+      const btnMap = {
+        ok: safeGetEl('judge-btn-ok'),
+        warn: safeGetEl('judge-btn-warn'),
+        ng: safeGetEl('judge-btn-ng')
+      };
+      Object.keys(btnMap).forEach((k) => {
+        const b = btnMap[k];
+        if (!b) return;
+        if (guess === k) {
+          b.classList.add('is-chosen');
+        } else {
+          b.classList.remove('is-chosen');
+        }
+      });
+
+      if (guess && verdictEl && chipEl && titleEl && reasonEl && actionEl) {
+        verdictEl.hidden = false;
+        verdictEl.setAttribute('data-status', sc.answer);
+
+        const isCorrect = guess === sc.answer;
+        if (progEl) {
+          progEl.textContent = isCorrect ? `予想的中！` : `解説を確認しよう`;
+        }
+
+        chipEl.className = 'status-chip';
+        if (sc.answer === 'ok') {
+          chipEl.classList.add('is-ok');
+          chipEl.textContent = isCorrect ? `予想的中：OK` : `正解：OK`;
+        } else if (sc.answer === 'warn') {
+          chipEl.classList.add('is-warn');
+          chipEl.textContent = isCorrect ? `予想的中：注意` : `正解：注意（条件付き）`;
+        } else {
+          chipEl.classList.add('is-ng');
+          chipEl.textContent = isCorrect ? `予想的中：NG` : `正解：NG`;
+        }
+
+        titleEl.textContent = sc.title;
+        reasonEl.textContent = sc.reason;
+        actionEl.textContent = sc.action;
+      } else if (verdictEl) {
+        verdictEl.hidden = true;
+        if (progEl) progEl.textContent = `予想を選んで判定しよう`;
+      }
+    }
+
+    function selectScenario(idx) {
+      appState.activeScenarioIndex = idx;
+      renderScenarioSelector();
+      renderActiveScenario();
+      persistState();
+    }
+
+    function submitScenarioGuess(choice) {
+      const sc = SCENARIOS[appState.activeScenarioIndex] || SCENARIOS[0];
+      appState.scenarioGuesses[sc.id] = choice;
+      renderScenarioSelector();
+      renderActiveScenario();
+      persistState();
+    }
+
+    function renderPrecheck() {
+      let count = 0;
+      for (let i = 0; i < 5; i++) {
+        const chk = safeGetEl(`chk-${i}`);
+        const val = Boolean(appState.precheck[i]);
+        if (chk) chk.checked = val;
+        if (val) count++;
+      }
+
+      const badge = safeGetEl('checker-score-badge');
+      const fill = safeGetEl('checker-meter-fill');
+      const statusText = safeGetEl('checker-status-text');
+
+      if (badge) badge.textContent = `安全確認：${count} / 5`;
+      if (fill) {
+        fill.style.width = `${(count / 5) * 100}%`;
+        if (count === 5) {
+          fill.style.backgroundColor = 'var(--positive)';
+        } else if (count >= 3) {
+          fill.style.backgroundColor = 'var(--primary)';
+        } else {
+          fill.style.backgroundColor = 'var(--secondary)';
+        }
+      }
+      if (statusText) {
+        if (count === 0) {
+          statusText.textContent = `投稿前の確認項目にチェックを入れて、発信準備が整っているか診断しよう。`;
+        } else if (count < 5) {
+          statusText.textContent = `あと ${5 - count} 項目を確認しましょう。1つでも見落としがあるとトラブルにつながることがあります。`;
+        } else {
+          statusText.textContent = `すべての安全確認が完了！相手への配慮と権利のルールを守った安心な発信ができます。`;
+        }
+      }
+    }
+
+    function togglePrecheck(idx) {
+      const chk = safeGetEl(`chk-${idx}`);
+      appState.precheck[idx] = chk ? Boolean(chk.checked) : !appState.precheck[idx];
+      renderPrecheck();
+      persistState();
+    }
+
+    function renderQuiz() {
+      const container = safeGetEl('quiz-container');
+      if (!container) return;
+      container.innerHTML = '';
+
+      let answeredCount = 0;
+      let correctCount = 0;
+      const letters = [`A`, `B`, `C`, `D`];
+
+      QUIZ_QUESTIONS.forEach((q, qIdx) => {
+        const userAns = appState.quizAnswers[q.id];
+        const hasAnswered = typeof userAns === 'number';
+        if (hasAnswered) {
+          answeredCount++;
+          if (userAns === q.correct) correctCount++;
+        }
+
+        const card = document.createElement('article');
+        card.className = 'quiz-card';
+
+        const metaRow = document.createElement('div');
+        metaRow.className = 'header-meta-row';
+        const qNum = document.createElement('span');
+        qNum.className = 'stamp';
+        qNum.textContent = `Q${qIdx + 1}`;
+        const topic = document.createElement('span');
+        topic.className = 'kicker';
+        topic.textContent = q.topic;
+        metaRow.appendChild(qNum);
+        metaRow.appendChild(topic);
+        card.appendChild(metaRow);
+
+        const title = document.createElement('h3');
+        title.className = 'quiz-q-title';
+        title.textContent = q.question;
+        card.appendChild(title);
+
+        const optsWrap = document.createElement('div');
+        optsWrap.className = 'quiz-options';
+
+        q.options.forEach((optText, oIdx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'quiz-opt-btn';
+          btn.disabled = hasAnswered;
+          btn.onclick = function () { answerQuiz(q.id, oIdx); };
+
+          if (hasAnswered) {
+            if (oIdx === q.correct) {
+              btn.classList.add('is-correct');
+            } else if (oIdx === userAns && userAns !== q.correct) {
+              btn.classList.add('is-wrong');
+            }
+          }
+
+          const letterSpan = document.createElement('span');
+          letterSpan.className = 'quiz-opt-letter';
+          letterSpan.textContent = letters[oIdx];
+
+          const textSpan = document.createElement('span');
+          textSpan.textContent = optText;
+
+          btn.appendChild(letterSpan);
+          btn.appendChild(textSpan);
+          optsWrap.appendChild(btn);
+        });
+        card.appendChild(optsWrap);
+
+        if (hasAnswered) {
+          const isOk = userAns === q.correct;
+          const fb = document.createElement('div');
+          fb.className = `quiz-feedback ${isOk ? 'is-ok' : 'is-ng'}`;
+
+          const fbHead = document.createElement('strong');
+          fbHead.textContent = isOk
+            ? `正解！（${letters[q.correct]}）`
+            : `不正解… 正解は ${letters[q.correct]} です`;
+
+          const fbBody = document.createElement('p');
+          fbBody.className = 'card-body';
+          fbBody.textContent = q.explanation;
+
+          fb.appendChild(fbHead);
+          fb.appendChild(fbBody);
+          card.appendChild(fb);
+        }
+
+        container.appendChild(card);
+      });
+
+      const scoreEl = safeGetEl('quiz-score-display');
+      if (scoreEl) {
+        scoreEl.textContent = `${correctCount} / ${QUIZ_QUESTIONS.length} 問正解（回答済み ${answeredCount} 問）`;
+      }
+    }
+
+    function answerQuiz(qId, optIdx) {
+      appState.quizAnswers[qId] = optIdx;
+      renderQuiz();
+      persistState();
+    }
+
+    function resetQuiz(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        const span = btn.querySelector('span');
+        if (span) span.textContent = `もう一度クリックでリセット`;
+        return;
+      }
+      btn.dataset.armed = 'false';
+      const span = btn.querySelector('span');
+      if (span) span.textContent = `クイズをやり直す`;
+      appState.quizAnswers = {};
+      renderQuiz();
+      persistState();
+    }
+
+    function resetAllProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        const span = btn.querySelector('span');
+        if (span) span.textContent = `もう一度クリックで全記録を消去`;
+        return;
+      }
+      btn.dataset.armed = 'false';
+      const span = btn.querySelector('span');
+      if (span) span.textContent = `すべての学習記録をリセット`;
+
+      appState = {
+        readSections: {},
+        activeScenarioIndex: 0,
+        scenarioGuesses: {},
+        precheck: [false, false, false, false, false],
+        quizAnswers: {}
+      };
+      renderSectionToggles();
+      renderScenarioSelector();
+      renderActiveScenario();
+      renderPrecheck();
+      renderQuiz();
+      persistState();
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            appState = {
+              readSections: saved.readSections || {},
+              activeScenarioIndex: typeof saved.activeScenarioIndex === 'number' ? saved.activeScenarioIndex : 0,
+              scenarioGuesses: saved.scenarioGuesses || {},
+              precheck: Array.isArray(saved.precheck) ? saved.precheck : [false, false, false, false, false],
+              quizAnswers: saved.quizAnswers || {}
+            };
+          }
+        } catch (err) {
+          // Use defaults if state fetch fails
+        }
+      }
+
+      renderSectionToggles();
+      renderScenarioSelector();
+      renderActiveScenario();
+      renderPrecheck();
+      renderQuiz();
+      updateHeaderProgress();
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

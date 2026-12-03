@@ -1,0 +1,2330 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="sticker">
+  <title>情報Ⅰ｜第1章 01-03 情報と問題解決のステップ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Sticker base tokens adapted to fresh blue, mint green & orange palette */
+      --background: #f4fafe;
+      --surface-container-low: #ffffff;
+      --surface-container: #eaf5fc;
+      --surface-container-high: #d9ecf8;
+
+      /* Ink */
+      --on-surface: #132738;
+      --on-surface-variant: #466175;
+
+      /* Rules */
+      --outline: #7b99b0;
+      --outline-variant: #c6dfef;
+
+      /* Accents: Fresh Blue, Mint Green, Pop Orange */
+      --primary: #0072c6;
+      --on-primary: #ffffff;
+      --primary-container: #d8f0ff;
+      --on-primary-container: #004578;
+
+      --secondary: #0b7d63;
+      --on-secondary: #ffffff;
+      --secondary-container: #d5f5ec;
+      --on-secondary-container: #064d3c;
+
+      --tertiary: #c85200;
+      --on-tertiary: #ffffff;
+      --tertiary-container: #ffe8d6;
+      --on-tertiary-container: #7a3000;
+
+      /* High-saturation visual fills (paired only with dark ink or used as bars/strokes) */
+      --blue-fill: #2aa3ef;
+      --mint-fill: #26c99b;
+      --orange-fill: #ff8c38;
+
+      /* Semantic */
+      --positive: #0b7d63;
+      --warning: #c85200;
+      --error: #c53030;
+      --on-error: #ffffff;
+      --error-container: #fde8e8;
+      --on-error-container: #821717;
+      --focus: #0072c6;
+
+      /* Data series */
+      --data-1: #0072c6;
+      --data-2: #0b7d63;
+      --data-3: #c85200;
+      --data-4: #2aa3ef;
+      --data-context: #b8cedf;
+
+      /* Fonts */
+      --font-headline: 'Noto Sans JP', 'DM Sans', sans-serif;
+      --font-body: 'Noto Sans JP', 'DM Sans', sans-serif;
+      --font-label: 'Noto Sans JP', 'DM Sans', sans-serif;
+
+      /* Shape */
+      --rounded: 1.125rem;
+      --rounded-lg: 2rem;
+      --rounded-full: 9999px;
+
+      /* Style effects (Sticker tinted shadows & bounce) */
+      --shadow-blue: 0 6px 20px rgb(0 114 198 / 0.14);
+      --shadow-blue-deep: 0 12px 28px rgb(0 114 198 / 0.24);
+      --shadow-mint: 0 6px 20px rgb(11 125 99 / 0.14);
+      --shadow-mint-deep: 0 12px 28px rgb(11 125 99 / 0.24);
+      --shadow-orange: 0 6px 20px rgb(200 82 0 / 0.14);
+      --shadow-orange-deep: 0 12px 28px rgb(200 82 0 / 0.24);
+      --pop-scale: scale(1.03);
+      --lift: translateY(-4px);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2rem, 1.35rem + 2.8vw, 3.35rem);
+      --headline-size: clamp(1.5rem, 1.2rem + 1.3vw, 2.15rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.5vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-md) var(--space-lg) var(--space-3xl);
+      max-width: 1160px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+      line-height: 1.25;
+    }
+    p {
+      margin: 0;
+      max-width: 65ch;
+    }
+
+    .display {
+      font-weight: 900;
+      font-size: var(--display-size);
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+    .display em {
+      font-style: normal;
+      color: var(--primary);
+    }
+
+    .section-title {
+      font-weight: 900;
+      font-size: var(--headline-size);
+      letter-spacing: -0.015em;
+    }
+    .section-title em {
+      font-style: normal;
+      color: var(--primary);
+    }
+    .section-title.mint em { color: var(--secondary); }
+    .section-title.orange em { color: var(--tertiary); }
+
+    .subhead {
+      font-weight: 700;
+      font-size: var(--subhead-size);
+    }
+
+    /* Top Header */
+    .site-header {
+      background: var(--surface-container-low);
+      box-shadow: var(--shadow-blue);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: var(--space-md) var(--space-lg);
+    }
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .brand-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .chapter-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      white-space: nowrap;
+    }
+    .site-name {
+      font-weight: 900;
+      font-size: 1.05rem;
+      color: var(--on-surface);
+    }
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 700;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .nav-link:hover {
+      background: var(--primary);
+      color: var(--on-primary);
+      transform: var(--pop-scale);
+      box-shadow: var(--shadow-blue);
+    }
+    .nav-link.nav-quiz {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .nav-link.nav-quiz:hover {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+      box-shadow: var(--shadow-orange);
+    }
+
+    /* Hero Section */
+    .hero-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-blue);
+      padding: var(--space-xl) var(--space-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+    }
+    .hero-lede {
+      color: var(--on-surface-variant);
+      font-size: 1.0625rem;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-xs);
+    }
+    .hero-summary-card {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .hero-point {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      box-shadow: var(--shadow-blue);
+    }
+    .hero-point:nth-child(2) { box-shadow: var(--shadow-mint); }
+    .hero-point:nth-child(3) { box-shadow: var(--shadow-orange); }
+    .point-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: 30px;
+      height: 30px;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 900;
+      font-size: 0.875rem;
+    }
+    .hero-point:nth-child(2) .point-num { background: var(--secondary); }
+    .hero-point:nth-child(3) .point-num { background: var(--tertiary); }
+    .point-text strong {
+      display: block;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+    }
+    .point-text span {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Buttons & Chips */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: 0;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+    .btn:hover { transform: var(--pop-scale); }
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-blue);
+    }
+    .btn-primary:hover { box-shadow: var(--shadow-blue-deep); }
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-mint);
+    }
+    .btn-secondary:hover { box-shadow: var(--shadow-mint-deep); }
+    .btn-orange {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+      box-shadow: var(--shadow-orange);
+    }
+    .btn-orange:hover { box-shadow: var(--shadow-orange-deep); }
+    .btn-soft {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .btn-soft:hover { background: var(--surface-container-high); }
+
+    /* Section Shell */
+    .lesson-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+    }
+    .section-header {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-xs);
+    }
+    .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .section-kicker.mint {
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+    }
+    .section-kicker.orange {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .section-lead {
+      color: var(--on-surface-variant);
+      font-size: 1rem;
+    }
+
+    /* Sticker Cards & Grids */
+    .sticker-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-blue);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .sticker-card.mint { box-shadow: var(--shadow-mint); }
+    .sticker-card.orange { box-shadow: var(--shadow-orange); }
+
+    .card-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .card-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .card-grid-auto {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Container query wrapper */
+    .card-wrapper { container-type: inline-size; }
+    .split-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+    @container (max-width: 680px) {
+      .split-panel { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    /* Segmented Pill Controls */
+    .segmented-row {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      background: var(--surface-container);
+      padding: var(--space-xs);
+      border-radius: var(--rounded-full);
+      max-width: 100%;
+    }
+    .seg-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: 0;
+      border-radius: var(--rounded-full);
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .seg-btn:hover { color: var(--on-surface); transform: var(--pop-scale); }
+    .seg-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-blue);
+    }
+    .seg-btn.mint.active {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-mint);
+    }
+    .seg-btn.orange.active {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+      box-shadow: var(--shadow-orange);
+    }
+
+    /* DIK Pipeline Visual */
+    .dik-flow {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+      align-items: stretch;
+    }
+    .dik-stage {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      border-top: 5px solid var(--primary);
+    }
+    .dik-stage.stage-info { border-top-color: var(--secondary); }
+    .dik-stage.stage-know { border-top-color: var(--tertiary); }
+    .dik-badge {
+      display: inline-flex;
+      align-self: flex-start;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .dik-stage.stage-info .dik-badge {
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+    }
+    .dik-stage.stage-know .dik-badge {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .dik-example {
+      margin-top: auto;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-weight: 700;
+      color: var(--on-surface);
+      font-size: 0.95rem;
+    }
+
+    /* Interactive Characteristic Cards */
+    .prop-card {
+      text-align: left;
+      border: 0;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-blue);
+      padding: var(--space-md);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-height: 44px;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+    .prop-card:nth-child(3n+2) { box-shadow: var(--shadow-mint); }
+    .prop-card:nth-child(3n+3) { box-shadow: var(--shadow-orange); }
+    .prop-card:hover { transform: var(--lift); }
+    .prop-card.active {
+      background: var(--primary-container);
+      box-shadow: var(--shadow-blue-deep);
+    }
+    .prop-card:nth-child(3n+2).active {
+      background: var(--secondary-container);
+      box-shadow: var(--shadow-mint-deep);
+    }
+    .prop-card:nth-child(3n+3).active {
+      background: var(--tertiary-container);
+      box-shadow: var(--shadow-orange-deep);
+    }
+    .prop-card-title {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-weight: 900;
+      font-size: 1rem;
+      color: var(--on-surface);
+    }
+    .prop-card-sub {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+    .prop-detail-well {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Media Category Cards */
+    .media-chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .media-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .media-card-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .sticker-card.mint .media-card-icon {
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+    }
+    .sticker-card.orange .media-card-icon {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+
+    /* 5-Step Problem Solving Stepper */
+    .step-rail {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .step-pill-btn {
+      min-height: 48px;
+      border: 0;
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      padding: var(--space-sm);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-xs);
+      text-align: left;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .step-pill-btn:hover { transform: var(--lift); }
+    .step-pill-btn.active {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-mint);
+    }
+    .step-pill-num {
+      font-size: var(--label-size);
+      font-weight: 900;
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+    .step-pill-label {
+      font-size: 0.875rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    .step-detail-box {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .step-subpanel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* PDCA Interactive Grid */
+    .pdca-buttons {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .pdca-btn {
+      min-height: 68px;
+      border: 0;
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      cursor: pointer;
+      text-align: left;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .pdca-btn:hover { transform: var(--pop-scale); }
+    .pdca-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-blue);
+    }
+    .pdca-btn[data-phase="D"].active {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-mint);
+    }
+    .pdca-btn[data-phase="C"].active,
+    .pdca-btn[data-phase="A"].active {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+      box-shadow: var(--shadow-orange);
+    }
+    .pdca-letter {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: 1.25rem;
+    }
+
+    /* Ideation: Brainstorming, KJ, Mind Map */
+    .bs-rule-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .bs-rule-card {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .kj-board {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .kj-group {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      box-shadow: var(--shadow-blue);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .kj-group.mint { box-shadow: var(--shadow-mint); }
+    .kj-group.orange { box-shadow: var(--shadow-orange); }
+    .kj-header-tag {
+      display: inline-flex;
+      align-self: flex-start;
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .kj-group.mint .kj-header-tag {
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+    }
+    .kj-group.orange .kj-header-tag {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .kj-note {
+      background: var(--surface-container);
+      border-radius: 0.75rem;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+
+    /* SVG diagrams */
+    .svg-box {
+      width: 100%;
+      min-height: 210px;
+      display: block;
+    }
+    .mindmap-branch-btn {
+      cursor: pointer;
+    }
+
+    /* Lab & Quiz */
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--mint-fill);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .progress-fill.blue { background: var(--blue-fill); }
+    .progress-fill.orange { background: var(--orange-fill); }
+
+    .lab-prompt-box {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      align-items: flex-start;
+    }
+    .lab-item-text {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--on-surface);
+    }
+    .lab-choices {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .feedback-banner {
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+    .feedback-banner.ok {
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+    }
+    .feedback-banner.ng {
+      background: var(--error-container);
+      color: var(--on-error-container);
+    }
+    .feedback-banner.info {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .quiz-grid {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .quiz-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-blue);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .quiz-card:nth-child(3n+2) { box-shadow: var(--shadow-mint); }
+    .quiz-card:nth-child(3n+3) { box-shadow: var(--shadow-orange); }
+    .quiz-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .quiz-opt-btn {
+      min-height: 48px;
+      border: 2px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-md);
+      text-align: left;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .quiz-opt-btn:hover:not(:disabled) {
+      transform: var(--pop-scale);
+      background: var(--surface-container);
+      box-shadow: var(--shadow-blue);
+    }
+    .quiz-opt-btn:disabled { cursor: default; }
+    .quiz-opt-btn.selected-ok {
+      background: var(--secondary-container);
+      border-color: var(--secondary);
+      color: var(--on-secondary-container);
+    }
+    .quiz-opt-btn.selected-ng {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--on-error-container);
+    }
+    .quiz-opt-btn.reveal-ok {
+      background: var(--secondary-container);
+      border-color: var(--secondary);
+      color: var(--on-secondary-container);
+    }
+    .opt-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 900;
+      font-size: 0.85rem;
+    }
+
+    .score-summary {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-orange);
+      padding: var(--space-xl);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-lg);
+    }
+    .score-number {
+      font-weight: 900;
+      font-size: 2.25rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+      line-height: 1.1;
+    }
+
+    /* Footer */
+    .site-footer {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: var(--space-lg) var(--space-lg) var(--space-2xl);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity var(--dur-long) var(--ease-out),
+                  transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 860px) {
+      .hero-panel { grid-template-columns: minmax(0, 1fr); }
+      .dik-flow { grid-template-columns: minmax(0, 1fr); }
+      .step-rail { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-sm) var(--space-md) var(--space-2xl); gap: var(--space-lg); }
+      .site-header { padding: var(--space-md); border-radius: 0 0 var(--rounded) var(--rounded); }
+      .hero-panel { padding: var(--space-lg); }
+      .step-rail { grid-template-columns: minmax(0, 1fr); }
+      .pdca-buttons { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="header-inner">
+      <div class="brand-group">
+        <span class="chapter-badge">
+          <i data-lucide="sparkles" aria-hidden="true"></i>
+          情報Ⅰ｜第1章 01-03
+        </span>
+        <span class="site-name">情報と問題解決のステップ</span>
+      </div>
+      <nav class="nav-pills" aria-label="ページ内ナビゲーション">
+        <a class="nav-link" href="#sec-media">1. 情報とメディア</a>
+        <a class="nav-link" href="#sec-problem">2. 問題解決の流れ</a>
+        <a class="nav-link" href="#sec-ideation">3. 発想法</a>
+        <a class="nav-link nav-quiz" href="#sec-quiz">理解度チェック</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-grid">
+    <!-- Hero -->
+    <section class="hero-panel reveal visible" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <span class="hero-eyebrow">
+          <i data-lucide="compass" aria-hidden="true"></i>
+          新編情報Ⅰ 第1章 学習ガイド
+        </span>
+        <h1 class="display" id="hero-title">
+          情報を使いこなし、<em>問題解決</em>の力を身につけよう
+        </h1>
+        <p class="hero-lede">
+          身のまわりの「データ」が「情報」「知識」へ変わるしくみから、課題をスッキリ整理して解決へ導く5つのステップ、アイデアを生み出す発想法までをインタラクティブに学べる特設ページです。
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#sec-media">
+            <i data-lucide="arrow-down-circle" aria-hidden="true"></i>
+            1. 情報とメディアから学ぶ
+          </a>
+          <a class="btn btn-orange" href="#sec-lab">
+            <i data-lucide="flask-conical" aria-hidden="true"></i>
+            体験ラボ＆クイズに挑戦
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-summary-card" aria-label="この単元の3つのポイント">
+        <div class="hero-point">
+          <span class="point-num">1</span>
+          <div class="point-text">
+            <strong>情報とメディアの特性</strong>
+            <span>データ・情報・知識の違いと、情報の5つの性質・メディアの3分類</span>
+          </div>
+        </div>
+        <div class="hero-point">
+          <span class="point-num">2</span>
+          <div class="point-text">
+            <strong>問題解決の流れとPDCA</strong>
+            <span>現状と理想のギャップを見極め、5つのステップとICTで解決へ</span>
+          </div>
+        </div>
+        <div class="hero-point">
+          <span class="point-num">3</span>
+          <div class="point-text">
+            <strong>さまざまな発想法</strong>
+            <span>ブレーンストーミング・KJ法・マインドマップで発散と収束を実践</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: 情報とメディア -->
+    <section class="lesson-section reveal" id="sec-media" aria-labelledby="media-title">
+      <div class="section-header">
+        <span class="section-kicker">Section 01｜情報とメディアの特性</span>
+        <h2 class="section-title" id="media-title">
+          「データ」に意味が加わると<em>情報</em>になり、判断の武器になる
+        </h2>
+        <p class="section-lead">
+          私たちが毎日接している数字や文字は、そのままではただの「データ」です。意味や文脈が加わることで「情報」になり、さらに経験や法則と結びついて「知識」へと進化します。
+        </p>
+      </div>
+
+      <!-- 1-1: Data / Information / Knowledge -->
+      <article class="sticker-card card-wrapper">
+        <div class="quiz-top-row">
+          <h3 class="subhead">1-1. データ・情報・知識の違い（体験切り替え）</h3>
+          <div class="segmented-row" role="group" aria-label="生活シーンを切り替える">
+            <button type="button" class="seg-btn active" id="dik-btn-0" onclick="selectDikScenario(0)">朝の天気予報</button>
+            <button type="button" class="seg-btn" id="dik-btn-1" onclick="selectDikScenario(1)">模試の成績表</button>
+            <button type="button" class="seg-btn" id="dik-btn-2" onclick="selectDikScenario(2)">文化祭の模擬店</button>
+          </div>
+        </div>
+
+        <div class="dik-flow">
+          <div class="dik-stage">
+            <span class="dik-badge">STEP 1｜データ（Data）</span>
+            <strong>観察・測定された数値や事実</strong>
+            <p class="prop-card-sub">まだ意味付けや解釈がされていない生の材料。</p>
+            <div class="dik-example" id="dik-data">降水確率 80% / 最高気温 13℃</div>
+          </div>
+
+          <div class="dik-stage stage-info">
+            <span class="dik-badge">STEP 2｜情報（Information）</span>
+            <strong>データに意味・価値を付加したもの</strong>
+            <p class="prop-card-sub">受け手の状況と結びつき、意味がわかる形になったもの。</p>
+            <div class="dik-example" id="dik-info">午後から本降りの雨になり、気温も低く肌寒い。</div>
+          </div>
+
+          <div class="dik-stage stage-know">
+            <span class="dik-badge">STEP 3｜知識（Knowledge）</span>
+            <strong>体系化され、次の判断・行動に使えるもの</strong>
+            <p class="prop-card-sub">複数の情報や経験をまとめ、問題解決に活かせる知恵。</p>
+            <div class="dik-example" id="dik-know">折りたたみ傘だけでなく防水の上着を着て、余裕を持って登校しよう。</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 1-2: 情報の5つの特性 -->
+      <article class="sticker-card mint">
+        <h3 class="subhead">1-2. モノとは違う！情報の5つの特性</h3>
+        <p class="section-lead">
+          カードをクリックして、それぞれの特性がSNSや高校生活のどんな場面で重要になるか確かめよう。
+        </p>
+
+        <div class="card-grid-auto" role="group" aria-label="情報の5つの特性">
+          <button type="button" class="prop-card active" id="prop-btn-0" onclick="selectInfoProp(0)">
+            <span class="prop-card-title">1. 形がない（無形性）</span>
+            <span class="prop-card-sub">物理的な重さや大きさがない</span>
+          </button>
+          <button type="button" class="prop-card" id="prop-btn-1" onclick="selectInfoProp(1)">
+            <span class="prop-card-title">2. 残存性（消えない）</span>
+            <span class="prop-card-sub">人に伝えても手元に残り続ける</span>
+          </button>
+          <button type="button" class="prop-card" id="prop-btn-2" onclick="selectInfoProp(2)">
+            <span class="prop-card-title">3. 複製性（増やしやすい）</span>
+            <span class="prop-card-sub">劣化せず簡単にコピーできる</span>
+          </button>
+          <button type="button" class="prop-card" id="prop-btn-3" onclick="selectInfoProp(3)">
+            <span class="prop-card-title">4. 伝播性（広がりやすい）</span>
+            <span class="prop-card-sub">短時間で広範囲に拡散する</span>
+          </button>
+          <button type="button" class="prop-card" id="prop-btn-4" onclick="selectInfoProp(4)">
+            <span class="prop-card-title">5. 個別性（価値が変わる）</span>
+            <span class="prop-card-sub">受け手や立場で重要度が違う</span>
+          </button>
+        </div>
+
+        <div class="prop-detail-well" aria-live="polite">
+          <strong id="prop-detail-title">1. 形がない（無形性）</strong>
+          <p id="prop-detail-body">
+            情報にはモノのような形や重さがなく、直接触ったり目で見たりすることはできません。そのため、文字・音声・画像などの「表現メディア」を使って初めて人から人へ伝えられます。
+          </p>
+          <p class="prop-card-sub" id="prop-detail-example">
+            身近な例：頭の中にあるアイデアも、メモに書き出したり言葉にしたりしないと仲間に共有できない。
+          </p>
+        </div>
+      </article>
+
+      <!-- 1-3: メディアの3つの分類 -->
+      <div class="card-grid-3">
+        <article class="sticker-card">
+          <span class="media-card-icon"><i data-lucide="palette" aria-hidden="true"></i></span>
+          <h3 class="subhead">表現メディア</h3>
+          <p class="prop-card-sub">
+            形のない情報を、人間が五感で受け取れる形に「表す」ための手段や形式。
+          </p>
+          <div class="media-chip-list">
+            <span class="media-chip">文字</span>
+            <span class="media-chip">音声</span>
+            <span class="media-chip">静止画・写真</span>
+            <span class="media-chip">動画</span>
+            <span class="media-chip">図表・グラフ</span>
+          </div>
+        </article>
+
+        <article class="sticker-card mint">
+          <span class="media-card-icon"><i data-lucide="radio" aria-hidden="true"></i></span>
+          <h3 class="subhead">伝達メディア</h3>
+          <p class="prop-card-sub">
+            表現された情報を、離れた場所や相手へ「伝える」ための手段・通信路。
+          </p>
+          <div class="media-chip-list">
+            <span class="media-chip">手紙・書籍</span>
+            <span class="media-chip">テレビ・ラジオ</span>
+            <span class="media-chip">光ファイバ</span>
+            <span class="media-chip">電波（Wi-Fi / 5G）</span>
+            <span class="media-chip">インターネット</span>
+          </div>
+        </article>
+
+        <article class="sticker-card orange">
+          <span class="media-card-icon"><i data-lucide="hard-drive" aria-hidden="true"></i></span>
+          <h3 class="subhead">記録メディア</h3>
+          <p class="prop-card-sub">
+            情報を「保存・蓄積」し、あとから取り出して再利用できるようにする媒体。
+          </p>
+          <div class="media-chip-list">
+            <span class="media-chip">手帳・ノート</span>
+            <span class="media-chip">USBメモリ</span>
+            <span class="media-chip">SSD / HDD</span>
+            <span class="media-chip">SDカード</span>
+            <span class="media-chip">クラウドストレージ</span>
+          </div>
+        </article>
+      </div>
+      <div class="feedback-banner info">
+        <i data-lucide="info" aria-hidden="true"></i>
+        <span>
+          <strong>チェックポイント：</strong>「書籍」や「手紙」のように、情報を運ぶ「伝達メディア」と、残しておく「記録メディア」の<strong>両方の役割</strong>を持つものもあります。
+        </span>
+      </div>
+    </section>
+
+    <!-- Section 2: 問題解決の流れ -->
+    <section class="lesson-section reveal" id="sec-problem" aria-labelledby="problem-title">
+      <div class="section-header">
+        <span class="section-kicker mint">Section 02｜問題解決の流れ</span>
+        <h2 class="section-title mint" id="problem-title">
+          問題とは「現状と理想のギャップ」。<em>5ステップ</em>とPDCAで解決しよう
+        </h2>
+        <p class="section-lead">
+          うまくいかない原因を感覚だけで決めつけず、理想の状態との差（ギャップ）を正しく捉えて、順番に解決のプロセスを進めることが大切です。
+        </p>
+      </div>
+
+      <!-- 2-1: What is a problem (SVG gap diagram) -->
+      <article class="sticker-card card-wrapper">
+        <div class="split-panel">
+          <div>
+            <h3 class="subhead">2-1. 「問題」の正体 ＝ 現状と理想のギャップ</h3>
+            <p class="section-lead" style="margin-top: var(--space-sm);">
+              ただ「困っている」とぼんやり考えるのではなく、<strong>「今の状態（現状）」</strong>と<strong>「こうありたい姿（理想・目標）」</strong>を具体的に書き出すと、埋めるべき差（＝解決すべき問題）がハッキリ見えます。
+            </p>
+          </div>
+          <div>
+            <svg class="svg-box" viewBox="0 0 460 190" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="12" y="34" width="142" height="122" rx="18" fill="var(--primary-container)" />
+              <text x="83" y="72" text-anchor="middle" font-size="14" font-weight="700" fill="var(--on-primary-container)">現状（いま）</text>
+              <text x="83" y="102" text-anchor="middle" font-size="13" font-weight="500" fill="var(--on-surface)">模擬店の行列が長く</text>
+              <text x="83" y="122" text-anchor="middle" font-size="13" font-weight="500" fill="var(--on-surface)">待ち時間20分…</text>
+
+              <rect x="306" y="34" width="142" height="122" rx="18" fill="var(--secondary-container)" />
+              <text x="377" y="72" text-anchor="middle" font-size="14" font-weight="700" fill="var(--on-secondary-container)">理想（目標）</text>
+              <text x="377" y="102" text-anchor="middle" font-size="13" font-weight="500" fill="var(--on-surface)">待ち時間5分以内で</text>
+              <text x="377" y="122" text-anchor="middle" font-size="13" font-weight="500" fill="var(--on-surface)">笑顔で提供したい！</text>
+
+              <line x1="164" y1="95" x2="296" y2="95" stroke="var(--tertiary)" stroke-width="4" stroke-dasharray="7 5" />
+              <rect x="176" y="64" width="108" height="36" rx="18" fill="var(--tertiary)" />
+              <text x="230" y="87" text-anchor="middle" font-size="13" font-weight="900" fill="var(--on-tertiary)">ギャップ＝問題</text>
+              <text x="230" y="128" text-anchor="middle" font-size="12" font-weight="700" fill="var(--tertiary)">この差を埋めるのが問題解決</text>
+            </svg>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2-2: 5 Steps Interactive Walkthrough -->
+      <article class="sticker-card mint">
+        <div class="quiz-top-row">
+          <h3 class="subhead">2-2. 問題解決の5つのステップ（クリックで実例を見る）</h3>
+          <span class="chapter-badge">例：文化祭の模擬店の行列を短くしたい</span>
+        </div>
+
+        <div class="step-rail" role="tablist" aria-label="問題解決の5つのステップ">
+          <button type="button" class="step-pill-btn active" id="pstep-btn-0" onclick="selectProblemStep(0)">
+            <span class="step-pill-num">STEP 1</span>
+            <span class="step-pill-label">問題の発見</span>
+          </button>
+          <button type="button" class="step-pill-btn" id="pstep-btn-1" onclick="selectProblemStep(1)">
+            <span class="step-pill-num">STEP 2</span>
+            <span class="step-pill-label">問題の定義・解決方向の決定</span>
+          </button>
+          <button type="button" class="step-pill-btn" id="pstep-btn-2" onclick="selectProblemStep(2)">
+            <span class="step-pill-num">STEP 3</span>
+            <span class="step-pill-label">解決方法の提案・計画の立案</span>
+          </button>
+          <button type="button" class="step-pill-btn" id="pstep-btn-3" onclick="selectProblemStep(3)">
+            <span class="step-pill-num">STEP 4</span>
+            <span class="step-pill-label">結果の予測・計画の実行</span>
+          </button>
+          <button type="button" class="step-pill-btn" id="pstep-btn-4" onclick="selectProblemStep(4)">
+            <span class="step-pill-num">STEP 5</span>
+            <span class="step-pill-label">振り返り</span>
+          </button>
+        </div>
+
+        <div class="step-detail-box" aria-live="polite">
+          <div class="step-subpanel">
+            <span class="dik-badge" id="pstep-badge">STEP 1｜問題の発見</span>
+            <strong id="pstep-meaning">日常の違和感やデータから「ギャップ」に気づく</strong>
+            <p class="prop-card-sub" id="pstep-desc">
+              何が理想とズレているのか、観察や記録（データ）をもとに問題の存在をキャッチします。
+            </p>
+          </div>
+          <div class="step-subpanel">
+            <span class="dik-badge" style="background: var(--tertiary-container); color: var(--on-tertiary-container);">模擬店での具体例</span>
+            <strong id="pstep-case-title">昼休みに長蛇の列ができ、引き返すお客さんが多い</strong>
+            <p class="prop-card-sub" id="pstep-case-desc">
+              待ち時間を計ってみると平均20分。せっかく並んでも途中で帰ってしまう人が1時間に10人以上いることがわかった。
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2-3: PDCA Cycle + ICT -->
+      <article class="sticker-card orange card-wrapper">
+        <h3 class="subhead">2-3. PDCAサイクルとの関連 ＆ 情報技術（ICT）の活用</h3>
+        <p class="section-lead">
+          問題解決は1回で終わりではなく、<strong>P（計画）→ D（実行）→ C（評価）→ A（改善）</strong>のサイクルを回し続けることでどんどん精度が上がります。各ボタンをクリックして、5ステップとICTの活用法を確認しよう。
+        </p>
+
+        <div class="split-panel">
+          <div class="pdca-buttons" role="group" aria-label="PDCAサイクルの各段階">
+            <button type="button" class="pdca-btn active" data-phase="P" id="pdca-btn-P" onclick="selectPdca('P')">
+              <span class="pdca-letter">P｜Plan（計画）</span>
+              <span>ステップ ①〜③ に対応</span>
+            </button>
+            <button type="button" class="pdca-btn" data-phase="D" id="pdca-btn-D" onclick="selectPdca('D')">
+              <span class="pdca-letter">D｜Do（実行）</span>
+              <span>ステップ ④ に対応</span>
+            </button>
+            <button type="button" class="pdca-btn" data-phase="C" id="pdca-btn-C" onclick="selectPdca('C')">
+              <span class="pdca-letter">C｜Check（評価）</span>
+              <span>ステップ ⑤ に対応</span>
+            </button>
+            <button type="button" class="pdca-btn" data-phase="A" id="pdca-btn-A" onclick="selectPdca('A')">
+              <span class="pdca-letter">A｜Act（改善）</span>
+              <span>次の P へつなぐ</span>
+            </button>
+          </div>
+
+          <div class="prop-detail-well" aria-live="polite">
+            <strong id="pdca-detail-title">P（Plan：計画）＝ ステップ①発見・②定義・③計画</strong>
+            <p id="pdca-detail-body">
+              データをもとに問題の本質を突き止め、解決策の比較とスケジュール・役割分担の計画を立てます。
+            </p>
+            <div class="feedback-banner info" style="margin-top: var(--space-xs);">
+              <i data-lucide="laptop" aria-hidden="true"></i>
+              <span id="pdca-detail-ict">
+                <strong>ICTの活用：</strong>Webアンケートで意見を集め、共有ドキュメントやオンライン掲示板でアイデアと計画を全員で編集する。
+              </span>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Section 3: さまざまな発想法 -->
+    <section class="lesson-section reveal" id="sec-ideation" aria-labelledby="ideation-title">
+      <div class="section-header">
+        <span class="section-kicker orange">Section 03｜さまざまな発想法</span>
+        <h2 class="section-title orange" id="ideation-title">
+          アイデアを<em>「広げる（発散）」</em>手法と<em>「まとめる（収束）」</em>手法
+        </h2>
+        <p class="section-lead">
+          よい解決策を見つけるには、最初に自由な発想をたくさん生み出し（発散）、次にそれらを整理・構造化して本質をつかむ（収束）のがコツです。
+        </p>
+      </div>
+
+      <!-- 3-1: Brainstorming -->
+      <article class="sticker-card">
+        <div class="quiz-top-row">
+          <h3 class="subhead">3-1. ブレーンストーミング（発散の代表）— 4つの鉄則</h3>
+          <span class="chapter-badge">目的：質より量を重視してアイデアを出し切る</span>
+        </div>
+
+        <div class="bs-rule-grid">
+          <div class="bs-rule-card">
+            <span class="dik-badge">鉄則 1｜批判厳禁</span>
+            <strong>人の意見を否定しない</strong>
+            <p class="prop-card-sub">「それは予算的に無理」「前例がない」と否定すると発言が止まります。まずはすべて受け入れよう。</p>
+          </div>
+          <div class="bs-rule-card">
+            <span class="dik-badge" style="background: var(--secondary-container); color: var(--on-secondary-container);">鉄則 2｜自由奔放</span>
+            <strong>常識にとらわれない</strong>
+            <p class="prop-card-sub">突飛でユニークな意見ほど大歓迎！一見ムチャな案が、画期的な解決策のヒントになります。</p>
+          </div>
+          <div class="bs-rule-card">
+            <span class="dik-badge" style="background: var(--tertiary-container); color: var(--on-tertiary-container);">鉄則 3｜質より量</span>
+            <strong>とにかく数をたくさん出す</strong>
+            <p class="prop-card-sub">最初から100点満点を狙わず、制限時間内に付箋やメモを埋め尽くす勢いでアイデアを出します。</p>
+          </div>
+          <div class="bs-rule-card">
+            <span class="dik-badge">鉄則 4｜結合・発展</span>
+            <strong>他人のアイデアに乗っかる</strong>
+            <p class="prop-card-sub">「Aさんの案＋Bさんの案でこんなのは？」と意見を組み合わせたりアレンジしたりして広げます。</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3-2: KJ Method Interactive Simulator -->
+      <article class="sticker-card mint">
+        <div class="quiz-top-row">
+          <h3 class="subhead">3-2. KJ法（収束・整理の代表）— 4つの手順を動かしてみよう</h3>
+          <div class="segmented-row" role="group" aria-label="KJ法の手順を切り替える">
+            <button type="button" class="seg-btn mint active" id="kj-btn-0" onclick="selectKjStep(0)">1. カード化</button>
+            <button type="button" class="seg-btn mint" id="kj-btn-1" onclick="selectKjStep(1)">2. グループ化</button>
+            <button type="button" class="seg-btn mint" id="kj-btn-2" onclick="selectKjStep(2)">3. 表札づけ</button>
+            <button type="button" class="seg-btn mint" id="kj-btn-3" onclick="selectKjStep(3)">4. 図解化</button>
+          </div>
+        </div>
+
+        <p class="section-lead" id="kj-desc" aria-live="polite">
+          <strong>手順1｜カード化：</strong>付箋やカード<strong>1枚につき1つのアイデア・事実</strong>を簡潔に書き出します（まだバラバラの状態）。
+        </p>
+
+        <div class="kj-board" id="kj-board">
+          <!-- Dynamically updated by selectKjStep -->
+        </div>
+      </article>
+
+      <!-- 3-3: Mind Map -->
+      <article class="sticker-card orange card-wrapper">
+        <div class="quiz-top-row">
+          <h3 class="subhead">3-3. マインドマップ — 放射状に連想を広げる</h3>
+          <span class="chapter-badge" style="background: var(--tertiary-container); color: var(--on-tertiary-container);">中央から枝（ブランチ）へ</span>
+        </div>
+
+        <div class="split-panel">
+          <div>
+            <p class="section-lead">
+              紙の<strong>中央にテーマやイメージ</strong>を置き、そこから木が枝を伸ばすように<strong>放射状（ブランチ）</strong>へキーワードを広げていきます。下のブランチをクリックすると整理のポイントが表示されます。
+            </p>
+            <div class="lab-choices" style="margin-top: var(--space-md);">
+              <button type="button" class="btn btn-soft" onclick="selectMindBranch(0)">中心テーマ</button>
+              <button type="button" class="btn btn-primary" onclick="selectMindBranch(1)">広報・集客</button>
+              <button type="button" class="btn btn-secondary" onclick="selectMindBranch(2)">運営・動線</button>
+              <button type="button" class="btn btn-orange" onclick="selectMindBranch(3)">メニュー・体験</button>
+              <button type="button" class="btn btn-soft" onclick="selectMindBranch(4)">予算・準備</button>
+            </div>
+            <div class="prop-detail-well" style="margin-top: var(--space-md);" aria-live="polite">
+              <strong id="mm-title">マインドマップの3つのコツ</strong>
+              <p id="mm-body">
+                ① 中央に核となるテーマを描く ② 1本の枝には短い「キーワード」を1つ乗せる ③ カテゴリーごとに「色分け」して視覚的に関連をつかむ。
+              </p>
+            </div>
+          </div>
+
+          <div>
+            <svg class="svg-box" viewBox="0 0 460 280" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <!-- Branches -->
+              <path d="M 230 140 C 175 110, 145 72, 102 68" stroke="var(--primary)" stroke-width="5" fill="none" stroke-linecap="round" />
+              <path d="M 230 140 C 285 110, 315 72, 358 68" stroke="var(--secondary)" stroke-width="5" fill="none" stroke-linecap="round" />
+              <path d="M 230 140 C 285 170, 315 208, 358 212" stroke="var(--tertiary)" stroke-width="5" fill="none" stroke-linecap="round" />
+              <path d="M 230 140 C 175 170, 145 208, 102 212" stroke="var(--blue-fill)" stroke-width="5" fill="none" stroke-linecap="round" />
+
+              <!-- Sub-branches -->
+              <line x1="102" y1="68" x2="40" y2="42" stroke="var(--primary)" stroke-width="2.5" stroke-linecap="round" />
+              <line x1="102" y1="68" x2="36" y2="92" stroke="var(--primary)" stroke-width="2.5" stroke-linecap="round" />
+              <line x1="358" y1="68" x2="420" y2="42" stroke="var(--secondary)" stroke-width="2.5" stroke-linecap="round" />
+              <line x1="358" y1="68" x2="424" y2="92" stroke="var(--secondary)" stroke-width="2.5" stroke-linecap="round" />
+              <line x1="358" y1="212" x2="420" y2="188" stroke="var(--tertiary)" stroke-width="2.5" stroke-linecap="round" />
+              <line x1="358" y1="212" x2="424" y2="238" stroke="var(--tertiary)" stroke-width="2.5" stroke-linecap="round" />
+              <line x1="102" y1="212" x2="40" y2="188" stroke="var(--blue-fill)" stroke-width="2.5" stroke-linecap="round" />
+              <line x1="102" y1="212" x2="36" y2="238" stroke="var(--blue-fill)" stroke-width="2.5" stroke-linecap="round" />
+
+              <!-- Center Node -->
+              <rect x="164" y="110" width="132" height="60" rx="30" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="3" />
+              <text x="230" y="137" text-anchor="middle" font-size="13" font-weight="900" fill="var(--on-surface)">文化祭を</text>
+              <text x="230" y="155" text-anchor="middle" font-size="13" font-weight="900" fill="var(--primary)">大成功させる！</text>
+
+              <!-- Branch Labels -->
+              <rect x="64" y="50" width="76" height="32" rx="16" fill="var(--primary)" />
+              <text x="102" y="71" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-primary)">広報・集客</text>
+              <text x="36" y="34" font-size="11" font-weight="700" fill="var(--on-surface)">ポスター</text>
+              <text x="20" y="110" font-size="11" font-weight="700" fill="var(--on-surface)">SNS告知</text>
+
+              <rect x="320" y="50" width="76" height="32" rx="16" fill="var(--secondary)" />
+              <text x="358" y="71" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-secondary)">運営・動線</text>
+              <text x="394" y="34" font-size="11" font-weight="700" fill="var(--on-surface)">整理券</text>
+              <text x="390" y="110" font-size="11" font-weight="700" fill="var(--on-surface)">役割分担</text>
+
+              <rect x="314" y="196" width="88" height="32" rx="16" fill="var(--tertiary)" />
+              <text x="358" y="217" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-tertiary)">メニュー体験</text>
+              <text x="394" y="182" font-size="11" font-weight="700" fill="var(--on-surface)">フォト枠</text>
+              <text x="392" y="255" font-size="11" font-weight="700" fill="var(--on-surface)">限定セット</text>
+
+              <rect x="64" y="196" width="76" height="32" rx="16" fill="var(--primary-container)" />
+              <text x="102" y="217" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-primary-container)">予算・準備</text>
+              <text x="20" y="182" font-size="11" font-weight="700" fill="var(--on-surface)">原価計算</text>
+              <text x="20" y="255" font-size="11" font-weight="700" fill="var(--on-surface)">備品リスト</text>
+            </svg>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Section 4A: Interactive Lab -->
+    <section class="lesson-section reveal" id="sec-lab" aria-labelledby="lab-title">
+      <div class="section-header">
+        <span class="section-kicker">Interactive Lab｜ミニ体験シミュレーター</span>
+        <h2 class="section-title" id="lab-title">
+          知識を手を動かして試す！<em>仕分け体験ラボ</em>
+        </h2>
+        <p class="section-lead">
+          「メディアの3分類」と「データ・情報・知識の見分け方」をミニゲーム感覚でトレーニングしよう。
+        </p>
+      </div>
+
+      <article class="sticker-card">
+        <div class="quiz-top-row">
+          <div class="segmented-row" role="group" aria-label="体験ラボのモード選択">
+            <button type="button" class="seg-btn active" id="lab-mode-media" onclick="switchLabMode('media')">
+              メディア3分類 仕分け
+            </button>
+            <button type="button" class="seg-btn mint" id="lab-mode-dik" onclick="switchLabMode('dik')">
+              データ・情報・知識 判定
+            </button>
+          </div>
+          <span class="chapter-badge" id="lab-score-badge">スコア：0 / 0</span>
+        </div>
+
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill blue" id="lab-progress-bar"></div>
+        </div>
+
+        <div class="lab-prompt-box" id="lab-box">
+          <span class="dik-badge" id="lab-counter">第 1 問 / 9 問</span>
+          <div class="lab-item-text" id="lab-prompt-text">USBメモリ</div>
+          <p class="prop-card-sub" id="lab-prompt-hint">これは3つのメディアのうちどれにあたるでしょう？</p>
+          <div class="lab-choices" id="lab-choices-row">
+            <!-- Buttons rendered by JS -->
+          </div>
+        </div>
+
+        <div id="lab-feedback-area" aria-live="polite"></div>
+      </article>
+    </section>
+
+    <!-- Section 4B: 理解度チェック (4-Choice Quiz) -->
+    <section class="lesson-section reveal" id="sec-quiz" aria-labelledby="quiz-title">
+      <div class="section-header">
+        <span class="section-kicker orange">Check Test｜理解度チェック</span>
+        <h2 class="section-title orange" id="quiz-title">
+          全8問の4択クイズで<em>総仕上げ</em>しよう！
+        </h2>
+        <p class="section-lead">
+          選択肢をクリックすると、その場で正解と解説が表示されます。解答状況は自動で保存されます。
+        </p>
+      </div>
+
+      <article class="sticker-card orange">
+        <div class="quiz-top-row">
+          <strong id="quiz-progress-label">進捗：0 / 8 問解答済み（正解 0 問）</strong>
+          <button type="button" class="btn btn-soft" id="quiz-reset-btn" onclick="resetQuiz(this)">
+            <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+            クイズをやり直す
+          </button>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill orange" id="quiz-progress-bar"></div>
+        </div>
+      </article>
+
+      <div class="quiz-grid" id="quiz-container">
+        <!-- Rendered by JS -->
+      </div>
+
+      <div class="score-summary" id="quiz-summary" aria-live="polite">
+        <div>
+          <span class="section-kicker orange">現在のスコア</span>
+          <div class="score-number" id="summary-score-text">0 / 8 問正解</div>
+          <p class="prop-card-sub" id="summary-rank-text">まずは1問目からチャレンジしてみよう！</p>
+        </div>
+        <a class="btn btn-primary" href="#top">
+          <i data-lucide="arrow-up" aria-hidden="true"></i>
+          ページトップへ戻る
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>出典・参考：高等学校「新編情報Ⅰ」第1章（01 情報とメディアの特性／02 問題解決の流れ／03 さまざまな発想法）</span>
+    <span>情報Ⅰ｜第1章 01-03 学習サポートページ</span>
+  </footer>
+
+  <api-shim></api-shim>
+  <script>
+    const dikScenarios = [
+      {
+        data: `降水確率 80% ／ 最高気温 13℃`,
+        info: `午後から本降りの雨になり、気温も低く肌寒い。`,
+        know: `折りたたみ傘だけでなく防水の上着を着て、余裕を持って登校しよう。`
+      },
+      {
+        data: `英語 58点 ／ クラス平均 64点 ／ 長文大問4 2/20点`,
+        info: `平均点より6点低く、特に長文読解で時間が足りなくなっている。`,
+        know: `毎日15分の速読トレーニングと、大問ごとの時間配分ルールを決めて練習しよう。`
+      },
+      {
+        data: `焼きそば：12時台に45食完売 ／ 材料残り 0`,
+        info: `昼休みに注文が集中して品切れになり、機会損失が出ている。`,
+        know: `明日は仕入れ量を1.3倍に増やし、11時半から前倒しで調理を始めよう。`
+      }
+    ];
+
+    const infoProperties = [
+      {
+        title: `1. 形がない（無形性）`,
+        body: `情報にはモノのような形や重さがなく、直接触ったり目で見たりすることはできません。そのため、文字・音声・画像などの「表現メディア」を使って初めて人から人へ伝えられます。`,
+        example: `身近な例：頭の中にある素晴らしい企画も、メモやイラストに表現して初めて仲間と共有できる。`
+      },
+      {
+        title: `2. 残存性（消えない）`,
+        body: `リンゴを人にあげると自分の手元からなくなりますが、情報は他人に伝えても自分の手元から消えません。同じ情報を何度でも利用・共有できるのが大きな強みです。`,
+        example: `身近な例：友達にテスト範囲を教えても、自分の覚えた内容はなくならず、お互いが情報を持てる。`
+      },
+      {
+        title: `3. 複製性（増やしやすい）`,
+        body: `特にデジタル化された情報は、コピーしても品質がまったく劣化せず、ほぼコストゼロで同じものを何個でも簡単に複製できます。`,
+        example: `身近な例：写真のコピーやファイルの複製がすぐできる一方、著作権のルールを守る意識が欠かせない。`
+      },
+      {
+        title: `4. 伝播性（広がりやすい）`,
+        body: `SNSやインターネットを通じて、情報が短時間で世界中に一気に広がります。一度拡散すると完全に取り消したり回収したりするのは非常に困難です。`,
+        example: `身近な例：「軽い気持ちで投稿した写真やウワサ」がリポストで広がり、デジタルタトゥーとして残ることがある。`
+      },
+      {
+        title: `5. 個別性（受け手や立場で価値が変わる）`,
+        body: `まったく同じ情報であっても、それを受け取る人の立場・知識・状況によって、価値や意味が大きく変わります。`,
+        example: `身近な例：「明日は雨」という情報は、遠足を控えた高校生には残念な情報だが、水不足に悩む農家にはうれしい情報になる。`
+      }
+    ];
+
+    const problemSteps = [
+      {
+        badge: `STEP 1｜問題の発見`,
+        meaning: `日常の違和感やデータから「ギャップ」に気づく`,
+        desc: `理想と現状のあいだにどんな差があるのかを、観察や記録（データ）をもとに見つけ出します。`,
+        caseTitle: `昼休みに長蛇の列ができ、引き返すお客さんが多い`,
+        caseDesc: `待ち時間を計ってみると平均20分。せっかく並んでも途中で帰ってしまう人が1時間に10人以上いることがわかった。`
+      },
+      {
+        badge: `STEP 2｜問題の定義・解決方向の決定`,
+        meaning: `本当の原因を分析し、何を変えるか決める`,
+        desc: `表面的な現象だけでなく「なぜそうなっているのか」を分析し、解決の目標・方向性を明確に定めます。`,
+        caseTitle: `原因は「鉄板の焼き時間」と「会計のもたつき」`,
+        caseDesc: `作業を分解したところ、調理に4分・会計とお釣り渡しに2分かかっていた。「待ち時間5分以内」を目標に決める。`
+      },
+      {
+        badge: `STEP 3｜解決方法の提案・計画の立案`,
+        meaning: `複数のアイデアを比べ、実行できる計画を立てる`,
+        desc: `発想法を使って解決策を出し合い、コスト・手間・効果を比較して手順や役割分担・スケジュールを決めます。`,
+        caseTitle: `事前予約（整理券）＋パック詰め先行＋キャッシュレス風チケット`,
+        caseDesc: `調理係2名・盛り付け2名・会計案内2名に分担し、ピーク前の11:30から作り置きを始める計画を作成。`
+      },
+      {
+        badge: `STEP 4｜結果の予測・計画の実行`,
+        meaning: `リスクを予測したうえで計画を実行する`,
+        desc: `実行前に「混雑時に整理券が余ったらどうするか」などの結果をシミュレーション・予測してから、本番で実行します。`,
+        caseTitle: `シミュレーション後に役割分担をスタート！`,
+        caseDesc: `「作り置きが冷めないか」を保温ケースで対策したうえで実行し、行列の人数と待ち時間を記録する。`
+      },
+      {
+        badge: `STEP 5｜振り返り`,
+        meaning: `結果を検証し、次の改善へつなげる`,
+        desc: `目標だった理想の状態にどれだけ近づいたかをデータで評価し、残った課題を次の改善（PDCA）に活かします。`,
+        caseTitle: `待ち時間は平均4分に短縮！次の課題も発見`,
+        caseDesc: `目標を達成したが、「整理券の配布場所がわかりにくい」という声が出たので、案内看板を大きくするよう改善した。`
+      }
+    ];
+
+    const pdcaData = {
+      P: {
+        title: `P（Plan：計画）＝ ステップ①発見・②定義・③計画`,
+        body: `データをもとに問題の本質を突き止め、解決策の比較とスケジュール・役割分担の計画を立てます。`,
+        ict: `ICTの活用：Webアンケートで意見を集め、共有ドキュメントやオンライン掲示板でアイデアと計画を全員で編集する。`
+      },
+      D: {
+        title: `D（Do：実行）＝ ステップ④結果の予測・計画の実行`,
+        body: `計画を実行する前に表計算などで結果を予測し、安全・確実に行動へ移して経過データも記録します。`,
+        ict: `ICTの活用：表計算ソフトで売上や待ち時間をシミュレーションし、チャットや共有スケジュールで進捗をリアルタイム共有する。`
+      },
+      C: {
+        title: `C（Check：評価）＝ ステップ⑤振り返り`,
+        body: `計画どおりに進んだか、理想の状態にどれだけ近づいたかを客観的な数値やアンケートで検証します。`,
+        ict: `ICTの活用：実行後に集めたデータをグラフ化して可視化し、目標との達成度を一目で比較する。`
+      },
+      A: {
+        title: `A（Act：改善）＝ 次の P へつなぐ改善アクション`,
+        body: `評価で見つかった改善点や新しい課題をまとめ、計画を修正したり次のサイクル（Plan）へ反映させたりします。`,
+        ict: `ICTの活用：改善レポートをクラウドに蓄積し、次回のプロジェクトや後輩が知識として再利用できるようにする。`
+      }
+    };
+
+    const kjStages = [
+      {
+        desc: `手順1｜カード化：付箋やカード1枚につき1つのアイデア・事実を簡潔に書き出します（まだバラバラの状態）。`,
+        groups: [
+          { tag: `未整理のカード`, theme: ``, notes: [`ポスターが地味で目立たない`, `レジのお釣りに時間がかかる`] },
+          { tag: `未整理のカード`, theme: `mint`, notes: [`SNSでの告知が直前すぎた`, `メニュー表の文字が小さい`] },
+          { tag: `未整理のカード`, theme: `orange`, notes: [`焼き担当が1人しかいない`, `並ぶ場所が通路をふさいでいる`] }
+        ]
+      },
+      {
+        desc: `手順2｜グループ化：似ている内容や関連が深いカード同士を近くに集めて、仲間分けします。`,
+        groups: [
+          { tag: `グループ A`, theme: ``, notes: [`ポスターが地味で目立たない`, `SNSでの告知が直前すぎた`, `メニュー表の文字が小さい`] },
+          { tag: `グループ B`, theme: `mint`, notes: [`レジのお釣りに時間がかかる`, `焼き担当が1人しかいない`] },
+          { tag: `グループ C`, theme: `orange`, notes: [`並ぶ場所が通路をふさいでいる`] }
+        ]
+      },
+      {
+        desc: `手順3｜表札づけ：まとめたグループ全体に共通するテーマや見出し（表札）をつけます。`,
+        groups: [
+          { tag: `表札：広報・見せ方の不足`, theme: ``, notes: [`ポスターが地味で目立たない`, `SNSでの告知が直前すぎた`, `メニュー表の文字が小さい`] },
+          { tag: `表札：調理と会計の回転率低下`, theme: `mint`, notes: [`レジのお釣りに時間がかかる`, `焼き担当が1人しかいない`] },
+          { tag: `表札：待機列の動線設計ミス`, theme: `orange`, notes: [`並ぶ場所が通路をふさいでいる`] }
+        ]
+      },
+      {
+        desc: `手順4｜図解化：表札同士の関係（原因→結果・相互関係）を矢印などで図解し、解決策の全体像をつかみます。`,
+        groups: [
+          { tag: `原因①：事前準備・広報`, theme: ``, notes: [`【表札】広報・見せ方の不足`, `→ メニューを事前に周知して注文迷いを減らす`] },
+          { tag: `原因②：当日のオペレーション`, theme: `mint`, notes: [`【表札】調理と会計の回転率低下`, `→ 増員と価格のキリの良さで処理速度UP`] },
+          { tag: `結果・対策：行列の解消へ`, theme: `orange`, notes: [`【表札】待機列の動線設計ミス`, `①＋②の解決で列自体を短くし整理券を導入！`] }
+        ]
+      }
+    ];
+
+    const mindBranches = [
+      {
+        title: `マインドマップの3つのコツ`,
+        body: `① 中央に核となるテーマを描く ② 1本の枝には短い「キーワード」を1つ乗せる ③ カテゴリーごとに「色分け」して視覚的に関連をつかむ。`
+      },
+      {
+        title: `青のブランチ｜広報・集客`,
+        body: `「ポスター」「SNS告知」のように単語で広げることで、「誰に・いつ・どこで伝えるか」の関連アイデアが芋づる式に出てきます。`
+      },
+      {
+        title: `ミントのブランチ｜運営・動線`,
+        body: `「整理券」「役割分担」からさらに「配布時刻」「交代シフト」へと細い枝を伸ばしていくと、計画漏れを防げます。`
+      },
+      {
+        title: `オレンジのブランチ｜メニュー・体験`,
+        body: `「フォト枠」「限定セット」など楽しいアイデアも色分けした枝に書き込むと、企画の魅力と実現方法のバランスが見えます。`
+      },
+      {
+        title: `水色のブランチ｜予算・準備`,
+        body: `「原価計算」「備品リスト」の枝を伸ばして必要な金額と買い出し担当を整理しておけば、赤字や準備不足を防げます。`
+      }
+    ];
+
+    const labMediaItems = [
+      { prompt: `USBメモリ`, answer: `記録`, explain: `USBメモリはデータを保存・蓄積しておく「記録メディア」です。` },
+      { prompt: `動画（映像と音で表現）`, answer: `表現`, explain: `動画は情報を人間が知覚できる形に表す「表現メディア」です。` },
+      { prompt: `光ファイバ`, answer: `伝達`, explain: `光ファイバは高速でデータを遠方へ運ぶ「伝達メディア」です。` },
+      { prompt: `文字`, answer: `表現`, explain: `文字や数値、音声、静止画は情報を形にする「表現メディア」です。` },
+      { prompt: `クラウドストレージ`, answer: `記録`, explain: `クラウドストレージはネットワーク上にデータを保存・蓄積する「記録メディア」です。` },
+      { prompt: `テレビ放送の電波`, answer: `伝達`, explain: `テレビやラジオの電波は離れた場所へ情報を運ぶ「伝達メディア」です。` },
+      { prompt: `音声（アナウンス）`, answer: `表現`, explain: `声や効果音は情報を耳でわかるように表す「表現メディア」です。` },
+      { prompt: `紙の手帳・ノート`, answer: `記録`, explain: `手帳やノートはメモを書き留めて後で見返す「記録メディア」です。` },
+      { prompt: `Web会議の通信回線（Wi-Fi / 5G）`, answer: `伝達`, explain: `Wi-Fiや5Gなどの通信回線は情報をリアルタイムに運ぶ「伝達メディア」です。` }
+    ];
+
+    const labDikItems = [
+      { prompt: `「降水確率 90%」「最高気温 10℃」`, answer: `データ`, explain: `数値や事実そのものだけで、まだ意味付けや判断が加わっていないので「データ」です。` },
+      { prompt: `「午後から強い雨で真冬並みに冷え込む」`, answer: `情報`, explain: `気象データに「雨・冷え込む」という意味や価値が加わっているため「情報」です。` },
+      { prompt: `「冷え込む雨の日は防寒具と長靴で早めに家を出るべきだ」`, answer: `知識`, explain: `複数の情報を体系化し、次の判断や行動の指針として使える形になっているので「知識」です。` },
+      { prompt: `「昨日の購買部のパン売上：メロンパン 42個」`, answer: `データ`, explain: `記録された個数という事実の集まりなので「データ」にあたります。` },
+      { prompt: `「メロンパンは昼休み開始10分で売り切れるほど人気が高い」`, answer: `情報`, explain: `売上と時刻のデータが結びつき、「人気が高い」という意味が読み取れる「情報」です。` },
+      { prompt: `「人気商品は発注数を1.5倍にし、陳列場所を入口近くに変えると売上が伸びる」`, answer: `知識`, explain: `得られた情報をもとに法則化し、次の発注や販売戦略の判断に使える「知識」です。` }
+    ];
+
+    const quizQuestions = [
+      {
+        tag: `01 情報とメディア`,
+        question: `観察や測定で得られた生の数値や文字である「データ」に、意味や価値を付加したものを何というか。`,
+        options: [`情報`, `知識`, `記録メディア`, `アルゴリズム`],
+        correct: 0,
+        explain: `データに意味や文脈を付加したものが「情報」です。さらに複数の情報を整理・体系化して判断や行動に使えるようにしたものが「知識」です。`
+      },
+      {
+        tag: `01 情報とメディア`,
+        question: `情報の特性のうち、「他人に伝えても元の情報が自分のもとからなくならず、そのまま残り続ける性質」を何というか。`,
+        options: [`複製性`, `残存性`, `伝播性`, `個別性`],
+        correct: 1,
+        explain: `モノは人に渡すと手元からなくなりますが、情報は共有しても消えずに残り続けるため「残存性（消えない性質）」と呼びます。`
+      },
+      {
+        tag: `01 情報とメディア`,
+        question: `「同じテスト中止の連絡でも、明日テストがある生徒には重要だが、卒業生には重要ではない」ことと最も関係が深い情報の特性はどれか。`,
+        options: [`無形性（形がない）`, `複製性（増やしやすい）`, `伝播性（広がりやすい）`, `個別性（受け手や立場で価値が変わる）`],
+        correct: 3,
+        explain: `同じ情報であっても、受け手の状況・立場・知識によって価値や重要度が変わる性質を「個別性（相対性）」といいます。`
+      },
+      {
+        tag: `01 情報とメディア`,
+        question: `メディアの3つの分類のうち、「文字・音声・静止画・動画」が属する分類と、「USBメモリ・クラウドストレージ」が属する分類の正しい組み合わせはどれか。`,
+        options: [
+          `表現メディア ／ 記録メディア`,
+          `伝達メディア ／ 表現メディア`,
+          `記録メディア ／ 伝達メディア`,
+          `表現メディア ／ 伝達メディア`
+        ],
+        correct: 0,
+        explain: `情報を五感で受け取れる形に表すのが「表現メディア（文字・音声・画像など）」、情報を保存・蓄積するのが「記録メディア（USBメモリ・クラウドなど）」です。`
+      },
+      {
+        tag: `02 問題解決の流れ`,
+        question: `問題解決において「問題」とはどのように定義されるか。最も適切なものを選べ。`,
+        options: [
+          `誰かが困っているという主観的な感情のこと`,
+          `「現状（今の状態）」と「理想（あるべき姿）」のギャップ（差）のこと`,
+          `コンピュータやインターネットで発生するエラーのこと`,
+          `過去に失敗した出来事の記録のこと`
+        ],
+        correct: 1,
+        explain: `問題とは「現状」と「理想（目標）」とのあいだにあるギャップ（差）のことです。両者を具体化することで、解決すべき課題が明確になります。`
+      },
+      {
+        tag: `02 問題解決の流れ`,
+        question: `問題解決の5つのステップを正しい順番に並べたとき、3番目と4番目にあたる組み合わせはどれか。（①問題の発見 → ②問題の定義・解決方向の決定 → ③？ → ④？ → ⑤振り返り）`,
+        options: [
+          `③ 結果の予測・計画の実行 → ④ 解決方法の提案・計画の立案`,
+          `③ 解決方法の提案・計画の立案 → ④ 結果の予測・計画の実行`,
+          `③ PDCAのC（評価） → ④ PDCAのA（改善）`,
+          `③ データの収集 → ④ メディアの分類`
+        ],
+        correct: 1,
+        explain: `正しい流れは「①問題の発見 → ②問題の定義・解決方向の決定 → ③解決方法の提案・計画の立案 → ④結果の予測・計画の実行 → ⑤振り返り」です。`
+      },
+      {
+        tag: `03 発想法`,
+        question: `ブレーンストーミングを効果的に行うための「4つの鉄則」に含まれないものはどれか。`,
+        options: [
+          `批判厳禁（他人の意見を否定しない）`,
+          `自由奔放（突飛なアイデアも歓迎する）`,
+          `量より質（最初から完璧な1案だけを出す）`,
+          `結合・発展（他人のアイデアに乗っかる）`
+        ],
+        correct: 2,
+        explain: `ブレーンストーミングの鉄則は「質より量」です！最初から完璧さを求めると意見が出にくくなるため、まずは数をたくさん出すことが大切です。`
+      },
+      {
+        tag: `03 発想法`,
+        question: `KJ法とマインドマップの特徴の組み合わせとして、正しいものはどれか。`,
+        options: [
+          `KJ法：1枚に1つのアイデアを書いてグループ化・表札づけ・図解化する ／ マインドマップ：中央から放射状にキーワードを広げる`,
+          `KJ法：中央から放射状にキーワードを広げる ／ マインドマップ：1枚に1つのアイデアを書いて表札をつける`,
+          `KJ法：批判しながらアイデアを1つに絞る ／ マインドマップ：文章を長々と箇条書きにする`,
+          `KJ法：表計算ソフトでグラフを作る ／ マインドマップ：通信速度を測る`
+        ],
+        correct: 0,
+        explain: `KJ法はカード化→グループ化→表札づけ→図解化で情報を整理（収束）する手法、マインドマップは中心テーマから枝（ブランチ）を放射状に伸ばして連想を広げる手法です。`
+      }
+    ];
+
+    let appState = {
+      dikIndex: 0,
+      propIndex: 0,
+      problemStep: 0,
+      pdcaPhase: `P`,
+      kjStep: 0,
+      mindBranch: 0,
+      labMode: `media`,
+      labIndex: 0,
+      labCorrect: 0,
+      labAnswered: 0,
+      labLocked: false,
+      quizAnswers: Array(quizQuestions.length).fill(null)
+    };
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Ignore persistence errors in standalone preview
+        }
+      }
+    }
+
+    function selectDikScenario(idx) {
+      const item = dikScenarios[idx];
+      if (!item) return;
+      appState.dikIndex = idx;
+
+      const dEl = document.getElementById(`dik-data`);
+      const iEl = document.getElementById(`dik-info`);
+      const kEl = document.getElementById(`dik-know`);
+      if (dEl) dEl.textContent = item.data;
+      if (iEl) iEl.textContent = item.info;
+      if (kEl) kEl.textContent = item.know;
+
+      for (let i = 0; i < dikScenarios.length; i++) {
+        const btn = document.getElementById(`dik-btn-` + i);
+        if (btn) btn.classList.toggle(`active`, i === idx);
+      }
+      persistState();
+    }
+
+    function selectInfoProp(idx) {
+      const item = infoProperties[idx];
+      if (!item) return;
+      appState.propIndex = idx;
+
+      const tEl = document.getElementById(`prop-detail-title`);
+      const bEl = document.getElementById(`prop-detail-body`);
+      const eEl = document.getElementById(`prop-detail-example`);
+      if (tEl) tEl.textContent = item.title;
+      if (bEl) bEl.textContent = item.body;
+      if (eEl) eEl.textContent = item.example;
+
+      for (let i = 0; i < infoProperties.length; i++) {
+        const btn = document.getElementById(`prop-btn-` + i);
+        if (btn) btn.classList.toggle(`active`, i === idx);
+      }
+      persistState();
+    }
+
+    function selectProblemStep(idx) {
+      const item = problemSteps[idx];
+      if (!item) return;
+      appState.problemStep = idx;
+
+      const bEl = document.getElementById(`pstep-badge`);
+      const mEl = document.getElementById(`pstep-meaning`);
+      const dEl = document.getElementById(`pstep-desc`);
+      const ctEl = document.getElementById(`pstep-case-title`);
+      const cdEl = document.getElementById(`pstep-case-desc`);
+      if (bEl) bEl.textContent = item.badge;
+      if (mEl) mEl.textContent = item.meaning;
+      if (dEl) dEl.textContent = item.desc;
+      if (ctEl) ctEl.textContent = item.caseTitle;
+      if (cdEl) cdEl.textContent = item.caseDesc;
+
+      for (let i = 0; i < problemSteps.length; i++) {
+        const btn = document.getElementById(`pstep-btn-` + i);
+        if (btn) btn.classList.toggle(`active`, i === idx);
+      }
+      persistState();
+    }
+
+    function selectPdca(phase) {
+      const item = pdcaData[phase];
+      if (!item) return;
+      appState.pdcaPhase = phase;
+
+      const tEl = document.getElementById(`pdca-detail-title`);
+      const bEl = document.getElementById(`pdca-detail-body`);
+      const iEl = document.getElementById(`pdca-detail-ict`);
+      if (tEl) tEl.textContent = item.title;
+      if (bEl) bEl.textContent = item.body;
+      if (iEl) iEl.textContent = item.ict;
+
+      const phases = [`P`, `D`, `C`, `A`];
+      phases.forEach((p) => {
+        const btn = document.getElementById(`pdca-btn-` + p);
+        if (btn) btn.classList.toggle(`active`, p === phase);
+      });
+      persistState();
+    }
+
+    function selectKjStep(idx) {
+      const item = kjStages[idx];
+      if (!item) return;
+      appState.kjStep = idx;
+
+      const descEl = document.getElementById(`kj-desc`);
+      const boardEl = document.getElementById(`kj-board`);
+      if (descEl) descEl.textContent = item.desc;
+      if (boardEl) {
+        boardEl.innerHTML = item.groups.map((grp) => {
+          const notesHtml = grp.notes.map((n) => `<div class="kj-note">${n}</div>`).join(``);
+          return `
+            <div class="kj-group ${grp.theme}">
+              <span class="kj-header-tag">${grp.tag}</span>
+              ${notesHtml}
+            </div>
+          `;
+        }).join(``);
+      }
+
+      for (let i = 0; i < kjStages.length; i++) {
+        const btn = document.getElementById(`kj-btn-` + i);
+        if (btn) btn.classList.toggle(`active`, i === idx);
+      }
+      persistState();
+    }
+
+    function selectMindBranch(idx) {
+      const item = mindBranches[idx];
+      if (!item) return;
+      appState.mindBranch = idx;
+      const tEl = document.getElementById(`mm-title`);
+      const bEl = document.getElementById(`mm-body`);
+      if (tEl) tEl.textContent = item.title;
+      if (bEl) bEl.textContent = item.body;
+      persistState();
+    }
+
+    function getCurrentLabList() {
+      return appState.labMode === `media` ? labMediaItems : labDikItems;
+    }
+
+    function renderLab() {
+      const list = getCurrentLabList();
+      const idx = appState.labIndex;
+      const modeMediaBtn = document.getElementById(`lab-mode-media`);
+      const modeDikBtn = document.getElementById(`lab-mode-dik`);
+      if (modeMediaBtn) modeMediaBtn.classList.toggle(`active`, appState.labMode === `media`);
+      if (modeDikBtn) modeDikBtn.classList.toggle(`active`, appState.labMode === `dik`);
+
+      const scoreBadge = document.getElementById(`lab-score-badge`);
+      if (scoreBadge) {
+        scoreBadge.textContent = `スコア：${appState.labCorrect} / ${appState.labAnswered}`;
+      }
+
+      const bar = document.getElementById(`lab-progress-bar`);
+      if (bar) {
+        const pct = Math.round((Math.min(idx, list.length) / list.length) * 100);
+        bar.style.width = `${pct}%`;
+        bar.className = appState.labMode === `media` ? `progress-fill blue` : `progress-fill`;
+      }
+
+      const counterEl = document.getElementById(`lab-counter`);
+      const textEl = document.getElementById(`lab-prompt-text`);
+      const hintEl = document.getElementById(`lab-prompt-hint`);
+      const choicesEl = document.getElementById(`lab-choices-row`);
+      const fbEl = document.getElementById(`lab-feedback-area`);
+
+      if (!counterEl || !textEl || !hintEl || !choicesEl || !fbEl) return;
+
+      if (idx >= list.length) {
+        counterEl.textContent = `チャレンジ完了！`;
+        textEl.textContent = `${list.length}問中 ${appState.labCorrect}問 正解しました！`;
+        hintEl.textContent = `もう一度練習するか、上のボタンで別モードに切り替えられます。`;
+        choicesEl.innerHTML = `<button type="button" class="btn btn-primary" onclick="restartLab()">このモードを最初からやり直す</button>`;
+        if (bar) bar.style.width = `100%`;
+        return;
+      }
+
+      const current = list[idx];
+      counterEl.textContent = `第 ${idx + 1} 問 / ${list.length} 問`;
+      textEl.textContent = current.prompt;
+      hintEl.textContent = appState.labMode === `media`
+        ? `これは「表現」「伝達」「記録」メディアのうちどれにあたるでしょう？`
+        : `この文例は「データ」「情報」「知識」のどれにあたるでしょう？`;
+
+      const options = appState.labMode === `media`
+        ? [
+            { val: `表現`, label: `表現メディア`, cls: `btn-primary` },
+            { val: `伝達`, label: `伝達メディア`, cls: `btn-secondary` },
+            { val: `記録`, label: `記録メディア`, cls: `btn-orange` }
+          ]
+        : [
+            { val: `データ`, label: `データ（Data）`, cls: `btn-primary` },
+            { val: `情報`, label: `情報（Information）`, cls: `btn-secondary` },
+            { val: `知識`, label: `知識（Knowledge）`, cls: `btn-orange` }
+          ];
+
+      choicesEl.innerHTML = options.map((opt) => `
+        <button type="button" class="btn ${opt.cls}" ${appState.labLocked ? `disabled` : ``} onclick="submitLabAnswer('${opt.val}')">
+          ${opt.label}
+        </button>
+      `).join(``);
+    }
+
+    function switchLabMode(mode) {
+      appState.labMode = mode;
+      appState.labIndex = 0;
+      appState.labCorrect = 0;
+      appState.labAnswered = 0;
+      appState.labLocked = false;
+      const fbEl = document.getElementById(`lab-feedback-area`);
+      if (fbEl) fbEl.innerHTML = ``;
+      renderLab();
+      persistState();
+    }
+
+    function submitLabAnswer(chosen) {
+      if (appState.labLocked) return;
+      const list = getCurrentLabList();
+      const current = list[appState.labIndex];
+      if (!current) return;
+
+      const isOk = chosen === current.answer;
+      appState.labAnswered += 1;
+      if (isOk) appState.labCorrect += 1;
+      appState.labLocked = true;
+
+      const fbEl = document.getElementById(`lab-feedback-area`);
+      if (fbEl) {
+        fbEl.innerHTML = `
+          <div class="feedback-banner ${isOk ? `ok` : `ng`}">
+            <span>
+              <strong>${isOk ? `正解！` : `おしい！正解は「${current.answer}」です。`}</strong>
+              ${current.explain}
+            </span>
+          </div>
+          <div style="margin-top: var(--space-sm);">
+            <button type="button" class="btn btn-primary" onclick="nextLabQuestion()">
+              ${appState.labIndex + 1 < list.length ? `次の問題へ進む` : `結果を見る`}
+            </button>
+          </div>
+        `;
+      }
+      renderLab();
+      persistState();
+    }
+
+    function nextLabQuestion() {
+      appState.labIndex += 1;
+      appState.labLocked = false;
+      const fbEl = document.getElementById(`lab-feedback-area`);
+      if (fbEl) fbEl.innerHTML = ``;
+      renderLab();
+      persistState();
+    }
+
+    function restartLab() {
+      appState.labIndex = 0;
+      appState.labCorrect = 0;
+      appState.labAnswered = 0;
+      appState.labLocked = false;
+      const fbEl = document.getElementById(`lab-feedback-area`);
+      if (fbEl) fbEl.innerHTML = ``;
+      renderLab();
+      persistState();
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById(`quiz-container`);
+      if (!container) return;
+
+      const letters = [`A`, `B`, `C`, `D`];
+      let answeredCount = 0;
+      let correctCount = 0;
+
+      const cardsHtml = quizQuestions.map((q, qIdx) => {
+        const chosen = appState.quizAnswers[qIdx];
+        const isAnswered = chosen !== null && chosen !== undefined;
+        if (isAnswered) {
+          answeredCount += 1;
+          if (chosen === q.correct) correctCount += 1;
+        }
+
+        const optsHtml = q.options.map((optText, oIdx) => {
+          let cls = `quiz-opt-btn`;
+          if (isAnswered) {
+            if (oIdx === chosen && oIdx === q.correct) cls += ` selected-ok`;
+            else if (oIdx === chosen && oIdx !== q.correct) cls += ` selected-ng`;
+            else if (oIdx === q.correct) cls += ` reveal-ok`;
+          }
+          return `
+            <button type="button" class="${cls}" ${isAnswered ? `disabled` : ``} onclick="answerQuiz(${qIdx}, ${oIdx})">
+              <span class="opt-letter">${letters[oIdx]}</span>
+              <span>${optText}</span>
+            </button>
+          `;
+        }).join(``);
+
+        let feedbackHtml = ``;
+        if (isAnswered) {
+          const isRight = chosen === q.correct;
+          feedbackHtml = `
+            <div class="feedback-banner ${isRight ? `ok` : `ng`}">
+              <span>
+                <strong>${isRight ? `正解！` : `不正解（正解：${letters[q.correct]}）`}</strong>
+                ${q.explain}
+              </span>
+            </div>
+          `;
+        }
+
+        return `
+          <article class="quiz-card">
+            <div class="quiz-top-row">
+              <span class="chapter-badge">${q.tag}</span>
+              <span class="prop-card-sub">Q${qIdx + 1} / ${quizQuestions.length}</span>
+            </div>
+            <h3 class="subhead">${q.question}</h3>
+            <div class="quiz-options">${optsHtml}</div>
+            ${feedbackHtml}
+          </article>
+        `;
+      }).join(``);
+
+      container.innerHTML = cardsHtml;
+
+      const labelEl = document.getElementById(`quiz-progress-label`);
+      const barEl = document.getElementById(`quiz-progress-bar`);
+      const scoreEl = document.getElementById(`summary-score-text`);
+      const rankEl = document.getElementById(`summary-rank-text`);
+
+      if (labelEl) {
+        labelEl.textContent = `進捗：${answeredCount} / ${quizQuestions.length} 問解答済み（正解 ${correctCount} 問）`;
+      }
+      if (barEl) {
+        barEl.style.width = `${Math.round((answeredCount / quizQuestions.length) * 100)}%`;
+      }
+      if (scoreEl) {
+        scoreEl.textContent = `${correctCount} / ${quizQuestions.length} 問正解`;
+      }
+      if (rankEl) {
+        if (answeredCount === 0) {
+          rankEl.textContent = `まずは1問目からチャレンジしてみよう！`;
+        } else if (answeredCount < quizQuestions.length) {
+          rankEl.textContent = `あと ${quizQuestions.length - answeredCount} 問！最後まで解いて理解を深めよう。`;
+        } else if (correctCount === quizQuestions.length) {
+          rankEl.textContent = `パーフェクト！情報Ⅰ 第1章 01-03 を完全にマスターしました！`;
+        } else if (correctCount >= 6) {
+          rankEl.textContent = `素晴らしい理解度です！間違えた問題の解説も復習しておこう。`;
+        } else {
+          rankEl.textContent = `ナイスチャレンジ！上の解説や図解をもう一度確認して再挑戦しよう。`;
+        }
+      }
+    }
+
+    function answerQuiz(qIdx, oIdx) {
+      if (appState.quizAnswers[qIdx] !== null && appState.quizAnswers[qIdx] !== undefined) return;
+      appState.quizAnswers[qIdx] = oIdx;
+      renderQuiz();
+      persistState();
+    }
+
+    function resetQuiz(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `もう一度クリックしてリセット`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true"></i> クイズをやり直す`;
+      }
+      appState.quizAnswers = Array(quizQuestions.length).fill(null);
+      renderQuiz();
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+      persistState();
+    }
+
+    function setupScrollReveal() {
+      const els = document.querySelectorAll(`.reveal`);
+      if (!(`IntersectionObserver` in window)) {
+        els.forEach((el) => el.classList.add(`visible`));
+        return;
+      }
+      const io = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`visible`);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      els.forEach((el) => io.observe(el));
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign({}, appState, saved);
+            if (!Array.isArray(appState.quizAnswers) || appState.quizAnswers.length !== quizQuestions.length) {
+              appState.quizAnswers = Array(quizQuestions.length).fill(null);
+            }
+          }
+        } catch (err) {
+          // Use default state
+        }
+      }
+
+      selectDikScenario(appState.dikIndex || 0);
+      selectInfoProp(appState.propIndex || 0);
+      selectProblemStep(appState.problemStep || 0);
+      selectPdca(appState.pdcaPhase || `P`);
+      selectKjStep(appState.kjStep || 0);
+      selectMindBranch(appState.mindBranch || 0);
+      renderLab();
+      renderQuiz();
+      setupScrollReveal();
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

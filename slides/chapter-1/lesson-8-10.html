@@ -1,0 +1,2577 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="sticker">
+  <title>高校「情報Ⅰ」第1章 08–10｜情報技術の発展と未来の社会</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..900;1,9..40,400..900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Sticker) */
+      --background: #fef7ff;
+      --surface-container-low: #ffffff;
+      --surface-container: #f8eef8;
+      --surface-container-high: #f2e8f2;
+
+      /* Ink */
+      --on-surface: #2e1a28;
+      --on-surface-variant: #604868;
+
+      /* Rules */
+      --outline: #907898;
+      --outline-variant: #dcc8e0;
+
+      /* Accents */
+      --primary: #c2207f;
+      --on-primary: #ffffff;
+      --primary-container: #f080c0;
+      --primary-soft: #fde8f4;
+      --on-primary-container: #2e1a28;
+      --secondary: #7c52aa;
+      --secondary-container: #efe7f8;
+      --tertiary: #0096cc;
+      --tertiary-container: #dff4fc;
+      --error: #c53030;
+      --error-container: #fee2e2;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #166534;
+      --positive-container: #dcfce7;
+      --warning: #9a3412;
+      --warning-container: #ffedd5;
+      --focus: var(--primary);
+
+      /* Data series */
+      --data-1: #c2207f;
+      --data-2: #7c52aa;
+      --data-3: #0096cc;
+      --data-4: #d96a00;
+      --data-context: #c8b8d0;
+
+      /* Fonts (Japanese + DM Sans) */
+      --font-headline: 'Noto Sans JP', 'DM Sans', sans-serif;
+      --font-body: 'Noto Sans JP', 'DM Sans', sans-serif;
+      --font-label: 'Noto Sans JP', 'DM Sans', sans-serif;
+
+      /* Shape */
+      --rounded: 1rem;
+      --rounded-lg: 2rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --shadow-pink: 0 4px 16px rgb(224 64 160 / 0.2);
+      --shadow-pink-deep: 0 10px 28px rgb(224 64 160 / 0.32);
+      --shadow-grape: 0 4px 16px rgb(124 82 170 / 0.2);
+      --shadow-grape-deep: 0 10px 28px rgb(124 82 170 / 0.3);
+      --shadow-sky: 0 4px 16px rgb(0 150 204 / 0.2);
+      --pop-scale: scale(1.03);
+      --lift: translateY(-4px);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2.1rem, 1.3rem + 3.2vw, 3.6rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.25rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    header {
+      position: static !important;
+    }
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-lg);
+      max-width: 1160px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * {
+      min-width: 0;
+    }
+
+    /* Top Header */
+    .site-header {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .header-brand {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .course-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    .header-subtitle {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+    }
+    .header-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 700;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .nav-pill:hover {
+      background: var(--primary-soft);
+      color: var(--primary);
+      transform: var(--pop-scale);
+    }
+    .nav-pill.nav-quiz {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .nav-pill.nav-quiz:hover {
+      box-shadow: var(--shadow-pink-deep);
+      color: var(--on-primary);
+    }
+
+    /* Typography helpers */
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .display em,
+    .section-title em {
+      font-style: normal;
+      color: var(--primary);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+    .subhead {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.35;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+      background: var(--secondary-container);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      margin-bottom: var(--space-md);
+    }
+    .prose {
+      max-width: 65ch;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .muted {
+      color: var(--on-surface-variant);
+    }
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Hero Panel */
+    .hero-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-xs);
+    }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-md);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: 0;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+    .btn:hover {
+      transform: var(--pop-scale);
+    }
+    .btn:active {
+      transform: scale(0.97);
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .btn-primary:hover {
+      box-shadow: var(--shadow-pink-deep);
+    }
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-grape);
+    }
+    .btn-secondary:hover {
+      box-shadow: var(--shadow-grape-deep);
+    }
+    .btn-soft {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .btn-soft:hover {
+      background: var(--surface-container-high);
+    }
+    .btn-quiet {
+      background: transparent;
+      color: var(--primary);
+      padding-inline: var(--space-md);
+    }
+    .btn-quiet:hover {
+      background: var(--primary-soft);
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg);
+    }
+    .card.tone-sky {
+      box-shadow: var(--shadow-sky);
+    }
+    .card.tone-grape {
+      box-shadow: var(--shadow-grape);
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .card-grid > .card:nth-child(3n+2) {
+      box-shadow: var(--shadow-sky);
+    }
+    .card-grid > .card:nth-child(3n+3) {
+      box-shadow: var(--shadow-grape);
+    }
+
+    .stat-card {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .stat-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+    .stat-value {
+      font-size: 1.65rem;
+      font-weight: 900;
+      color: var(--on-surface);
+      line-height: 1.15;
+    }
+    .stat-value.accent {
+      color: var(--primary);
+    }
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+    .stat-pill.is-grape {
+      color: var(--secondary);
+    }
+    .stat-pill.is-done {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+
+    /* Section Structure */
+    .learning-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .section-head {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-xs);
+    }
+
+    /* Tags & Badges */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-size: var(--label-size);
+      font-weight: 700;
+      background: var(--secondary-container);
+      color: var(--secondary);
+    }
+    .tag-pink {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .tag-sky {
+      background: var(--tertiary-container);
+      color: var(--on-surface);
+    }
+    .tag-positive {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+    .tag-warning {
+      background: var(--warning-container);
+      color: var(--warning);
+    }
+
+    /* Segmented Controls & Interactive Chips */
+    .segmented {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      background: var(--surface-container-high);
+      padding: var(--space-sm);
+      border-radius: var(--rounded-lg);
+    }
+    .seg-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 0;
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .seg-btn:hover {
+      transform: var(--pop-scale);
+      color: var(--on-surface);
+    }
+    .seg-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+
+    /* Asymmetric Split Layout */
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+
+    /* Progress & Lollipop Bars */
+    .progress-track {
+      width: 100%;
+      height: 14px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .progress-fill.is-pink {
+      background: var(--primary);
+    }
+    .progress-fill.is-grape {
+      background: var(--secondary);
+    }
+    .progress-fill.is-positive {
+      background: var(--positive);
+    }
+
+    .metric-row {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    .metric-row:last-child {
+      margin-bottom: 0;
+    }
+    .metric-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.875rem;
+      font-weight: 700;
+    }
+
+    /* Interactive Selectable Cards (Infra / Tech / SDGs) */
+    .interactive-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-sky);
+      padding: var(--space-lg);
+      border: 0;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      width: 100%;
+      min-height: 44px;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+    .interactive-card:hover {
+      transform: var(--lift);
+      box-shadow: var(--shadow-pink-deep);
+    }
+    .interactive-card.is-selected {
+      background: var(--primary-soft);
+      box-shadow: var(--shadow-pink-deep);
+    }
+    .card-icon-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--rounded-full);
+      background: var(--tertiary-container);
+      color: var(--on-surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .interactive-card.is-selected .card-icon-badge {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .detail-panel {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    /* Well / Callout Box */
+    .callout-well {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      gap: var(--space-md);
+      align-items: flex-start;
+    }
+    .callout-well.is-warning {
+      background: var(--warning-container);
+    }
+    .callout-well.is-positive {
+      background: var(--positive-container);
+    }
+
+    /* Filter Bubble Lab */
+    .feed-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .feed-item {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      transition: opacity var(--dur-short) var(--ease-out),
+                  transform var(--dur-short) var(--ease-bounce);
+    }
+    .feed-item.is-hidden-bubble {
+      opacity: 0.28;
+    }
+    .feed-item.is-boosted {
+      background: var(--primary-soft);
+      box-shadow: var(--shadow-pink);
+    }
+
+    /* Checklist (VDT & Net Addiction) */
+    .check-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      cursor: pointer;
+      min-height: 44px;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  transform var(--dur-short) var(--ease-bounce);
+    }
+    .check-item:hover {
+      background: var(--surface-container-high);
+    }
+    .check-item input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      margin: 2px 0 0 0;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    /* Accessibility Toggle Comparison Table */
+    .ud-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0 var(--space-xs);
+    }
+    .ud-table th {
+      text-align: left;
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+    }
+    .ud-table th:first-child {
+      border-radius: var(--rounded-full) 0 0 var(--rounded-full);
+    }
+    .ud-table th:last-child {
+      border-radius: 0 var(--rounded-full) var(--rounded-full) 0;
+    }
+    .ud-table td {
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      vertical-align: top;
+    }
+    .ud-table tbody tr:nth-child(even) td {
+      background: var(--surface-container);
+    }
+
+    /* SDGs Chips */
+    .sdg-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .sdg-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 0;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .sdg-btn:hover {
+      transform: var(--pop-scale);
+    }
+    .sdg-btn.is-active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-grape);
+    }
+
+    /* Quiz Section */
+    .quiz-shell {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .quiz-dots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .quiz-dot {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--rounded-full);
+      border: 0;
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+    .quiz-dot:hover {
+      transform: var(--pop-scale);
+    }
+    .quiz-dot.is-current {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .quiz-dot.is-correct {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+    .quiz-dot.is-wrong {
+      background: var(--error-container);
+      color: var(--error);
+    }
+    .quiz-dot.is-current.is-correct,
+    .quiz-dot.is-current.is-wrong {
+      outline: 3px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-sm);
+    }
+    .quiz-option {
+      min-height: 52px;
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 1rem;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .quiz-option:hover:not(:disabled) {
+      background: var(--surface-container);
+      transform: var(--pop-scale);
+    }
+    .quiz-option:disabled {
+      cursor: default;
+    }
+    .quiz-option.is-correct {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+    .quiz-option.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .opt-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .quiz-option.is-correct .opt-letter {
+      background: var(--positive);
+      color: var(--on-primary);
+    }
+    .quiz-option.is-wrong .opt-letter {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    .quiz-feedback {
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-container);
+      display: none;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .quiz-feedback.is-visible {
+      display: flex;
+    }
+    .quiz-feedback.is-correct {
+      background: var(--positive-container);
+      color: var(--on-surface);
+    }
+    .quiz-feedback.is-wrong {
+      background: var(--error-container);
+      color: var(--on-surface);
+    }
+
+    /* Section Completion Bar */
+    .complete-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-full);
+      box-shadow: var(--shadow-grape);
+      padding: var(--space-sm) var(--space-md) var(--space-sm) var(--space-lg);
+    }
+
+    /* Inline SVG Chart container */
+    .chart-box {
+      width: 100%;
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    /* Container query wrapper */
+    .card-wrapper {
+      container-type: inline-size;
+    }
+    @container (min-width: 560px) {
+      .container-two-col {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: var(--space-lg);
+        align-items: center;
+      }
+    }
+    @container (max-width: 559px) {
+      .container-two-col {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-md);
+      }
+    }
+
+    /* Reveal animation */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity var(--dur-long) var(--ease-out),
+                  transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-item.is-revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-sky);
+      padding: var(--space-lg) var(--space-xl);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    @media (max-width: 860px) {
+      .hero-panel,
+      .split-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .hero-panel,
+      .quiz-shell {
+        padding: var(--space-lg);
+      }
+      .site-header {
+        padding: var(--space-md);
+      }
+      .complete-bar {
+        border-radius: var(--rounded);
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-item {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- Top Header -->
+    <header class="site-header" aria-label="学習ナビゲーション">
+      <div class="header-brand">
+        <span class="course-badge">
+          <i data-lucide="cpu" width="16" height="16" aria-hidden="true"></i>
+          情報Ⅰ｜第1章 08–10
+        </span>
+        <span class="header-subtitle">情報技術の発展と未来の社会</span>
+      </div>
+      <nav class="header-nav" aria-label="セクション移動">
+        <a class="nav-pill" href="#sec-08">1. 情報技術の発展</a>
+        <a class="nav-pill" href="#sec-09">2. 生活の変化と課題</a>
+        <a class="nav-pill" href="#sec-10">3. よりよい情報社会へ</a>
+        <a class="nav-pill nav-quiz" href="#sec-quiz">理解度チェック</a>
+      </nav>
+    </header>
+
+    <!-- Hero Panel -->
+    <section class="hero-panel" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <span class="kicker">高校「情報Ⅰ」第1章 学習シリーズ第3弾</span>
+        <h1 class="display" id="hero-title">
+          情報技術の進化がひらく<em>未来の社会</em>
+        </h1>
+        <p class="prose muted">
+          部屋いっぱいの計算機から、手のひらのスマートフォン、そしてAI・IoTが支える社会へ。情報技術の発展と生活の変化、光と影の両面を体感しながら、これからの情報社会を主体的に生きる力を身につけましょう。
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#sec-08">
+            <i data-lucide="compass" width="18" height="18" aria-hidden="true"></i>
+            学習をはじめる
+          </a>
+          <a class="btn btn-secondary" href="#sec-quiz">
+            <i data-lucide="check-circle-2" width="18" height="18" aria-hidden="true"></i>
+            理解度チェックへ
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-stats" aria-label="学習進捗サマリー">
+        <div class="stat-card">
+          <div>
+            <span class="stat-label">セクション学習進捗</span>
+            <span class="stat-value tabular accent" id="hero-sec-count">0 / 3 完了</span>
+          </div>
+          <div class="stat-pill" id="hero-sec-icon">
+            <i data-lucide="book-open" width="20" height="20" aria-hidden="true"></i>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div>
+            <span class="stat-label">健康・ネット依存セルフチェック</span>
+            <span class="stat-value tabular" id="hero-check-status">未実施</span>
+          </div>
+          <div class="stat-pill is-grape" id="hero-check-icon">
+            <i data-lucide="shield-check" width="20" height="20" aria-hidden="true"></i>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div>
+            <span class="stat-label">理解度マスタークイズ</span>
+            <span class="stat-value tabular" id="hero-quiz-score">0 / 10 問正解</span>
+          </div>
+          <div class="stat-pill" id="hero-quiz-icon">
+            <i data-lucide="award" width="20" height="20" aria-hidden="true"></i>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: 08 情報技術の発展 -->
+    <section class="learning-section reveal-item" id="sec-08" aria-labelledby="title-sec-08">
+      <div class="section-head">
+        <span class="tag tag-pink">08 情報技術の発展</span>
+        <h2 class="section-title" id="title-sec-08">
+          1. コンピュータとネットワークが<em>社会インフラ</em>になるまで
+        </h2>
+        <p class="prose muted">
+          情報技術は「限られた研究者の計算機」から「いつでも誰もが使える生活の基盤」へと劇的に進化しました。4つの時代を切り替えて、コンピュータの小型化・高速化とつながり方の変化を見てみましょう。
+        </p>
+      </div>
+
+      <!-- Interactive Era Explorer -->
+      <div class="card tone-pink card-wrapper">
+        <div class="segmented" role="tablist" aria-label="情報技術の歴史 4つの時代">
+          <button type="button" class="seg-btn is-active" id="era-btn-0" onclick="selectEra(0)">
+            1940–50年代｜大型計算機
+          </button>
+          <button type="button" class="seg-btn" id="era-btn-1" onclick="selectEra(1)">
+            1970–80年代｜小型化・PC誕生
+          </button>
+          <button type="button" class="seg-btn" id="era-btn-2" onclick="selectEra(2)">
+            1990年代〜｜インターネット普及
+          </button>
+          <button type="button" class="seg-btn" id="era-btn-3" onclick="selectEra(3)">
+            2000年代後半〜｜モバイル・クラウド
+          </button>
+        </div>
+
+        <div class="container-two-col" style="margin-top: var(--space-lg);">
+          <div>
+            <div style="display: flex; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-sm);">
+              <span class="tag" id="era-badge">第1期</span>
+              <span class="muted" style="font-size: 0.875rem; font-weight: 700;" id="era-keyword">キーワード：真空管・ENIAC</span>
+            </div>
+            <h3 class="subhead" id="era-title">部屋いっぱいの大型コンピュータの登場</h3>
+            <p class="prose" id="era-desc">
+              1946年に登場したENIACなどに代表される初期のコンピュータは、多数の真空管を使用し、体育館ほどの広さと莫大な電力を必要としました。用途は弾道計算や科学技術計算など専門分野に限られていました。
+            </p>
+            <div class="callout-well" style="margin-top: var(--space-md);">
+              <i data-lucide="lightbulb" width="20" height="20" style="color: var(--primary); flex-shrink: 0; margin-top: 2px;" aria-hidden="true"></i>
+              <div>
+                <strong style="display: block; font-size: 0.9rem;">社会へのインパクト</strong>
+                <span id="era-impact" class="muted" style="font-size: 0.9rem;">人間が手計算で行っていた膨大な数値処理を自動化し、情報処理の時代を切り開きました。</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Lollipop Bar Metrics for the selected Era -->
+          <div class="detail-panel" aria-live="polite">
+            <span class="stat-label" style="margin-bottom: var(--space-xs);">この時代の技術レベル（イメージ指標）</span>
+            <div class="metric-row">
+              <div class="metric-head">
+                <span>小型化・携帯性</span>
+                <span class="tabular" id="era-m1-val">5%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill is-pink" id="era-m1-bar" style="width: 5%;"></div>
+              </div>
+            </div>
+            <div class="metric-row">
+              <div class="metric-head">
+                <span>処理速度・性能</span>
+                <span class="tabular" id="era-m2-val">10%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" id="era-m2-bar" style="width: 10%;"></div>
+              </div>
+            </div>
+            <div class="metric-row">
+              <div class="metric-head">
+                <span>ネットワークの広がり</span>
+                <span class="tabular" id="era-m3-val">5%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill is-grape" id="era-m3-bar" style="width: 5%;"></div>
+              </div>
+            </div>
+
+            <!-- Inline SVG Evolution Spark Visual -->
+            <div class="chart-box" style="min-height: 110px; margin-top: var(--space-sm);">
+              <svg viewBox="0 0 360 90" width="100%" height="90" role="img" aria-label="4つの時代をつなぐ情報技術の発展ライン">
+                <line x1="30" y1="45" x2="330" y2="45" stroke="var(--outline-variant)" stroke-width="4" stroke-dasharray="6 6" stroke-linecap="round"></line>
+                <path d="M 30 45 L 130 45 L 230 45 L 330 45" stroke="var(--primary)" stroke-width="4" stroke-linecap="round" fill="none"></path>
+                <circle id="era-dot-0" cx="30" cy="45" r="11" fill="var(--primary)"></circle>
+                <circle id="era-dot-1" cx="130" cy="45" r="8" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="3"></circle>
+                <circle id="era-dot-2" cx="230" cy="45" r="8" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="3"></circle>
+                <circle id="era-dot-3" cx="330" cy="45" r="8" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="3"></circle>
+                <text x="30" y="76" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-surface-variant)">大型機</text>
+                <text x="130" y="76" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-surface-variant)">PC・LSI</text>
+                <text x="230" y="76" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-surface-variant)">Web</text>
+                <text x="330" y="76" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-surface-variant)">クラウド</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Social Infrastructure Interactive Map -->
+      <div class="split-layout">
+        <div class="card tone-sky" style="display: flex; flex-direction: column; gap: var(--space-md);">
+          <div>
+            <span class="tag tag-sky">社会インフラとしての情報システム</span>
+            <h3 class="subhead" style="margin-top: var(--space-sm);">電気・水道と同じように社会を支える仕組み</h3>
+            <p class="prose muted" style="font-size: 0.95rem;">
+              現代の社会は、目に見えないところで稼働し続ける情報システムによって支えられています。分野を選んで、仕組みと「止めないための工夫」を確認しましょう。
+            </p>
+          </div>
+          <div class="card-grid" style="gap: var(--space-sm); grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));">
+            <button type="button" class="interactive-card is-selected" id="infra-btn-0" onclick="selectInfra(0)">
+              <span class="card-icon-badge"><i data-lucide="train" width="20" height="20" aria-hidden="true"></i></span>
+              <strong>交通・物流</strong>
+              <span class="muted" style="font-size: 0.85rem;">ICカード・配送管理</span>
+            </button>
+            <button type="button" class="interactive-card" id="infra-btn-1" onclick="selectInfra(1)">
+              <span class="card-icon-badge"><i data-lucide="landmark" width="20" height="20" aria-hidden="true"></i></span>
+              <strong>金融・決済</strong>
+              <span class="muted" style="font-size: 0.85rem;">ATM・キャッシュレス</span>
+            </button>
+            <button type="button" class="interactive-card" id="infra-btn-2" onclick="selectInfra(2)">
+              <span class="card-icon-badge"><i data-lucide="heart-pulse" width="20" height="20" aria-hidden="true"></i></span>
+              <strong>医療・福祉</strong>
+              <span class="muted" style="font-size: 0.85rem;">電子カルテ・遠隔診療</span>
+            </button>
+            <button type="button" class="interactive-card" id="infra-btn-3" onclick="selectInfra(3)">
+              <span class="card-icon-badge"><i data-lucide="siren" width="20" height="20" aria-hidden="true"></i></span>
+              <strong>行政・防災</strong>
+              <span class="muted" style="font-size: 0.85rem;">緊急速報・自治体DX</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="card tone-grape" style="display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-md);" aria-live="polite">
+          <div>
+            <span class="tag" id="infra-tag">交通・物流システム</span>
+            <h3 class="subhead" id="infra-title" style="margin-top: var(--space-sm);">正確なダイヤ運行と荷物追跡を支える</h3>
+            <p class="prose" id="infra-desc">
+              交通系ICカードの自動改札、鉄道の運行管理システム、信号制御、宅配便のバーコード追跡などがリアルタイムで連携し、人やモノの移動を安全・スムーズにしています。
+            </p>
+          </div>
+          <div class="callout-well is-warning">
+            <i data-lucide="alert-triangle" width="20" height="20" style="color: var(--warning); flex-shrink: 0; margin-top: 2px;" aria-hidden="true"></i>
+            <div>
+              <strong style="display: block; font-size: 0.9rem;">障害対策（信頼性・可用性）</strong>
+              <span id="infra-resilience" style="font-size: 0.9rem;">システムが停止すると社会が大混乱するため、予備のサーバーを用意する「二重化（冗長化）」や定期的なバックアップ、非常用電源の確保が行われています。</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 08 Completion -->
+      <div class="complete-bar">
+        <div style="display: flex; align-items: center; gap: var(--space-sm);">
+          <i data-lucide="check-square" width="20" height="20" style="color: var(--secondary);" aria-hidden="true"></i>
+          <span style="font-weight: 700;">08「情報技術の発展」の重要ポイントを確認しましたか？</span>
+        </div>
+        <button type="button" class="btn btn-soft" id="complete-btn-08" onclick="toggleSectionComplete('08')">
+          理解した！チェックする
+        </button>
+      </div>
+    </section>
+
+    <!-- Section 2: 09 情報化と私たちの生活の変化 -->
+    <section class="learning-section reveal-item" id="sec-09" aria-labelledby="title-sec-09">
+      <div class="section-head">
+        <span class="tag tag-pink">09 情報化と私たちの生活の変化</span>
+        <h2 class="section-title" id="title-sec-09">
+          2. 先端技術がもたらす利便性と<em>影の側面</em>
+        </h2>
+        <p class="prose muted">
+          AIやIoTなどの先端技術が私たちの毎日を便利にする一方で、使い方を誤ると健康や人間関係、情報の受け取り方に問題が生じます。「光」と「影」の両方を体験しながら理解しましょう。
+        </p>
+      </div>
+
+      <!-- Future Tech Cards (Light side) -->
+      <div class="card tone-pink" style="display: flex; flex-direction: column; gap: var(--space-md);">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: var(--space-md);">
+          <div>
+            <span class="tag tag-positive">光の側面｜先端技術と Society 5.0</span>
+            <h3 class="subhead" style="margin-top: var(--space-xs); margin-bottom: 0;">暮らしを変える4つの未来技術カード</h3>
+          </div>
+          <span class="muted" style="font-size: 0.875rem;">カードをクリックして具体例をチェック</span>
+        </div>
+
+        <div class="card-grid" style="grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr)); gap: var(--space-md);">
+          <button type="button" class="interactive-card is-selected" id="tech-btn-0" onclick="selectTech(0)">
+            <span class="card-icon-badge"><i data-lucide="brain-circuit" width="20" height="20" aria-hidden="true"></i></span>
+            <strong>AI（人工知能）</strong>
+            <span class="muted" style="font-size: 0.85rem;">学習・推論・生成</span>
+          </button>
+          <button type="button" class="interactive-card" id="tech-btn-1" onclick="selectTech(1)">
+            <span class="card-icon-badge"><i data-lucide="database" width="20" height="20" aria-hidden="true"></i></span>
+            <strong>ビッグデータ</strong>
+            <span class="muted" style="font-size: 0.85rem;">膨大・多様なデータ群</span>
+          </button>
+          <button type="button" class="interactive-card" id="tech-btn-2" onclick="selectTech(2)">
+            <span class="card-icon-badge"><i data-lucide="wifi" width="20" height="20" aria-hidden="true"></i></span>
+            <strong>IoT</strong>
+            <span class="muted" style="font-size: 0.85rem;">モノのインターネット</span>
+          </button>
+          <button type="button" class="interactive-card" id="tech-btn-3" onclick="selectTech(3)">
+            <span class="card-icon-badge"><i data-lucide="glasses" width="20" height="20" aria-hidden="true"></i></span>
+            <strong>メタバース・XR</strong>
+            <span class="muted" style="font-size: 0.85rem;">仮想空間での体験</span>
+          </button>
+        </div>
+
+        <div class="detail-panel" aria-live="polite">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm);">
+            <span class="tag tag-pink" id="tech-tag">AI（人工知能）</span>
+            <span class="muted" style="font-size: 0.875rem; font-weight: 700;" id="tech-keywords">機械学習・ディープラーニング・生成AI</span>
+          </div>
+          <p class="prose" id="tech-desc">
+            大量のデータからルールや特徴を自ら見つけ出す「機械学習」や、人間の神経回路を模した「ディープラーニング（深層学習）」の進化により、音声認識、翻訳、画像診断、文章や画像を生成するAIなど、幅広い分野で活用が進んでいます。
+          </p>
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-xs);">
+            <span class="tag tag-sky" id="tech-ex1">例：自動翻訳・スマートスピーカー</span>
+            <span class="tag tag-sky" id="tech-ex2">例：商品のレコメンド機能</span>
+          </div>
+        </div>
+
+        <!-- Society 5.0 Mini Conceptual Bridge -->
+        <div class="callout-well is-positive">
+          <i data-lucide="sparkles" width="20" height="20" style="color: var(--positive); flex-shrink: 0; margin-top: 2px;" aria-hidden="true"></i>
+          <div>
+            <strong style="display: block; font-size: 0.95rem;">Society 5.0（超スマート社会）とは？</strong>
+            <span style="font-size: 0.9rem;">
+              狩猟・農耕・工業・情報社会に続く新しい社会の形。IoTで集めた現実空間（フィジカル空間）のビッグデータを、仮想空間（サイバー空間）のAIが解析し、その結果をロボットや自動運転などで現実空間に還元することで、経済発展と社会的課題の解決を両立します。
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dark Side Summary Cards -->
+      <div class="card-grid">
+        <article class="card">
+          <span class="tag tag-warning">影の側面 ①</span>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">ネット依存</h3>
+          <p class="prose muted" style="font-size: 0.95rem;">
+            SNSやオンラインゲーム、動画視聴をやめられなくなり、睡眠時間の減少、昼夜逆転、学業や対人関係への支障が生じる状態です。通知の仕組みや「無限スクロール」など、つい使い続けてしまう設計にも注意が必要です。
+          </p>
+        </article>
+        <article class="card">
+          <span class="tag tag-warning">影の側面 ②</span>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">テクノストレス・VDT症候群</h3>
+          <p class="prose muted" style="font-size: 0.95rem;">
+            パソコンやスマホなどの表示機器（VDT）を長時間見続けることで起こる目の疲れ・ドライアイ・肩こり・腰痛を<strong>VDT症候群</strong>といいます。また、IT機器の操作になじめない不安や、逆に頼りすぎによる心身の不調を<strong>テクノストレス</strong>といいます。
+          </p>
+        </article>
+        <article class="card">
+          <span class="tag tag-warning">影の側面 ③</span>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">フェイクニュースと情報の偏り</h3>
+          <p class="prose muted" style="font-size: 0.95rem;">
+            閲覧履歴に合わせてAIがおすすめを表示する結果、自分好みの情報ばかりに囲まれるのが<strong>フィルターバブル</strong>。似た意見の人同士で共感し合い意見が極端になるのが<strong>エコーチェンバー</strong>です。悪意ある嘘（<strong>フェイクニュース</strong>）が拡散しやすくなる危険があります。
+          </p>
+        </article>
+      </div>
+
+      <!-- Interactive Lab 1: Filter Bubble Simulator -->
+      <div class="card tone-grape" style="display: flex; flex-direction: column; gap: var(--space-md);">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: var(--space-md);">
+          <div>
+            <span class="tag">体験ラボ A｜フィルターバブル体感シミュレーター</span>
+            <h3 class="subhead" style="margin-top: var(--space-xs); margin-bottom: var(--space-xs);">SNSで同じジャンルばかり「いいね」するとどうなる？</h3>
+            <p class="prose muted" style="font-size: 0.9rem;">
+              あなたの閲覧スタイルを切り替えると、AIアルゴリズムがタイムラインをどう変化させるか体験できます。
+            </p>
+          </div>
+          <div style="min-width: 220px;">
+            <div class="metric-head">
+              <span>情報の多様性スコア</span>
+              <span class="tabular" id="bubble-score-text" style="color: var(--positive);">100%（バランス良好）</span>
+            </div>
+            <div class="progress-track" style="margin-top: var(--space-xs);">
+              <div class="progress-fill is-positive" id="bubble-score-bar" style="width: 100%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="segmented" role="group" aria-label="SNS閲覧パターンの選択">
+          <button type="button" class="seg-btn is-active" id="bubble-mode-0" onclick="setBubbleMode('balanced')">
+            多角的にチェック（初期状態）
+          </button>
+          <button type="button" class="seg-btn" id="bubble-mode-1" onclick="setBubbleMode('trend')">
+            エンタメ・噂話だけ「いいね」
+          </button>
+          <button type="button" class="seg-btn" id="bubble-mode-2" onclick="setBubbleMode('extreme')">
+            過激な主張だけ「いいね」
+          </button>
+        </div>
+
+        <div class="feed-grid" id="bubble-feed" aria-live="polite">
+          <!-- Rendered by JS -->
+        </div>
+
+        <div class="callout-well" id="bubble-advice">
+          <i data-lucide="eye" width="20" height="20" style="color: var(--secondary); flex-shrink: 0; margin-top: 2px;" aria-hidden="true"></i>
+          <div>
+            <strong style="display: block; font-size: 0.9rem;" id="bubble-advice-title">多角的な視点が保たれています</strong>
+            <span id="bubble-advice-text" style="font-size: 0.9rem;">科学・社会・身近な話題がバランスよく表示されています。異なる意見や一次情報（公的機関・論文など）にも触れることが、フィルターバブルを防ぐカギです。</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Lab 2: Net Addiction & VDT Health Self-Checklist -->
+      <div class="card tone-sky" style="display: flex; flex-direction: column; gap: var(--space-md);">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: var(--space-md);">
+          <div>
+            <span class="tag tag-sky">体験ラボ B｜ネット依存＆VDT健康セルフチェック</span>
+            <h3 class="subhead" style="margin-top: var(--space-xs); margin-bottom: var(--space-xs);">ふだんのスマホ・PCの使い方をチェックしよう</h3>
+            <p class="prose muted" style="font-size: 0.9rem;">
+              当てはまる項目にチェックを入れると、健康リスクの目安と今日からできる予防アクションが表示されます（回答は自動保存されます）。
+            </p>
+          </div>
+          <button type="button" class="btn btn-soft" onclick="resetChecklist()">
+            <i data-lucide="rotate-ccw" width="16" height="16" aria-hidden="true"></i>
+            チェックをクリア
+          </button>
+        </div>
+
+        <div class="check-list" id="vdt-checklist">
+          <label class="check-item">
+            <input type="checkbox" id="chk-0" onchange="updateChecklist()">
+            <span>1時間以上休憩をとらずに画面を見続けることが多い</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" id="chk-1" onchange="updateChecklist()">
+            <span>寝る直前まで布団の中でスマホを見て、睡眠不足になりがち</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" id="chk-2" onchange="updateChecklist()">
+            <span>目の渇き・かすみ、または肩や首のこりを感じることが増えた</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" id="chk-3" onchange="updateChecklist()">
+            <span>通知音が鳴ると勉強中でもすぐ確認せずにはいられない</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" id="chk-4" onchange="updateChecklist()">
+            <span>スマホが手元にないと強い不安やイライラを感じる</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" id="chk-5" onchange="updateChecklist()">
+            <span>食事中や歩いている最中も画面を見てしまうことがある</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" id="chk-6" onchange="updateChecklist()">
+            <span>気づくと予定より何時間も長くSNSや動画を見ている</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" id="chk-7" onchange="updateChecklist()">
+            <span>画面と目の距離が30cm未満に近づき、前かがみの姿勢になりやすい</span>
+          </label>
+        </div>
+
+        <div class="detail-panel" aria-live="polite">
+          <div class="metric-head">
+            <span id="checklist-level-label">チェック数：0 / 8項目（良好なデジタル習慣！）</span>
+            <span class="tabular" id="checklist-risk-badge">リスク度：低</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill is-positive" id="checklist-bar" style="width: 10%;"></div>
+          </div>
+          <p class="prose" id="checklist-advice" style="font-size: 0.92rem; margin-top: var(--space-xs);">
+            チェックを入れると、あなたに合ったVDT症候群・ネット依存の予防ポイントが表示されます。予防の基本は「1時間に10〜15分の休憩」「画面との距離を40cm以上離す」「20-20-20ルール（20分ごとに約6m先を20秒見る）」です。
+          </p>
+        </div>
+      </div>
+
+      <!-- Section 09 Completion -->
+      <div class="complete-bar">
+        <div style="display: flex; align-items: center; gap: var(--space-sm);">
+          <i data-lucide="check-square" width="20" height="20" style="color: var(--secondary);" aria-hidden="true"></i>
+          <span style="font-weight: 700;">09「情報化と私たちの生活の変化」の光と影を確認しましたか？</span>
+        </div>
+        <button type="button" class="btn btn-soft" id="complete-btn-09" onclick="toggleSectionComplete('09')">
+          理解した！チェックする
+        </button>
+      </div>
+    </section>
+
+    <!-- Section 3: 10 よりよい情報社会へ -->
+    <section class="learning-section reveal-item" id="sec-10" aria-labelledby="title-sec-10">
+      <div class="section-head">
+        <span class="tag tag-pink">10 よりよい情報社会へ</span>
+        <h2 class="section-title" id="title-sec-10">
+          3. 誰もが取り残されない、<em>持続可能な情報社会</em>をつくる
+        </h2>
+        <p class="prose muted">
+          技術が進歩しても、それを使えない人が生まれてしまってはよい社会とはいえません。情報格差の解消、地球規模の課題（SDGs）への貢献、そして私たち自身の主体的な態度が求められています。
+        </p>
+      </div>
+
+      <!-- Digital Divide & Accessibility -->
+      <div class="card tone-pink" style="display: flex; flex-direction: column; gap: var(--space-md);">
+        <div>
+          <span class="tag tag-pink">デジタルデバイド（情報格差）の解消</span>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">「使える・使えない」の差をなくすアクセシビリティとユニバーサルデザイン</h3>
+          <p class="prose muted" style="font-size: 0.95rem;">
+            年齢・地域・経済状況・障害の有無などによって情報技術を利用できる人とできない人の間に格差が生じることを<strong>デジタルデバイド（情報格差）</strong>といいます。誰にとっても利用しやすい仕組み（<strong>情報アクセシビリティ</strong>・<strong>ユニバーサルデザイン</strong>）を整えることが大切です。
+          </p>
+        </div>
+
+        <div style="overflow-x: auto;">
+          <table class="ud-table">
+            <thead>
+              <tr>
+                <th>格差・困りごとの要因</th>
+                <th>具体的な課題</th>
+                <th>解消に向けた情報技術・社会の取り組み</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>障害の有無</strong></td>
+                <td>画面が見えにくい・音が聞こえにくい・マウス操作が難しい</td>
+                <td>音声読み上げ（スクリーンリーダー）、画像の代替テキスト、リアルタイム字幕、ユニバーサルデザイン（UD）フォント、視線入力</td>
+              </tr>
+              <tr>
+                <td><strong>年齢・経験</strong></td>
+                <td>高齢者などがデジタル機器やオンライン手続きに不慣れ</td>
+                <td>直感的でわかりやすい画面設計、音声アシスタント、自治体や地域でのスマホ教室・相談窓口</td>
+              </tr>
+              <tr>
+                <td><strong>地域・経済環境</strong></td>
+                <td>山間部や離島での通信速度不足、家庭での端末・回線の有無</td>
+                <td>光ファイバや衛星通信の整備、公共Wi-Fi、GIGAスクール構想による1人1台端末の整備</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- SDGs Interactive Selector -->
+      <div class="card tone-grape" style="display: flex; flex-direction: column; gap: var(--space-md);">
+        <div>
+          <span class="tag">SDGs（持続可能な開発目標）× 情報技術</span>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">情報技術は地球や社会の課題をどう解決できる？</h3>
+          <p class="prose muted" style="font-size: 0.95rem;">
+            SDGsの17の目標を達成するため、AI・IoT・クラウド・ビッグデータなどが活用されています。目標を選んで具体例を見てみましょう。
+          </p>
+        </div>
+
+        <div class="sdg-pills" role="tablist" aria-label="SDGs目標と情報技術の貢献">
+          <button type="button" class="sdg-btn is-active" id="sdg-btn-0" onclick="selectSdg(0)">目標3｜健康と福祉</button>
+          <button type="button" class="sdg-btn" id="sdg-btn-1" onclick="selectSdg(1)">目標4｜質の高い教育</button>
+          <button type="button" class="sdg-btn" id="sdg-btn-2" onclick="selectSdg(2)">目標7｜クリーンエネルギー</button>
+          <button type="button" class="sdg-btn" id="sdg-btn-3" onclick="selectSdg(3)">目標9｜産業と技術革新</button>
+          <button type="button" class="sdg-btn" id="sdg-btn-4" onclick="selectSdg(4)">目標11｜住み続けられるまち</button>
+          <button type="button" class="sdg-btn" id="sdg-btn-5" onclick="selectSdg(5)">目標13｜気候変動対策</button>
+        </div>
+
+        <div class="detail-panel" aria-live="polite">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm);">
+            <span class="tag tag-pink" id="sdg-badge">目標3：すべての人に健康と福祉を</span>
+            <span class="tag tag-sky" id="sdg-tech">活用技術：AI・遠隔通信・ウェアラブル</span>
+          </div>
+          <p class="prose" id="sdg-desc" style="margin-top: var(--space-xs);">
+            離島や過疎地でも専門医の診察を受けられる「オンライン診療」、CT・MRI画像から病変の兆候を見つける「AI画像診断支援」、腕時計型端末で心拍などを記録する予防医療が命と健康を守ります。
+          </p>
+          <div class="callout-well is-positive" style="margin-top: var(--space-xs);">
+            <i data-lucide="hand-heart" width="20" height="20" style="color: var(--positive); flex-shrink: 0; margin-top: 2px;" aria-hidden="true"></i>
+            <div>
+              <strong style="display: block; font-size: 0.9rem;">私たちにできること</strong>
+              <span id="sdg-action" style="font-size: 0.9rem;">電子お薬手帳や健康管理アプリを適切に活用し、医療情報を正確に伝える意識を持とう。</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Digital Citizenship / Active Participant -->
+      <div class="card-grid">
+        <article class="card">
+          <span class="tag tag-positive">主体的な担い手 ①</span>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">情報を批判的に吟味する</h3>
+          <p class="prose muted" style="font-size: 0.95rem;">
+            SNSの投稿や検索結果をうのみにせず、「誰が」「いつ」「何の根拠で」発信したのかを確認します。複数の信頼できる情報源（一次情報）を比較する姿勢が大切です。
+          </p>
+        </article>
+        <article class="card">
+          <span class="tag tag-positive">主体的な担い手 ②</span>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">発信者としての責任を持つ</h3>
+          <p class="prose muted" style="font-size: 0.95rem;">
+            誰もが情報を発信できる時代だからこそ、著作権・肖像権・プライバシーへの配慮や、誹謗中傷をしない情報モラルが不可欠です。リポスト（共有）一つにも責任が伴います。
+          </p>
+        </article>
+        <article class="card">
+          <span class="tag tag-positive">主体的な担い手 ③</span>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">技術と社会のルールを学ぶ</h3>
+          <p class="prose muted" style="font-size: 0.95rem;">
+            生成AIや新しいサービスが登場するたびに、便利さとリスク（個人情報保護や倫理的課題）を正しく理解し、社会の一員としてよりよい使い方を考えて行動しましょう。
+          </p>
+        </article>
+      </div>
+
+      <!-- Section 10 Completion -->
+      <div class="complete-bar">
+        <div style="display: flex; align-items: center; gap: var(--space-sm);">
+          <i data-lucide="check-square" width="20" height="20" style="color: var(--secondary);" aria-hidden="true"></i>
+          <span style="font-weight: 700;">10「よりよい情報社会へ」の大切な視点を確認しましたか？</span>
+        </div>
+        <button type="button" class="btn btn-soft" id="complete-btn-10" onclick="toggleSectionComplete('10')">
+          理解した！チェックする
+        </button>
+      </div>
+    </section>
+
+    <!-- Section 4: 理解度チェック (Interactive Quiz) -->
+    <section class="learning-section reveal-item" id="sec-quiz" aria-labelledby="title-sec-quiz">
+      <div class="section-head">
+        <span class="tag tag-pink">理解度チェック</span>
+        <h2 class="section-title" id="title-sec-quiz">
+          4. 第1章 08–10 <em>マスタークイズ</em>（全10問）
+        </h2>
+        <p class="prose muted">
+          これまで学んだ内容を4択クイズで確認しましょう。1問ごとに詳しい解説が表示されます。全問正解をめざしましょう！
+        </p>
+      </div>
+
+      <div class="quiz-shell">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md);">
+          <div class="quiz-dots" id="quiz-dots" role="navigation" aria-label="問題番号の切り替え">
+            <!-- Dots rendered by JS -->
+          </div>
+          <div style="display: flex; align-items: center; gap: var(--space-sm);">
+            <span class="tag tag-sky tabular" id="quiz-progress-badge">回答済み 0 / 10</span>
+            <button type="button" class="btn btn-quiet" id="quiz-reset-btn" onclick="handleResetQuiz(this)">
+              クイズをやり直す
+            </button>
+          </div>
+        </div>
+
+        <div id="quiz-stage" aria-live="polite">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-sm);">
+            <span class="tag" id="quiz-unit-tag">08 情報技術の発展</span>
+            <span class="muted tabular" style="font-size: 0.875rem; font-weight: 700;" id="quiz-q-num">第1問 / 全10問</span>
+          </div>
+          <h3 class="subhead" id="quiz-question" style="margin-bottom: var(--space-md);">読み込み中…</h3>
+
+          <div class="quiz-options" id="quiz-options">
+            <!-- Options rendered by JS -->
+          </div>
+
+          <div class="quiz-feedback" id="quiz-feedback" style="margin-top: var(--space-md);">
+            <strong id="quiz-fb-title"></strong>
+            <p class="prose" id="quiz-fb-explain" style="font-size: 0.95rem;"></p>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-top: var(--space-lg);">
+            <button type="button" class="btn btn-soft" id="quiz-prev-btn" onclick="stepQuiz(-1)">
+              <i data-lucide="arrow-left" width="16" height="16" aria-hidden="true"></i>
+              前の問題
+            </button>
+            <button type="button" class="btn btn-primary" id="quiz-next-btn" onclick="stepQuiz(1)">
+              次の問題
+              <i data-lucide="arrow-right" width="16" height="16" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Summary Banner shown when all 10 answered -->
+        <div class="callout-well is-positive" id="quiz-summary" style="display: none;">
+          <i data-lucide="trophy" width="24" height="24" style="color: var(--positive); flex-shrink: 0; margin-top: 2px;" aria-hidden="true"></i>
+          <div style="flex: 1;">
+            <strong style="display: block; font-size: 1.05rem;" id="quiz-summary-title">全10問お疲れさまでした！</strong>
+            <p class="prose" id="quiz-summary-text" style="font-size: 0.95rem; margin-top: var(--space-xs);"></p>
+          </div>
+          <button type="button" class="btn btn-secondary" id="quiz-retry-wrong-btn" onclick="jumpToFirstWrong()" style="display: none;">
+            間違えた問題を見る
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div>
+        <strong style="display: block;">高校「情報Ⅰ」第1章 08–10 学習Web教材</strong>
+        <span class="muted" style="font-size: 0.875rem;">出典：高等学校 情報Ⅰ「新編 情報Ⅰ」第1章 学習内容をもとに作成</span>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center;">
+        <button type="button" class="btn btn-soft" id="reset-all-btn" onclick="handleResetAll(this)">
+          すべての学習記録をリセット
+        </button>
+        <a class="btn btn-primary" href="#hero-title">
+          <i data-lucide="arrow-up" width="16" height="16" aria-hidden="true"></i>
+          トップへ戻る
+        </a>
+      </div>
+    </footer>
+
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // --- Data Definitions (backtick literals for safety) ---
+    const ERAS = [
+      {
+        badge: `第1期`,
+        keyword: `キーワード：真空管・ENIAC`,
+        title: `部屋いっぱいの大型コンピュータの登場`,
+        desc: `1946年に登場したENIACなどに代表される初期のコンピュータは、多数の真空管を使用し、体育館ほどの広さと莫大な電力を必要としました。用途は弾道計算や科学技術計算など専門分野に限られていました。`,
+        impact: `人間が手計算で行っていた膨大な数値処理を自動化し、情報処理の時代を切り開きました。`,
+        m1: 5,
+        m2: 10,
+        m3: 5
+      },
+      {
+        badge: `第2期`,
+        keyword: `キーワード：LSI・マイクロプロセッサ・PC`,
+        title: `集積回路による小型化・高速化とパソコンの誕生`,
+        desc: `真空管からトランジスタ、さらに多数の素子を1枚のチップに詰め込むICやLSI（大規模集積回路）へと進化し、コンピュータは一気に小型化・低価格化しました。1970〜80年代には個人向けのパソコン（PC）が普及し始めました。`,
+        impact: `企業だけでなく学校や家庭でもコンピュータを使えるようになり、文書作成や表計算が身近になりました。`,
+        m1: 42,
+        m2: 45,
+        m3: 25
+      },
+      {
+        badge: `第3期`,
+        keyword: `キーワード：インターネット・WWW・メール`,
+        title: `インターネットの普及と情報発信の広がり`,
+        desc: `1990年代に入ると、WWW（World Wide Web）やWebブラウザが登場し、世界中のコンピュータがインターネットでつながりました。Webページでの情報検索や電子メールが急速に広まりました。`,
+        impact: `国境を越えて誰もが瞬時に情報を検索・発信できるようになり、ネットショッピングやSNSの土台が生まれました。`,
+        m1: 68,
+        m2: 72,
+        m3: 75
+      },
+      {
+        badge: `第4期`,
+        keyword: `キーワード：スマートフォン・5G・クラウド`,
+        title: `モバイル・クラウド・AIが支えるユビキタス時代`,
+        desc: `スマートフォンの普及と高速な無線通信（4G/5G）により、いつでもどこでもネットワークにつながるようになりました。また、データやソフトをインターネット上のサーバーで扱うクラウドコンピューティングが定着しました。`,
+        impact: `端末の性能に頼らず高度なAIや大容量データを共有でき、あらゆるモノやサービスがつながる社会になりました。`,
+        m1: 98,
+        m2: 96,
+        m3: 98
+      }
+    ];
+
+    const INFRAS = [
+      {
+        tag: `交通・物流システム`,
+        title: `正確なダイヤ運行と荷物追跡を支える`,
+        desc: `交通系ICカードの自動改札、鉄道の運行管理システム、信号制御、宅配便のバーコード追跡などがリアルタイムで連携し、人やモノの移動を安全・スムーズにしています。`,
+        resilience: `システムが停止すると鉄道の運休や物流の停滞が起きるため、予備のサーバーを用意する「二重化（冗長化）」や定期的なバックアップ、非常用電源の確保が行われています。`
+      },
+      {
+        tag: `金融・決済システム`,
+        title: `お金のやり取りを24時間安全に記録する`,
+        desc: `銀行のオンラインシステムやATM、クレジットカード、QRコードなどのキャッシュレス決済は、膨大な取引データを高いセキュリティと正確さで即時に処理しています。`,
+        resilience: `データの矛盾や不正アクセスを防ぐため、通信の暗号化や複数拠点でのデータ同期、障害発生時の迅速な切り替え手順（BCP）が厳格に定められています。`
+      },
+      {
+        tag: `医療・福祉システム`,
+        title: `命を守る診療記録と迅速な検査連携`,
+        desc: `電子カルテによる病院内の情報共有、検査画像データの管理、地域医療連携、遠隔地とつなぐオンライン診療など、質の高い医療を効率よく届ける仕組みが動いています。`,
+        resilience: `ランサムウェア等のサイバー攻撃でカルテが閲覧不能になると診療が止まるため、ネットワーク分離やオフラインバックアップが重視されています。`
+      },
+      {
+        tag: `行政・防災システム`,
+        title: `災害時の避難誘導と住民サービスを支える`,
+        desc: `気象データの解析による緊急地震速報やJアラート、自治体の防災情報配信、住民票などのオンライン申請まで、暮らしの安全と利便性を守るシステムが稼働しています。`,
+        resilience: `大規模災害で一部の通信基地局や庁舎が被災しても情報伝達を止めないよう、クラウド化や衛星通信など複数の通信手段が組み合わされています。`
+      }
+    ];
+
+    const TECHS = [
+      {
+        tag: `AI（人工知能）`,
+        keywords: `機械学習・ディープラーニング・生成AI`,
+        desc: `大量のデータからルールや特徴を自ら見つけ出す「機械学習」や、人間の神経回路を模した「ディープラーニング（深層学習）」の進化により、音声認識、翻訳、画像診断、文章や画像を生成するAIなど、幅広い分野で活用が進んでいます。`,
+        ex1: `例：自動翻訳・画像認識・医療診断支援`,
+        ex2: `例：対話型AIによる文章やプログラムの生成`
+      },
+      {
+        tag: `ビッグデータ`,
+        keywords: `量（Volume）・多様性（Variety）・速度（Velocity）`,
+        desc: `SNSの投稿、買い物のPOSデータ、スマホの位置情報、工場のセンサーデータなど、従来のデータベースでは処理しきれないほど膨大で多様なデータ群です。AIで解析することで未来の予測や課題発見に役立ちます。`,
+        ex1: `例：コンビニの天気・気温と合わせた仕入れ予測`,
+        ex2: `例：人流データを使った観光混雑緩和・防災計画`
+      },
+      {
+        tag: `IoT（モノのインターネット）`,
+        keywords: `センサー・無線通信・自動制御`,
+        desc: `パソコンやスマホだけでなく、エアコンや冷蔵庫、自動車、腕時計（ウェアラブル端末）、農業用センサーなど、身の回りのあらゆる「モノ」をインターネットにつなぎ、データの収集や遠隔操作を行う技術です。`,
+        ex1: `例：外出先からスマホでエアコンや施錠を操作`,
+        ex2: `例：スマート農業での自動水やり・生育管理`
+      },
+      {
+        tag: `メタバース・XR（VR/AR）`,
+        keywords: `仮想空間・アバター・仮想現実/拡張現実`,
+        desc: `インターネット上の3次元仮想空間「メタバース」では、自分の分身であるアバターを通じて離れた人と同じ空間で学び、話し合い、イベントに参加できます。現実空間に情報を重ねるARや没入型VRも教育や医療で活用されています。`,
+        ex1: `例：仮想空間での学校交流・バーチャル展示会`,
+        ex2: `例：VRを使った手術や災害避難のシミュレーション`
+      }
+    ];
+
+    const FEED_ITEMS = [
+      { id: 0, cat: `science`, label: `科学・統計`, title: `気象庁が新しい防災予測モデルの運用開始を発表`, desc: `データに基づく客観的な解説記事` },
+      { id: 1, cat: `trend`, label: `エンタメ`, title: `話題のダンス動画が1000万回再生を突破！`, desc: `いま中高生の間で流行中のショート動画` },
+      { id: 2, cat: `society`, label: `社会・教育`, title: `全国の高校でデジタル教材の活用率が過去最高に`, desc: `自治体ごとの取り組みと課題の比較` },
+      { id: 3, cat: `extreme`, label: `過激な噂`, title: `【衝撃】「スマホを置くだけで充電できる裏技」が拡散中！？`, desc: `根拠不明だが注目を集めやすい投稿` },
+      { id: 4, cat: `trend`, label: `トレンド`, title: `人気インフルエンサーが紹介した限定スイーツに行列`, desc: `SNSのトレンドをまとめた記事` },
+      { id: 5, cat: `extreme`, label: `偏った主張`, title: `「〇〇を食べるだけでテストの点が必ず上がる」という投稿`, desc: `科学的根拠が示されていない断定的な主張` },
+      { id: 6, cat: `science`, label: `多角的視点`, title: `生成AIの活用メリットと著作権上の注意点を専門家が解説`, desc: `賛成・慎重の両方の意見を比較` },
+      { id: 7, cat: `society`, label: `地域・福祉`, title: `高齢者のスマホ教室に高校生ボランティアが参加`, desc: `地域のデジタルデバイド解消の取り組み` }
+    ];
+
+    const SDGS = [
+      {
+        badge: `目標3：すべての人に健康と福祉を`,
+        tech: `活用技術：AI・遠隔通信・ウェアラブル`,
+        desc: `離島や過疎地でも専門医の診察を受けられる「オンライン診療」、CT・MRI画像から病変の兆候を見つける「AI画像診断支援」、腕時計型端末で心拍などを記録する予防医療が命と健康を守ります。`,
+        action: `電子お薬手帳や健康管理アプリを適切に活用し、医療情報を正確に伝える意識を持とう。`
+      },
+      {
+        badge: `目標4：質の高い教育をみんなに`,
+        tech: `活用技術：クラウド・オンライン会議・AI個別最適化`,
+        desc: `1人1台端末とクラウド教材により、時間や場所を問わず学び続けられます。遠隔授業で専門家の話を聞いたり、AIが一人ひとりの理解度に合わせて問題を出題したりする仕組みも広がっています。`,
+        action: `ネット上の学習リソースを主体的に活用し、情報収集や自分の意見の発信力を高めよう。`
+      },
+      {
+        badge: `目標7：エネルギーをみんなに そしてクリーンに`,
+        tech: `活用技術：IoT・スマートグリッド・AI予測`,
+        desc: `太陽光や風力などの再生可能エネルギーは天候に左右されますが、AIで発電量と電力消費量を予測し、IoTで地域全体の電力を最適にやり取りする「スマートグリッド（次世代送電網）」がムダをなくします。`,
+        action: `家庭用スマートメーターの見える化データを参考に、省エネ行動を心がけよう。`
+      },
+      {
+        badge: `目標9：産業と技術革新の基盤をつくろう`,
+        tech: `活用技術：IoT・ロボット・5G・クラウド`,
+        desc: `工場の機械をネットワークでつないで故障を予知する「スマート工場」や、人手不足を補う自動化技術、中小企業でも使いやすいクラウドサービスが、持続可能な産業発展を支えています。`,
+        action: `身の回りのDX（デジタルトランスフォーメーション）の工夫を観察して仕組みを考えよう。`
+      },
+      {
+        badge: `目標11：住み続けられるまちづくりを`,
+        tech: `活用技術：ビッグデータ・GPS・防災情報システム`,
+        desc: `スマホの位置情報ビッグデータから混雑や人の流れを分析して公共交通のダイヤを改善したり、センサーで橋やトンネルの老朽化を見守ったり、災害時の避難ルートを案内したりしています。`,
+        action: `自治体の防災アプリやハザードマップを事前に確認し、地域の安全に役立てよう。`
+      },
+      {
+        badge: `目標13：気候変動に具体的な対策を`,
+        tech: `活用技術：人工衛星データ・スーパーコンピュータ・IoT`,
+        desc: `人工衛星からの観測データとスーパーコンピュータによるシミュレーションで異常気象や海面上昇を高精度に予測。農業でもIoTセンサーで必要な分だけ水や肥料を与え、環境負荷を減らしています。`,
+        action: `環境データを可視化したグラフやニュースに関心を持ち、根拠のある情報を共有しよう。`
+      }
+    ];
+
+    const QUIZ_DATA = [
+      {
+        unit: `08 情報技術の発展`,
+        q: `初期の大型コンピュータから、企業や家庭で使えるパソコン（PC）へと小型化・低価格化が大きく進んだ背景にある電子部品・技術として最も適切なものはどれか。`,
+        options: [
+          `真空管の大型化`,
+          `集積回路（IC）や大規模集積回路（LSI）・マイクロプロセッサの発展`,
+          `パンチカードによる手作業入力`,
+          `アナログ電話回線のみの接続`
+        ],
+        correct: 1,
+        explain: `真空管からトランジスタ、さらにIC・LSI（大規模集積回路）やマイクロプロセッサへと進化したことで、コンピュータは劇的に小型化・高速化・低価格化しました。`
+      },
+      {
+        unit: `08 情報技術の発展`,
+        q: `データやソフトウェアを自分のパソコンやスマホ本体にすべて保存するのではなく、インターネット上のサーバーに置いて必要なときに利用する仕組みを何というか。`,
+        options: [
+          `スタンドアロン`,
+          `クラウドコンピューティング`,
+          `ピアツーピア（P2P）`,
+          `バッチ処理`
+        ],
+        correct: 1,
+        explain: `インターネット経由でサーバーの記憶領域やソフトウェアを利用する形態をクラウドコンピューティング（クラウド）といいます。異なる端末から同じデータを共有しやすいのが利点です。`
+      },
+      {
+        unit: `08 情報技術の発展`,
+        q: `交通・金融・医療など「社会のインフラ」として稼働する情報システムにおいて、一部の機器が故障してもシステム全体を止めないために予備の系統を用意する設計を何というか。`,
+        options: [
+          `二重化（冗長化）`,
+          `圧縮化`,
+          `最適化`,
+          `仮想化のみ`
+        ],
+        correct: 0,
+        explain: `社会インフラの情報システムは停止すると大きな影響が出るため、サーバーや通信回線などを複数用意しておく「二重化（冗長化）」によって信頼性・可用性を高めています。`
+      },
+      {
+        unit: `09 生活の変化と課題`,
+        q: `家電、自動車、工場の機械、ウェアラブル端末など、身の回りのあらゆる「モノ」にセンサーや通信機能を持たせ、インターネットにつないで活用する仕組みを何というか。`,
+        options: [
+          `ICT`,
+          `IoT（Internet of Things）`,
+          `VR（Virtual Reality）`,
+          `SNS`
+        ],
+        correct: 1,
+        explain: `IoT（モノのインターネット）により、さまざまなモノが自動でデータを送信したり、遠隔操作されたりすることが可能になっています。`
+      },
+      {
+        unit: `09 生活の変化と課題`,
+        q: `膨大（Volume）・多様（Variety）・高速（Velocity）なデータ群を分析し、需要予測や防災などに役立てる際に扱われるデータの総称はどれか。`,
+        options: [
+          `オープンデータのみ`,
+          `メタデータ`,
+          `ビッグデータ`,
+          `キャッシュデータ`
+        ],
+        correct: 2,
+        explain: `従来のシステムでは処理しきれないほど大量で多様なデータの集まりをビッグデータといい、AIによる解析と組み合わせることで新たな価値が生まれます。`
+      },
+      {
+        unit: `09 生活の変化と課題`,
+        q: `検索エンジンやSNSのアルゴリズムが利用者の閲覧履歴に合わせて好みの情報ばかりを表示した結果、自分の興味のある情報だけに囲まれ、異なる視点や反対意見に触れにくくなる現象を何というか。`,
+        options: [
+          `デジタルデバイド`,
+          `フィルターバブル`,
+          `VDT症候群`,
+          `オプトイン`
+        ],
+        correct: 1,
+        explain: `見えない「泡（バブル）」の中に閉じ込められたように視野が狭くなる現象をフィルターバブルといいます。似た意見の人同士で意見が過激化するエコーチェンバーとあわせて注意が必要です。`
+      },
+      {
+        unit: `09 生活の変化と課題`,
+        q: `パソコンやスマートフォンなどの表示機器（VDT）を長時間見続けることで生じる、目の疲れ・ドライアイ・肩こり・腰痛などの心身の不調を何というか。`,
+        options: [
+          `VDT症候群`,
+          `サイバーシンドローム`,
+          `デジタルデバイド`,
+          `メディアリテラシー`
+        ],
+        correct: 0,
+        explain: `VDT（Visual Display Terminals）作業による健康障害をVDT症候群といいます。適度な休憩、正しい姿勢、画面との距離（40cm以上）を保つことが予防に有効です。`
+      },
+      {
+        unit: `10 よりよい情報社会へ`,
+        q: `年齢、地域、経済状況、障害の有無などによって、情報技術（ICT）を利用できる人とできない人の間に生じる格差を何というか。`,
+        options: [
+          `デジタルネイティブ`,
+          `デジタルデバイド`,
+          `エコーチェンバー`,
+          `クラウドシフト`
+        ],
+        correct: 1,
+        explain: `情報技術を使いこなせる人とそうでない人の間に生じる経済的・社会的な格差をデジタルデバイド（情報格差）といい、解消に向けた取り組みが求められています。`
+      },
+      {
+        unit: `10 よりよい情報社会へ`,
+        q: `障害のある人や高齢者を含むすべての人が、Webサイトや情報機器を問題なく利用しやすい度合い・考え方を表す言葉として最も適切なものはどれか。`,
+        options: [
+          `情報アクセシビリティ`,
+          `セキュリティホール`,
+          `アルゴリズムバイアス`,
+          `フィッシング対策`
+        ],
+        correct: 0,
+        explain: `音声読み上げや字幕、見やすい配色などによって、誰にとっても情報にアクセスしやすい状態にすることを「情報アクセシビリティ」といいます。`
+      },
+      {
+        unit: `10 よりよい情報社会へ`,
+        q: `フェイクニュースの拡散を防ぎ、主体的な情報社会の担い手として行動するために最も適切な態度はどれか。`,
+        options: [
+          `インパクトのある投稿はすぐにリポストして友達に知らせる`,
+          `フォロワー数が多いアカウントの情報なら根拠を確認せず信じる`,
+          `発信元や日時、一次情報を確認し、複数の情報源を見比べて判断する`,
+          `自分と違う意見は見ないようにして好みのアカウントだけフォローする`
+        ],
+        correct: 2,
+        explain: `情報をうのみにせず、発信元や根拠（一次情報）、日時を確認し、複数の視点から批判的に吟味する態度（メディアリテラシー）が主体的な情報社会の担い手に求められます。`
+      }
+    ];
+
+    // --- State Management ---
+    let appState = {
+      selectedEra: 0,
+      selectedInfra: 0,
+      selectedTech: 0,
+      bubbleMode: `balanced`,
+      selectedSdg: 0,
+      completedSections: [],
+      checklist: [false, false, false, false, false, false, false, false],
+      checklistTouched: false,
+      currentQuizIdx: 0,
+      quizAnswers: [null, null, null, null, null, null, null, null, null, null]
+    };
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          console.error(`Failed to persist state:`, err);
+        }
+      }
+    }
+
+    // --- Section 08 Functions ---
+    function selectEra(idx) {
+      if (idx < 0 || idx >= ERAS.length) return;
+      appState.selectedEra = idx;
+      const era = ERAS[idx];
+
+      for (let i = 0; i < ERAS.length; i++) {
+        const btn = document.getElementById(`era-btn-` + i);
+        if (btn) btn.classList.toggle(`is-active`, i === idx);
+        const dot = document.getElementById(`era-dot-` + i);
+        if (dot) {
+          if (i === idx) {
+            dot.setAttribute(`r`, `11`);
+            dot.setAttribute(`fill`, `var(--primary)`);
+            dot.removeAttribute(`stroke`);
+          } else {
+            dot.setAttribute(`r`, `8`);
+            dot.setAttribute(`fill`, `var(--surface-container-low)`);
+            dot.setAttribute(`stroke`, `var(--secondary)`);
+            dot.setAttribute(`stroke-width`, `3`);
+          }
+        }
+      }
+
+      const setTxt = function(id, val) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      };
+      setTxt(`era-badge`, era.badge);
+      setTxt(`era-keyword`, era.keyword);
+      setTxt(`era-title`, era.title);
+      setTxt(`era-desc`, era.desc);
+      setTxt(`era-impact`, era.impact);
+      setTxt(`era-m1-val`, era.m1 + `%`);
+      setTxt(`era-m2-val`, era.m2 + `%`);
+      setTxt(`era-m3-val`, era.m3 + `%`);
+
+      const b1 = document.getElementById(`era-m1-bar`);
+      const b2 = document.getElementById(`era-m2-bar`);
+      const b3 = document.getElementById(`era-m3-bar`);
+      if (b1) b1.style.width = era.m1 + `%`;
+      if (b2) b2.style.width = era.m2 + `%`;
+      if (b3) b3.style.width = era.m3 + `%`;
+
+      persistState();
+    }
+
+    function selectInfra(idx) {
+      if (idx < 0 || idx >= INFRAS.length) return;
+      appState.selectedInfra = idx;
+      const info = INFRAS[idx];
+
+      for (let i = 0; i < INFRAS.length; i++) {
+        const btn = document.getElementById(`infra-btn-` + i);
+        if (btn) btn.classList.toggle(`is-selected`, i === idx);
+      }
+
+      const tag = document.getElementById(`infra-tag`);
+      const title = document.getElementById(`infra-title`);
+      const desc = document.getElementById(`infra-desc`);
+      const res = document.getElementById(`infra-resilience`);
+      if (tag) tag.textContent = info.tag;
+      if (title) title.textContent = info.title;
+      if (desc) desc.textContent = info.desc;
+      if (res) res.textContent = info.resilience;
+
+      persistState();
+    }
+
+    // --- Section 09 Functions ---
+    function selectTech(idx) {
+      if (idx < 0 || idx >= TECHS.length) return;
+      appState.selectedTech = idx;
+      const tech = TECHS[idx];
+
+      for (let i = 0; i < TECHS.length; i++) {
+        const btn = document.getElementById(`tech-btn-` + i);
+        if (btn) btn.classList.toggle(`is-selected`, i === idx);
+      }
+
+      const setTxt = function(id, val) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      };
+      setTxt(`tech-tag`, tech.tag);
+      setTxt(`tech-keywords`, tech.keywords);
+      setTxt(`tech-desc`, tech.desc);
+      setTxt(`tech-ex1`, tech.ex1);
+      setTxt(`tech-ex2`, tech.ex2);
+
+      persistState();
+    }
+
+    function setBubbleMode(mode) {
+      appState.bubbleMode = mode;
+
+      const modes = [`balanced`, `trend`, `extreme`];
+      for (let i = 0; i < modes.length; i++) {
+        const btn = document.getElementById(`bubble-mode-` + i);
+        if (btn) btn.classList.toggle(`is-active`, modes[i] === mode);
+      }
+
+      const feedEl = document.getElementById(`bubble-feed`);
+      const scoreText = document.getElementById(`bubble-score-text`);
+      const scoreBar = document.getElementById(`bubble-score-bar`);
+      const advTitle = document.getElementById(`bubble-advice-title`);
+      const advText = document.getElementById(`bubble-advice-text`);
+
+      let score = 100;
+      let label = `100%（バランス良好）`;
+      let barClass = `progress-fill is-positive`;
+      let title = `多角的な視点が保たれています`;
+      let msg = `科学・社会・身近な話題がバランスよく表示されています。異なる意見や一次情報（公的機関・論文など）にも触れることが、フィルターバブルを防ぐカギです。`;
+
+      if (mode === `trend`) {
+        score = 45;
+        label = `45%（偏りが発生中）`;
+        barClass = `progress-fill is-pink`;
+        title = `エンタメ中心の「泡」に入りかけています`;
+        msg = `災害対策や社会のニュースが表示順位の後ろに押しやられました。「自分の好き」だけでタイムラインが埋まると、大切な社会の変化に気づきにくくなります。`;
+      } else if (mode === `extreme`) {
+        score = 18;
+        label = `18%（強いフィルターバブル）`;
+        barClass = `progress-fill is-pink`;
+        title = `根拠のない主張・偏った情報ばかりが表示されています！`;
+        msg = `刺激的な言葉に反応し続けると、アルゴリズムが似た投稿ばかりを集め、フェイクニュースを信じやすくなります（エコーチェンバー化の危険）。意識して公的機関や複数メディアを確認しましょう。`;
+      }
+
+      if (scoreText) {
+        scoreText.textContent = label;
+        scoreText.style.color = mode === `balanced` ? `var(--positive)` : `var(--primary)`;
+      }
+      if (scoreBar) {
+        scoreBar.className = barClass;
+        scoreBar.style.width = score + `%`;
+      }
+      if (advTitle) advTitle.textContent = title;
+      if (advText) advText.textContent = msg;
+
+      if (feedEl) {
+        feedEl.innerHTML = ``;
+        const sorted = FEED_ITEMS.slice().sort(function(a, b) {
+          if (mode === `balanced`) return a.id - b.id;
+          if (mode === `trend`) {
+            const aMatch = a.cat === `trend` ? 0 : 1;
+            const bMatch = b.cat === `trend` ? 0 : 1;
+            return aMatch - bMatch || a.id - b.id;
+          }
+          const aExt = a.cat === `extreme` ? 0 : 1;
+          const bExt = b.cat === `extreme` ? 0 : 1;
+          return aExt - bExt || a.id - b.id;
+        });
+
+        for (let i = 0; i < sorted.length; i++) {
+          const item = sorted[i];
+          const isBoosted = (mode === `trend` && item.cat === `trend`) || (mode === `extreme` && item.cat === `extreme`);
+          const isHidden = (mode === `trend` && item.cat !== `trend` && item.cat !== `extreme`) || (mode === `extreme` && item.cat !== `extreme`);
+
+          const card = document.createElement(`div`);
+          card.className = `feed-item` + (isBoosted ? ` is-boosted` : ``) + (isHidden ? ` is-hidden-bubble` : ``);
+
+          const tagSpan = document.createElement(`span`);
+          tagSpan.className = isBoosted ? `tag tag-pink` : `tag tag-sky`;
+          tagSpan.textContent = item.label + (isBoosted ? `（優先表示）` : isHidden ? `（表示されにくい）` : ``);
+
+          const h = document.createElement(`strong`);
+          h.style.fontSize = `0.92rem`;
+          h.textContent = item.title;
+
+          const p = document.createElement(`span`);
+          p.className = `muted`;
+          p.style.fontSize = `0.82rem`;
+          p.textContent = item.desc;
+
+          card.appendChild(tagSpan);
+          card.appendChild(h);
+          card.appendChild(p);
+          feedEl.appendChild(card);
+        }
+      }
+
+      persistState();
+    }
+
+    function updateChecklist(skipSave) {
+      let count = 0;
+      for (let i = 0; i < 8; i++) {
+        const el = document.getElementById(`chk-` + i);
+        if (el) {
+          appState.checklist[i] = !!el.checked;
+          if (el.checked) count++;
+        }
+      }
+      appState.checklistTouched = true;
+      renderChecklistUI(count);
+      updateHeroSummary();
+      if (!skipSave) persistState();
+    }
+
+    function renderChecklistUI(count) {
+      const labelEl = document.getElementById(`checklist-level-label`);
+      const badgeEl = document.getElementById(`checklist-risk-badge`);
+      const barEl = document.getElementById(`checklist-bar`);
+      const advEl = document.getElementById(`checklist-advice`);
+
+      const pct = Math.max(10, Math.round((count / 8) * 100));
+      let risk = `リスク度：低`;
+      let statusDesc = `良好なデジタル習慣！`;
+      let barClass = `progress-fill is-positive`;
+      let advice = `とても良いバランスです！引き続き「1時間に10〜15分の休憩」「画面との距離を40cm以上」「寝る1時間前のスマホオフ」を意識して健康を守りましょう。`;
+
+      if (count >= 3 && count <= 5) {
+        risk = `リスク度：中`;
+        statusDesc = `少し注意が必要`;
+        barClass = `progress-fill is-grape`;
+        advice = `目や体の疲れ・時間の使い方に少しサインが出ています。まずは「20-20-20ルール（20分ごとに約6m先を20秒見る）」や、勉強中の通知オフ設定を取り入れてみましょう。`;
+      } else if (count >= 6) {
+        risk = `リスク度：高`;
+        statusDesc = `改善アクションをおすすめ`;
+        barClass = `progress-fill is-pink`;
+        advice = `VDT症候群やネット依存のリスクが高まっています。スマホのスクリーンタイム機能で使用時間の上限を決めたり、布団の中に端末を持ち込まないルールを作ってみましょう。`;
+      }
+
+      if (labelEl) labelEl.textContent = `チェック数：` + count + ` / 8項目（` + statusDesc + `）`;
+      if (badgeEl) badgeEl.textContent = risk;
+      if (barEl) {
+        barEl.className = barClass;
+        barEl.style.width = pct + `%`;
+      }
+      if (advEl) advEl.textContent = advice;
+    }
+
+    function resetChecklist() {
+      for (let i = 0; i < 8; i++) {
+        appState.checklist[i] = false;
+        const el = document.getElementById(`chk-` + i);
+        if (el) el.checked = false;
+      }
+      appState.checklistTouched = false;
+      renderChecklistUI(0);
+      updateHeroSummary();
+      persistState();
+    }
+
+    // --- Section 10 Functions ---
+    function selectSdg(idx) {
+      if (idx < 0 || idx >= SDGS.length) return;
+      appState.selectedSdg = idx;
+      const sdg = SDGS[idx];
+
+      for (let i = 0; i < SDGS.length; i++) {
+        const btn = document.getElementById(`sdg-btn-` + i);
+        if (btn) btn.classList.toggle(`is-active`, i === idx);
+      }
+
+      const setTxt = function(id, val) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      };
+      setTxt(`sdg-badge`, sdg.badge);
+      setTxt(`sdg-tech`, sdg.tech);
+      setTxt(`sdg-desc`, sdg.desc);
+      setTxt(`sdg-action`, sdg.action);
+
+      persistState();
+    }
+
+    // --- Section Completion ---
+    function toggleSectionComplete(secId) {
+      const idx = appState.completedSections.indexOf(secId);
+      if (idx === -1) {
+        appState.completedSections.push(secId);
+      } else {
+        appState.completedSections.splice(idx, 1);
+      }
+      renderCompletionButtons();
+      updateHeroSummary();
+      persistState();
+    }
+
+    function renderCompletionButtons() {
+      const ids = [`08`, `09`, `10`];
+      for (let i = 0; i < ids.length; i++) {
+        const id = ids[i];
+        const btn = document.getElementById(`complete-btn-` + id);
+        if (!btn) continue;
+        const done = appState.completedSections.indexOf(id) !== -1;
+        if (done) {
+          btn.className = `btn btn-primary`;
+          btn.textContent = `学習完了済み（取り消す）`;
+        } else {
+          btn.className = `btn btn-soft`;
+          btn.textContent = `理解した！チェックする`;
+        }
+      }
+    }
+
+    // --- Quiz Functions ---
+    function renderQuiz() {
+      const idx = appState.currentQuizIdx;
+      const qObj = QUIZ_DATA[idx];
+      if (!qObj) return;
+
+      // Render navigation dots
+      const dotsEl = document.getElementById(`quiz-dots`);
+      if (dotsEl) {
+        dotsEl.innerHTML = ``;
+        for (let i = 0; i < QUIZ_DATA.length; i++) {
+          const dot = document.createElement(`button`);
+          dot.type = `button`;
+          let cls = `quiz-dot tabular`;
+          if (i === idx) cls += ` is-current`;
+          const ans = appState.quizAnswers[i];
+          if (ans !== null) {
+            cls += ans === QUIZ_DATA[i].correct ? ` is-correct` : ` is-wrong`;
+          }
+          dot.className = cls;
+          dot.textContent = String(i + 1);
+          dot.setAttribute(`aria-label`, `第` + (i + 1) + `問へ移動`);
+          dot.onclick = (function(targetIdx) {
+            return function() { jumpQuiz(targetIdx); };
+          })(i);
+          dotsEl.appendChild(dot);
+        }
+      }
+
+      // Count answered and correct
+      let answeredCount = 0;
+      let correctCount = 0;
+      for (let i = 0; i < QUIZ_DATA.length; i++) {
+        if (appState.quizAnswers[i] !== null) {
+          answeredCount++;
+          if (appState.quizAnswers[i] === QUIZ_DATA[i].correct) {
+            correctCount++;
+          }
+        }
+      }
+
+      const progBadge = document.getElementById(`quiz-progress-badge`);
+      if (progBadge) progBadge.textContent = `回答済み ` + answeredCount + ` / ` + QUIZ_DATA.length;
+
+      const unitTag = document.getElementById(`quiz-unit-tag`);
+      const qNum = document.getElementById(`quiz-q-num`);
+      const qText = document.getElementById(`quiz-question`);
+      if (unitTag) unitTag.textContent = qObj.unit;
+      if (qNum) qNum.textContent = `第` + (idx + 1) + `問 / 全` + QUIZ_DATA.length + `問`;
+      if (qText) qText.textContent = qObj.q;
+
+      const optsEl = document.getElementById(`quiz-options`);
+      const userAns = appState.quizAnswers[idx];
+      const letters = [`A`, `B`, `C`, `D`];
+      if (optsEl) {
+        optsEl.innerHTML = ``;
+        for (let i = 0; i < qObj.options.length; i++) {
+          const btn = document.createElement(`button`);
+          btn.type = `button`;
+          let cls = `quiz-option`;
+          if (userAns !== null) {
+            if (i === qObj.correct) {
+              cls += ` is-correct`;
+            } else if (i === userAns && userAns !== qObj.correct) {
+              cls += ` is-wrong`;
+            }
+          }
+          btn.className = cls;
+          btn.disabled = userAns !== null;
+          btn.onclick = (function(optIdx) {
+            return function() { answerQuiz(optIdx); };
+          })(i);
+
+          const letterSpan = document.createElement(`span`);
+          letterSpan.className = `opt-letter`;
+          letterSpan.textContent = letters[i];
+
+          const txtSpan = document.createElement(`span`);
+          txtSpan.textContent = qObj.options[i];
+
+          btn.appendChild(letterSpan);
+          btn.appendChild(txtSpan);
+          optsEl.appendChild(btn);
+        }
+      }
+
+      const fbEl = document.getElementById(`quiz-feedback`);
+      const fbTitle = document.getElementById(`quiz-fb-title`);
+      const fbExp = document.getElementById(`quiz-fb-explain`);
+      if (fbEl && fbTitle && fbExp) {
+        if (userAns !== null) {
+          const isOk = userAns === qObj.correct;
+          fbEl.className = `quiz-feedback is-visible ` + (isOk ? `is-correct` : `is-wrong`);
+          fbTitle.textContent = isOk ? `正解です！` : `おしい！正解は「` + letters[qObj.correct] + `」です`;
+          fbExp.textContent = qObj.explain;
+        } else {
+          fbEl.className = `quiz-feedback`;
+        }
+      }
+
+      const prevBtn = document.getElementById(`quiz-prev-btn`);
+      const nextBtn = document.getElementById(`quiz-next-btn`);
+      if (prevBtn) prevBtn.disabled = idx === 0;
+      if (nextBtn) {
+        nextBtn.disabled = idx === QUIZ_DATA.length - 1;
+      }
+
+      // Summary banner
+      const summaryEl = document.getElementById(`quiz-summary`);
+      const sumTitle = document.getElementById(`quiz-summary-title`);
+      const sumText = document.getElementById(`quiz-summary-text`);
+      const retryBtn = document.getElementById(`quiz-retry-wrong-btn`);
+      if (summaryEl && sumTitle && sumText && retryBtn) {
+        if (answeredCount === QUIZ_DATA.length) {
+          summaryEl.style.display = `flex`;
+          if (correctCount === QUIZ_DATA.length) {
+            sumTitle.textContent = `全問正解（10 / 10）！第1章 08–10 マスター達成！`;
+            sumText.textContent = `情報技術の発展、生活の変化と課題、そしてよりよい情報社会への視点をしっかり理解できています。`;
+            retryBtn.style.display = `none`;
+          } else {
+            sumTitle.textContent = `全10問完了！スコア：` + correctCount + ` / 10 問正解`;
+            sumText.textContent = `間違えた問題の番号（赤いボタン）や解説を見直して、重要キーワードを完璧に定着させましょう。`;
+            retryBtn.style.display = `inline-flex`;
+          }
+        } else {
+          summaryEl.style.display = `none`;
+        }
+      }
+
+      updateHeroSummary();
+    }
+
+    function answerQuiz(optIdx) {
+      const idx = appState.currentQuizIdx;
+      if (appState.quizAnswers[idx] !== null) return;
+      appState.quizAnswers[idx] = optIdx;
+      renderQuiz();
+      persistState();
+    }
+
+    function jumpQuiz(idx) {
+      if (idx < 0 || idx >= QUIZ_DATA.length) return;
+      appState.currentQuizIdx = idx;
+      renderQuiz();
+      persistState();
+    }
+
+    function stepQuiz(delta) {
+      jumpQuiz(appState.currentQuizIdx + delta);
+    }
+
+    function jumpToFirstWrong() {
+      for (let i = 0; i < QUIZ_DATA.length; i++) {
+        if (appState.quizAnswers[i] !== null && appState.quizAnswers[i] !== QUIZ_DATA[i].correct) {
+          jumpQuiz(i);
+          return;
+        }
+      }
+    }
+
+    function handleResetQuiz(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `もう一度押すとリセット`;
+        setTimeout(function() {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `クイズをやり直す`;
+          }
+        }, 3500);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `クイズをやり直す`;
+      appState.currentQuizIdx = 0;
+      appState.quizAnswers = [null, null, null, null, null, null, null, null, null, null];
+      renderQuiz();
+      persistState();
+    }
+
+    function handleResetAll(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `もう一度クリックして全記録を削除`;
+        setTimeout(function() {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `すべての学習記録をリセット`;
+          }
+        }, 3500);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `すべての学習記録をリセット`;
+      appState = {
+        selectedEra: 0,
+        selectedInfra: 0,
+        selectedTech: 0,
+        bubbleMode: `balanced`,
+        selectedSdg: 0,
+        completedSections: [],
+        checklist: [false, false, false, false, false, false, false, false],
+        checklistTouched: false,
+        currentQuizIdx: 0,
+        quizAnswers: [null, null, null, null, null, null, null, null, null, null]
+      };
+      applyAllStateToUI();
+      persistState();
+    }
+
+    // --- Hero Summary Update ---
+    function updateHeroSummary() {
+      const secCount = appState.completedSections.length;
+      const heroSec = document.getElementById(`hero-sec-count`);
+      const heroSecIcon = document.getElementById(`hero-sec-icon`);
+      if (heroSec) heroSec.textContent = secCount + ` / 3 完了`;
+      if (heroSecIcon) heroSecIcon.className = secCount === 3 ? `stat-pill is-done` : `stat-pill`;
+
+      const chkCount = appState.checklist.filter(Boolean).length;
+      const heroChk = document.getElementById(`hero-check-status`);
+      const heroChkIcon = document.getElementById(`hero-check-icon`);
+      if (heroChk) {
+        if (!appState.checklistTouched && chkCount === 0) {
+          heroChk.textContent = `未実施`;
+        } else {
+          heroChk.textContent = chkCount + ` / 8 項目`;
+        }
+      }
+      if (heroChkIcon) {
+        heroChkIcon.className = appState.checklistTouched ? `stat-pill is-done` : `stat-pill is-grape`;
+      }
+
+      let correctCount = 0;
+      let answeredCount = 0;
+      for (let i = 0; i < QUIZ_DATA.length; i++) {
+        if (appState.quizAnswers[i] !== null) {
+          answeredCount++;
+          if (appState.quizAnswers[i] === QUIZ_DATA[i].correct) {
+            correctCount++;
+          }
+        }
+      }
+      const heroQuiz = document.getElementById(`hero-quiz-score`);
+      const heroQuizIcon = document.getElementById(`hero-quiz-icon`);
+      if (heroQuiz) heroQuiz.textContent = correctCount + ` / 10 問正解`;
+      if (heroQuizIcon) {
+        heroQuizIcon.className = answeredCount === QUIZ_DATA.length ? `stat-pill is-done` : `stat-pill`;
+      }
+    }
+
+    function applyAllStateToUI() {
+      selectEra(appState.selectedEra || 0);
+      selectInfra(appState.selectedInfra || 0);
+      selectTech(appState.selectedTech || 0);
+      setBubbleMode(appState.bubbleMode || `balanced`);
+      selectSdg(appState.selectedSdg || 0);
+
+      for (let i = 0; i < 8; i++) {
+        const el = document.getElementById(`chk-` + i);
+        if (el) el.checked = !!(appState.checklist && appState.checklist[i]);
+      }
+      const chkCount = (appState.checklist || []).filter(Boolean).length;
+      renderChecklistUI(chkCount);
+
+      renderCompletionButtons();
+      renderQuiz();
+      updateHeroSummary();
+    }
+
+    function setupRevealObserver() {
+      const items = document.querySelectorAll(`.reveal-item`);
+      if (!(`IntersectionObserver` in window)) {
+        for (let i = 0; i < items.length; i++) items[i].classList.add(`is-revealed`);
+        return;
+      }
+      const obs = new IntersectionObserver(function(entries, observer) {
+        for (let i = 0; i < entries.length; i++) {
+          if (entries[i].isIntersecting) {
+            entries[i].target.classList.add(`is-revealed`);
+            observer.unobserve(entries[i].target);
+          }
+        }
+      }, { threshold: 0.08 });
+      for (let i = 0; i < items.length; i++) {
+        obs.observe(items[i]);
+      }
+    }
+
+    // --- App Initialization ---
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (typeof saved.selectedEra === `number`) appState.selectedEra = saved.selectedEra;
+            if (typeof saved.selectedInfra === `number`) appState.selectedInfra = saved.selectedInfra;
+            if (typeof saved.selectedTech === `number`) appState.selectedTech = saved.selectedTech;
+            if (typeof saved.bubbleMode === `string`) appState.bubbleMode = saved.bubbleMode;
+            if (typeof saved.selectedSdg === `number`) appState.selectedSdg = saved.selectedSdg;
+            if (Array.isArray(saved.completedSections)) appState.completedSections = saved.completedSections.slice(0, 3);
+            if (Array.isArray(saved.checklist) && saved.checklist.length === 8) appState.checklist = saved.checklist;
+            if (typeof saved.checklistTouched === `boolean`) appState.checklistTouched = saved.checklistTouched;
+            if (typeof saved.currentQuizIdx === `number`) appState.currentQuizIdx = saved.currentQuizIdx;
+            if (Array.isArray(saved.quizAnswers) && saved.quizAnswers.length === 10) appState.quizAnswers = saved.quizAnswers;
+          }
+        } catch (err) {
+          console.error(`Failed to load state:`, err);
+        }
+      }
+
+      applyAllStateToUI();
+      setupRevealObserver();
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
