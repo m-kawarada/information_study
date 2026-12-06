@@ -1,0 +1,2840 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="sticker">
+  <title>情報Ⅰ｜第2章 11-13 コミュニケーションとデジタルの基本</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Sticker palette) */
+      --background: #fef7ff;
+      --surface-container-low: #ffffff;
+      --surface-container: #f8eef8;
+      --surface-container-high: #f2e8f2;
+
+      /* Ink */
+      --on-surface: #2e1a28;
+      --on-surface-variant: #604868;
+
+      /* Rules */
+      --outline: #907898;
+      --outline-variant: #dcc8e0;
+
+      /* Accents */
+      --primary: #c2207f;
+      --on-primary: #ffffff;
+      --primary-container: #f080c0;
+      --on-primary-container: #2e1a28;
+      --secondary: #7c52aa;
+      --on-secondary: #ffffff;
+      --secondary-container: #ece2f8;
+      --tertiary: #0096cc;
+      --tertiary-container: #dff4fc;
+      --error: #c53030;
+      --on-error: #ffffff;
+      --error-container: #fde8e8;
+
+      /* Data series */
+      --data-1: #c2207f;
+      --data-2: #7c52aa;
+      --data-3: #0096cc;
+      --data-4: #d96a00;
+      --data-context: #c8b8d0;
+
+      /* Fonts */
+      --font-headline: 'Noto Sans JP', 'DM Sans', sans-serif;
+      --font-body: 'Noto Sans JP', 'DM Sans', sans-serif;
+      --font-label: 'Noto Sans JP', 'DM Sans', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      /* Shape */
+      --rounded: 1rem;
+      --rounded-lg: 2rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --shadow-pink: 0 4px 16px rgb(224 64 160 / 0.2);
+      --shadow-pink-deep: 0 10px 28px rgb(224 64 160 / 0.32);
+      --shadow-grape: 0 4px 16px rgb(124 82 170 / 0.2);
+      --shadow-grape-deep: 0 10px 28px rgb(124 82 170 / 0.3);
+      --shadow-sky: 0 4px 16px rgb(0 150 204 / 0.2);
+      --shadow-sky-deep: 0 10px 28px rgb(0 150 204 / 0.3);
+      --pop-scale: scale(1.03);
+      --lift: translateY(-4px);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+      /* Shared semantic tokens */
+      --positive: #137333;
+      --positive-container: #e2f6ea;
+      --warning: #b45309;
+      --warning-container: #fef3d6;
+      --focus: var(--primary);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2rem, 1.25rem + 3.2vw, 3.35rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.5vw, 2.2rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.5vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; scroll-behavior: smooth; }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Header & Navigation */
+    .site-header {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 800;
+      font-size: 0.9375rem;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      box-shadow: var(--shadow-pink);
+      text-decoration: none;
+      white-space: nowrap;
+      min-height: 44px;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .nav-pill:hover {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      transform: var(--pop-scale);
+    }
+
+    .nav-pill.nav-accent {
+      background: var(--secondary-container);
+      color: var(--secondary);
+    }
+
+    .nav-pill.nav-accent:hover {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+
+    .progress-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--tertiary-container);
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .progress-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: var(--rounded-full);
+      background: var(--tertiary);
+      flex-shrink: 0;
+    }
+
+    /* Hero Panel */
+    .hero-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink-deep);
+      padding: var(--space-2xl) var(--space-xl);
+      display: grid;
+      gap: var(--space-xl);
+    }
+
+    .hero-top {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+
+    .kicker-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      width: fit-content;
+    }
+
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: var(--space-md) 0 var(--space-md);
+    }
+
+    .display em {
+      font-style: normal;
+      color: var(--primary);
+    }
+
+    .hero-lede {
+      font-size: clamp(1rem, 0.95rem + 0.35vw, 1.15rem);
+      color: var(--on-surface-variant);
+      max-width: 60ch;
+      margin: 0 0 var(--space-lg);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: center;
+    }
+
+    .hero-visual {
+      background: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-pillars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .pillar-card {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      text-decoration: none;
+      color: var(--on-surface);
+      box-shadow: var(--shadow-pink);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .pillar-card:nth-child(2) { box-shadow: var(--shadow-sky); }
+    .pillar-card:nth-child(3) { box-shadow: var(--shadow-grape); }
+
+    .pillar-card:hover {
+      transform: var(--lift);
+    }
+
+    .pillar-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 32px;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.875rem;
+    }
+
+    .pillar-card:nth-child(2) .pillar-num {
+      background: var(--tertiary);
+      color: var(--on-surface);
+    }
+
+    .pillar-card:nth-child(3) .pillar-num {
+      background: var(--secondary);
+      color: var(--on-secondary);
+    }
+
+    .pillar-title {
+      font-weight: 800;
+      font-size: 1.0625rem;
+      margin: 0;
+    }
+
+    .pillar-desc {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Buttons & Badges */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: 0;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+
+    .btn:hover { transform: var(--pop-scale); }
+    .btn:active { transform: scale(0.97); }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+
+    .btn-primary:hover { box-shadow: var(--shadow-pink-deep); }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+
+    .btn-secondary:hover { box-shadow: var(--shadow-grape-deep); }
+
+    .btn-soft {
+      background: var(--surface-container);
+      color: var(--primary);
+      box-shadow: var(--shadow-pink);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--primary);
+      border: 2px solid var(--outline-variant);
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+      border: 2px solid var(--secondary);
+      color: var(--secondary);
+      background: var(--surface-container-low);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Sections */
+    .lesson-section {
+      display: grid;
+      gap: var(--space-xl);
+    }
+
+    .section-head {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .section-kicker {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .section-title em {
+      font-style: normal;
+      color: var(--primary);
+    }
+
+    .section-lead {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+    }
+
+    .subsection-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--subhead-size);
+      margin: 0 0 var(--space-md);
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Sticker Cards */
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      align-content: start;
+    }
+
+    .card.shadow-sky { box-shadow: var(--shadow-sky); }
+    .card.shadow-grape { box-shadow: var(--shadow-grape); }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .card-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+
+    .card-grid-asym {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .icon-bubble {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--rounded-full);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: var(--surface-container);
+      color: var(--primary);
+    }
+
+    .icon-bubble.grape {
+      background: var(--secondary-container);
+      color: var(--secondary);
+    }
+
+    .icon-bubble.sky {
+      background: var(--tertiary-container);
+      color: var(--on-surface);
+    }
+
+    .icon-bubble.positive {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+
+    .icon-bubble.warning {
+      background: var(--warning-container);
+      color: var(--warning);
+    }
+
+    .card-title {
+      font-weight: 800;
+      font-size: 1.125rem;
+      margin: 0;
+      line-height: 1.3;
+    }
+
+    .card-sub {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 700;
+    }
+
+    .clean-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .clean-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      font-size: 0.96rem;
+    }
+
+    .list-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      margin-top: 0.58em;
+      flex-shrink: 0;
+    }
+
+    .list-dot.grape { background: var(--secondary); }
+    .list-dot.sky { background: var(--tertiary); }
+    .list-dot.positive { background: var(--positive); }
+    .list-dot.error { background: var(--error); }
+
+    /* Media Timeline */
+    .timeline-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(185px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .timeline-step {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-pink);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+      position: relative;
+    }
+
+    .timeline-step:nth-child(3n+2) { box-shadow: var(--shadow-sky); }
+    .timeline-step:nth-child(3n+3) { box-shadow: var(--shadow-grape); }
+
+    .step-era {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+
+    .step-num {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 0.2rem 0.65rem;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--secondary);
+    }
+
+    .step-mode-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    /* SVG Diagram Well */
+    .diagram-well {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Highlight Banner / Callout */
+    .callout-slab {
+      background: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg) var(--space-xl);
+      box-shadow: var(--shadow-grape);
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+
+    .column-feature {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--shadow-sky-deep);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .column-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .phenomenon-card {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      align-content: start;
+    }
+
+    /* Pros & Cons pills inside cards */
+    .merit-box {
+      background: var(--positive-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .demerit-box {
+      background: var(--error-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .box-label {
+      font-size: var(--label-size);
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .box-label.good { color: var(--positive); }
+    .box-label.warn { color: var(--error); }
+
+    /* Key Figures */
+    .stat-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .stat-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-pink);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .stat-card:nth-child(2) { box-shadow: var(--shadow-sky); }
+    .stat-card:nth-child(3) { box-shadow: var(--shadow-grape); }
+
+    .stat-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    .stat-value {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+      line-height: 1.15;
+    }
+
+    .stat-caption {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Interactive Lab Panel */
+    .lab-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--shadow-pink-deep);
+      display: grid;
+      gap: var(--space-xl);
+    }
+
+    .lab-panel.grape-glow {
+      box-shadow: var(--shadow-grape-deep);
+    }
+
+    .lab-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-lg);
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+    }
+
+    .control-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .control-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    .segmented {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      background: var(--surface-container-high);
+      padding: 0.3rem;
+      border-radius: var(--rounded-full);
+    }
+
+    .seg-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: 0;
+      border-radius: var(--rounded-full);
+      background: transparent;
+      color: var(--on-surface);
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out);
+    }
+
+    .seg-btn:hover { transform: var(--pop-scale); }
+
+    .seg-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+
+    .seg-btn.active.grape {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+
+    .slider-wrap {
+      display: grid;
+      gap: var(--space-sm);
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .slider-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .range-input {
+      width: 100%;
+      height: 14px;
+      appearance: none;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      outline: none;
+      cursor: pointer;
+    }
+
+    .range-input::-webkit-slider-thumb {
+      appearance: none;
+      width: 28px;
+      height: 28px;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      box-shadow: var(--shadow-pink);
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce);
+    }
+
+    .range-input::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+
+    .range-input::-moz-range-thumb {
+      width: 28px;
+      height: 28px;
+      border: 0;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      box-shadow: var(--shadow-pink);
+      cursor: pointer;
+    }
+
+    .sim-stage {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+
+    .sim-box {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      justify-items: center;
+      text-align: center;
+    }
+
+    .sim-readout {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2.1rem);
+      font-variant-numeric: tabular-nums;
+      background: var(--surface-container-low);
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      box-shadow: var(--shadow-pink);
+      color: var(--on-surface);
+    }
+
+    .sim-box.digital-side .sim-readout {
+      box-shadow: var(--shadow-sky);
+      color: var(--primary);
+    }
+
+    .bit-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.45rem;
+      width: 100%;
+    }
+
+    .bit-cell {
+      width: 40px;
+      height: 52px;
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      border: 2px solid var(--outline-variant);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--on-surface-variant);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out);
+    }
+
+    .bit-cell.on {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-pink);
+    }
+
+    .bit-weight {
+      font-size: 0.65rem;
+      opacity: 0.85;
+      line-height: 1;
+    }
+
+    .noise-strip {
+      width: 100%;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      text-align: left;
+    }
+
+    /* Media Classification Matrix */
+    .chip-tray {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-height: 72px;
+      align-items: center;
+    }
+
+    .media-chip {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--secondary);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      box-shadow: var(--shadow-grape);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .media-chip:hover { transform: var(--pop-scale); }
+
+    .media-chip.selected {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink-deep);
+      transform: var(--pop-scale);
+    }
+
+    .media-chip.is-correct {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--positive);
+      box-shadow: none;
+    }
+
+    .media-chip.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--error);
+      box-shadow: none;
+    }
+
+    .matrix-scroll {
+      overflow-x: auto;
+      border-radius: var(--rounded);
+    }
+
+    .matrix-grid {
+      display: grid;
+      grid-template-columns: 120px repeat(3, minmax(180px, 1fr));
+      gap: var(--space-sm);
+      min-width: 680px;
+    }
+
+    .matrix-corner, .matrix-col-head, .matrix-row-head {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-weight: 800;
+      font-size: 0.9rem;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      color: var(--on-surface);
+    }
+
+    .matrix-col-head {
+      color: var(--secondary);
+    }
+
+    .matrix-row-head {
+      color: var(--primary);
+    }
+
+    .matrix-cell {
+      background: var(--surface-container);
+      border: 2px dashed var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      min-height: 112px;
+      display: flex;
+      flex-wrap: wrap;
+      align-content: flex-start;
+      gap: var(--space-xs);
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out);
+    }
+
+    .matrix-cell:hover, .matrix-cell.ready-target {
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+    }
+
+    .matrix-cell-hint {
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+      width: 100%;
+      text-align: center;
+      margin: auto 0;
+      pointer-events: none;
+    }
+
+    .matrix-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .feedback-banner {
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      font-weight: 700;
+      display: none;
+      gap: var(--space-xs);
+    }
+
+    .feedback-banner.visible { display: grid; }
+    .feedback-banner.good { background: var(--positive-container); color: var(--positive); }
+    .feedback-banner.info { background: var(--surface-container); color: var(--on-surface); }
+
+    /* Quiz Section */
+    .quiz-stack {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .quiz-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--shadow-pink);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .quiz-card:nth-child(even) { box-shadow: var(--shadow-sky); }
+
+    .quiz-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .quiz-q {
+      font-weight: 800;
+      font-size: 1.1rem;
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .quiz-opt {
+      min-height: 52px;
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .quiz-opt:hover:not(:disabled) {
+      transform: var(--pop-scale);
+      border-color: var(--primary);
+      background: var(--surface-container-low);
+      box-shadow: var(--shadow-pink);
+    }
+
+    .quiz-opt:disabled {
+      cursor: default;
+    }
+
+    .quiz-opt.opt-correct {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--positive);
+      animation: popCorrect var(--dur-long) var(--ease-bounce);
+    }
+
+    .quiz-opt.opt-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--error);
+      animation: shakeWrong 320ms var(--ease-out);
+    }
+
+    .quiz-opt.opt-dim {
+      opacity: 0.65;
+    }
+
+    .opt-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      color: var(--secondary);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    .quiz-explain {
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: none;
+      gap: var(--space-xs);
+    }
+
+    .quiz-explain.visible {
+      display: grid;
+      animation: fadeSlide var(--dur-short) var(--ease-out);
+    }
+
+    .quiz-explain.good {
+      background: var(--positive-container);
+      color: var(--on-surface);
+    }
+
+    .quiz-explain.bad {
+      background: var(--error-container);
+      color: var(--on-surface);
+    }
+
+    .quiz-summary {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--shadow-grape-deep);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-lg);
+    }
+
+    .score-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      font-weight: 900;
+      font-size: 1.25rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg) var(--space-xl);
+      box-shadow: var(--shadow-grape);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Animations */
+    @keyframes popCorrect {
+      0% { transform: scale(0.96); }
+      55% { transform: scale(1.03); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes shakeWrong {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity var(--dur-long) var(--ease-out),
+                  transform var(--dur-long) var(--ease-out);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Container query adaptation */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 520px) {
+      .sim-stage-inner { grid-template-columns: 1fr; }
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 860px) {
+      .hero-top, .card-grid-2, .card-grid-asym, .sim-stage, .quiz-options {
+        grid-template-columns: 1fr;
+      }
+      .callout-slab {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-xl);
+      }
+      .hero-panel, .lab-panel, .quiz-card, .column-feature {
+        padding: var(--space-lg);
+      }
+      .site-header {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid" id="top">
+    <!-- Header Navigation -->
+    <header class="site-header" aria-label="サイトナビゲーション">
+      <a href="#top" class="brand-badge">
+        <i data-lucide="sparkles" aria-hidden="true" width="18" height="18"></i>
+        <span>情報Ⅰ｜第2章 11-13</span>
+      </a>
+      <nav class="nav-links" aria-label="学習単元メニュー">
+        <a href="#sec-media" class="nav-pill">1. メディアの変遷と特徴</a>
+        <a href="#sec-net" class="nav-pill">2. ネットコミュニケーション</a>
+        <a href="#sec-digital" class="nav-pill">3. アナログとデジタル</a>
+        <a href="#sec-lab" class="nav-pill nav-accent">体験ラボ</a>
+        <a href="#sec-quiz" class="nav-pill nav-accent">理解度チェック</a>
+      </nav>
+      <div class="progress-chip" id="header-progress">
+        <span class="progress-dot" aria-hidden="true"></span>
+        <span id="header-progress-text">クイズ 0/4 完了</span>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero-panel reveal">
+      <div class="hero-top">
+        <div>
+          <span class="kicker-pill">
+            <i data-lucide="book-open" aria-hidden="true" width="16" height="16"></i>
+            第2章 コミュニケーションと情報デザイン（単元 11–13）
+          </span>
+          <h1 class="display">つながる<em>メディア</em>とデジタルの基本</h1>
+          <p class="hero-lede">
+            手紙や電話からSNSの時代へ。情報伝達のしくみとネット社会で身を守るルール、そしてコンピュータが情報を扱う「アナログとデジタル」の原理までを、図解とインタラクティブな体験ラボで身につけよう。
+          </p>
+          <div class="hero-actions">
+            <a href="#sec-media" class="btn btn-primary">
+              <span>第11課から学ぶ</span>
+              <i data-lucide="arrow-down" aria-hidden="true" width="18" height="18"></i>
+            </a>
+            <a href="#sec-lab" class="btn btn-soft">
+              <i data-lucide="flask-conical" aria-hidden="true" width="18" height="18"></i>
+              <span>体験ラボへジャンプ</span>
+            </a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <svg viewBox="0 0 320 220" width="100%" height="auto" aria-hidden="true">
+            <rect x="16" y="18" width="288" height="184" rx="22" fill="var(--surface-container-low)"></rect>
+            <!-- Analog wave -->
+            <path d="M36 90 Q66 36 96 90 T156 90" fill="none" stroke="var(--primary)" stroke-width="5" stroke-linecap="round"></path>
+            <text x="42" y="132" font-size="13" font-weight="700" fill="var(--on-surface-variant)">アナログ（連続）</text>
+            <!-- Arrow -->
+            <path d="M168 88 L192 88" stroke="var(--secondary)" stroke-width="4" stroke-linecap="round"></path>
+            <path d="M185 80 L195 88 L185 96" fill="none" stroke="var(--secondary)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>
+            <!-- Digital steps -->
+            <path d="M204 102 H222 V66 H244 V102 H264 V54 H284" fill="none" stroke="var(--tertiary)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path>
+            <text x="204" y="132" font-size="13" font-weight="700" fill="var(--on-surface-variant)">デジタル（0/1）</text>
+            <!-- Bit pills -->
+            <rect x="42" y="152" width="44" height="30" rx="15" fill="var(--primary)"></rect>
+            <text x="64" y="172" text-anchor="middle" font-size="14" font-weight="800" fill="var(--on-primary)">1</text>
+            <rect x="96" y="152" width="44" height="30" rx="15" fill="var(--surface-container-high)"></rect>
+            <text x="118" y="172" text-anchor="middle" font-size="14" font-weight="800" fill="var(--on-surface)">0</text>
+            <rect x="150" y="152" width="44" height="30" rx="15" fill="var(--primary)"></rect>
+            <text x="172" y="172" text-anchor="middle" font-size="14" font-weight="800" fill="var(--on-primary)">1</text>
+            <rect x="204" y="152" width="44" height="30" rx="15" fill="var(--secondary)"></rect>
+            <text x="226" y="172" text-anchor="middle" font-size="14" font-weight="800" fill="var(--on-secondary)">1</text>
+            <circle cx="272" cy="167" r="14" fill="var(--tertiary)"></circle>
+          </svg>
+        </div>
+      </div>
+
+      <div class="hero-pillars">
+        <a href="#sec-media" class="pillar-card">
+          <span class="pillar-num">11</span>
+          <h2 class="pillar-title">コミュニケーション手段の変化</h2>
+          <p class="pillar-desc">手紙からSNSへの歴史、同期・非同期の違い、1対1・1対多・多対多の伝達形態を整理。</p>
+        </a>
+        <a href="#sec-net" class="pillar-card">
+          <span class="pillar-num">12</span>
+          <h2 class="pillar-title">ネットコミュニケーションの特徴</h2>
+          <p class="pillar-desc">匿名性の光と影、デジタルタトゥー、Cookieの仕組みとフェイクニュース拡散の心理。</p>
+        </a>
+        <a href="#sec-digital" class="pillar-card">
+          <span class="pillar-num">13</span>
+          <h2 class="pillar-title">デジタルの世界へ</h2>
+          <p class="pillar-desc">連続的なアナログと離散的なデジタルの違い、利点と注意点、0と1の2値表現を解説。</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- Section 1: Unit 11 -->
+    <section id="sec-media" class="lesson-section reveal">
+      <div class="section-head">
+        <span class="section-kicker">
+          <i data-lucide="radio" aria-hidden="true" width="16" height="16"></i>
+          UNIT 11｜コミュニケーション手段の変化
+        </span>
+        <h2 class="section-title">1. メディアの変遷と<em>伝達のかたち</em></h2>
+        <p class="section-lead">
+          情報を伝える媒介を「メディア」といいます。テクノロジーの発展とともに、情報は「より遠くへ・より速く・より多くの人へ・双方向に」届けられるようになりました。
+        </p>
+      </div>
+
+      <!-- History Timeline -->
+      <div>
+        <h3 class="subsection-title">
+          <i data-lucide="history" aria-hidden="true" width="20" height="20"></i>
+          手紙・書籍からインターネットへの発展
+        </h3>
+        <div class="timeline-grid">
+          <article class="timeline-step">
+            <div class="step-era">
+              <span class="step-num">STEP 1</span>
+              <span class="step-mode-tag">非同期・1対1</span>
+            </div>
+            <div class="icon-bubble">
+              <i data-lucide="mail" aria-hidden="true" width="22" height="22"></i>
+            </div>
+            <h4 class="card-title">手紙</h4>
+            <p class="hero-lede" style="margin:0; font-size:0.9rem;">文字で記録して遠隔地へ届ける手段。時間と空間を超えてやり取りできるが、配達に時間がかかる。</p>
+          </article>
+
+          <article class="timeline-step">
+            <div class="step-era">
+              <span class="step-num">STEP 2</span>
+              <span class="step-mode-tag">非同期・1対多</span>
+            </div>
+            <div class="icon-bubble sky">
+              <i data-lucide="book-marked" aria-hidden="true" width="22" height="22"></i>
+            </div>
+            <h4 class="card-title">書籍・活版印刷</h4>
+            <p class="hero-lede" style="margin:0; font-size:0.9rem;">同じ情報を大量に複製して広範囲に配布可能になり、知識の共有と世代を超えた蓄積が進んだ。</p>
+          </article>
+
+          <article class="timeline-step">
+            <div class="step-era">
+              <span class="step-num">STEP 3</span>
+              <span class="step-mode-tag">同期・1対1</span>
+            </div>
+            <div class="icon-bubble grape">
+              <i data-lucide="phone-call" aria-hidden="true" width="22" height="22"></i>
+            </div>
+            <h4 class="card-title">電話</h4>
+            <p class="hero-lede" style="margin:0; font-size:0.9rem;">音声を電気信号に変えて遠隔地とリアルタイムで通話できるようになり、即時性が飛躍的に向上。</p>
+          </article>
+
+          <article class="timeline-step">
+            <div class="step-era">
+              <span class="step-num">STEP 4</span>
+              <span class="step-mode-tag">同期・1対多</span>
+            </div>
+            <div class="icon-bubble">
+              <i data-lucide="tv" aria-hidden="true" width="22" height="22"></i>
+            </div>
+            <h4 class="card-title">ラジオ・テレビ</h4>
+            <p class="hero-lede" style="margin:0; font-size:0.9rem;">電波を使い、不特定多数の視聴者へ映像や音声を一斉送信するマスメディアの時代が到来。</p>
+          </article>
+
+          <article class="timeline-step">
+            <div class="step-era">
+              <span class="step-num">STEP 5</span>
+              <span class="step-mode-tag">双方向・多対多</span>
+            </div>
+            <div class="icon-bubble sky">
+              <i data-lucide="globe" aria-hidden="true" width="22" height="22"></i>
+            </div>
+            <h4 class="card-title">インターネット・SNS</h4>
+            <p class="hero-lede" style="margin:0; font-size:0.9rem;">文字・音声・動画などあらゆる情報を融合し、誰もが双方向に発信・受信できる時代へ。</p>
+          </article>
+        </div>
+      </div>
+
+      <!-- Synchronous vs Asynchronous -->
+      <div>
+        <h3 class="subsection-title">
+          <i data-lucide="clock" aria-hidden="true" width="20" height="20"></i>
+          同期型メディアと非同期型メディアの比較
+        </h3>
+        <div class="card-grid-2">
+          <article class="card">
+            <div class="card-header">
+              <div class="icon-bubble">
+                <i data-lucide="zap" aria-hidden="true" width="24" height="24"></i>
+              </div>
+              <div>
+                <span class="badge">リアルタイム通信</span>
+                <h4 class="card-title" style="margin-top:0.25rem;">同期型メディア</h4>
+              </div>
+            </div>
+            <p style="margin:0;">発信と受信が<strong>同じ時間帯（同時）</strong>に行われるコミュニケーション手段。</p>
+            <div class="merit-box">
+              <span class="box-label good">
+                <i data-lucide="check-circle-2" aria-hidden="true" width="16" height="16"></i>
+                代表例とメリット
+              </span>
+              <ul class="clean-list">
+                <li><span class="list-dot positive"></span><span><strong>例：</strong>対面会話、電話、ビデオ通話、オンライン会議、テレビ生放送</span></li>
+                <li><span class="list-dot positive"></span><span>相手の反応や表情を即座に確認でき、細かなニュアンスが伝わりやすい。</span></li>
+              </ul>
+            </div>
+            <div class="demerit-box">
+              <span class="box-label warn">
+                <i data-lucide="alert-circle" aria-hidden="true" width="16" height="16"></i>
+                注意点
+              </span>
+              <ul class="clean-list">
+                <li><span class="list-dot error"></span><span>相手の時間や場所を拘束してしまい、会話内容が記録に残りにくい場合がある。</span></li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="card shadow-sky">
+            <div class="card-header">
+              <div class="icon-bubble sky">
+                <i data-lucide="inbox" aria-hidden="true" width="24" height="24"></i>
+              </div>
+              <div>
+                <span class="tag">オンデマンド・蓄積型</span>
+                <h4 class="card-title" style="margin-top:0.25rem;">非同期型メディア</h4>
+              </div>
+            </div>
+            <p style="margin:0;">発信と受信の<strong>タイミングを合わせる必要がない</strong>コミュニケーション手段。</p>
+            <div class="merit-box">
+              <span class="box-label good">
+                <i data-lucide="check-circle-2" aria-hidden="true" width="16" height="16"></i>
+                代表例とメリット
+              </span>
+              <ul class="clean-list">
+                <li><span class="list-dot positive"></span><span><strong>例：</strong>手紙、電子メール、SNS投稿、掲示板、録画動画</span></li>
+                <li><span class="list-dot positive"></span><span>自分の都合のよい時間に確認・返信でき、やり取りが記録として残りやすい。</span></li>
+              </ul>
+            </div>
+            <div class="demerit-box">
+              <span class="box-label warn">
+                <i data-lucide="alert-circle" aria-hidden="true" width="16" height="16"></i>
+                注意点
+              </span>
+              <ul class="clean-list">
+                <li><span class="list-dot error"></span><span>緊急の連絡には不向き。文章だけでは感情が読み取りにくく誤解が生じやすい。</span></li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Transmission Topologies -->
+      <div>
+        <h3 class="subsection-title">
+          <i data-lucide="share-2" aria-hidden="true" width="20" height="20"></i>
+          情報伝達の3つの形態（1対1・1対多・多対多）
+        </h3>
+        <div class="card-grid">
+          <article class="card">
+            <div class="diagram-well">
+              <svg viewBox="0 0 220 90" width="200" height="82" aria-hidden="true">
+                <circle cx="46" cy="45" r="20" fill="var(--primary)"></circle>
+                <text x="46" y="50" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-primary)">A</text>
+                <path d="M74 45 H146" stroke="var(--on-surface)" stroke-width="3.5" stroke-linecap="round"></path>
+                <path d="M138 38 L148 45 L138 52" fill="none" stroke="var(--on-surface)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                <path d="M82 38 L72 45 L82 52" fill="none" stroke="var(--on-surface)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                <circle cx="174" cy="45" r="20" fill="var(--secondary)"></circle>
+                <text x="174" y="50" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-secondary)">B</text>
+              </svg>
+            </div>
+            <h4 class="card-title">1対1の伝達</h4>
+            <p style="margin:0; font-size:0.94rem;">特定の個人同士でやり取りする形態。親密な相談やプライベートな連絡に向いている。</p>
+            <div><span class="tag">手紙・電話・メール・DM</span></div>
+          </article>
+
+          <article class="card shadow-sky">
+            <div class="diagram-well">
+              <svg viewBox="0 0 220 90" width="200" height="82" aria-hidden="true">
+                <circle cx="42" cy="45" r="20" fill="var(--primary)"></circle>
+                <text x="42" y="50" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-primary)">発信</text>
+                <path d="M68 38 L148 20" stroke="var(--tertiary)" stroke-width="3" stroke-linecap="round"></path>
+                <path d="M68 45 L148 45" stroke="var(--tertiary)" stroke-width="3" stroke-linecap="round"></path>
+                <path d="M68 52 L148 70" stroke="var(--tertiary)" stroke-width="3" stroke-linecap="round"></path>
+                <circle cx="172" cy="20" r="12" fill="var(--secondary)"></circle>
+                <circle cx="172" cy="45" r="12" fill="var(--secondary)"></circle>
+                <circle cx="172" cy="70" r="12" fill="var(--secondary)"></circle>
+              </svg>
+            </div>
+            <h4 class="card-title">1対多の伝達</h4>
+            <p style="margin:0; font-size:0.94rem;">特定の送り手から多数の受け手へ一方向に配信する形態。情報の広範な周知に適している。</p>
+            <div><span class="tag">書籍・テレビ・ラジオ・動画配信</span></div>
+          </article>
+
+          <article class="card shadow-grape">
+            <div class="diagram-well">
+              <svg viewBox="0 0 220 90" width="200" height="82" aria-hidden="true">
+                <line x1="56" y1="24" x2="164" y2="24" stroke="var(--secondary)" stroke-width="2.5"></line>
+                <line x1="56" y1="24" x2="56" y2="68" stroke="var(--primary)" stroke-width="2.5"></line>
+                <line x1="56" y1="24" x2="164" y2="68" stroke="var(--tertiary)" stroke-width="2.5"></line>
+                <line x1="164" y1="24" x2="56" y2="68" stroke="var(--tertiary)" stroke-width="2.5"></line>
+                <line x1="164" y1="24" x2="164" y2="68" stroke="var(--primary)" stroke-width="2.5"></line>
+                <line x1="56" y1="68" x2="164" y2="68" stroke="var(--secondary)" stroke-width="2.5"></line>
+                <circle cx="56" cy="24" r="12" fill="var(--primary)"></circle>
+                <circle cx="164" cy="24" r="12" fill="var(--secondary)"></circle>
+                <circle cx="56" cy="68" r="12" fill="var(--tertiary)"></circle>
+                <circle cx="164" cy="68" r="12" fill="var(--primary)"></circle>
+              </svg>
+            </div>
+            <h4 class="card-title">多対多の伝達</h4>
+            <p style="margin:0; font-size:0.94rem;">誰もが発信者にも受信者にもなり得るネットワーク型の形態。対話や共感による拡散が起こる。</p>
+            <div><span class="tag">SNS・掲示板・チャット</span></div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Social Media Callout -->
+      <div class="callout-slab">
+        <div class="icon-bubble grape" style="width:60px; height:60px;">
+          <i data-lucide="megaphone" aria-hidden="true" width="28" height="28"></i>
+        </div>
+        <div>
+          <span class="badge">単元11のポイント</span>
+          <h4 class="card-title" style="margin:0.4rem 0;">ソーシャルメディア（SNS）と個人発信の時代</h4>
+          <p style="margin:0; color:var(--on-surface-variant);">
+            かつて情報発信は新聞社やテレビ局などの限られた機関が担う「1対多」が中心でした。現在はSNSの普及によって<strong>個人が世界中の人へ手軽に情報発信できる「多対多」の時代</strong>となり、良い情報も誤った情報も瞬時に広がる力を持っています。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Unit 12 -->
+    <section id="sec-net" class="lesson-section reveal">
+      <div class="section-head">
+        <span class="section-kicker">
+          <i data-lucide="shield-alert" aria-hidden="true" width="16" height="16"></i>
+          UNIT 12｜ネットコミュニケーションの特徴
+        </span>
+        <h2 class="section-title">2. ネット社会の<em>特徴とリスク</em>を知る</h2>
+        <p class="section-lead">
+          インターネット上のコミュニケーションは便利で自由である一方、対面とは異なる「匿名性」「記録性」「自動収集される履歴」といった性質を持っています。
+        </p>
+      </div>
+
+      <!-- Real name vs Anonymity -->
+      <div>
+        <h3 class="subsection-title">
+          <i data-lucide="user-check" aria-hidden="true" width="20" height="20"></i>
+          実名性と匿名性のメリット・デメリット
+        </h3>
+        <div class="card-grid-2">
+          <article class="card">
+            <div class="card-header">
+              <div class="icon-bubble positive">
+                <i data-lucide="badge-check" aria-hidden="true" width="24" height="24"></i>
+              </div>
+              <div>
+                <h4 class="card-title">実名性（本名や身元を明かす）</h4>
+                <span class="card-sub">信頼性が高まりやすい一方、発言に慎重になりやすい</span>
+              </div>
+            </div>
+            <div class="merit-box">
+              <span class="box-label good">メリット</span>
+              <ul class="clean-list">
+                <li><span class="list-dot positive"></span><span>発信者自身が言葉に<strong>責任</strong>を持ちやすく、情報の信頼性・信憑性が高まる。</span></li>
+                <li><span class="list-dot positive"></span><span>現実世界の人間関係やビジネス上の信用と結びつきやすい。</span></li>
+              </ul>
+            </div>
+            <div class="demerit-box">
+              <span class="box-label warn">デメリット</span>
+              <ul class="clean-list">
+                <li><span class="list-dot error"></span><span>周囲の目や社会的立場を気にして、自由な本音や意見が言いづらくなる。</span></li>
+                <li><span class="list-dot error"></span><span>氏名・学校・居住地など、個人情報の特定リスクが高まる。</span></li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="card shadow-grape">
+            <div class="card-header">
+              <div class="icon-bubble grape">
+                <i data-lucide="drama" aria-hidden="true" width="24" height="24"></i>
+              </div>
+              <div>
+                <h4 class="card-title">匿名性（ハンドルネーム・名無しの利用）</h4>
+                <span class="card-sub">自由な議論ができる反面、無責任な言動に注意が必要</span>
+              </div>
+            </div>
+            <div class="merit-box">
+              <span class="box-label good">メリット</span>
+              <ul class="clean-list">
+                <li><span class="list-dot positive"></span><span>年齢や立場を気にせず<strong>自由な発言</strong>や多様な意見交換ができる。</span></li>
+                <li><span class="list-dot positive"></span><span>組織の不正を知らせる<strong>内部告発（公益通報）</strong>や悩み相談がしやすい。</span></li>
+              </ul>
+            </div>
+            <div class="demerit-box">
+              <span class="box-label warn">デメリット</span>
+              <ul class="clean-list">
+                <li><span class="list-dot error"></span><span>責任感が薄れやすく、<strong>誹謗中傷</strong>・なりすまし・炎上の原因になりやすい。</span></li>
+                <li><span class="list-dot error"></span><span>完全な匿名ではなく、法的措置（発信者情報開示請求）で特定されることがある。</span></li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Digital Tattoo & Access Records -->
+      <div class="card-grid-asym">
+        <article class="card">
+          <div class="card-header">
+            <div class="icon-bubble warning">
+              <i data-lucide="footprints" aria-hidden="true" width="24" height="24"></i>
+            </div>
+            <div>
+              <span class="badge">消去の困難さ</span>
+              <h4 class="card-title" style="margin-top:0.25rem;">記録性とデジタルタトゥー</h4>
+            </div>
+          </div>
+          <p style="margin:0;">
+            インターネットに一度アップロードされた文章・写真・動画は、検索エンジンのキャッシュ機能や第三者によるスクリーンショット・保存・再投稿（リポスト）によって瞬時にコピーされてしまいます。
+          </p>
+          <p style="margin:0;">
+            たとえ<strong>本人が元の投稿を削除しても、ネット上から完全に消し去ることは極めて困難</strong>です。入れ墨のように半永久的に残り続けることから、これを<strong>デジタルタトゥー</strong>と呼びます。
+          </p>
+          <div class="diagram-well" style="justify-content:flex-start; gap:var(--space-md);">
+            <i data-lucide="info" aria-hidden="true" width="20" height="20" style="color:var(--primary); flex-shrink:0;"></i>
+            <span style="font-size:0.9rem; font-weight:700;">「公開ボタンを押す前に、家族や将来の自分に見られても大丈夫か？」を一呼吸置いて確認しよう。</span>
+          </div>
+        </article>
+
+        <article class="card shadow-sky">
+          <div class="card-header">
+            <div class="icon-bubble sky">
+              <i data-lucide="cookie" aria-hidden="true" width="24" height="24"></i>
+            </div>
+            <div>
+              <span class="tag">見えない履歴データ</span>
+              <h4 class="card-title" style="margin-top:0.25rem;">アクセス記録とマーケティング活用</h4>
+            </div>
+          </div>
+          <ul class="clean-list">
+            <li>
+              <span class="list-dot sky"></span>
+              <span><strong>IPアドレス：</strong>ネットワーク上の機器に割り当てられる「住所」のような識別番号。</span>
+            </li>
+            <li>
+              <span class="list-dot"></span>
+              <span><strong>アクセスログ：</strong>Webサーバ側に残る「いつ・どのIPアドレスから・どのページを見たか」の履歴。</span>
+            </li>
+            <li>
+              <span class="list-dot grape"></span>
+              <span><strong>Cookie（クッキー）：</strong>Webサイトがブラウザに保存する小さなデータ。ログイン状態の維持やカートの記憶、興味関心に合わせた広告配信（マーケティング活用）などに利用される。</span>
+            </li>
+          </ul>
+        </article>
+      </div>
+
+      <!-- Column: Fake News -->
+      <article class="column-feature">
+        <div class="column-header">
+          <div>
+            <span class="badge">コラム｜情報の見極め</span>
+            <h3 class="subsection-title" style="margin:0.4rem 0 0;">なぜフェイクニュースは広がるのか</h3>
+          </div>
+          <span class="tag">3つの心理・アルゴリズム現象</span>
+        </div>
+        <p style="margin:0; color:var(--on-surface-variant); max-width:72ch;">
+          根拠のないデマや偏った情報（フェイクニュース）は、人間の心理とSNS・検索エンジンの仕組みが組み合わさることで驚くほど速く拡散します。次の3つのキーワードを押さえよう。
+        </p>
+
+        <div class="card-grid">
+          <div class="phenomenon-card">
+            <div class="diagram-well" style="background:var(--surface-container-low);">
+              <svg viewBox="0 0 180 96" width="170" height="90" aria-hidden="true">
+                <circle cx="90" cy="48" r="38" fill="var(--tertiary-container)" stroke="var(--tertiary)" stroke-width="3" stroke-dasharray="6 4"></circle>
+                <circle cx="90" cy="48" r="16" fill="var(--primary)"></circle>
+                <text x="90" y="52" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-primary)">自分</text>
+                <circle cx="24" cy="24" r="8" fill="var(--outline-variant)"></circle>
+                <circle cx="158" cy="72" r="8" fill="var(--outline-variant)"></circle>
+                <text x="24" y="46" text-anchor="middle" font-size="9" fill="var(--on-surface-variant)">別意見</text>
+              </svg>
+            </div>
+            <h4 class="card-title">フィルターバブル</h4>
+            <p style="margin:0; font-size:0.92rem;">検索やSNSのアルゴリズムが利用者の好む情報ばかりを優先表示し、<strong>自分の見たい情報の「泡（バブル）」</strong>に閉じ込められて、異なる視点の情報に触れにくくなる現象。</p>
+          </div>
+
+          <div class="phenomenon-card">
+            <div class="diagram-well" style="background:var(--surface-container-low);">
+              <svg viewBox="0 0 180 96" width="170" height="90" aria-hidden="true">
+                <rect x="26" y="14" width="128" height="68" rx="18" fill="var(--secondary-container)" stroke="var(--secondary)" stroke-width="3"></rect>
+                <path d="M52 48 Q70 28 88 48 T128 48" fill="none" stroke="var(--primary)" stroke-width="3.5" stroke-linecap="round"></path>
+                <circle cx="48" cy="48" r="9" fill="var(--secondary)"></circle>
+                <circle cx="132" cy="48" r="9" fill="var(--secondary)"></circle>
+              </svg>
+            </div>
+            <h4 class="card-title">エコーチェンバー現象</h4>
+            <p style="margin:0; font-size:0.92rem;">同じ価値観を持つ人同士だけでつながる結果、自分の主張と似た意見ばかりが閉じた空間で反響（エコー）し合い、それが<strong>「世間の多数派・常識」だと錯覚・先鋭化</strong>する現象。</p>
+          </div>
+
+          <div class="phenomenon-card">
+            <div class="diagram-well" style="background:var(--surface-container-low);">
+              <svg viewBox="0 0 180 96" width="170" height="90" aria-hidden="true">
+                <path d="M24 24 L82 44 L154 74" fill="none" stroke="var(--primary)" stroke-width="5" stroke-linecap="round"></path>
+                <circle cx="32" cy="28" r="7" fill="var(--primary)"></circle>
+                <circle cx="72" cy="42" r="10" fill="var(--secondary)"></circle>
+                <circle cx="122" cy="60" r="14" fill="var(--primary)"></circle>
+                <circle cx="154" cy="74" r="16" fill="var(--tertiary)"></circle>
+              </svg>
+            </div>
+            <h4 class="card-title">サイバーカスケード</h4>
+            <p style="margin:0; font-size:0.92rem;">ネット上で同調と拡散が連鎖し、特定の主張や誤情報が<strong>雪崩（カスケード）のように急速に拡大</strong>して、反対意見が言い出しにくくなる集団極化現象。</p>
+          </div>
+        </div>
+
+        <div class="callout-slab" style="background:var(--surface-container-low); padding:var(--space-md) var(--space-lg); box-shadow:none;">
+          <div class="icon-bubble positive" style="width:44px; height:44px;">
+            <i data-lucide="search-check" aria-hidden="true" width="22" height="22"></i>
+          </div>
+          <p style="margin:0; font-size:0.94rem;">
+            <strong>拡散前に確認する3つのコツ：</strong>①情報源（公的機関などの一次情報）を確かめる　②複数のニュースメディアで見比べる（クロスチェック）　③怒りや驚きを煽る投稿ほど一度立ち止まる
+          </p>
+        </div>
+      </article>
+    </section>
+
+    <!-- Section 3: Unit 13 -->
+    <section id="sec-digital" class="lesson-section reveal">
+      <div class="section-head">
+        <span class="section-kicker">
+          <i data-lucide="binary" aria-hidden="true" width="16" height="16"></i>
+          UNIT 13｜デジタルの世界へ
+        </span>
+        <h2 class="section-title">3. アナログと<em>デジタル</em>の仕組み</h2>
+        <p class="section-lead">
+          私たちが五感で感じる自然界の情報の多くは「アナログ」ですが、コンピュータはすべての情報を「デジタル」に変換して処理しています。両者の違いとデジタル化の強みを理解しよう。
+        </p>
+      </div>
+
+      <!-- Analog vs Digital -->
+      <div class="card-grid-2">
+        <article class="card">
+          <div class="card-header">
+            <div class="icon-bubble">
+              <i data-lucide="waves" aria-hidden="true" width="24" height="24"></i>
+            </div>
+            <div>
+              <span class="badge">連続的な量</span>
+              <h3 class="card-title" style="margin-top:0.25rem;">アナログ（Analog）</h3>
+            </div>
+          </div>
+          <div class="diagram-well">
+            <svg viewBox="0 0 260 90" width="240" height="82" aria-hidden="true">
+              <line x1="20" y1="74" x2="244" y2="74" stroke="var(--outline)" stroke-width="2"></line>
+              <path d="M24 54 C52 12, 84 12, 112 50 C140 84, 174 16, 206 38 C222 48, 232 32, 240 24" fill="none" stroke="var(--primary)" stroke-width="4.5" stroke-linecap="round"></path>
+            </svg>
+          </div>
+          <p style="margin:0;">時間や大きさとともに<strong>途切れなく滑らかに連続して変化する量</strong>。</p>
+          <ul class="clean-list">
+            <li><span class="list-dot"></span><span><strong>例：</strong>気温、連続した時間の流れ、電圧、音の空気振動、針のアナログ時計、水銀温度計</span></li>
+            <li><span class="list-dot"></span><span>細かい変化をそのまま表現できる一方、読み取りに誤差が出やすく雑音で劣化しやすい。</span></li>
+          </ul>
+        </article>
+
+        <article class="card shadow-sky">
+          <div class="card-header">
+            <div class="icon-bubble sky">
+              <i data-lucide="bar-chart-2" aria-hidden="true" width="24" height="24"></i>
+            </div>
+            <div>
+              <span class="tag">離散的・段階的な量</span>
+              <h3 class="card-title" style="margin-top:0.25rem;">デジタル（Digital）</h3>
+            </div>
+          </div>
+          <div class="diagram-well">
+            <svg viewBox="0 0 260 90" width="240" height="82" aria-hidden="true">
+              <line x1="20" y1="74" x2="244" y2="74" stroke="var(--outline)" stroke-width="2"></line>
+              <path d="M24 54 H54 V24 H84 V24 H114 V58 H144 V64 H174 V30 H204 V38 H234" fill="none" stroke="var(--tertiary)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"></path>
+              <circle cx="39" cy="54" r="4.5" fill="var(--primary)"></circle>
+              <circle cx="69" cy="24" r="4.5" fill="var(--primary)"></circle>
+              <circle cx="129" cy="58" r="4.5" fill="var(--primary)"></circle>
+              <circle cx="189" cy="30" r="4.5" fill="var(--primary)"></circle>
+            </svg>
+          </div>
+          <p style="margin:0;">一定の区切りで<strong>とびとびの値（離散的・段階的）に数値化して表す量</strong>。</p>
+          <ul class="clean-list">
+            <li><span class="list-dot sky"></span><span><strong>例：</strong>リンゴの個数、テストの点数、デジタル時計の数値、ビット列で表されたデータ</span></li>
+            <li><span class="list-dot sky"></span><span>正確な数値として記録・計算でき、コンピュータで効率よく処理できる。</span></li>
+          </ul>
+        </article>
+      </div>
+
+      <!-- Merits and Caveats -->
+      <div class="card-grid-asym">
+        <article class="card">
+          <div class="card-header">
+            <div class="icon-bubble positive">
+              <i data-lucide="sparkles" aria-hidden="true" width="24" height="24"></i>
+            </div>
+            <div>
+              <h3 class="card-title">デジタル化の3つの利点</h3>
+              <span class="card-sub">なぜ現代の情報社会はデジタルを基盤にしているのか？</span>
+            </div>
+          </div>
+          <ul class="clean-list">
+            <li>
+              <span class="list-dot positive"></span>
+              <span><strong>① マルチメディアの統合：</strong>文字・数値・音声・静止画・動画といった異なる種類の情報を、すべて同じ「0と1の並び」に統一して保存・検索・共有できる。</span>
+            </li>
+            <li>
+              <span class="list-dot positive"></span>
+              <span><strong>② ノイズ（雑音）に強い：</strong>通信中に多少の雑音が加わっても、元の値が「0」か「1」かを正しく判定・復元できるため、劣化がほとんど起きない。</span>
+            </li>
+            <li>
+              <span class="list-dot positive"></span>
+              <span><strong>③ 複製・加工・編集が容易：</strong>何度コピーしても元のデータと全く同じ品質を保て、パソコンやスマホで簡単に編集・圧縮・送信できる。</span>
+            </li>
+          </ul>
+        </article>
+
+        <article class="card shadow-grape">
+          <div class="card-header">
+            <div class="icon-bubble warning">
+              <i data-lucide="shield-alert" aria-hidden="true" width="24" height="24"></i>
+            </div>
+            <div>
+              <h3 class="card-title">デジタル化の留意点</h3>
+              <span class="card-sub">便利さと表裏一体のリスク</span>
+            </div>
+          </div>
+          <p style="margin:0;">
+            劣化せずに大量複製・瞬時送信できるというデジタルの強みは、悪用や不注意があると大きな被害につながります。
+          </p>
+          <div class="demerit-box">
+            <span class="box-label warn">特に注意すべき問題</span>
+            <ul class="clean-list">
+              <li><span class="list-dot error"></span><span>音楽・映像・イラストなどの無断コピーや違法アップロードによる<strong>著作権などの権利侵害</strong></span></li>
+              <li><span class="list-dot error"></span><span>USBメモリやネット経由での<strong>個人情報・機密情報の大量流出</strong></span></li>
+            </ul>
+          </div>
+        </article>
+      </div>
+
+      <!-- Binary Principle & Stats -->
+      <div class="card shadow-grape">
+        <div class="card-header">
+          <div class="icon-bubble grape">
+            <i data-lucide="cpu" aria-hidden="true" width="24" height="24"></i>
+          </div>
+          <div>
+            <span class="badge">コンピュータの基本原理</span>
+            <h3 class="card-title" style="margin-top:0.25rem;">スイッチの ON（1）と OFF（0）による2値表現</h3>
+          </div>
+        </div>
+        <p style="margin:0; max-width:74ch;">
+          コンピュータの内部にある電子回路は、電気信号が「流れている／高い（<strong>ON ＝ 1</strong>）」か「流れていない／低い（<strong>OFF ＝ 0</strong>）」かという、とてもシンプルな<strong>2つの状態（2値・2進数）</strong>だけで動いています。この最小単位を<strong>ビット（bit）</strong>と呼びます。
+        </p>
+        <div class="stat-strip">
+          <div class="stat-card">
+            <span class="stat-label">1ビット（1 bit）</span>
+            <span class="stat-value">2 通り</span>
+            <span class="stat-caption">「0」か「1」の2状態を表現（情報量の最小単位）</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">4ビット（4 bit）</span>
+            <span class="stat-value">16 通り</span>
+            <span class="stat-caption">2の4乗（0000 〜 1111）。10進数の0〜15などを表現</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">8ビット（1バイト / 1 Byte）</span>
+            <span class="stat-value">256 通り</span>
+            <span class="stat-caption">2の8乗（0〜255）。英数字1文字などを表現する基本単位</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Interactive Lab -->
+    <section id="sec-lab" class="lesson-section reveal">
+      <div class="section-head">
+        <span class="section-kicker">
+          <i data-lucide="flask-conical" aria-hidden="true" width="16" height="16"></i>
+          INTERACTIVE LAB｜体験ラボ
+        </span>
+        <h2 class="section-title">さわって体感する<em>体験ラボ</em></h2>
+        <p class="section-lead">
+          「連続 vs 離散」の違いと「2値表現・ノイズ耐性」、そしてメディアの4象限・6分類を自分の手で動かして確かめよう。
+        </p>
+      </div>
+
+      <!-- Lab 1: Analog vs Digital Simulator -->
+      <article class="lab-panel card-wrapper">
+        <div>
+          <span class="badge">実験 1</span>
+          <h3 class="subsection-title" style="margin:0.4rem 0 0.25rem;">アナログ vs デジタル 体験シミュレーター</h3>
+          <p style="margin:0; color:var(--on-surface-variant);">
+            スライダーを動かして、途切れなく動く「アナログ」と、一定の段階幅でカチッと数値化され「0と1」に変換される「デジタル」の違いを比べよう。
+          </p>
+        </div>
+
+        <div class="lab-toolbar">
+          <div class="control-group">
+            <span class="control-label">表示モード</span>
+            <div class="segmented" role="group" aria-label="シミュレーターの表示モード">
+              <button type="button" class="seg-btn active" id="mode-clock-btn" onclick="setSimMode('clock')">時計モード（時刻）</button>
+              <button type="button" class="seg-btn" id="mode-temp-btn" onclick="setSimMode('temp')">温度計モード（気温）</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <span class="control-label">デジタルの段階幅（刻み）</span>
+            <div class="segmented" role="group" aria-label="デジタルの段階幅">
+              <button type="button" class="seg-btn grape" id="step-coarse-btn" onclick="setSimPrecision('coarse')">粗い</button>
+              <button type="button" class="seg-btn grape active" id="step-medium-btn" onclick="setSimPrecision('medium')">標準</button>
+              <button type="button" class="seg-btn grape" id="step-fine-btn" onclick="setSimPrecision('fine')">細かい</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <span class="control-label">雑音（ノイズ）の影響テスト</span>
+            <div class="segmented" role="group" aria-label="ノイズ実験">
+              <button type="button" class="seg-btn active" id="noise-off-btn" onclick="setSimNoise(false)">ノイズ OFF</button>
+              <button type="button" class="seg-btn" id="noise-on-btn" onclick="setSimNoise(true)">ノイズ ON</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="slider-wrap">
+          <div class="slider-header">
+            <label for="sim-slider" class="control-label" id="sim-slider-label" style="font-size:0.95rem; color:var(--on-surface);">連続入力スライダー（時刻を連続的に変化させる：0:00 〜 12:00）</label>
+            <span class="tag" id="sim-step-desc">現在の段階幅：30分刻み</span>
+          </div>
+          <input type="range" id="sim-slider" class="range-input" min="0" max="720" step="0.1" value="512.4" oninput="handleSimSlider(this.value)">
+        </div>
+
+        <div class="sim-stage sim-stage-inner">
+          <!-- Analog Side -->
+          <div class="sim-box">
+            <span class="badge">アナログ（連続量）</span>
+            <svg id="analog-svg" viewBox="0 0 220 220" width="200" height="200" aria-hidden="true"></svg>
+            <div class="sim-readout" id="analog-readout">08:32.4</div>
+            <p id="analog-caption" style="margin:0; font-size:0.88rem; color:var(--on-surface-variant);">
+              針（または液柱）は途切れなく滑らかに移動し、無数の途中状態をとります。
+            </p>
+            <div class="noise-strip">
+              <span class="control-label">信号波形イメージ（ノイズの影響）</span>
+              <svg id="analog-wave-svg" viewBox="0 0 260 56" width="100%" height="56" aria-hidden="true"></svg>
+            </div>
+          </div>
+
+          <!-- Digital Side -->
+          <div class="sim-box digital-side">
+            <span class="tag">デジタル（離散量 ＋ 2値表現）</span>
+            <div style="min-height:200px; width:100%; display:grid; align-content:center; justify-items:center; gap:var(--space-md);">
+              <div class="sim-readout" id="digital-readout" style="font-size:clamp(2rem, 1.5rem + 1.5vw, 2.75rem); padding:var(--space-md) var(--space-xl);">08:30</div>
+              <div style="width:100%; display:grid; gap:var(--space-xs);">
+                <span class="control-label" id="bit-caption">コンピュータ内部の 8ビット（ON=1 / OFF=0）表現</span>
+                <div class="bit-strip" id="bit-strip"></div>
+              </div>
+            </div>
+            <p id="digital-caption" style="margin:0; font-size:0.88rem; color:var(--on-surface-variant);">
+              段階幅ごとにカチッと離散値に丸められ、スイッチのON/OFF（0と1）で正確に記録されます。
+            </p>
+            <div class="noise-strip">
+              <span class="control-label">デジタル復元イメージ（0と1のしきい値判定）</span>
+              <svg id="digital-wave-svg" viewBox="0 0 260 56" width="100%" height="56" aria-hidden="true"></svg>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Lab 2: Media Classification Matrix -->
+      <article class="lab-panel grape-glow">
+        <div>
+          <span class="badge">実験 2</span>
+          <h3 class="subsection-title" style="margin:0.4rem 0 0.25rem;">メディア分類マトリクス</h3>
+          <p style="margin:0; color:var(--on-surface-variant);">
+            下の8つのメディアチップから1つをクリック（またはドラッグ）して、あてはまる「同期 / 非同期」×「1対1 / 1対多 / 多対多」のマスへ配置しよう。配置済みのチップをクリックするとトレイに戻せます。
+          </p>
+        </div>
+
+        <div>
+          <span class="control-label" style="display:block; margin-bottom:var(--space-xs);">未配置のメディアチップ（クリックして選択）</span>
+          <div class="chip-tray" id="media-tray" aria-label="未配置メディア一覧"></div>
+        </div>
+
+        <div class="matrix-scroll">
+          <div class="matrix-grid" role="grid" aria-label="メディア分類マトリクス">
+            <div class="matrix-corner">伝達形態 ＼ 時間軸</div>
+            <div class="matrix-col-head">1対1（個人間）</div>
+            <div class="matrix-col-head">1対多（一斉配信）</div>
+            <div class="matrix-col-head">多対多（相互交流）</div>
+
+            <div class="matrix-row-head">同期型<br><small style="font-weight:500; color:var(--on-surface-variant);">同時・即時</small></div>
+            <div class="matrix-cell" data-cell="sync-1to1" tabindex="0" role="button" aria-label="同期型・1対1のマス" onclick="placeSelectedInCell('sync-1to1')" onkeydown="handleCellKey(event, 'sync-1to1')" ondragover="handleDragOver(event)" ondrop="handleDrop(event, 'sync-1to1')"></div>
+            <div class="matrix-cell" data-cell="sync-1tomany" tabindex="0" role="button" aria-label="同期型・1対多のマス" onclick="placeSelectedInCell('sync-1tomany')" onkeydown="handleCellKey(event, 'sync-1tomany')" ondragover="handleDragOver(event)" ondrop="handleDrop(event, 'sync-1tomany')"></div>
+            <div class="matrix-cell" data-cell="sync-manytomany" tabindex="0" role="button" aria-label="同期型・多対多のマス" onclick="placeSelectedInCell('sync-manytomany')" onkeydown="handleCellKey(event, 'sync-manytomany')" ondragover="handleDragOver(event)" ondrop="handleDrop(event, 'sync-manytomany')"></div>
+
+            <div class="matrix-row-head">非同期型<br><small style="font-weight:500; color:var(--on-surface-variant);">時間差・蓄積</small></div>
+            <div class="matrix-cell" data-cell="async-1to1" tabindex="0" role="button" aria-label="非同期型・1対1のマス" onclick="placeSelectedInCell('async-1to1')" onkeydown="handleCellKey(event, 'async-1to1')" ondragover="handleDragOver(event)" ondrop="handleDrop(event, 'async-1to1')"></div>
+            <div class="matrix-cell" data-cell="async-1tomany" tabindex="0" role="button" aria-label="非同期型・1対多のマス" onclick="placeSelectedInCell('async-1tomany')" onkeydown="handleCellKey(event, 'async-1tomany')" ondragover="handleDragOver(event)" ondrop="handleDrop(event, 'async-1tomany')"></div>
+            <div class="matrix-cell" data-cell="async-manytomany" tabindex="0" role="button" aria-label="非同期型・多対多のマス" onclick="placeSelectedInCell('async-manytomany')" onkeydown="handleCellKey(event, 'async-manytomany')" ondragover="handleDragOver(event)" ondrop="handleDrop(event, 'async-manytomany')"></div>
+          </div>
+        </div>
+
+        <div class="matrix-footer">
+          <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm); align-items:center;">
+            <span class="tag" id="matrix-count-tag">配置済み 0 / 8</span>
+            <span id="matrix-hint-inline" style="font-size:0.88rem; color:var(--on-surface-variant);">まずは上のチップを1つ選んでみよう</span>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm);">
+            <button type="button" class="btn btn-primary" onclick="checkMatrix()">
+              <i data-lucide="check-circle" aria-hidden="true" width="18" height="18"></i>
+              <span>答え合わせをする</span>
+            </button>
+            <button type="button" class="btn btn-secondary" onclick="showMatrixAnswers()">
+              <i data-lucide="lightbulb" aria-hidden="true" width="18" height="18"></i>
+              <span>模範解答を見る</span>
+            </button>
+            <button type="button" class="btn btn-ghost" onclick="resetMatrix()">
+              <i data-lucide="rotate-ccw" aria-hidden="true" width="18" height="18"></i>
+              <span>リセット</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="feedback-banner" id="matrix-feedback" aria-live="polite"></div>
+      </article>
+    </section>
+
+    <!-- Section 5: Quiz -->
+    <section id="sec-quiz" class="lesson-section reveal">
+      <div class="section-head">
+        <span class="section-kicker">
+          <i data-lucide="award" aria-hidden="true" width="16" height="16"></i>
+          CHECK QUIZ｜理解度チェック
+        </span>
+        <h2 class="section-title">授業のまとめ <em>4問クイズ</em></h2>
+        <p class="section-lead">
+          第11〜13課で学んだポイントを全4問で確認しよう。選択肢を選ぶとすぐに採点と解説が表示されます。
+        </p>
+      </div>
+
+      <div class="quiz-stack" id="quiz-container"></div>
+
+      <div class="quiz-summary" id="quiz-summary">
+        <div>
+          <span class="control-label">現在の成績</span>
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-md); margin-top:var(--space-xs);">
+            <span class="score-pill" id="quiz-score-pill">0 / 4 問正解</span>
+            <span id="quiz-status-msg" style="font-weight:700; color:var(--on-surface-variant);">すべての問題に答えてマスターを目指そう！</span>
+          </div>
+        </div>
+        <button type="button" class="btn btn-soft" onclick="resetQuiz()">
+          <i data-lucide="rotate-ccw" aria-hidden="true" width="18" height="18"></i>
+          <span>クイズをやり直す</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <span>高等学校「情報Ⅰ」学習ページ｜第2章 11–13 コミュニケーションとデジタルの基本</span>
+      <span>出典・参考単元：新編情報Ⅰ 第2章（コミュニケーション手段の変化／ネットコミュニケーションの特徴／デジタルの世界へ）</span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // Initialize Lucide icons safely
+    function initIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    // ---------- Application State ----------
+    const MEDIA_ITEMS = [
+      { id: `phone`, label: `電話`, target: `sync-1to1`, note: `音声をリアルタイムで特定の人とやり取り（同期・1対1）` },
+      { id: `tvlive`, label: `テレビの生放送`, target: `sync-1tomany`, note: `放送局から視聴者へ一斉に同時配信（同期・1対多）` },
+      { id: `meeting`, label: `オンライン会議`, target: `sync-manytomany`, note: `複数人がリアルタイムで双方向に会話（同期・多対多）` },
+      { id: `letter`, label: `手紙`, target: `async-1to1`, note: `特定の相手に送り、都合のよい時に読まれる（非同期・1対1）` },
+      { id: `email`, label: `個人宛のメール`, target: `async-1to1`, note: `時間を合わせず特定の相手へ送信（非同期・1対1）` },
+      { id: `book`, label: `書籍`, target: `async-1tomany`, note: `印刷された情報を多くの読者が好きな時に読む（非同期・1対多）` },
+      { id: `vod`, label: `録画動画の配信`, target: `async-1tomany`, note: `配信者が公開した動画を視聴者が好きな時に視聴（非同期・1対多）` },
+      { id: `sns`, label: `SNS・掲示板`, target: `async-manytomany`, note: `誰もが好きなタイミングで投稿・反応し合う（非同期・多対多）` }
+    ];
+
+    const QUIZ_DATA = [
+      {
+        id: `q1`,
+        unit: `単元11｜メディアの特徴`,
+        question: `Q1. 手紙や電子メール、SNSの投稿のように、発信者と受信者が同じ時間に拘束されず、自分の都合のよいタイミングでやり取りできるメディアの分類として最も適切なものはどれか。`,
+        options: [
+          `同期型メディア`,
+          `非同期型メディア`,
+          `アナログメディア`,
+          `1対1限定メディア`
+        ],
+        correct: 1,
+        explanation: `正解は「非同期型メディア」です。電話やオンライン会議のように同時にやり取りする「同期型」に対し、非同期型は互いのタイミングを合わせる必要がなく、記録が残りやすいという特徴があります。`
+      },
+      {
+        id: `q2`,
+        unit: `単元12｜ネットコミュニケーション`,
+        question: `Q2. インターネット上に一度公開された写真や文章が、第三者による保存や転載などで拡散し、元の投稿を削除しても完全に消去することが極めて難しくなる現象を何というか。`,
+        options: [
+          `フィルターバブル`,
+          `サイバーカスケード`,
+          `デジタルタトゥー`,
+          `アクセスログ`
+        ],
+        correct: 2,
+        explanation: `正解は「デジタルタトゥー」です。ネット上ではコピーやスクリーンショットが容易なため、一度拡散した情報は入れ墨のように残り続けます。発信前に影響を考える姿勢が大切です。`
+      },
+      {
+        id: `q3`,
+        unit: `単元12 コラム｜情報拡散の仕組み`,
+        question: `Q3. SNSなどで自分と同じ意見や価値観を持つ人たちとばかりつながり、似た主張が反響し合うことで、その意見が世の中の多数派であると錯覚・先鋭化してしまう現象はどれか。`,
+        options: [
+          `エコーチェンバー現象`,
+          `フィルターバブル`,
+          `Cookie（クッキー）`,
+          `公益通報`
+        ],
+        correct: 0,
+        explanation: `正解は「エコーチェンバー現象」です。閉じた部屋で音が反響（エコー）するように同じ意見ばかりが返ってくる状態を指します。一方、アルゴリズムが好む情報だけを見せて泡に包むのは「フィルターバブル」です。`
+      },
+      {
+        id: `q4`,
+        unit: `単元13｜アナログとデジタル`,
+        question: `Q4. 情報をデジタル化することの利点と、コンピュータでの表現方法に関する説明として、最も適切なものはどれか。`,
+        options: [
+          `連続的に変化するアナログ量のまま保存するため、ノイズが混入すると元に戻せない`,
+          `文字・音声・画像など異なる種類の情報を、スイッチのON（1）とOFF（0）の2値表現で一元的に扱える`,
+          `コピーするたびに少しずつ画質や音質が劣化するため、著作権侵害は起きにくい`,
+          `情報の最小単位である1ビット（bit）で、0から9までの10通りの状態を表現できる`
+        ],
+        correct: 1,
+        explanation: `正解は「文字・音声・画像など異なる種類の情報を、スイッチのON（1）とOFF（0）の2値表現で一元的に扱える」です。デジタルは劣化せずにコピーできるため、著作権侵害や情報流出への配慮が重要になります。また1ビットが表せるのは「0」と「1」の2通りです。`
+      }
+    ];
+
+    let appState = {
+      sim: {
+        mode: `clock`,
+        precision: `medium`,
+        noise: false,
+        valueClock: 512.4,
+        valueTemp: 23.4
+      },
+      matrix: {
+        placements: {},
+        checked: false
+      },
+      quiz: {
+        answers: {}
+      }
+    };
+
+    let selectedMediaId = null;
+
+    // ---------- Persistence via notebookAppApi ----------
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        // Ignore persistence errors silently in standalone mode
+      }
+    }
+
+    async function loadPersistedState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (saved.sim) {
+              appState.sim = Object.assign({}, appState.sim, saved.sim);
+            }
+            if (saved.matrix && saved.matrix.placements) {
+              appState.matrix = {
+                placements: saved.matrix.placements,
+                checked: Boolean(saved.matrix.checked)
+              };
+            }
+            if (saved.quiz && saved.quiz.answers) {
+              appState.quiz = { answers: saved.quiz.answers };
+            }
+          }
+        }
+      } catch (err) {
+        // Use defaults if state cannot be read
+      }
+    }
+
+    // ---------- Lab 1: Analog vs Digital Simulator ----------
+    function setSimMode(mode) {
+      appState.sim.mode = mode;
+      renderSimulator();
+      persistState();
+    }
+
+    function setSimPrecision(precision) {
+      appState.sim.precision = precision;
+      renderSimulator();
+      persistState();
+    }
+
+    function setSimNoise(enabled) {
+      appState.sim.noise = Boolean(enabled);
+      renderSimulator();
+      persistState();
+    }
+
+    function handleSimSlider(rawVal) {
+      const val = parseFloat(rawVal);
+      if (Number.isNaN(val)) return;
+      if (appState.sim.mode === `clock`) {
+        appState.sim.valueClock = val;
+      } else {
+        appState.sim.valueTemp = val;
+      }
+      renderSimulatorVisualsOnly();
+      persistState();
+    }
+
+    function formatClockContinuous(minutes) {
+      const hrs = Math.floor(minutes / 60);
+      const mins = minutes % 60;
+      const hh = String(hrs).padStart(2, `0`);
+      const mm = mins.toFixed(1).padStart(4, `0`);
+      return `${hh}:${mm}`;
+    }
+
+    function formatClockDiscrete(minutes) {
+      const hrs = Math.floor(minutes / 60);
+      const mins = Math.round(minutes % 60);
+      const adjHrs = mins === 60 ? hrs + 1 : hrs;
+      const adjMins = mins === 60 ? 0 : mins;
+      return `${String(adjHrs).padStart(2, `0`)}:${String(adjMins).padStart(2, `0`)}`;
+    }
+
+    function getStepSize() {
+      const { mode, precision } = appState.sim;
+      if (mode === `clock`) {
+        if (precision === `coarse`) return 60;
+        if (precision === `medium`) return 30;
+        return 5;
+      } else {
+        if (precision === `coarse`) return 5;
+        if (precision === `medium`) return 1;
+        return 0.2;
+      }
+    }
+
+    function renderSimulator() {
+      const modeClockBtn = document.getElementById(`mode-clock-btn`);
+      const modeTempBtn = document.getElementById(`mode-temp-btn`);
+      const stepCoarseBtn = document.getElementById(`step-coarse-btn`);
+      const stepMediumBtn = document.getElementById(`step-medium-btn`);
+      const stepFineBtn = document.getElementById(`step-fine-btn`);
+      const noiseOffBtn = document.getElementById(`noise-off-btn`);
+      const noiseOnBtn = document.getElementById(`noise-on-btn`);
+      const slider = document.getElementById(`sim-slider`);
+      const sliderLabel = document.getElementById(`sim-slider-label`);
+      const stepDesc = document.getElementById(`sim-step-desc`);
+
+      if (modeClockBtn) modeClockBtn.classList.toggle(`active`, appState.sim.mode === `clock`);
+      if (modeTempBtn) modeTempBtn.classList.toggle(`active`, appState.sim.mode === `temp`);
+
+      if (stepCoarseBtn) stepCoarseBtn.classList.toggle(`active`, appState.sim.precision === `coarse`);
+      if (stepMediumBtn) stepMediumBtn.classList.toggle(`active`, appState.sim.precision === `medium`);
+      if (stepFineBtn) stepFineBtn.classList.toggle(`active`, appState.sim.precision === `fine`);
+
+      if (noiseOffBtn) noiseOffBtn.classList.toggle(`active`, !appState.sim.noise);
+      if (noiseOnBtn) noiseOnBtn.classList.toggle(`active`, appState.sim.noise);
+
+      if (slider) {
+        if (appState.sim.mode === `clock`) {
+          slider.min = `0`;
+          slider.max = `720`;
+          slider.step = `0.1`;
+          slider.value = String(appState.sim.valueClock);
+        } else {
+          slider.min = `0`;
+          slider.max = `40`;
+          slider.step = `0.05`;
+          slider.value = String(appState.sim.valueTemp);
+        }
+      }
+
+      if (sliderLabel) {
+        sliderLabel.textContent = appState.sim.mode === `clock`
+          ? `連続入力スライダー（時刻を連続的に変化：00:00 〜 12:00）`
+          : `連続入力スライダー（気温を連続的に変化：0.0℃ 〜 40.0℃）`;
+      }
+
+      if (stepDesc) {
+        const s = getStepSize();
+        stepDesc.textContent = appState.sim.mode === `clock`
+          ? `現在の段階幅：${s}分刻み`
+          : `現在の段階幅：${s}℃刻み`;
+      }
+
+      renderSimulatorVisualsOnly();
+    }
+
+    function renderSimulatorVisualsOnly() {
+      const analogSvg = document.getElementById(`analog-svg`);
+      const analogReadout = document.getElementById(`analog-readout`);
+      const digitalReadout = document.getElementById(`digital-readout`);
+      const bitStrip = document.getElementById(`bit-strip`);
+      const bitCaption = document.getElementById(`bit-caption`);
+      const analogWaveSvg = document.getElementById(`analog-wave-svg`);
+      const digitalWaveSvg = document.getElementById(`digital-wave-svg`);
+
+      const stepSize = getStepSize();
+      const isClock = appState.sim.mode === `clock`;
+      const rawVal = isClock ? appState.sim.valueClock : appState.sim.valueTemp;
+      const quantizedIndex = Math.round(rawVal / stepSize);
+      const discreteVal = quantizedIndex * stepSize;
+
+      // Readouts
+      if (analogReadout) {
+        analogReadout.textContent = isClock
+          ? formatClockContinuous(rawVal)
+          : `${rawVal.toFixed(2)} ℃`;
+      }
+      if (digitalReadout) {
+        digitalReadout.textContent = isClock
+          ? formatClockDiscrete(Math.min(720, discreteVal))
+          : `${Math.min(40, discreteVal).toFixed(stepSize < 1 ? 1 : 0)} ℃`;
+      }
+
+      // Analog SVG
+      if (analogSvg) {
+        if (isClock) {
+          const minAngle = ((rawVal % 60) / 60) * 360 - 90;
+          const hrAngle = ((rawVal / 720) * 360) - 90;
+          const minRad = (minAngle * Math.PI) / 180;
+          const hrRad = (hrAngle * Math.PI) / 180;
+          const mx = 110 + Math.cos(minRad) * 68;
+          const my = 110 + Math.sin(minRad) * 68;
+          const hx = 110 + Math.cos(hrRad) * 44;
+          const hy = 110 + Math.sin(hrRad) * 44;
+
+          let ticks = ``;
+          for (let i = 0; i < 12; i++) {
+            const ang = ((i * 30 - 90) * Math.PI) / 180;
+            const x1 = 110 + Math.cos(ang) * 78;
+            const y1 = 110 + Math.sin(ang) * 78;
+            const x2 = 110 + Math.cos(ang) * 88;
+            const y2 = 110 + Math.sin(ang) * 88;
+            ticks += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="var(--outline)" stroke-width="3" stroke-linecap="round"></line>`;
+          }
+
+          analogSvg.innerHTML = `
+            <circle cx="110" cy="110" r="96" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="5"></circle>
+            ${ticks}
+            <line x1="110" y1="110" x2="${hx.toFixed(1)}" y2="${hy.toFixed(1)}" stroke="var(--on-surface)" stroke-width="6.5" stroke-linecap="round"></line>
+            <line x1="110" y1="110" x2="${mx.toFixed(1)}" y2="${my.toFixed(1)}" stroke="var(--primary)" stroke-width="4" stroke-linecap="round"></line>
+            <circle cx="110" cy="110" r="7" fill="var(--secondary)"></circle>
+          `;
+        } else {
+          const ratio = Math.max(0, Math.min(1, rawVal / 40));
+          const colHeight = 14 + ratio * 136;
+          const colY = 172 - colHeight;
+          let marks = ``;
+          for (let t = 0; t <= 40; t += 10) {
+            const y = 172 - (t / 40) * 136;
+            marks += `<line x1="130" y1="${y.toFixed(1)}" x2="146" y2="${y.toFixed(1)}" stroke="var(--outline)" stroke-width="2.5" stroke-linecap="round"></line>`;
+            marks += `<text x="154" y="${(y + 4).toFixed(1)}" font-size="11" font-weight="700" fill="var(--on-surface-variant)">${t}℃</text>`;
+          }
+          analogSvg.innerHTML = `
+            <rect x="86" y="20" width="48" height="176" rx="24" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="3"></rect>
+            <rect x="98" y="30" width="24" height="142" rx="12" fill="var(--surface-container)"></rect>
+            <rect x="98" y="${colY.toFixed(1)}" width="24" height="${colHeight.toFixed(1)}" rx="10" fill="var(--primary)"></rect>
+            <circle cx="110" cy="176" r="18" fill="var(--primary)"></circle>
+            ${marks}
+          `;
+        }
+      }
+
+      // 8-bit Binary display
+      const clampedInt = Math.max(0, Math.min(255, quantizedIndex));
+      if (bitCaption) {
+        bitCaption.textContent = `段階番号 ${clampedInt} を 8ビット（ON=1 / OFF=0）で表現`;
+      }
+      if (bitStrip) {
+        let html = ``;
+        for (let b = 7; b >= 0; b--) {
+          const bitVal = (clampedInt >> b) & 1;
+          const weight = 1 << b;
+          html += `
+            <div class="bit-cell ${bitVal ? `on` : ``}" title="${weight}の位">
+              <span>${bitVal}</span>
+              <span class="bit-weight">${weight}</span>
+            </div>
+          `;
+        }
+        bitStrip.innerHTML = html;
+      }
+
+      // Noise waveform comparison SVGs
+      const hasNoise = appState.sim.noise;
+      if (analogWaveSvg) {
+        const pts = [];
+        for (let x = 8; x <= 252; x += 6) {
+          const base = 28 + Math.sin((x / 260) * Math.PI * 3) * 14;
+          const jitter = hasNoise ? Math.sin(x * 1.9) * 8 + Math.cos(x * 3.1) * 4 : 0;
+          pts.push(`${x},${(base + jitter).toFixed(1)}`);
+        }
+        analogWaveSvg.innerHTML = `
+          <polyline points="${pts.join(` `)}" fill="none" stroke="${hasNoise ? `var(--error)` : `var(--primary)`}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></polyline>
+          <text x="8" y="13" font-size="10" font-weight="700" fill="${hasNoise ? `var(--error)` : `var(--on-surface-variant)`}">${hasNoise ? `ノイズがそのまま信号に加わり劣化` : `滑らかな連続波形`}</text>
+        `;
+      }
+      if (digitalWaveSvg) {
+        const bits = [1, 0, 1, 1, 0, 1];
+        let pathD = ``;
+        let noisyPts = [];
+        bits.forEach((bit, idx) => {
+          const xStart = 12 + idx * 40;
+          const xEnd = xStart + 40;
+          const y = bit === 1 ? 18 : 44;
+          pathD += idx === 0 ? `M${xStart} ${y} H${xEnd}` : ` V${y} H${xEnd}`;
+          if (hasNoise) {
+            noisyPts.push(`${xStart + 10},${y + (idx % 2 === 0 ? 4 : -4)}`);
+            noisyPts.push(`${xStart + 25},${y + (idx % 2 === 0 ? -4 : 5)}`);
+          }
+        });
+        digitalWaveSvg.innerHTML = `
+          <line x1="8" y1="31" x2="252" y2="31" stroke="var(--outline-variant)" stroke-width="1.5" stroke-dasharray="4 3"></line>
+          ${hasNoise ? `<polyline points="${noisyPts.join(` `)}" fill="none" stroke="var(--warning)" stroke-width="2" opacity="0.65"></polyline>` : ``}
+          <path d="${pathD}" fill="none" stroke="var(--tertiary)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"></path>
+          <text x="8" y="13" font-size="10" font-weight="700" fill="var(--positive)">${hasNoise ? `しきい値判定で「0と1」を正確に復元！` : `明確な0と1の矩形波`}</text>
+        `;
+      }
+    }
+
+    // ---------- Lab 2: Media Classification Matrix ----------
+    function selectMediaChip(id) {
+      if (selectedMediaId === id) {
+        selectedMediaId = null;
+      } else {
+        selectedMediaId = id;
+      }
+      renderMatrix();
+    }
+
+    function placeSelectedInCell(cellKey) {
+      if (!selectedMediaId) return;
+      appState.matrix.placements[selectedMediaId] = cellKey;
+      appState.matrix.checked = false;
+      selectedMediaId = null;
+      renderMatrix();
+      persistState();
+    }
+
+    function returnToTray(id, ev) {
+      if (ev) ev.stopPropagation();
+      delete appState.matrix.placements[id];
+      appState.matrix.checked = false;
+      selectedMediaId = id;
+      renderMatrix();
+      persistState();
+    }
+
+    function handleCellKey(ev, cellKey) {
+      if (ev.key === `Enter` || ev.key === ` `) {
+        ev.preventDefault();
+        placeSelectedInCell(cellKey);
+      }
+    }
+
+    function handleDragStart(ev, id) {
+      selectedMediaId = id;
+      if (ev.dataTransfer) {
+        ev.dataTransfer.setData(`text/plain`, id);
+      }
+    }
+
+    function handleDragOver(ev) {
+      ev.preventDefault();
+    }
+
+    function handleDrop(ev, cellKey) {
+      ev.preventDefault();
+      const id = (ev.dataTransfer && ev.dataTransfer.getData(`text/plain`)) || selectedMediaId;
+      if (!id) return;
+      appState.matrix.placements[id] = cellKey;
+      appState.matrix.checked = false;
+      selectedMediaId = null;
+      renderMatrix();
+      persistState();
+    }
+
+    function checkMatrix() {
+      appState.matrix.checked = true;
+      renderMatrix();
+      persistState();
+    }
+
+    function showMatrixAnswers() {
+      MEDIA_ITEMS.forEach((item) => {
+        appState.matrix.placements[item.id] = item.target;
+      });
+      appState.matrix.checked = true;
+      selectedMediaId = null;
+      renderMatrix();
+      persistState();
+    }
+
+    function resetMatrix() {
+      appState.matrix.placements = {};
+      appState.matrix.checked = false;
+      selectedMediaId = null;
+      renderMatrix();
+      persistState();
+    }
+
+    function renderMatrix() {
+      const tray = document.getElementById(`media-tray`);
+      const countTag = document.getElementById(`matrix-count-tag`);
+      const hintInline = document.getElementById(`matrix-hint-inline`);
+      const feedbackEl = document.getElementById(`matrix-feedback`);
+      const cells = document.querySelectorAll(`.matrix-cell`);
+
+      const placedCount = Object.keys(appState.matrix.placements).length;
+      if (countTag) countTag.textContent = `配置済み ${placedCount} / ${MEDIA_ITEMS.length}`;
+
+      if (hintInline) {
+        if (selectedMediaId) {
+          const item = MEDIA_ITEMS.find((m) => m.id === selectedMediaId);
+          hintInline.textContent = item
+            ? `「${item.label}」を選択中：下の表のあてはまるマスをクリックしよう`
+            : `マスをクリックして配置しよう`;
+        } else if (placedCount < MEDIA_ITEMS.length) {
+          hintInline.textContent = `トレイのチップを1つ選んでマスに配置しよう`;
+        } else {
+          hintInline.textContent = `すべて配置できました！「答え合わせをする」を押してみよう`;
+        }
+      }
+
+      if (tray) {
+        const unplaced = MEDIA_ITEMS.filter((item) => !appState.matrix.placements[item.id]);
+        if (unplaced.length === 0) {
+          tray.innerHTML = `<span style="font-size:0.88rem; color:var(--on-surface-variant); font-weight:700;">すべてのチップを配置しました！</span>`;
+        } else {
+          tray.innerHTML = unplaced.map((item) => {
+            const isSel = selectedMediaId === item.id;
+            return `<button type="button" class="media-chip ${isSel ? `selected` : ``}" draggable="true" ondragstart="handleDragStart(event, '${item.id}')" onclick="selectMediaChip('${item.id}')">${item.label}</button>`;
+          }).join(``);
+        }
+      }
+
+      let correctCount = 0;
+      cells.forEach((cell) => {
+        const key = cell.getAttribute(`data-cell`);
+        cell.classList.toggle(`ready-target`, Boolean(selectedMediaId));
+        const inCell = MEDIA_ITEMS.filter((item) => appState.matrix.placements[item.id] === key);
+        if (inCell.length === 0) {
+          cell.innerHTML = `<span class="matrix-cell-hint">${selectedMediaId ? `ここに配置` : `―`}</span>`;
+        } else {
+          cell.innerHTML = inCell.map((item) => {
+            let statusCls = ``;
+            if (appState.matrix.checked) {
+              const ok = item.target === key;
+              if (ok) correctCount++;
+              statusCls = ok ? `is-correct` : `is-wrong`;
+            }
+            return `<button type="button" class="media-chip ${statusCls}" onclick="returnToTray('${item.id}', event)" title="クリックでトレイに戻す">${item.label}</button>`;
+          }).join(``);
+        }
+      });
+
+      if (feedbackEl) {
+        if (appState.matrix.checked) {
+          feedbackEl.classList.add(`visible`);
+          if (placedCount === MEDIA_ITEMS.length && correctCount === MEDIA_ITEMS.length) {
+            feedbackEl.className = `feedback-banner visible good`;
+            feedbackEl.innerHTML = `<span>全8問正解！パーフェクトです！</span><span style="font-weight:500; font-size:0.92rem;">同じ「1対多」でも、生放送は同期型、書籍や録画配信は非同期型になる違いバッチリですね。</span>`;
+          } else {
+            feedbackEl.className = `feedback-banner visible info`;
+            feedbackEl.innerHTML = `<span>現在の正解数：${correctCount} / ${MEDIA_ITEMS.length}（配置済み ${placedCount}個）</span><span style="font-weight:500; font-size:0.92rem;">赤い枠になったチップをクリックしてトレイに戻し、別のマスを試してみよう。</span>`;
+          }
+        } else {
+          feedbackEl.className = `feedback-banner`;
+          feedbackEl.innerHTML = ``;
+        }
+      }
+    }
+
+    // ---------- Quiz Section ----------
+    function selectQuizOption(qId, optIdx) {
+      appState.quiz.answers[qId] = optIdx;
+      renderQuiz();
+      persistState();
+    }
+
+    function resetQuiz() {
+      appState.quiz.answers = {};
+      renderQuiz();
+      persistState();
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById(`quiz-container`);
+      const scorePill = document.getElementById(`quiz-score-pill`);
+      const statusMsg = document.getElementById(`quiz-status-msg`);
+      const headerProgressText = document.getElementById(`header-progress-text`);
+
+      const letters = [`A`, `B`, `C`, `D`];
+      let answeredCount = 0;
+      let correctCount = 0;
+
+      if (container) {
+        container.innerHTML = QUIZ_DATA.map((q) => {
+          const chosen = appState.quiz.answers[q.id];
+          const hasAnswered = typeof chosen === `number`;
+          if (hasAnswered) {
+            answeredCount++;
+            if (chosen === q.correct) correctCount++;
+          }
+
+          const optionsHtml = q.options.map((optText, idx) => {
+            let cls = `quiz-opt`;
+            if (hasAnswered) {
+              if (idx === q.correct) cls += ` opt-correct`;
+              else if (idx === chosen) cls += ` opt-wrong`;
+              else cls += ` opt-dim`;
+            }
+            return `
+              <button type="button" class="${cls}" ${hasAnswered ? `disabled` : ``} onclick="selectQuizOption('${q.id}', ${idx})">
+                <span class="opt-letter">${letters[idx]}</span>
+                <span>${optText}</span>
+              </button>
+            `;
+          }).join(``);
+
+          const isOk = hasAnswered && chosen === q.correct;
+          const explainHtml = hasAnswered
+            ? `<div class="quiz-explain visible ${isOk ? `good` : `bad`}">
+                 <strong style="color:${isOk ? `var(--positive)` : `var(--error)`};">${isOk ? `正解！` : `不正解… 正解は ${letters[q.correct]} です`}</strong>
+                 <span style="font-size:0.94rem;">${q.explanation}</span>
+               </div>`
+            : `<div class="quiz-explain"></div>`;
+
+          return `
+            <article class="quiz-card">
+              <div class="quiz-meta">
+                <span class="badge">${q.unit}</span>
+                ${hasAnswered ? `<span class="tag">${isOk ? `クリア` : `見直しポイント`}</span>` : `<span style="font-size:0.85rem; color:var(--on-surface-variant); font-weight:700;">4つから1つ選択</span>`}
+              </div>
+              <h3 class="quiz-q">${q.question}</h3>
+              <div class="quiz-options">${optionsHtml}</div>
+              ${explainHtml}
+            </article>
+          `;
+        }).join(``);
+      }
+
+      if (scorePill) {
+        scorePill.textContent = `${correctCount} / ${QUIZ_DATA.length} 問正解`;
+      }
+      if (statusMsg) {
+        if (answeredCount === 0) {
+          statusMsg.textContent = `すべての問題に答えてマスターを目指そう！`;
+        } else if (answeredCount < QUIZ_DATA.length) {
+          statusMsg.textContent = `残り ${QUIZ_DATA.length - answeredCount} 問です。そのまま続けて解答しよう！`;
+        } else if (correctCount === QUIZ_DATA.length) {
+          statusMsg.textContent = `全問正解おめでとう！第2章 11-13 の基本はバッチリです！`;
+        } else {
+          statusMsg.textContent = `お疲れさまでした！解説を読んで復習したら「やり直す」で再挑戦しよう。`;
+        }
+      }
+      if (headerProgressText) {
+        headerProgressText.textContent = `クイズ ${answeredCount}/${QUIZ_DATA.length} 完了`;
+      }
+    }
+
+    // ---------- Scroll Reveal ----------
+    function initScrollReveal() {
+      const targets = document.querySelectorAll(`.reveal`);
+      if (!(`IntersectionObserver` in window)) {
+        targets.forEach((el) => el.classList.add(`is-visible`));
+        return;
+      }
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`is-visible`);
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      targets.forEach((el) => observer.observe(el));
+    }
+
+    // ---------- Bootstrap ----------
+    async function initApp() {
+      initIcons();
+      initScrollReveal();
+      await loadPersistedState();
+      renderSimulator();
+      renderMatrix();
+      renderQuiz();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

@@ -1,0 +1,3268 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="showroom">
+  <title>情報Ⅰ｜第2章「情報を伝える」章末重要資料まとめ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Showroom) */
+      --background: #fbfbfd;
+      --surface-container-low: #f5f5f7;
+      --surface-container: #e8e8ed;
+      --surface-container-high: #dcdce1;
+
+      /* Ink */
+      --on-surface: #1d1d1f;
+      --on-surface-variant: #6e6e73;
+
+      /* Rules */
+      --outline: #d2d2d7;
+      --outline-variant: #e5e5ea;
+
+      /* Accents */
+      --primary: #006bd6;
+      --on-primary: #ffffff;
+      --primary-container: #e8f1fd;
+      --on-primary-container: #0058b0;
+      --secondary: #bf4800;
+      --secondary-container: #fdf0e8;
+      --on-secondary-container: #9a3800;
+      --tertiary: #1d1d1f;
+      --error: #d70015;
+      --on-error: #ffffff;
+      --error-container: #fdebee;
+
+      /* Semantic */
+      --positive: #248a3d;
+      --positive-container: #eaf6ed;
+      --warning: #b25000;
+      --warning-container: #fff4e5;
+      --focus: #006bd6;
+
+      /* Data series */
+      --data-1: #006bd6;
+      --data-2: #bf4800;
+      --data-3: #248a3d;
+      --data-4: #8944ab;
+      --data-context: #aeaeb2;
+
+      /* QR specific semantic tokens */
+      --qr-dark: #1d1d1f;
+      --qr-light: #ffffff;
+      --qr-finder: #006bd6;
+      --qr-timing: #248a3d;
+      --qr-format: #8944ab;
+      --qr-ecc: #bf4800;
+      --qr-dirt: #d70015;
+      --qr-quiet: #e8f1fd;
+
+      /* Fonts */
+      --font-headline: 'Noto Sans JP', 'Inter Tight', sans-serif;
+      --font-body: 'Noto Sans JP', 'Inter', sans-serif;
+      --font-label: 'Noto Sans JP', 'Inter', sans-serif;
+      --font-mono: 'JetBrains Mono', 'Noto Sans JP', monospace;
+
+      /* Shape */
+      --rounded: 9999px;
+      --rounded-sm: 0.5rem;
+      --rounded-md: 0.75rem;
+      --rounded-lg: 1.25rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --headline-tracking: -0.02em;
+      --figure-tracking: -0.025em;
+      --tile-shadow-hover: 0 8px 28px rgb(0 0 0 / 0.08);
+      --focus-ring: 0 0 0 3px rgb(0 107 214 / 0.32);
+      --border-hairline: 1px solid var(--outline-variant);
+      --border-control: 1px solid var(--outline);
+      --border-primary: 1px solid var(--primary);
+      --border-positive: 1px solid var(--positive);
+      --border-error: 1px solid var(--error);
+      --border-dashed-quiet: 2px dashed var(--primary);
+      --chevron: " \203A";
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2rem, 1.35rem + 2.6vw, 3.25rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.125rem);
+      --subhead-size: clamp(1.125rem, 1rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+    body {
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Tonal section bands */
+    .band {
+      padding-block: var(--space-2xl);
+      background: var(--background);
+    }
+    .band.alt {
+      background: var(--surface-container-low);
+    }
+    .band.alt .tile {
+      background: var(--background);
+    }
+    .band.alt .tile-nested {
+      background: var(--surface-container-low);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding-inline: var(--space-lg);
+    }
+
+    /* Centered headline stack (Showroom treatment #1) */
+    .headline-stack {
+      text-align: center;
+      padding-block: var(--space-lg) var(--space-xl);
+    }
+    .hero-stack {
+      text-align: center;
+      padding-block: var(--space-2xl) var(--space-xl);
+    }
+    .eyebrow {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+      margin-bottom: var(--space-sm);
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      margin-bottom: var(--space-md);
+    }
+    h1 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      letter-spacing: var(--headline-tracking);
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0 auto;
+      max-width: 22ch;
+    }
+    h2 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      letter-spacing: var(--headline-tracking);
+      line-height: 1.2;
+      color: var(--on-surface);
+      margin: 0 auto;
+      max-width: 28ch;
+    }
+    h3 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.3;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .lede {
+      color: var(--on-surface-variant);
+      max-width: 58ch;
+      margin: var(--space-md) auto 0;
+      font-size: 1.05em;
+    }
+    .prose-measure {
+      max-width: 65ch;
+      margin: 0;
+    }
+
+    /* Top Progress & Navigation Bar */
+    .status-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 500;
+    }
+    .status-pill.is-done {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+
+    .nav-shell {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      margin-bottom: var(--space-xl);
+    }
+    .nav-label {
+      text-align: center;
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-sm);
+    }
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-sm);
+    }
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--background);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: var(--label-size);
+      font-weight: 500;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out),
+                  transform var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .nav-pill:hover {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      transform: translateY(-1px);
+      box-shadow: var(--tile-shadow-hover);
+    }
+    .nav-pill.nav-quiz {
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 600;
+    }
+    .nav-pill.nav-quiz:hover {
+      background: var(--on-primary-container);
+      color: var(--on-primary);
+    }
+    .nav-num {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .nav-pill.nav-quiz .nav-num {
+      color: var(--on-primary);
+    }
+    .nav-check {
+      display: none;
+      color: var(--positive);
+    }
+    .nav-pill.is-completed .nav-check {
+      display: inline-flex;
+    }
+
+    /* Borderless rounded tiles (Showroom treatment #2) */
+    .tile {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+      border: 0;
+    }
+    .tile-compact {
+      padding: var(--space-lg);
+    }
+    .tile-nested {
+      background: var(--background);
+      border-radius: var(--rounded-md);
+      padding: var(--space-md);
+    }
+    .tile.figure {
+      text-align: center;
+      padding: var(--space-lg);
+    }
+    .tile.figure .fig-label {
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .tile.figure .fig-value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+      letter-spacing: var(--figure-tracking);
+      line-height: 1.15;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+    .tile.figure .fig-caption {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    /* Adaptive Grids */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .equal-two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+    .stack-gap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    /* Container queries for lab panels */
+    .lab-wrapper {
+      container-type: inline-size;
+    }
+    .lab-split {
+      display: grid;
+      gap: var(--space-lg);
+      grid-template-columns: minmax(0, 1fr);
+    }
+    @container (min-width: 680px) {
+      .lab-split {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+        align-items: start;
+      }
+      .lab-split-equal {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    /* Buttons & Controls (Showroom treatment #3) */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .btn-row-center {
+      justify-content: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      border: 0;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background: var(--on-primary-container);
+    }
+    .btn-secondary {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container-high);
+    }
+    .btn-done {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+    .btn-done:hover {
+      background: var(--surface-container-high);
+    }
+    .btn-sm {
+      min-height: 38px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: var(--label-size);
+    }
+    .link-more {
+      color: var(--primary);
+      font-weight: 500;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding-inline: var(--space-xs);
+    }
+    .link-more:hover { text-decoration: underline; }
+    .link-more::after { content: var(--chevron); }
+
+    /* Chips & Segmented Controls */
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-size: var(--label-size);
+      font-weight: 500;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+    }
+    .chip-warn {
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+    }
+    .chip-ok {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+    .chip-err {
+      background: var(--error-container);
+      color: var(--error);
+    }
+
+    .segmented {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      background: var(--surface-container);
+      padding: var(--space-xs);
+      border-radius: var(--rounded-md);
+    }
+    .seg-btn {
+      min-height: 40px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-sm);
+      border: 0;
+      background: transparent;
+      color: var(--on-surface);
+      font-weight: 500;
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out);
+    }
+    .seg-btn.is-active {
+      background: var(--background);
+      color: var(--primary);
+      font-weight: 600;
+      box-shadow: var(--tile-shadow-hover);
+    }
+
+    /* Inputs & Labels */
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .field-hint {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    input[type="text"],
+    input[type="number"],
+    select,
+    textarea {
+      background: var(--background);
+      color: var(--on-surface);
+      border: var(--border-control);
+      border-radius: var(--rounded-md);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      width: 100%;
+      transition: border-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    select {
+      padding-right: var(--space-xl);
+    }
+    textarea {
+      min-height: 84px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+    input[type="text"]:focus,
+    input[type="number"]:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: var(--focus-ring);
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+      min-height: 36px;
+    }
+
+    .input-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: var(--space-md);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      width: 100%;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+      font-variant-numeric: tabular-nums;
+    }
+    th {
+      text-align: left;
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--border-hairline);
+    }
+    td {
+      padding: var(--space-md);
+      border-bottom: var(--border-hairline);
+      vertical-align: top;
+    }
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    /* Lists */
+    .clean-list {
+      margin: 0;
+      padding-left: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Section Footer Bar */
+    .section-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      margin-top: var(--space-xl);
+      padding-top: var(--space-lg);
+      border-top: var(--border-hairline);
+    }
+
+    /* Section 1: Arab Spring Timeline Diagram */
+    .flow-diagram {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .step-card-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Section 2: Crowdfunding Meter */
+    .meter-track {
+      width: 100%;
+      height: 16px;
+      background: var(--surface-container);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      position: relative;
+    }
+    .meter-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+    .meter-fill.is-funded {
+      background: var(--positive);
+    }
+
+    /* Section 3: CC License Interactive Badges */
+    .cc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .cc-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-xs);
+      padding: var(--space-md);
+      border-radius: var(--rounded-md);
+      background: var(--surface-container-low);
+      border: var(--border-hairline);
+      cursor: pointer;
+      text-align: left;
+      min-height: 44px;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .cc-btn:hover {
+      box-shadow: var(--tile-shadow-hover);
+      transform: translateY(-2px);
+    }
+    .cc-btn.is-active {
+      background: var(--primary-container);
+      border-color: var(--primary);
+    }
+    .cc-code {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--primary);
+    }
+
+    /* Section 4: QR Code Matrix Simulator */
+    .qr-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .qr-quiet-zone {
+      padding: var(--space-md);
+      background: var(--qr-light);
+      border-radius: var(--rounded-md);
+      border: var(--border-hairline);
+      transition: background-color var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out);
+    }
+    .qr-quiet-zone.show-quiet {
+      background: var(--qr-quiet);
+      border: var(--border-dashed-quiet);
+    }
+    .qr-matrix {
+      display: grid;
+      grid-template-columns: repeat(21, minmax(0, 1fr));
+      width: min(315px, 76vw);
+      height: min(315px, 76vw);
+      background: var(--qr-light);
+      gap: 1px;
+    }
+    .qr-cell {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      padding: 0;
+      margin: 0;
+      cursor: pointer;
+      background: var(--qr-light);
+      transition: opacity var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .qr-cell.is-dark {
+      background: var(--qr-dark);
+    }
+    .qr-cell.role-finder.highlight-finder.is-dark { background: var(--qr-finder); }
+    .qr-cell.role-finder.highlight-finder:not(.is-dark) { background: var(--primary-container); }
+    .qr-cell.role-timing.highlight-timing.is-dark { background: var(--qr-timing); }
+    .qr-cell.role-timing.highlight-timing:not(.is-dark) { background: var(--positive-container); }
+    .qr-cell.role-format.highlight-format.is-dark { background: var(--qr-format); }
+    .qr-cell.role-format.highlight-format:not(.is-dark) { background: var(--surface-container); }
+    .qr-cell.role-ecc.highlight-ecc.is-dark { background: var(--qr-ecc); }
+    .qr-cell.role-ecc.highlight-ecc:not(.is-dark) { background: var(--secondary-container); }
+    .qr-cell.is-dirty {
+      background: var(--qr-dirt) !important;
+      opacity: 0.72;
+    }
+
+    .qr-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      justify-content: center;
+      font-size: var(--label-size);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .legend-swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+    .swatch-finder { background: var(--qr-finder); }
+    .swatch-timing { background: var(--qr-timing); }
+    .swatch-format { background: var(--qr-format); }
+    .swatch-ecc { background: var(--qr-ecc); }
+    .swatch-dirt { background: var(--qr-dirt); }
+
+    /* Section 5: Bit Slots */
+    .bit-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-block: var(--space-sm);
+    }
+    .bit-slot {
+      width: 36px;
+      height: 44px;
+      border-radius: var(--rounded-sm);
+      border: var(--border-control);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.875rem;
+      line-height: 1.1;
+    }
+    .bit-slot.is-one {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .bit-weight {
+      font-size: 0.625rem;
+      opacity: 0.78;
+    }
+
+    /* Section 6: Hex Byte Chips */
+    .byte-stream {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .byte-chip {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-sm);
+      background: var(--surface-container-low);
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+    }
+    .byte-chip.is-dame {
+      background: var(--error-container);
+      color: var(--error);
+    }
+    .byte-bin {
+      font-size: 0.6875rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Section 7: Persona Card Output */
+    .persona-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .persona-header {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .persona-avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      color: var(--on-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.375rem;
+      flex-shrink: 0;
+    }
+    .journey-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .journey-step {
+      background: var(--background);
+      border-radius: var(--rounded-md);
+      padding: var(--space-sm) var(--space-md);
+      font-size: var(--label-size);
+    }
+    .journey-phase {
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Section 8: Quiz */
+    .quiz-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      justify-content: center;
+      margin-bottom: var(--space-lg);
+    }
+    .quiz-dot {
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: var(--rounded-full);
+      border: var(--border-control);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: var(--label-size);
+      cursor: pointer;
+    }
+    .quiz-dot.is-current {
+      border-color: var(--primary);
+      box-shadow: var(--focus-ring);
+    }
+    .quiz-dot.is-correct {
+      background: var(--positive);
+      color: var(--on-primary);
+      border-color: var(--positive);
+    }
+    .quiz-dot.is-wrong {
+      background: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+
+    .quiz-choices {
+      display: grid;
+      gap: var(--space-sm);
+      margin-block: var(--space-md);
+    }
+    .choice-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      width: 100%;
+      min-height: 48px;
+      padding: var(--space-md);
+      border-radius: var(--rounded-md);
+      border: var(--border-control);
+      background: var(--background);
+      color: var(--on-surface);
+      text-align: left;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out);
+    }
+    .choice-btn:hover:not(:disabled) {
+      background: var(--primary-container);
+      border-color: var(--primary);
+    }
+    .choice-btn.is-correct {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+    .choice-btn.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+    .choice-key {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+    .quiz-feedback {
+      border-radius: var(--rounded-md);
+      padding: var(--space-md);
+      margin-top: var(--space-md);
+      background: var(--surface-container-low);
+    }
+    .quiz-feedback.is-correct {
+      background: var(--positive-container);
+      color: var(--on-surface);
+    }
+    .quiz-feedback.is-wrong {
+      background: var(--error-container);
+      color: var(--on-surface);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--surface-container-low);
+      padding-block: var(--space-xl);
+      border-top: var(--border-hairline);
+      text-align: center;
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity var(--dur-long) var(--ease-out),
+                  transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 640px) {
+      .container {
+        padding-inline: var(--space-md);
+      }
+      .two-col,
+      .equal-two-col,
+      .journey-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .band {
+        padding-block: var(--space-xl);
+      }
+      .tile {
+        padding: var(--space-lg) var(--space-md);
+      }
+      .nav-pills {
+        justify-content: flex-start;
+      }
+      .nav-pill {
+        width: 100%;
+        justify-content: space-between;
+      }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header & Navigation -->
+  <header id="top" class="band">
+    <div class="container">
+      <div class="hero-stack">
+        <div class="hero-badge">
+          <i data-lucide="book-open" width="16" height="16" aria-hidden="true"></i>
+          <span>情報Ⅰ｜第2章 重要資料</span>
+        </div>
+        <h1>「情報を伝える」社会と仕組みを総整理</h1>
+        <p class="lede">
+          SNSが社会を動かした事例から、QRコード・情報量の計算・文字コード・ペルソナ設計まで。章末の重要資料7テーマを、図解と体験ツールで身につけよう。
+        </p>
+
+        <div class="status-strip" aria-live="polite">
+          <span class="status-pill" id="progress-pill">
+            <i data-lucide="check-circle-2" width="15" height="15" aria-hidden="true"></i>
+            <span id="progress-text">学習完了: 0 / 7 テーマ</span>
+          </span>
+          <span class="status-pill" id="quiz-score-pill">
+            <i data-lucide="award" width="15" height="15" aria-hidden="true"></i>
+            <span id="quiz-score-summary">理解度チェック: 未回答</span>
+          </span>
+        </div>
+      </div>
+
+      <nav class="nav-shell" aria-label="章末重要資料ナビゲーション">
+        <div class="nav-label">学びたい重要資料・理解度チェックへジャンプ</div>
+        <div class="nav-pills">
+          <a href="#sec-1" class="nav-pill" data-nav-sec="1">
+            <span><span class="nav-num">01</span> アラブの春とSNS</span>
+            <span class="nav-check"><i data-lucide="check" width="14" height="14" aria-hidden="true"></i></span>
+          </a>
+          <a href="#sec-2" class="nav-pill" data-nav-sec="2">
+            <span><span class="nav-num">02</span> クラウドファンディング</span>
+            <span class="nav-check"><i data-lucide="check" width="14" height="14" aria-hidden="true"></i></span>
+          </a>
+          <a href="#sec-3" class="nav-pill" data-nav-sec="3">
+            <span><span class="nav-num">03</span> 集団による情報の創造</span>
+            <span class="nav-check"><i data-lucide="check" width="14" height="14" aria-hidden="true"></i></span>
+          </a>
+          <a href="#sec-4" class="nav-pill" data-nav-sec="4">
+            <span><span class="nav-num">04</span> QRコードの仕組み</span>
+            <span class="nav-check"><i data-lucide="check" width="14" height="14" aria-hidden="true"></i></span>
+          </a>
+          <a href="#sec-5" class="nav-pill" data-nav-sec="5">
+            <span><span class="nav-num">05</span> データの計算・単位</span>
+            <span class="nav-check"><i data-lucide="check" width="14" height="14" aria-hidden="true"></i></span>
+          </a>
+          <a href="#sec-6" class="nav-pill" data-nav-sec="6">
+            <span><span class="nav-num">06</span> 文字コードと文字化け</span>
+            <span class="nav-check"><i data-lucide="check" width="14" height="14" aria-hidden="true"></i></span>
+          </a>
+          <a href="#sec-7" class="nav-pill" data-nav-sec="7">
+            <span><span class="nav-num">07</span> ペルソナとUX設計</span>
+            <span class="nav-check"><i data-lucide="check" width="14" height="14" aria-hidden="true"></i></span>
+          </a>
+          <a href="#quiz" class="nav-pill nav-quiz">
+            <span><span class="nav-num">CHECK</span> 理解度チェック（全10問）</span>
+          </a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Section 1: アラブの春とソーシャルメディア -->
+    <section id="sec-1" class="band alt reveal">
+      <div class="container">
+        <div class="headline-stack">
+          <span class="eyebrow">重要資料 01｜社会とメディア</span>
+          <h2>市民のスマホ発信が世界を動かした「アラブの春」</h2>
+          <p class="lede">
+            2010年末から2011年にかけてチュニジアやエジプトなどアラブ諸国で起きた民主化運動では、政府統制下のマスメディアに代わりソーシャルメディアが歴史的な役割を果たした。
+          </p>
+        </div>
+
+        <div class="card-grid" style="margin-bottom: var(--space-lg);">
+          <div class="tile figure">
+            <div class="fig-label">情報発信の主役</div>
+            <div class="fig-value">市民個人へ</div>
+            <div class="fig-caption">スマートフォンで撮影した現場映像をSNSやYouTubeへ直接投稿</div>
+          </div>
+          <div class="tile figure">
+            <div class="fig-label">運動の組織化</div>
+            <div class="fig-value">即時・双方向</div>
+            <div class="fig-caption">FacebookやTwitterで集合場所や日時を共有し、連帯が急拡大</div>
+          </div>
+          <div class="tile figure">
+            <div class="fig-label">新たな課題</div>
+            <div class="fig-value">監視と偽情報</div>
+            <div class="fig-caption">ネット遮断による言論弾圧や、真偽不明のデマ拡散というリスクも顕在化</div>
+          </div>
+        </div>
+
+        <div class="tile stack-gap">
+          <div>
+            <h3>ステップで見る：SNSが情報伝達を変えた3段階</h3>
+            <p class="prose-measure">ボタンを切り替えて、情報の流れと社会への影響を確認しよう。</p>
+          </div>
+
+          <div class="segmented" role="tablist" aria-label="アラブの春の段階">
+            <button type="button" class="seg-btn is-active" onclick="setArabStep(1)" id="arab-btn-1">1. 現場の可視化</button>
+            <button type="button" class="seg-btn" onclick="setArabStep(2)" id="arab-btn-2">2. 連帯と国際波及</button>
+            <button type="button" class="seg-btn" onclick="setArabStep(3)" id="arab-btn-3">3. 光と影（課題）</button>
+          </div>
+
+          <div class="two-col">
+            <div class="tile-nested">
+              <svg class="flow-diagram" viewBox="0 0 420 210" aria-hidden="true">
+                <rect x="16" y="65" width="108" height="78" rx="14" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2" />
+                <text x="70" y="98" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-primary-container)">市民のスマホ</text>
+                <text x="70" y="118" text-anchor="middle" font-size="11" fill="var(--on-surface)">撮影・リアルタイム投稿</text>
+
+                <path id="arab-arrow-1" d="M 128 104 L 154 104" stroke="var(--primary)" stroke-width="3" stroke-linecap="round" />
+                <polygon points="154,99 162,104 154,109" fill="var(--primary)" />
+
+                <rect id="arab-node-2" x="166" y="55" width="112" height="98" rx="14" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="2" />
+                <text x="222" y="92" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">SNS・動画共有</text>
+                <text x="222" y="112" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">拡散・ハッシュタグ</text>
+                <text x="222" y="130" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">デモの呼びかけ</text>
+
+                <path id="arab-arrow-2" d="M 282 104 L 304 104" stroke="var(--secondary)" stroke-width="3" stroke-linecap="round" />
+                <polygon points="304,99 312,104 304,109" fill="var(--secondary)" />
+
+                <rect id="arab-node-3" x="316" y="65" width="90" height="78" rx="14" fill="var(--secondary-container)" stroke="var(--secondary)" stroke-width="2" />
+                <text x="361" y="98" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-secondary-container)">国内外の世論</text>
+                <text x="361" y="118" text-anchor="middle" font-size="11" fill="var(--on-surface)">海外報道・共鳴</text>
+
+                <text id="arab-svg-status" x="210" y="190" text-anchor="middle" font-size="12" font-weight="600" fill="var(--on-primary-container)">STEP 1：検閲を越えて現場の真実が共有される</text>
+              </svg>
+            </div>
+            <div class="tile-nested" id="arab-step-detail">
+              <span class="chip">STEP 1：現場の可視化</span>
+              <h3 style="margin-top: var(--space-sm);">既存メディアが報じない「現場の声」を直接発信</h3>
+              <p>
+                テレビや新聞が政府の検閲下にあった状況でも、市民が撮影した映像や証言がFacebookやYouTubeへ投稿されたことで、国内外の人々が何が起きているかを即座に知ることができた。
+              </p>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>比較の観点</th>
+                  <th>従来のマスメディア（新聞・テレビ）</th>
+                  <th>ソーシャルメディア（SNS）</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>情報の流れ</strong></td>
+                  <td>一対多（少数の発信者 → 大多数の視聴者）</td>
+                  <td>多対多（誰でも発信者かつ受信者になり得る）</td>
+                </tr>
+                <tr>
+                  <td><strong>情報の信頼性</strong></td>
+                  <td>編集・裏付け取材を経るため比較的高い</td>
+                  <td>速報性が高い一方、誤情報やデマも混ざりやすい</td>
+                </tr>
+                <tr>
+                  <td><strong>検閲への耐性</strong></td>
+                  <td>放送局・新聞社への政府統制が効きやすい</td>
+                  <td>分散的だが、通信インフラ遮断やアカウント監視のリスクがある</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="section-footer">
+            <button type="button" class="btn btn-secondary" data-done-btn="1" onclick="toggleSectionDone(1)">
+              <i data-lucide="check" width="16" height="16" aria-hidden="true"></i>
+              <span>テーマ01を学習済みにする</span>
+            </button>
+            <a href="#top" class="link-more">ナビゲーションへ戻る</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: クラウドファンディング -->
+    <section id="sec-2" class="band reveal">
+      <div class="container">
+        <div class="headline-stack">
+          <span class="eyebrow">重要資料 02｜新しい経済と情報発信</span>
+          <h2>共感で挑戦を支える「クラウドファンディング」の仕組み</h2>
+          <p class="lede">
+            群衆（Crowd）と資金調達（Funding）を組み合わせた言葉。インターネット上のプラットフォームで夢や企画を公開し、共感した人々から少額ずつ資金を集める。
+          </p>
+        </div>
+
+        <div class="card-grid" style="margin-bottom: var(--space-lg);">
+          <div class="tile tile-compact">
+            <span class="chip">類型 1</span>
+            <h3 style="margin-top: var(--space-sm);">購入型</h3>
+            <p>
+              支援金に応じて、完成した製品・限定グッズ・イベント参加券などの<strong>リターン（返礼品）</strong>を受け取る方式。新商品のテスト販売としても注目される。
+            </p>
+          </div>
+          <div class="tile tile-compact">
+            <span class="chip chip-ok">類型 2</span>
+            <h3 style="margin-top: var(--space-sm);">寄付型</h3>
+            <p>
+              物品や金銭の見返りを求めず、災害支援や環境保護、地域課題の解決など<strong>社会的な意義への共感</strong>から資金を贈る方式。お礼状や活動報告が中心。
+            </p>
+          </div>
+          <div class="tile tile-compact">
+            <span class="chip chip-warn">類型 3</span>
+            <h3 style="margin-top: var(--space-sm);">金融型（投資・融資・株式）</h3>
+            <p>
+              プロジェクトの売上に応じた配当・利息や未上場株式など、<strong>金銭的なリターン</strong>を伴う方式。金融商品取引法などの法規制が関わる。
+            </p>
+          </div>
+        </div>
+
+        <div class="tile lab-wrapper stack-gap">
+          <div>
+            <h3>体験ラボ：2つの資金調達方式（All-or-Nothing と All-in）</h3>
+            <p class="prose-measure">
+              目標金額 <strong>100万円</strong> のプロジェクトを例に、方式の違いと達成率による結果の違いをシミュレーションしよう。
+            </p>
+          </div>
+
+          <div class="lab-split">
+            <div class="stack-gap">
+              <div class="field">
+                <label>調達方式を選ぶ</label>
+                <div class="segmented" role="group" aria-label="クラウドファンディングの方式">
+                  <button type="button" class="seg-btn is-active" id="cf-mode-aon" onclick="setCfMode('aon')">All-or-Nothing 方式</button>
+                  <button type="button" class="seg-btn" id="cf-mode-allin" onclick="setCfMode('allin')">All-in 方式</button>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="cf-rate-slider">現在の支援達成率：<span id="cf-rate-label" class="mono">80%（80万円）</span></label>
+                <input type="range" id="cf-rate-slider" min="0" max="150" step="10" value="80" oninput="updateCfSim(this.value)">
+                <span class="field-hint">0%〜150%の範囲で支援額を動かして結果を確認できます</span>
+              </div>
+            </div>
+
+            <div class="tile-nested stack-gap" style="gap: var(--space-md);">
+              <div class="meter-track" aria-hidden="true">
+                <div class="meter-fill" id="cf-meter-fill" style="width: 80%;"></div>
+              </div>
+              <div id="cf-result-box">
+                <span class="chip chip-err" id="cf-status-chip">目標未達成：資金受取 0円（全額返金）</span>
+                <h3 style="margin-top: var(--space-sm);" id="cf-result-title">プロジェクトは不成立・支援者へ全額返金</h3>
+                <p id="cf-result-desc" style="margin: 0;">
+                  All-or-Nothing方式では、目標金額（100万円）に1円でも届かなければ資金は受け取れず、支援者に全額返金される。大きな初期費用が必要な開発に向いている。
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-footer">
+            <button type="button" class="btn btn-secondary" data-done-btn="2" onclick="toggleSectionDone(2)">
+              <i data-lucide="check" width="16" height="16" aria-hidden="true"></i>
+              <span>テーマ02を学習済みにする</span>
+            </button>
+            <a href="#top" class="link-more">ナビゲーションへ戻る</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: 集団による情報の創造 -->
+    <section id="sec-3" class="band alt reveal">
+      <div class="container">
+        <div class="headline-stack">
+          <span class="eyebrow">重要資料 03｜協働と集合知</span>
+          <h2>個人の知恵をつなぎ、新しい価値を育てる「集合知」</h2>
+          <p class="lede">
+            インターネットの双方向性を活かし、世界中の人々が知識・プログラム・地図データを持ち寄って更新し続けることで、個人では作れない巨大な成果が生まれている。
+          </p>
+        </div>
+
+        <div class="equal-two-col" style="margin-bottom: var(--space-lg);">
+          <div class="tile tile-compact">
+            <span class="chip">例 1｜オンライン百科事典</span>
+            <h3 style="margin-top: var(--space-sm);">Wikipedia（ウィキペディア）</h3>
+            <p>
+              Webブラウザ上で記事を共同編集できるWikiシステムを利用し、世界中のボランティアが執筆・校正・出典確認を行う。中立的な観点や検証可能性などの編集ルールによって品質を保っている。
+            </p>
+          </div>
+          <div class="tile tile-compact">
+            <span class="chip">例 2｜オープンソースソフトウェア</span>
+            <h3 style="margin-top: var(--space-sm);">OSS（Linux・Pythonなど）</h3>
+            <p>
+              プログラムの設計図であるソースコードを公開し、世界中の開発者が自由に利用・改良・再配布できるソフトウェア。多くの人の目でバグが発見・修正されるため安全性や性能が高まる。
+            </p>
+          </div>
+          <div class="tile tile-compact">
+            <span class="chip">例 3｜自由な地図づくり</span>
+            <h3 style="margin-top: var(--space-sm);">OpenStreetMap（OSM）</h3>
+            <p>
+              GPSや航空写真をもとに、利用者が道路・建物・避難所などの地理情報を登録する「みんなの地図」。災害時に世界中の有志が被災地の最新地図を数時間で作成するクライシスマッピングでも活躍。
+            </p>
+          </div>
+          <div class="tile tile-compact">
+            <span class="chip">例 4｜消費者生成メディア</span>
+            <h3 style="margin-top: var(--space-sm);">CGM（レビュー・Q&amp;A・レシピ）</h3>
+            <p>
+              Consumer Generated Mediaの略。商品レビュー、質問掲示板、料理レシピサイト、動画共有サービスなど、利用者の投稿が集まることで価値が高まるメディア全般を指す。
+            </p>
+          </div>
+        </div>
+
+        <div class="tile stack-gap">
+          <div>
+            <h3>集団で創るルール：クリエイティブ・コモンズ・ライセンス（CCライセンス）</h3>
+            <p class="prose-measure">
+              作品や情報を安心して共有・再利用するために、著作者が「この条件を守れば自由に使ってよい」と意思表示する国際的なルール。4つの基本条件をクリックして確認しよう。
+            </p>
+          </div>
+
+          <div class="cc-grid">
+            <button type="button" class="cc-btn is-active" onclick="selectCc('by')" id="cc-btn-by">
+              <span class="cc-code">BY</span>
+              <strong>表示（Attribution）</strong>
+            </button>
+            <button type="button" class="cc-btn" onclick="selectCc('sa')" id="cc-btn-sa">
+              <span class="cc-code">SA</span>
+              <strong>継承（ShareAlike）</strong>
+            </button>
+            <button type="button" class="cc-btn" onclick="selectCc('nc')" id="cc-btn-nc">
+              <span class="cc-code">NC</span>
+              <strong>非営利（NonCommercial）</strong>
+            </button>
+            <button type="button" class="cc-btn" onclick="selectCc('nd')" id="cc-btn-nd">
+              <span class="cc-code">ND</span>
+              <strong>改変禁止（NoDerivs）</strong>
+            </button>
+          </div>
+
+          <div class="tile-nested" id="cc-detail-panel">
+            <span class="chip">BY：表示（すべてのCCライセンスに必須）</span>
+            <p style="margin: var(--space-sm) 0 0 0;">
+              作品のタイトルや作者名（クレジット）を正しく表示すれば、複製・配布・展示・改変などが認められる最も基本的な条件。Wikipediaの多くは「CC BY-SA」を採用している。
+            </p>
+          </div>
+
+          <div class="section-footer">
+            <button type="button" class="btn btn-secondary" data-done-btn="3" onclick="toggleSectionDone(3)">
+              <i data-lucide="check" width="16" height="16" aria-hidden="true"></i>
+              <span>テーマ03を学習済みにする</span>
+            </button>
+            <a href="#top" class="link-more">ナビゲーションへ戻る</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: QRコードの仕組みと特徴 -->
+    <section id="sec-4" class="band reveal">
+      <div class="container">
+        <div class="headline-stack">
+          <span class="eyebrow">重要資料 04｜2次元コードの工夫</span>
+          <h2>高速・大容量・汚れに強い「QRコード」の構造と生成の考え方</h2>
+          <p class="lede">
+            1994年に日本のデンソー（現デンソーウェーブ）が開発。横方向だけに情報を持つバーコード（約20文字）と異なり、縦・横の2次元配列で大容量と360度読み取りを実現した。
+          </p>
+        </div>
+
+        <div class="card-grid" style="margin-bottom: var(--space-lg);">
+          <div class="tile figure">
+            <div class="fig-label">最大記録容量（数字）</div>
+            <div class="fig-value">7,089文字</div>
+            <div class="fig-caption">英数字 4,296文字 / 漢字・かな 1,817文字</div>
+          </div>
+          <div class="tile figure">
+            <div class="fig-label">切り出しシンボルの比率</div>
+            <div class="fig-value mono">1 : 1 : 3 : 1 : 1</div>
+            <div class="fig-caption">どの角度でスキャンしても同じ比率になるため360度読取可能</div>
+          </div>
+          <div class="tile figure">
+            <div class="fig-label">誤り訂正能力（最大）</div>
+            <div class="fig-value">約 30%</div>
+            <div class="fig-caption">レベルL(7%)・M(15%)・Q(25%)・H(30%)から用途で選択</div>
+          </div>
+        </div>
+
+        <div class="tile lab-wrapper stack-gap">
+          <div>
+            <h3>体験ラボ：QRコード構造＆誤り訂正シミュレータ（21×21 モデル）</h3>
+            <p class="prose-measure">
+              生成時に決める「文字列」「誤り訂正レベル」や、各パーツの役割、そして一部が汚れたり隠れたりしたときの復元限界を体験しよう。マスのクリックでも汚れを追加・解除できます。
+            </p>
+          </div>
+
+          <div class="lab-split">
+            <div class="qr-stage">
+              <div class="qr-quiet-zone show-quiet" id="qr-quiet-zone">
+                <div class="qr-matrix" id="qr-matrix" role="grid" aria-label="21×21 QRコード構造モデル"></div>
+              </div>
+              <div class="qr-legend">
+                <span class="legend-item"><span class="legend-swatch swatch-finder"></span>切り出しシンボル</span>
+                <span class="legend-item"><span class="legend-swatch swatch-timing"></span>タイミング</span>
+                <span class="legend-item"><span class="legend-swatch swatch-format"></span>形式情報</span>
+                <span class="legend-item"><span class="legend-swatch swatch-ecc"></span>誤り訂正領域</span>
+                <span class="legend-item"><span class="legend-swatch swatch-dirt"></span>汚れ・欠損</span>
+              </div>
+              <div id="qr-scan-status" class="tile-nested" style="width: 100%; text-align: center;">
+                <span class="chip chip-ok" id="qr-status-chip">読み取り可能（欠損 0% / 限界 15%）</span>
+              </div>
+            </div>
+
+            <div class="stack-gap">
+              <div class="field">
+                <label for="qr-text-input">1. 埋め込むデータ（半角英数字・最大12文字）</label>
+                <input type="text" id="qr-text-input" maxlength="12" value="INFO-1" oninput="updateQrText(this.value)">
+                <span class="field-hint">入力文字が8bit（1バイト）ずつの白黒パターンに変換され、下から上へ配置されます。</span>
+              </div>
+
+              <div class="field">
+                <label>2. 構造ハイライトの切り替え</label>
+                <div class="btn-row">
+                  <button type="button" class="btn btn-sm btn-primary" id="qr-layer-finder" onclick="toggleQrLayer('finder')">切り出し</button>
+                  <button type="button" class="btn btn-sm btn-primary" id="qr-layer-timing" onclick="toggleQrLayer('timing')">タイミング</button>
+                  <button type="button" class="btn btn-sm btn-primary" id="qr-layer-format" onclick="toggleQrLayer('format')">形式情報</button>
+                  <button type="button" class="btn btn-sm btn-primary" id="qr-layer-ecc" onclick="toggleQrLayer('ecc')">誤り訂正</button>
+                  <button type="button" class="btn btn-sm btn-primary" id="qr-layer-quiet" onclick="toggleQrLayer('quiet')">余白(4セル)</button>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="qr-ecc-select">3. 誤り訂正レベルの選択（データ容量と復元力のトレードオフ）</label>
+                <select id="qr-ecc-select" onchange="setQrEccLevel(this.value)">
+                  <option value="L">レベル L（約 7% 復元）— データ容量最大</option>
+                  <option value="M" selected>レベル M（約 15% 復元）— 標準的な用途</option>
+                  <option value="Q">レベル Q（約 25% 復元）— 工場・屋外向け</option>
+                  <option value="H">レベル H（約 30% 復元）— デザインQR・ロゴ挿入向け</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="qr-dirt-slider">4. 汚れ・ロゴ隠しシミュレーション：<span id="qr-dirt-pct" class="mono">0%</span></label>
+                <input type="range" id="qr-dirt-slider" min="0" max="35" step="1" value="0" oninput="setQrDirtPercent(this.value)">
+                <div class="btn-row">
+                  <button type="button" class="btn btn-sm btn-secondary" onclick="applyCenterLogoDirt()">中央ロゴ隠し（約18%）を試す</button>
+                  <button type="button" class="btn btn-sm btn-secondary" onclick="clearQrDirt()">汚れをすべて消す</button>
+                </div>
+              </div>
+
+              <div class="tile-nested" id="qr-binary-preview">
+                <div class="field-hint">入力文字の先頭バイト変換（ASCII 8bit）：</div>
+                <div class="mono" id="qr-binary-text" style="font-size: 0.875rem; margin-top: var(--space-xs); word-break: break-all;">I(01001001) N(01001110) F(01000110) ...</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-footer">
+            <button type="button" class="btn btn-secondary" data-done-btn="4" onclick="toggleSectionDone(4)">
+              <i data-lucide="check" width="16" height="16" aria-hidden="true"></i>
+              <span>テーマ04を学習済みにする</span>
+            </button>
+            <a href="#top" class="link-more">ナビゲーションへ戻る</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: データの計算・情報量の単位 -->
+    <section id="sec-5" class="band alt reveal">
+      <div class="container">
+        <div class="headline-stack">
+          <span class="eyebrow">重要資料 05｜情報の表現と計算</span>
+          <h2>0と1の「ビット」から、画像・音声・通信時間を計算する</h2>
+          <p class="lede">
+            コンピュータ内部ではすべてのデータが2進数（0と1）で扱われる。1ビット＝2通り、8ビット＝1バイトという基本を押さえれば、あらゆるデータ量を計算できる。
+          </p>
+        </div>
+
+        <div class="tile" style="margin-bottom: var(--space-lg);">
+          <h3>情報量の単位と接頭辞のルール</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>単位</th>
+                  <th>関係（2進数基準：1,024倍）</th>
+                  <th>表現できる情報・身近な目安</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>bit（ビット）</strong></td>
+                  <td class="mono">情報量の最小単位</td>
+                  <td>0か1の<strong>2通り</strong>（スイッチのON/OFF）</td>
+                </tr>
+                <tr>
+                  <td><strong>B（バイト）</strong></td>
+                  <td class="mono">1 B = 8 bit</td>
+                  <td>2<sup>8</sup> = <strong>256通り</strong>（半角英数字1文字分）</td>
+                </tr>
+                <tr>
+                  <td><strong>KB（キロバイト）</strong></td>
+                  <td class="mono">1 KB = 1,024 B (2<sup>10</sup>)</td>
+                  <td>原稿用紙1〜2枚程度のテキスト（約500〜1,000字）</td>
+                </tr>
+                <tr>
+                  <td><strong>MB（メガバイト）</strong></td>
+                  <td class="mono">1 MB = 1,024 KB</td>
+                  <td>スマホ写真1枚（圧縮後 約2〜4 MB）、音楽1曲</td>
+                </tr>
+                <tr>
+                  <td><strong>GB（ギガバイト）</strong></td>
+                  <td class="mono">1 GB = 1,024 MB</td>
+                  <td>高画質動画やスマホの月間データ通信量の目安</td>
+                </tr>
+                <tr>
+                  <td><strong>TB（テラバイト）</strong></td>
+                  <td class="mono">1 TB = 1,024 GB</td>
+                  <td>外付けHDDや大容量SSDの記憶容量</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="field-hint" style="margin-top: var(--space-sm); margin-bottom: 0;">
+            ※ 計算問題では <strong>1,024倍（2<sup>10</sup>）</strong> を用いる場合と、概算や通信分野で <strong>1,000倍（10<sup>3</sup>）</strong> を用いる場合があるため、問題文の指定を確認しよう（厳密には2進接頭辞 KiB, MiB, GiB で区別する）。
+          </p>
+        </div>
+
+        <div class="tile lab-wrapper stack-gap">
+          <div>
+            <h3>体験ラボ：情報量＆データ計算シミュレータ</h3>
+            <p class="prose-measure">3つの計算テーマを切り替えて、数値を動かしながら公式の仕組みを確かめよう。</p>
+          </div>
+
+          <div class="segmented" role="tablist" aria-label="データ計算モード">
+            <button type="button" class="seg-btn is-active" id="calc-tab-bit" onclick="setCalcTab('bit')">A. ビット数と通り数 (2ⁿ)</button>
+            <button type="button" class="seg-btn" id="calc-tab-media" onclick="setCalcTab('media')">B. 画像・音声データ量</button>
+            <button type="button" class="seg-btn" id="calc-tab-net" onclick="setCalcTab('net')">C. 通信時間の計算</button>
+          </div>
+
+          <!-- Mode A: Bit Simulator -->
+          <div id="calc-panel-bit" class="lab-split">
+            <div class="stack-gap">
+              <div class="field">
+                <label for="bit-count-slider">ビット数 n：<span id="bit-count-val" class="mono">4 bit</span></label>
+                <input type="range" id="bit-count-slider" min="1" max="16" step="1" value="4" oninput="updateBitSlider(this.value)">
+                <span class="field-hint">1〜16ビットまで変更可能（24bit＝フルカラーは約1,677万色）</span>
+              </div>
+              <div class="field">
+                <label>ビット列を直接クリックして2進数→10進数を確認（最大8bit表示）</label>
+                <div class="bit-strip" id="bit-slots-container"></div>
+                <div class="field-hint mono" id="bit-decimal-readout">2進数: 0101 → 10進数: 5</div>
+              </div>
+            </div>
+            <div class="tile-nested stack-gap" style="gap: var(--space-md);">
+              <div>
+                <div class="fig-label" style="color: var(--on-surface-variant); font-size: var(--label-size);">表現できる情報の通り数（2ⁿ）</div>
+                <div class="mono" id="bit-combinations-val" style="font-size: 2rem; font-weight: 700; color: var(--primary);">16 通り</div>
+              </div>
+              <div id="bit-example-box">
+                <span class="chip" id="bit-example-chip">4 bit の例</span>
+                <p id="bit-example-text" style="margin: var(--space-sm) 0 0 0;">
+                  16通りの状態を区別できる（例：16色インデックスカラー、16進数1桁 0〜F）。
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mode B: Image & Audio Calculator -->
+          <div id="calc-panel-media" class="stack-gap" style="display: none;">
+            <div class="btn-row">
+              <button type="button" class="btn btn-sm btn-secondary" onclick="loadMediaPreset('hd')">プリセット：フルHD画像 (1920×1080・24bit)</button>
+              <button type="button" class="btn btn-sm btn-secondary" onclick="loadMediaPreset('icon')">プリセット：2値アイコン (64×64・1bit)</button>
+              <button type="button" class="btn btn-sm btn-secondary" onclick="loadMediaPreset('cd')">プリセット：CD音質音声 (44.1kHz・16bit・2ch・60秒)</button>
+            </div>
+
+            <div class="equal-two-col">
+              <div class="tile-nested stack-gap">
+                <h3>非圧縮・画像データの計算</h3>
+                <div class="input-row">
+                  <div class="field" style="flex: 1;">
+                    <label for="img-w">横画素数 (px)</label>
+                    <input type="number" id="img-w" min="1" max="10000" value="1920" oninput="calcMediaSizes()">
+                  </div>
+                  <div class="field" style="flex: 1;">
+                    <label for="img-h">縦画素数 (px)</label>
+                    <input type="number" id="img-h" min="1" max="10000" value="1080" oninput="calcMediaSizes()">
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="img-bpp">1画素のビット数（色深度）</label>
+                  <select id="img-bpp" onchange="calcMediaSizes()">
+                    <option value="1">1 bit（白黒2階調）</option>
+                    <option value="8">8 bit（256階調グレースケール等）</option>
+                    <option value="24" selected>24 bit（RGBフルカラー：各色8bit×3）</option>
+                    <option value="32">32 bit（RGBA：透過情報付き）</option>
+                  </select>
+                </div>
+                <div class="tile" style="background: var(--surface-container-low); padding: var(--space-md);">
+                  <div class="field-hint">計算式：<span class="mono" id="img-formula">1920 × 1080 × 24 ÷ 8</span></div>
+                  <div class="mono" id="img-result" style="font-size: 1.375rem; font-weight: 700; color: var(--primary); margin-top: var(--space-xs);">6,220,800 B（約 5.93 MB）</div>
+                </div>
+              </div>
+
+              <div class="tile-nested stack-gap">
+                <h3>非圧縮・音声データ（PCM）の計算</h3>
+                <div class="input-row">
+                  <div class="field" style="flex: 1;">
+                    <label for="aud-hz">サンプリング周波数 (Hz)</label>
+                    <input type="number" id="aud-hz" min="1000" max="192000" value="44100" oninput="calcMediaSizes()">
+                  </div>
+                  <div class="field" style="flex: 1;">
+                    <label for="aud-bit">量子化ビット数 (bit)</label>
+                    <select id="aud-bit" onchange="calcMediaSizes()">
+                      <option value="8">8 bit</option>
+                      <option value="16" selected>16 bit（CD音質）</option>
+                      <option value="24">24 bit（ハイレゾ）</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="input-row">
+                  <div class="field" style="flex: 1;">
+                    <label for="aud-ch">チャンネル数</label>
+                    <select id="aud-ch" onchange="calcMediaSizes()">
+                      <option value="1">1（モノラル）</option>
+                      <option value="2" selected>2（ステレオ）</option>
+                    </select>
+                  </div>
+                  <div class="field" style="flex: 1;">
+                    <label for="aud-sec">録音時間（秒）</label>
+                    <input type="number" id="aud-sec" min="1" max="3600" value="60" oninput="calcMediaSizes()">
+                  </div>
+                </div>
+                <div class="tile" style="background: var(--surface-container-low); padding: var(--space-md);">
+                  <div class="field-hint">計算式：<span class="mono" id="aud-formula">44100 × 16 × 2 × 60 ÷ 8</span></div>
+                  <div class="mono" id="aud-result" style="font-size: 1.375rem; font-weight: 700; color: var(--primary); margin-top: var(--space-xs);">10,584,000 B（約 10.09 MB）</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mode C: Network Transfer Time -->
+          <div id="calc-panel-net" class="lab-split" style="display: none;">
+            <div class="stack-gap">
+              <div class="field">
+                <label for="net-mb">送信するデータ量（MB）</label>
+                <input type="number" id="net-mb" min="1" max="100000" value="100" oninput="calcNetTime()">
+              </div>
+              <div class="field">
+                <label for="net-mbps">回線の実効通信速度（Mbps）</label>
+                <input type="number" id="net-mbps" min="1" max="10000" value="40" oninput="calcNetTime()">
+                <span class="field-hint">bps は「1秒あたりのビット数（bits per second）」を表す。</span>
+              </div>
+              <div class="field">
+                <label for="net-kilo">1 MB の換算基準</label>
+                <select id="net-kilo" onchange="calcNetTime()">
+                  <option value="1000">1000倍（1 MB = 10⁶ B / テスト概算向け）</option>
+                  <option value="1024">1024倍（1 MiB = 1024² B）</option>
+                </select>
+              </div>
+            </div>
+            <div class="tile-nested stack-gap" style="gap: var(--space-md);">
+              <div>
+                <div class="fig-label" style="color: var(--on-surface-variant); font-size: var(--label-size);">かかる転送時間</div>
+                <div class="mono" id="net-time-result" style="font-size: 2rem; font-weight: 700; color: var(--primary);">20.0 秒</div>
+              </div>
+              <div class="tile" style="background: var(--surface-container-low); padding: var(--space-md);">
+                <strong>重要ポイント：Byte を bit に直す（× 8）！</strong>
+                <p id="net-formula-steps" class="mono" style="margin: var(--space-xs) 0 0 0; font-size: 0.875rem;">
+                  100 MB × 8 = 800 Mbit → 800 ÷ 40 Mbps = 20.0 秒
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-footer">
+            <button type="button" class="btn btn-secondary" data-done-btn="5" onclick="toggleSectionDone(5)">
+              <i data-lucide="check" width="16" height="16" aria-hidden="true"></i>
+              <span>テーマ05を学習済みにする</span>
+            </button>
+            <a href="#top" class="link-more">ナビゲーションへ戻る</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: 文字コードの世界をつなぐ -->
+    <section id="sec-6" class="band reveal">
+      <div class="container">
+        <div class="headline-stack">
+          <span class="eyebrow">重要資料 06｜文字の符号化と歴史</span>
+          <h2>文字コードが世界をつなぐ（JIS・Shift_JIS・Unicode / UTF-8）</h2>
+          <p class="lede">
+            コンピュータは文字ごとに固有の番号（コード）を割り当てて記憶する。日本語を扱うための試行錯誤を経て、現在は世界中の文字を統合するUnicode / UTF-8が主流となった。
+          </p>
+        </div>
+
+        <div class="tile" style="margin-bottom: var(--space-lg);">
+          <h3>代表的な文字コードの比較</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>文字コード</th>
+                  <th>文字あたりのバイト数</th>
+                  <th>特徴と歴史的背景</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>ASCII（アスキー）</strong></td>
+                  <td class="mono">7 bit（1 Byte枠）</td>
+                  <td>英数字・記号の128文字を定義。多くの文字コードの土台。</td>
+                </tr>
+                <tr>
+                  <td><strong>JIS（ISO-2022-JP）</strong></td>
+                  <td class="mono">1 Byte / 2 Byte + 切替符号</td>
+                  <td>日本の標準規格。半角と全角を切り替える制御記号（エスケープシーケンス）を挟む。</td>
+                </tr>
+                <tr>
+                  <td><strong>Shift_JIS</strong></td>
+                  <td class="mono">英数 1 Byte / 日本語 2 Byte</td>
+                  <td>ASCIIと衝突しない位置に日本語をずらして配置。「表」「ソ」など2バイト目が <span class="mono">0x5C</span>（\）になる「ダメ文字」問題があった。</td>
+                </tr>
+                <tr>
+                  <td><strong>Unicode / UTF-8</strong></td>
+                  <td class="mono">可変長（1〜4 Byte）</td>
+                  <td>世界中の文字・絵文字を1つの文字集合に統合。英数字1B・日本語3B・絵文字4B。現在のWeb標準。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tile lab-wrapper stack-gap">
+          <div>
+            <h3>体験ラボ：文字コード変換＆「なぜ文字化けが起きるか」実験室</h3>
+            <p class="prose-measure">
+              「保存したとき（エンコード）」と「開いたとき（デコード）」の文字コードが食い違うと、同じ0と1のバイト列でも区切りや対応表がズレて文字化けが起きる。実際に確かめよう。
+            </p>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-sm btn-secondary" onclick="setCharsetPreset('こんにちは')">プリセット：こんにちは</button>
+            <button type="button" class="btn btn-sm btn-secondary" onclick="setCharsetPreset('表とソ')">プリセット：表とソ（0x5C問題）</button>
+            <button type="button" class="btn btn-sm btn-secondary" onclick="setCharsetPreset('あいうABC')">プリセット：あいうABC</button>
+          </div>
+
+          <div class="lab-split">
+            <div class="stack-gap">
+              <div class="field">
+                <label for="charset-input">1. 元の文字列を入力または選択</label>
+                <input type="text" id="charset-input" maxlength="20" value="こんにちは" oninput="updateCharsetLab()">
+                <span class="field-hint">※漢字を含む任意入力は UTF-8 で保存し、他コードでの誤読テストができます。ひらがな・カタカナ・「表」は Shift_JIS / EUC-JP 保存も完全再現します。</span>
+              </div>
+
+              <div class="input-row">
+                <div class="field" style="flex: 1;">
+                  <label for="charset-encode">2. 保存する方式（エンコード）</label>
+                  <select id="charset-encode" onchange="updateCharsetLab()">
+                    <option value="utf-8" selected>UTF-8（Web標準・日本語3B）</option>
+                    <option value="shift_jis">Shift_JIS（旧Windows等・2B）</option>
+                    <option value="euc-jp">EUC-JP（UNIX系等・2B）</option>
+                  </select>
+                </div>
+                <div class="field" style="flex: 1;">
+                  <label for="charset-decode">3. 開くときの方式（デコード）</label>
+                  <select id="charset-decode" onchange="updateCharsetLab()">
+                    <option value="utf-8">UTF-8 として解釈</option>
+                    <option value="shift_jis" selected>Shift_JIS として解釈（文字化け例）</option>
+                    <option value="euc-jp">EUC-JP として解釈</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <div class="field-hint" style="margin-bottom: var(--space-xs);">ファイルに保存された実際のバイト列（16進数・2進数）：</div>
+                <div class="byte-stream" id="charset-bytes"></div>
+              </div>
+            </div>
+
+            <div class="tile-nested stack-gap" style="gap: var(--space-md);">
+              <div>
+                <span class="chip chip-err" id="charset-match-chip">文字コード不一致：文字化け発生！</span>
+                <div class="field-hint" style="margin-top: var(--space-sm);">画面に表示された結果（デコード結果）：</div>
+                <div id="charset-output" class="mono" style="font-size: 1.75rem; font-weight: 700; margin-top: var(--space-xs); word-break: break-all;"></div>
+              </div>
+              <div class="tile" style="background: var(--surface-container-low); padding: var(--space-md);">
+                <strong id="charset-why-title">なぜこうなったのか？</strong>
+                <p id="charset-why-desc" style="margin: var(--space-xs) 0 0 0;"></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-footer">
+            <button type="button" class="btn btn-secondary" data-done-btn="6" onclick="toggleSectionDone(6)">
+              <i data-lucide="check" width="16" height="16" aria-hidden="true"></i>
+              <span>テーマ06を学習済みにする</span>
+            </button>
+            <a href="#top" class="link-more">ナビゲーションへ戻る</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 7: ペルソナ手法とユーザー体験設計 -->
+    <section id="sec-7" class="band alt reveal">
+      <div class="container">
+        <div class="headline-stack">
+          <span class="eyebrow">重要資料 07｜人間中心の設計</span>
+          <h2>「誰に届けるか」を描くペルソナ手法とユーザー体験（UX）設計</h2>
+          <p class="lede">
+            良いWebサイトやアプリは、見た目（UI）だけでなく、使う前・使っている最中・使った後の体験全体（UX）が心地よく設計されている。その羅針盤となるのがペルソナ手法である。
+          </p>
+        </div>
+
+        <div class="equal-two-col" style="margin-bottom: var(--space-lg);">
+          <div class="tile tile-compact">
+            <span class="chip">UI（ユーザーインターフェース）</span>
+            <h3 style="margin-top: var(--space-sm);">利用者とシステムの「接点」そのもの</h3>
+            <p>
+              画面上のボタンの形や配置、文字サイズ、配色、入力フォームのわかりやすさなど、利用者が直接見て・触れて操作する部分のこと。
+            </p>
+          </div>
+          <div class="tile tile-compact">
+            <span class="chip chip-ok">UX（ユーザーエクスペリエンス）</span>
+            <h3 style="margin-top: var(--space-sm);">利用を通じて得られる「体験全体」</h3>
+            <p>
+              「迷わず目的のページにたどり着けた」「待ち時間が短く安心できた」「また使いたいと感じた」といった、利用前後を通じた満足感や価値全体を指す。UIはUXを高める重要な要素の1つ。
+            </p>
+          </div>
+        </div>
+
+        <div class="tile lab-wrapper stack-gap">
+          <div>
+            <h3>体験ラボ：インタラクティブ・ペルソナシート＆UX設計スタジオ</h3>
+            <p class="prose-measure">
+              高校生活の身近なプリセットを読み込むか、自分で条件を編集して、ペルソナシートと「この人向けのUI/UX改善ポイント」を自動生成してみよう。作成したペルソナは保存されます。
+            </p>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-sm btn-secondary" onclick="loadPersonaPreset('sota')">プリセット1：通学中に予習する高2</button>
+            <button type="button" class="btn btn-sm btn-secondary" onclick="loadPersonaPreset('hina')">プリセット2：部活予定を管理したい高1</button>
+            <button type="button" class="btn btn-sm btn-secondary" onclick="loadPersonaPreset('riku')">プリセット3：文化祭サイトを作る実行委員</button>
+          </div>
+
+          <div class="lab-split lab-split-equal">
+            <div class="stack-gap" style="gap: var(--space-md);">
+              <div class="input-row">
+                <div class="field" style="flex: 1;">
+                  <label for="p-name">名前（仮名）</label>
+                  <input type="text" id="p-name" value="高橋 蒼太（17歳・高校2年）" oninput="updatePersona()">
+                </div>
+                <div class="field" style="flex: 1;">
+                  <label for="p-role">属性・立場</label>
+                  <input type="text" id="p-role" value="サッカー部・理系志望" oninput="updatePersona()">
+                </div>
+              </div>
+
+              <div class="input-row">
+                <div class="field" style="flex: 1;">
+                  <label for="p-scene">主な利用シーン</label>
+                  <select id="p-scene" onchange="updatePersona()">
+                    <option value="commute" selected>朝の通学電車（片手操作・短時間）</option>
+                    <option value="club">部活後・帰宅前のすきま時間</option>
+                    <option value="event">イベント会場（屋外・初見ユーザー多）</option>
+                    <option value="home">自宅のPC・タブレット（じっくり学習）</option>
+                  </select>
+                </div>
+                <div class="field" style="flex: 1;">
+                  <label for="p-skill">ITスキル・慣れ</label>
+                  <select id="p-skill" onchange="updatePersona()">
+                    <option value="beginner">初心者（操作に迷いやすい）</option>
+                    <option value="standard" selected>標準（スマホは日常的に使う）</option>
+                    <option value="advanced">得意（ショートカットや検索も活用）</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="p-pain">現在の悩み・課題（ペイン）</label>
+                <textarea id="p-pain" oninput="updatePersona()">電車内でつり革につかまっているため片手でしか操作できず、小さなリンクの押し間違いや重いページの読み込み待ちにストレスを感じる。</textarea>
+              </div>
+
+              <div class="field">
+                <label for="p-goal">達成したい目的（ゴール）</label>
+                <textarea id="p-goal" oninput="updatePersona()">駅に着くまでの10分間で、定期考査に出る重要用語と確認クイズをサクッと1テーマ分だけ終わらせたい。</textarea>
+              </div>
+
+              <div class="btn-row">
+                <button type="button" class="btn btn-primary btn-sm" onclick="savePersonaWithFeedback(this)">
+                  <i data-lucide="save" width="15" height="15" aria-hidden="true"></i>
+                  <span>このペルソナを保存する</span>
+                </button>
+                <span class="field-hint" id="persona-save-msg"></span>
+              </div>
+            </div>
+
+            <div class="persona-card" id="persona-preview-card">
+              <div class="persona-header">
+                <div class="persona-avatar" id="p-out-avatar">高</div>
+                <div>
+                  <span class="chip">ペルソナシート</span>
+                  <h3 id="p-out-name" style="margin-top: var(--space-xs); margin-bottom: 0;">高橋 蒼太（17歳・高校2年）</h3>
+                  <div class="field-hint" id="p-out-meta">サッカー部・理系志望｜ITスキル：標準</div>
+                </div>
+              </div>
+
+              <div class="tile-nested">
+                <div class="field-hint"><strong>困りごと（ペイン）：</strong><span id="p-out-pain"></span></div>
+                <div class="field-hint" style="margin-top: var(--space-xs);"><strong>ゴール（ニーズ）：</strong><span id="p-out-goal"></span></div>
+              </div>
+
+              <div>
+                <strong style="font-size: var(--label-size); color: var(--primary);">このペルソナに基づくUI/UX設計指針</strong>
+                <ul class="clean-list" id="p-out-ux-tips" style="margin-top: var(--space-xs); font-size: 0.9375rem;"></ul>
+              </div>
+
+              <div>
+                <strong style="font-size: var(--label-size); color: var(--secondary);">簡易カスタマージャーニー（体験の流れ）</strong>
+                <div class="journey-grid" id="p-out-journey" style="margin-top: var(--space-xs);"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tile-nested">
+            <strong>ペルソナ作成の注意点：</strong>
+            制作者の思い込みだけで作ると現実とズレたサービスになってしまう。アンケート・インタビュー・アクセス解析などの<strong>調査データ（事実）に基づいて設定する</strong>ことが不可欠である。
+          </div>
+
+          <div class="section-footer">
+            <button type="button" class="btn btn-secondary" data-done-btn="7" onclick="toggleSectionDone(7)">
+              <i data-lucide="check" width="16" height="16" aria-hidden="true"></i>
+              <span>テーマ07を学習済みにする</span>
+            </button>
+            <a href="#top" class="link-more">ナビゲーションへ戻る</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 8: 理解度チェッククイズ -->
+    <section id="quiz" class="band reveal">
+      <div class="container">
+        <div class="headline-stack">
+          <span class="eyebrow">理解度チェック</span>
+          <h2>第2章 重要資料マスタークイズ（全10問）</h2>
+          <p class="lede">
+            7つの重要資料の内容をテスト形式で確認しよう。各問題を選んだ瞬間に正誤と解説が表示され、学習履歴は自動で記録される。
+          </p>
+        </div>
+
+        <div class="tile stack-gap">
+          <div class="quiz-nav" id="quiz-nav-dots" role="navigation" aria-label="問題番号"></div>
+
+          <div id="quiz-card-body">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-sm);">
+              <span class="chip" id="quiz-topic-chip">第1問｜アラブの春とSNS</span>
+              <span class="mono" id="quiz-progress-text" style="font-size: var(--label-size); color: var(--on-surface-variant);">正答数: 0 / 10</span>
+            </div>
+
+            <h3 id="quiz-question-text" style="font-size: 1.25rem; line-height: 1.45;">問題文がここに表示されます</h3>
+
+            <div class="quiz-choices" id="quiz-choices-wrap"></div>
+
+            <div class="quiz-feedback" id="quiz-feedback-box" style="display: none;">
+              <strong id="quiz-feedback-title"></strong>
+              <p id="quiz-feedback-explain" style="margin: var(--space-xs) 0 0 0;"></p>
+            </div>
+          </div>
+
+          <div class="section-footer">
+            <div class="btn-row">
+              <button type="button" class="btn btn-secondary btn-sm" id="quiz-prev-btn" onclick="moveQuiz(-1)">前の問題</button>
+              <button type="button" class="btn btn-primary btn-sm" id="quiz-next-btn" onclick="moveQuiz(1)">次の問題</button>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-secondary btn-sm" id="quiz-reset-btn" onclick="resetQuiz(this)">クイズをリセット</button>
+              <a href="#top" class="link-more">ページ上部へ戻る</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p style="margin: 0 0 var(--space-xs) 0;">
+        高等学校「情報Ⅰ」第2章「情報を伝える」章末重要資料 学習まとめサイト（lesson-other2.html）
+      </p>
+      <p style="margin: 0;">
+        参照単元：アラブの春とソーシャルメディア／クラウドファンディング／集団による情報の創造／QRコード／情報量の計算／文字コード（JIS・Shift_JIS・UTF-8）／ペルソナ手法とUX設計
+      </p>
+    </div>
+  </footer>
+
+  <api-shim></api-shim>
+  <script>
+    /* =========================================
+       State & Persistence (notebookAppApi)
+       ========================================= */
+    const appState = {
+      completedSections: [],
+      quizAnswers: {},
+      currentQuizIdx: 0,
+      persona: {
+        name: `高橋 蒼太（17歳・高校2年）`,
+        role: `サッカー部・理系志望`,
+        scene: `commute`,
+        skill: `standard`,
+        pain: `電車内でつり革につかまっているため片手でしか操作できず、小さなリンクの押し間違いや重いページの読み込み待ちにストレスを感じる。`,
+        goal: `駅に着くまでの10分間で、定期考査に出る重要用語と確認クイズをサクッと1テーマ分だけ終わらせたい。`
+      }
+    };
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState({
+            completedSections: appState.completedSections,
+            quizAnswers: appState.quizAnswers,
+            currentQuizIdx: appState.currentQuizIdx,
+            persona: appState.persona
+          });
+        } catch (err) {
+          // Graceful fallback if host rejects transient update
+        }
+      }
+    }
+
+    /* =========================================
+       Section 1: Arab Spring Step Walkthrough
+       ========================================= */
+    const arabSteps = {
+      1: {
+        chip: `STEP 1：現場の可視化`,
+        title: `既存メディアが報じない「現場の声」を直接発信`,
+        body: `テレビや新聞が政府の検閲下にあった状況でも、市民が撮影した映像や証言がFacebookやYouTubeへ投稿されたことで、国内外の人々が何が起きているかを即座に知ることができた。`,
+        svgText: `STEP 1：検閲を越えて現場の真実が共有される`
+      },
+      2: {
+        chip: `STEP 2：連帯と国際波及`,
+        title: `ハッシュタグと共有機能によるデモの組織化`,
+        body: `共通のハッシュタグやイベントページを通じてデモの日時・集合場所が瞬時に伝わり、チュニジア（ジャスミン革命）からエジプトをはじめ周辺諸国・国際世論へと一気に波及した。`,
+        svgText: `STEP 2：市民同士の共感が国境を越えた連帯を生む`
+      },
+      3: {
+        chip: `STEP 3：光と影（課題）`,
+        title: `情報の真偽判定・ネット遮断・監視という新たな課題`,
+        body: `緊急時に政府がインターネット接続を遮断する事態や、SNS投稿を逆手に取った監視、さらには真偽不明のデマ・フェイクニュースの急速な拡散など、メディアリテラシーの重要性が浮き彫りになった。`,
+        svgText: `STEP 3：偽情報の拡散や通信遮断への対処が課題に`
+      }
+    };
+
+    function setArabStep(stepNum) {
+      const data = arabSteps[stepNum];
+      if (!data) return;
+
+      [1, 2, 3].forEach(function (idx) {
+        const btn = document.getElementById(`arab-btn-${idx}`);
+        if (btn) btn.classList.toggle('is-active', idx === stepNum);
+      });
+
+      const detailEl = document.getElementById('arab-step-detail');
+      if (detailEl) {
+        detailEl.innerHTML = `
+          <span class="chip">${data.chip}</span>
+          <h3 style="margin-top: var(--space-sm);">${data.title}</h3>
+          <p style="margin-bottom: 0;">${data.body}</p>
+        `;
+      }
+
+      const svgStatus = document.getElementById('arab-svg-status');
+      if (svgStatus) {
+        svgStatus.textContent = data.svgText;
+      }
+    }
+
+    /* =========================================
+       Section 2: Crowdfunding Simulator
+       ========================================= */
+    let cfMode = 'aon';
+
+    function setCfMode(mode) {
+      cfMode = mode;
+      const aonBtn = document.getElementById('cf-mode-aon');
+      const allinBtn = document.getElementById('cf-mode-allin');
+      if (aonBtn) aonBtn.classList.toggle('is-active', mode === 'aon');
+      if (allinBtn) allinBtn.classList.toggle('is-active', mode === 'allin');
+
+      const slider = document.getElementById('cf-rate-slider');
+      if (slider) updateCfSim(slider.value);
+    }
+
+    function updateCfSim(val) {
+      const pct = Number(val);
+      const amount = pct; // 100% = 100万円
+      const labelEl = document.getElementById('cf-rate-label');
+      const fillEl = document.getElementById('cf-meter-fill');
+      const chipEl = document.getElementById('cf-status-chip');
+      const titleEl = document.getElementById('cf-result-title');
+      const descEl = document.getElementById('cf-result-desc');
+
+      if (labelEl) labelEl.textContent = `${pct}%（${amount}万円）`;
+      if (fillEl) {
+        fillEl.style.width = `${Math.min(100, (pct / 150) * 100)}%`;
+        fillEl.classList.toggle('is-funded', pct >= 100);
+      }
+
+      if (!chipEl || !titleEl || !descEl) return;
+
+      if (cfMode === 'aon') {
+        if (pct >= 100) {
+          chipEl.className = 'chip chip-ok';
+          chipEl.textContent = `目標達成：資金受取 ${amount}万円`;
+          titleEl.textContent = `プロジェクト成立！集まった資金で実行へ`;
+          descEl.textContent = `目標金額（100万円）に到達したため成立。起案者は ${amount}万円（手数料差引前）を受け取り、支援者へ約束のリターンを届ける義務を負う。`;
+        } else {
+          chipEl.className = 'chip chip-err';
+          chipEl.textContent = `目標未達成：資金受取 0円（全額返金）`;
+          titleEl.textContent = `プロジェクトは不成立・支援者へ全額返金`;
+          descEl.textContent = `All-or-Nothing方式では、目標金額に届かなければ1円も受け取れず全額返金となる。必要資金が揃わないまま中途半端に実行して失敗するリスクを防げる。`;
+        }
+      } else {
+        if (amount === 0) {
+          chipEl.className = 'chip chip-warn';
+          chipEl.textContent = `支援額 0円`;
+          titleEl.textContent = `まだ支援が集まっていません`;
+          descEl.textContent = `All-in方式では1件でも支援があればプロジェクト実行の対象になる。`;
+        } else {
+          chipEl.className = pct >= 100 ? 'chip chip-ok' : 'chip chip-warn';
+          chipEl.textContent = `達成率に関わらず：資金受取 ${amount}万円`;
+          titleEl.textContent = pct >= 100
+            ? `目標達成！${amount}万円を受け取り実行へ`
+            : `目標未達でも ${amount}万円を受け取り、実行義務が発生`;
+          descEl.textContent = `All-in方式は目標未達でも集まった金額を受け取れるが、支援者へのリターン提供や企画実行の責任は必ず発生する。自己資金で補填できる企画に向く。`;
+        }
+      }
+    }
+
+    /* =========================================
+       Section 3: Creative Commons Selector
+       ========================================= */
+    const ccData = {
+      by: {
+        badge: `BY：表示（すべてのCCライセンスに必須）`,
+        text: `作品のタイトルや作者名（クレジット）を正しく表示すれば、複製・配布・展示・改変などが認められる最も基本的な条件。Wikipediaの多くは「CC BY-SA」を採用している。`
+      },
+      sa: {
+        badge: `SA：継承（ShareAlike）`,
+        text: `元の作品を改変して新しい作品を作った場合、新しい作品も元の作品と「同じCCライセンス」で公開しなければならないという条件。知識の共有の輪を広げ続ける仕組み。`
+      },
+      nc: {
+        badge: `NC：非営利（NonCommercial）`,
+        text: `営利目的（利益を得るための商業利用）での利用を禁止する条件。個人の学習利用や非営利の学校授業などでは作者表示を守れば自由に使える。`
+      },
+      nd: {
+        badge: `ND：改変禁止（NoDerivs）`,
+        text: `作品をそのままの形で共有することは認めるが、切り抜き・翻訳・リミックスなどの改変を行うことを禁止する条件。（※SAとNDは同時に付けられない）`
+      }
+    };
+
+    function selectCc(code) {
+      const info = ccData[code];
+      if (!info) return;
+      ['by', 'sa', 'nc', 'nd'].forEach(function (k) {
+        const btn = document.getElementById(`cc-btn-${k}`);
+        if (btn) btn.classList.toggle('is-active', k === code);
+      });
+      const panel = document.getElementById('cc-detail-panel');
+      if (panel) {
+        panel.innerHTML = `
+          <span class="chip">${info.badge}</span>
+          <p style="margin: var(--space-sm) 0 0 0;">${info.text}</p>
+        `;
+      }
+    }
+
+    /* =========================================
+       Section 4: QR Code 21x21 Structure & ECC Simulator
+       ========================================= */
+    const qrState = {
+      text: `INFO-1`,
+      ecc: `M`,
+      dirtPct: 0,
+      layers: {
+        finder: true,
+        timing: true,
+        format: true,
+        ecc: true,
+        quiet: true
+      },
+      manualDirt: {}
+    };
+
+    const eccLimits = { L: 7, M: 15, Q: 25, H: 30 };
+
+    function getQrCellRole(r, c) {
+      // Top-left finder (0..6, 0..6) + separator (7)
+      if (r <= 6 && c <= 6) return 'finder';
+      if (r <= 6 && c >= 14) return 'finder';
+      if (r >= 14 && c <= 6) return 'finder';
+      if ((r === 7 && c <= 7) || (c === 7 && r <= 7)) return 'separator';
+      if ((r === 7 && c >= 13) || (c === 13 && r <= 7)) return 'separator';
+      if ((r === 13 && c <= 7) || (c === 7 && r >= 13)) return 'separator';
+      // Timing patterns
+      if ((r === 6 && c >= 8 && c <= 12) || (c === 6 && r >= 8 && r <= 12)) return 'timing';
+      // Dark module
+      if (r === 13 && c === 8) return 'format';
+      // Format info
+      if ((r === 8 && (c <= 8 || c >= 13)) || (c === 8 && (r <= 8 || r >= 14))) return 'format';
+      return 'data';
+    }
+
+    function isFinderDark(lr, lc) {
+      if (lr === 0 || lr === 6 || lc === 0 || lc === 6) return true;
+      if (lr >= 2 && lr <= 4 && lc >= 2 && lc <= 4) return true;
+      return false;
+    }
+
+    function buildQrGridData() {
+      const size = 21;
+      const cells = [];
+      // Build deterministic bitstream from text
+      const str = qrState.text || ` `;
+      const bits = [];
+      for (let i = 0; i < str.length; i++) {
+        const code = str.charCodeAt(i) & 0xff;
+        for (let b = 7; b >= 0; b--) {
+          bits.push((code >> b) & 1);
+        }
+      }
+      // Pad with alternating pattern
+      while (bits.length < 208) {
+        bits.push((bits.length % 3 === 0 || bits.length % 5 === 0) ? 1 : 0);
+      }
+
+      // Data vs ECC split based on level (Version 1 total 26 codewords = 208 bits)
+      const eccRatioMap = { L: 0.27, M: 0.38, Q: 0.50, H: 0.65 };
+      const eccCutoff = Math.floor(208 * (1 - eccRatioMap[qrState.ecc]));
+
+      let dataIdx = 0;
+      const dataCoords = [];
+      for (let c = size - 1; c >= 0; c--) {
+        for (let r = size - 1; r >= 0; r--) {
+          if (getQrCellRole(r, c) === 'data') {
+            dataCoords.push([r, c]);
+          }
+        }
+      }
+
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          const baseRole = getQrCellRole(r, c);
+          let role = baseRole;
+          let dark = false;
+
+          if (baseRole === 'finder') {
+            const lr = r >= 14 ? r - 14 : r;
+            const lc = c >= 14 ? c - 14 : c;
+            dark = isFinderDark(lr, lc);
+          } else if (baseRole === 'separator') {
+            dark = false;
+          } else if (baseRole === 'timing') {
+            dark = (r + c) % 2 === 0;
+          } else if (baseRole === 'format') {
+            if (r === 13 && c === 8) {
+              dark = true;
+            } else {
+              const eccBits = { L: 1, M: 0, Q: 3, H: 2 }[qrState.ecc];
+              dark = ((r * 3 + c + eccBits) % 2) === 0;
+            }
+          } else {
+            // Data or ECC module
+            const idx = (size - 1 - c) * size + (size - 1 - r);
+            const bitPos = dataIdx % 208;
+            if (bitPos >= eccCutoff) {
+              role = 'ecc';
+              // Deterministic ECC parity look mixed with text hash
+              dark = ((bits[(bitPos * 7) % bits.length] ^ ((r + c) % 2)) === 1);
+            } else {
+              role = 'data';
+              dark = ((bits[bitPos] ^ (((r + c) % 2 === 0) ? 1 : 0)) === 1);
+            }
+            dataIdx++;
+          }
+
+          cells.push({ r, c, role, dark, key: `${r}-${c}` });
+        }
+      }
+      return cells;
+    }
+
+    function renderQrMatrix() {
+      const container = document.getElementById('qr-matrix');
+      if (!container) return;
+
+      const cells = buildQrGridData();
+      const quietEl = document.getElementById('qr-quiet-zone');
+      if (quietEl) quietEl.classList.toggle('show-quiet', qrState.layers.quiet);
+
+      container.innerHTML = '';
+      let dataOrEccTotal = 0;
+      let dirtyCount = 0;
+
+      cells.forEach(function (cell) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'qr-cell';
+        if (cell.dark) btn.classList.add('is-dark');
+        btn.classList.add(`role-${cell.role}`);
+        if (cell.role === 'finder' && qrState.layers.finder) btn.classList.add('highlight-finder');
+        if (cell.role === 'timing' && qrState.layers.timing) btn.classList.add('highlight-timing');
+        if (cell.role === 'format' && qrState.layers.format) btn.classList.add('highlight-format');
+        if (cell.role === 'ecc' && qrState.layers.ecc) btn.classList.add('highlight-ecc');
+
+        const isDirty = Boolean(qrState.manualDirt[cell.key]);
+        if (isDirty) btn.classList.add('is-dirty');
+
+        if (cell.role === 'data' || cell.role === 'ecc') {
+          dataOrEccTotal++;
+          if (isDirty) dirtyCount++;
+        } else if (isDirty) {
+          // Dirt on finder/timing is even more critical
+          dirtyCount += 2;
+        }
+
+        btn.setAttribute('aria-label', `${cell.r + 1}行${cell.c + 1}列`);
+        btn.onclick = function () {
+          qrState.manualDirt[cell.key] = !qrState.manualDirt[cell.key];
+          renderQrMatrix();
+        };
+        container.appendChild(btn);
+      });
+
+      const actualDirtPct = dataOrEccTotal > 0 ? Math.min(100, Math.round((dirtyCount / dataOrEccTotal) * 100)) : 0;
+      const limit = eccLimits[qrState.ecc];
+      const statusChip = document.getElementById('qr-status-chip');
+      const pctLabel = document.getElementById('qr-dirt-pct');
+      if (pctLabel) pctLabel.textContent = `${actualDirtPct}%`;
+
+      if (statusChip) {
+        if (actualDirtPct <= limit) {
+          statusChip.className = 'chip chip-ok';
+          statusChip.textContent = `読み取り成功（欠損 ${actualDirtPct}% / レベル${qrState.ecc}上限 ${limit}%）`;
+        } else {
+          statusChip.className = 'chip chip-err';
+          statusChip.textContent = `復元限界オーバー！（欠損 ${actualDirtPct}% > 上限 ${limit}%）`;
+        }
+      }
+
+      // Binary preview
+      const binEl = document.getElementById('qr-binary-text');
+      if (binEl) {
+        const str = qrState.text || '';
+        if (str.length === 0) {
+          binEl.textContent = `文字を入力すると8bitの2進符号が表示されます`;
+        } else {
+          const preview = str.slice(0, 6).split('').map(function (ch) {
+            const bin = (ch.charCodeAt(0) & 0xff).toString(2).padStart(8, '0');
+            return `${ch}(${bin})`;
+          }).join(' ');
+          binEl.textContent = preview + (str.length > 6 ? ' ...' : '');
+        }
+      }
+    }
+
+    function updateQrText(val) {
+      qrState.text = val;
+      renderQrMatrix();
+    }
+
+    function toggleQrLayer(layerKey) {
+      qrState.layers[layerKey] = !qrState.layers[layerKey];
+      const btn = document.getElementById(`qr-layer-${layerKey}`);
+      if (btn) {
+        btn.classList.toggle('btn-primary', qrState.layers[layerKey]);
+        btn.classList.toggle('btn-secondary', !qrState.layers[layerKey]);
+      }
+      renderQrMatrix();
+    }
+
+    function setQrEccLevel(level) {
+      qrState.ecc = level;
+      renderQrMatrix();
+    }
+
+    function setQrDirtPercent(pctVal) {
+      const targetPct = Number(pctVal);
+      qrState.manualDirt = {};
+      const cells = buildQrGridData().filter(function (c) {
+        return c.role === 'data' || c.role === 'ecc';
+      });
+      const targetCount = Math.round((cells.length * targetPct) / 100);
+      // Deterministic spiral/hash order so slider feels smooth and reversible
+      const ordered = cells.slice().sort(function (a, b) {
+        const ha = ((a.r * 37 + a.c * 17) % 97);
+        const hb = ((b.r * 37 + b.c * 17) % 97);
+        return ha - hb;
+      });
+      for (let i = 0; i < targetCount && i < ordered.length; i++) {
+        qrState.manualDirt[ordered[i].key] = true;
+      }
+      renderQrMatrix();
+    }
+
+    function applyCenterLogoDirt() {
+      qrState.manualDirt = {};
+      for (let r = 8; r <= 12; r++) {
+        for (let c = 8; c <= 12; c++) {
+          qrState.manualDirt[`${r}-${c}`] = true;
+        }
+      }
+      const slider = document.getElementById('qr-dirt-slider');
+      if (slider) slider.value = 18;
+      renderQrMatrix();
+    }
+
+    function clearQrDirt() {
+      qrState.manualDirt = {};
+      const slider = document.getElementById('qr-dirt-slider');
+      if (slider) slider.value = 0;
+      renderQrMatrix();
+    }
+
+    /* =========================================
+       Section 5: Data Calculation Lab
+       ========================================= */
+    const bitValues = [0, 0, 0, 0, 0, 1, 0, 1];
+
+    function setCalcTab(tab) {
+      ['bit', 'media', 'net'].forEach(function (key) {
+        const btn = document.getElementById(`calc-tab-${key}`);
+        const panel = document.getElementById(`calc-panel-${key}`);
+        if (btn) btn.classList.toggle('is-active', key === tab);
+        if (panel) panel.style.display = key === tab ? (key === 'media' ? 'flex' : 'grid') : 'none';
+      });
+    }
+
+    function updateBitSlider(val) {
+      const n = Number(val);
+      const valEl = document.getElementById('bit-count-val');
+      const combEl = document.getElementById('bit-combinations-val');
+      const chipEl = document.getElementById('bit-example-chip');
+      const textEl = document.getElementById('bit-example-text');
+
+      if (valEl) valEl.textContent = `${n} bit`;
+      const combos = Math.pow(2, n);
+      if (combEl) combEl.textContent = `${combos.toLocaleString('ja-JP')} 通り`;
+      if (chipEl) chipEl.textContent = `${n} bit の表現例`;
+
+      if (textEl) {
+        if (n === 1) textEl.textContent = `0と1の2通り。白黒2値画像（1画素）やスイッチのON/OFFを表せる。`;
+        else if (n <= 4) textEl.textContent = `${combos}通りの情報を区別できる。4bitなら16進数1桁（0〜F）にぴったり対応する。`;
+        else if (n <= 7) textEl.textContent = `7bit＝128通り。初期のASCII文字コードは7bitで英数字・記号を表した。`;
+        else if (n === 8) textEl.textContent = `8bit＝1バイト（256通り）。半角英数字1文字やRGB各色の階調（0〜255）に用いられる。`;
+        else textEl.textContent = `${combos.toLocaleString('ja-JP')}通り。16bitなら約6.5万色・CD音質の量子化レベルを表現できる。`;
+      }
+
+      renderBitSlots(Math.min(n, 8));
+    }
+
+    function renderBitSlots(count) {
+      const wrap = document.getElementById('bit-slots-container');
+      const readout = document.getElementById('bit-decimal-readout');
+      if (!wrap) return;
+      wrap.innerHTML = '';
+
+      const startIdx = 8 - count;
+      let binStr = '';
+      let decVal = 0;
+
+      for (let i = startIdx; i < 8; i++) {
+        const weight = Math.pow(2, 7 - i);
+        const bit = bitValues[i];
+        binStr += String(bit);
+        if (bit === 1) decVal += weight;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'bit-slot' + (bit === 1 ? ' is-one' : '');
+        btn.innerHTML = `<span>${bit}</span><span class="bit-weight">${weight}</span>`;
+        btn.onclick = function () {
+          bitValues[i] = bitValues[i] === 1 ? 0 : 1;
+          renderBitSlots(count);
+        };
+        wrap.appendChild(btn);
+      }
+
+      if (readout) {
+        readout.textContent = `2進数: ${binStr} → 10進数: ${decVal}`;
+      }
+    }
+
+    function calcMediaSizes() {
+      const w = Math.max(1, Number(document.getElementById('img-w')?.value || 1920));
+      const h = Math.max(1, Number(document.getElementById('img-h')?.value || 1080));
+      const bpp = Math.max(1, Number(document.getElementById('img-bpp')?.value || 24));
+      const imgBytes = (w * h * bpp) / 8;
+      const imgMB = imgBytes / (1024 * 1024);
+
+      const imgFormula = document.getElementById('img-formula');
+      const imgResult = document.getElementById('img-result');
+      if (imgFormula) imgFormula.textContent = `${w} × ${h} × ${bpp} ÷ 8`;
+      if (imgResult) {
+        imgResult.textContent = imgBytes >= 1048576
+          ? `${imgBytes.toLocaleString('ja-JP')} B（約 ${imgMB.toFixed(2)} MB）`
+          : `${imgBytes.toLocaleString('ja-JP')} B（約 ${(imgBytes / 1024).toFixed(2)} KB）`;
+      }
+
+      const hz = Math.max(1, Number(document.getElementById('aud-hz')?.value || 44100));
+      const ab = Math.max(1, Number(document.getElementById('aud-bit')?.value || 16));
+      const ch = Math.max(1, Number(document.getElementById('aud-ch')?.value || 2));
+      const sec = Math.max(1, Number(document.getElementById('aud-sec')?.value || 60));
+      const audBytes = (hz * ab * ch * sec) / 8;
+      const audMB = audBytes / (1024 * 1024);
+
+      const audFormula = document.getElementById('aud-formula');
+      const audResult = document.getElementById('aud-result');
+      if (audFormula) audFormula.textContent = `${hz} × ${ab} × ${ch} × ${sec} ÷ 8`;
+      if (audResult) audResult.textContent = `${audBytes.toLocaleString('ja-JP')} B（約 ${audMB.toFixed(2)} MB）`;
+    }
+
+    function loadMediaPreset(kind) {
+      const wEl = document.getElementById('img-w');
+      const hEl = document.getElementById('img-h');
+      const bppEl = document.getElementById('img-bpp');
+      const hzEl = document.getElementById('aud-hz');
+      const abEl = document.getElementById('aud-bit');
+      const chEl = document.getElementById('aud-ch');
+      const secEl = document.getElementById('aud-sec');
+
+      if (kind === 'hd' && wEl && hEl && bppEl) {
+        wEl.value = 1920; hEl.value = 1080; bppEl.value = '24';
+      } else if (kind === 'icon' && wEl && hEl && bppEl) {
+        wEl.value = 64; hEl.value = 64; bppEl.value = '1';
+      } else if (kind === 'cd' && hzEl && abEl && chEl && secEl) {
+        hzEl.value = 44100; abEl.value = '16'; chEl.value = '2'; secEl.value = 60;
+      }
+      calcMediaSizes();
+    }
+
+    function calcNetTime() {
+      const mb = Math.max(0.1, Number(document.getElementById('net-mb')?.value || 100));
+      const mbps = Math.max(0.1, Number(document.getElementById('net-mbps')?.value || 40));
+      const kilo = Number(document.getElementById('net-kilo')?.value || 1000);
+
+      const totalBits = mb * kilo * kilo * 8;
+      const bps = mbps * 1000 * 1000;
+      const seconds = totalBits / bps;
+
+      const resEl = document.getElementById('net-time-result');
+      const stepEl = document.getElementById('net-formula-steps');
+      if (resEl) {
+        resEl.textContent = seconds >= 60
+          ? `${seconds.toFixed(1)} 秒（約 ${(seconds / 60).toFixed(1)} 分）`
+          : `${seconds.toFixed(1)} 秒`;
+      }
+      if (stepEl) {
+        const mbitStr = kilo === 1000
+          ? `${mb} MB × 8 = ${(mb * 8).toLocaleString('ja-JP')} Mbit`
+          : `${mb} MiB × 1024² × 8 = ${(totalBits / 1e6).toFixed(2)} Mbit`;
+        stepEl.textContent = `${mbitStr} → ÷ ${mbps} Mbps = ${seconds.toFixed(1)} 秒`;
+      }
+    }
+
+    /* =========================================
+       Section 6: Character Code & Mojibake Lab
+       ========================================= */
+    // Exact curated Shift_JIS bytes for presets & kana
+    const sjisMap = {
+      'あ': [0x82, 0xA0], 'い': [0x82, 0xA2], 'う': [0x82, 0xA4], 'え': [0x82, 0xA6], 'お': [0x82, 0xA8],
+      'か': [0x82, 0xA9], 'き': [0x82, 0xAB], 'く': [0x82, 0xAD], 'け': [0x82, 0xAF], 'こ': [0x82, 0xB1],
+      'さ': [0x82, 0xB3], 'し': [0x82, 0xB5], 'す': [0x82, 0xB7], 'せ': [0x82, 0xB9], 'そ': [0x82, 0xBB],
+      'た': [0x82, 0xBD], 'ち': [0x82, 0xBF], 'つ': [0x82, 0xC2], 'て': [0x82, 0xC4], 'と': [0x82, 0xC6],
+      'な': [0x82, 0xC8], 'に': [0x82, 0xC9], 'ぬ': [0x82, 0xCA], 'ね': [0x82, 0xCB], 'の': [0x82, 0xCC],
+      'は': [0x82, 0xCD], 'ひ': [0x82, 0xD0], 'ふ': [0x82, 0xD3], 'へ': [0x82, 0xD6], 'ほ': [0x82, 0xD9],
+      'ま': [0x82, 0xDC], 'み': [0x82, 0xDD], 'む': [0x82, 0xDE], 'め': [0x82, 0xDF], 'も': [0x82, 0xE0],
+      'や': [0x82, 0xE2], 'ゆ': [0x82, 0xE4], 'よ': [0x82, 0xE6],
+      'ら': [0x82, 0xE7], 'り': [0x82, 0xE8], 'る': [0x82, 0xE9], 'れ': [0x82, 0xEA], 'ろ': [0x82, 0xEB],
+      'わ': [0x82, 0xED], 'を': [0x82, 0xF0], 'ん': [0x82, 0xF1],
+      'ソ': [0x83, 0x5C], '表': [0x95, 0x5C]
+    };
+
+    const eucMap = {
+      'あ': [0xA4, 0xA2], 'い': [0xA4, 0xA4], 'う': [0xA4, 0xA6], 'え': [0xA4, 0xA8], 'お': [0xA4, 0xAA],
+      'か': [0xA4, 0xAB], 'き': [0xA4, 0xAD], 'く': [0xA4, 0xAF], 'け': [0xA4, 0xB1], 'こ': [0xA4, 0xB3],
+      'さ': [0xA4, 0xB5], 'し': [0xA4, 0xB7], 'す': [0xA4, 0xB9], 'せ': [0xA4, 0xBB], 'そ': [0xA4, 0xBD],
+      'た': [0xA4, 0xBF], 'ち': [0xA4, 0xC1], 'つ': [0xA4, 0xC4], 'て': [0xA4, 0xC6], 'と': [0xA4, 0xC8],
+      'な': [0xA4, 0xCA], 'に': [0xA4, 0xCB], 'ぬ': [0xA4, 0xCC], 'ね': [0xA4, 0xCD], 'の': [0xA4, 0xCE],
+      'は': [0xA4, 0xCF], 'ひ': [0xA4, 0xD2], 'ふ': [0xA4, 0xD5], 'へ': [0xA4, 0xD8], 'ほ': [0xA4, 0xDB],
+      'ま': [0xA4, 0xDE], 'み': [0xA4, 0xDF], 'む': [0xA4, 0xE0], 'め': [0xA4, 0xE1], 'も': [0xA4, 0xE2],
+      'や': [0xA4, 0xE4], 'ゆ': [0xA4, 0xE6], 'よ': [0xA4, 0xE8],
+      'ら': [0xA4, 0xE9], 'り': [0xA4, 0xEA], 'る': [0xA4, 0xEB], 'れ': [0xA4, 0xEC], 'ろ': [0xA4, 0xED],
+      'わ': [0xA4, 0xEF], 'を': [0xA4, 0xF2], 'ん': [0xA4, 0xF3],
+      'ソ': [0xA5, 0xBD], '表': [0xC9, 0xBD]
+    };
+
+    function encodeTextToBytes(text, enc) {
+      if (enc === 'utf-8') {
+        return { bytes: new TextEncoder().encode(text), fellBackToUtf8: false };
+      }
+      const out = [];
+      let fellBack = false;
+      for (const ch of text) {
+        const cp = ch.codePointAt(0);
+        if (cp <= 0x7F) {
+          out.push(cp);
+        } else if (enc === 'shift_jis' && sjisMap[ch]) {
+          out.push(sjisMap[ch][0], sjisMap[ch][1]);
+        } else if (enc === 'euc-jp' && eucMap[ch]) {
+          out.push(eucMap[ch][0], eucMap[ch][1]);
+        } else {
+          fellBack = true;
+        }
+      }
+      if (fellBack) {
+        return { bytes: new TextEncoder().encode(text), fellBackToUtf8: true };
+      }
+      return { bytes: new Uint8Array(out), fellBackToUtf8: false };
+    }
+
+    function setCharsetPreset(str) {
+      const inp = document.getElementById('charset-input');
+      if (inp) {
+        inp.value = str;
+        if (str === '表とソ') {
+          const encEl = document.getElementById('charset-encode');
+          const decEl = document.getElementById('charset-decode');
+          if (encEl) encEl.value = 'shift_jis';
+          if (decEl) decEl.value = 'utf-8';
+        }
+        updateCharsetLab();
+      }
+    }
+
+    function updateCharsetLab() {
+      const inp = document.getElementById('charset-input');
+      const encEl = document.getElementById('charset-encode');
+      const decEl = document.getElementById('charset-decode');
+      if (!inp || !encEl || !decEl) return;
+
+      const text = inp.value || ' ';
+      let enc = encEl.value;
+      const dec = decEl.value;
+
+      const encoded = encodeTextToBytes(text, enc);
+      if (encoded.fellBackToUtf8) {
+        enc = 'utf-8';
+        encEl.value = 'utf-8';
+      }
+
+      const bytes = encoded.bytes;
+      const bytesWrap = document.getElementById('charset-bytes');
+      if (bytesWrap) {
+        bytesWrap.innerHTML = '';
+        bytes.forEach(function (b) {
+          const hex = b.toString(16).toUpperCase().padStart(2, '0');
+          const bin = b.toString(2).padStart(8, '0');
+          const chip = document.createElement('div');
+          chip.className = 'byte-chip' + (b === 0x5C ? ' is-dame' : '');
+          chip.innerHTML = `<span>0x${hex}</span><span class="byte-bin">${bin}</span>`;
+          bytesWrap.appendChild(chip);
+        });
+      }
+
+      let decodedText = '';
+      try {
+        decodedText = new TextDecoder(dec, { fatal: false }).decode(bytes);
+      } catch (e) {
+        decodedText = `[デコード不可]`;
+      }
+
+      const outEl = document.getElementById('charset-output');
+      const chipEl = document.getElementById('charset-match-chip');
+      const whyTitle = document.getElementById('charset-why-title');
+      const whyDesc = document.getElementById('charset-why-desc');
+
+      if (outEl) outEl.textContent = decodedText;
+
+      const hasDame = Array.from(bytes).includes(0x5C) && enc === 'shift_jis';
+      if (enc === dec) {
+        if (chipEl) {
+          chipEl.className = 'chip chip-ok';
+          chipEl.textContent = `文字コード一致（${enc.toUpperCase()}）：正しく表示！`;
+        }
+        if (whyTitle) whyTitle.textContent = `正しく表示される理由`;
+        if (whyDesc) {
+          whyDesc.textContent = hasDame
+            ? `保存も読み込みも Shift_JIS で一致しているため正しく表示された。ただし「表 (95 5C)」「ソ (83 5C)」には 0x5C（\\）が含まれるため、古いプログラムでは区切り記号と誤認される問題があった。`
+            : `保存した ${enc.toUpperCase()} と読み込む ${dec.toUpperCase()} のルールが一致しているため、全 ${bytes.length} バイトが元の文字に正しく復元された。`;
+        }
+      } else {
+        if (chipEl) {
+          chipEl.className = 'chip chip-err';
+          chipEl.textContent = `文字コード不一致：文字化け発生！`;
+        }
+        if (whyTitle) whyTitle.textContent = `文字化けが起きた理由`;
+        if (whyDesc) {
+          whyDesc.textContent = `日本語1文字を「${enc.toUpperCase()}」のバイト規則で保存したのに、「${dec.toUpperCase()}」は異なるバイト区切り（2バイト vs 3バイト等）と対応表で解釈してしまったため、全く別の文字や「？」などの置換記号になった。`;
+        }
+      }
+    }
+
+    /* =========================================
+       Section 7: Persona & UX Studio
+       ========================================= */
+    const personaPresets = {
+      sota: {
+        name: `高橋 蒼太（17歳・高校2年）`,
+        role: `サッカー部・理系志望`,
+        scene: `commute`,
+        skill: `standard`,
+        pain: `電車内でつり革につかまっているため片手でしか操作できず、小さなリンクの押し間違いや重いページの読み込み待ちにストレスを感じる。`,
+        goal: `駅に着くまでの10分間で、定期考査に出る重要用語と確認クイズをサクッと1テーマ分だけ終わらせたい。`
+      },
+      hina: {
+        name: `佐藤 陽菜（15歳・高校1年）`,
+        role: `吹奏楽部・スマホ中心`,
+        scene: `club`,
+        skill: `beginner`,
+        pain: `部活の予定表と学校課題を別アプリで見ており、専門用語が多い設定画面だと何を操作すればよいか迷ってしまう。`,
+        goal: `練習後でも一目で「今日やること」がわかり、3タップ以内でスケジュールを確認・完了チェックしたい。`
+      },
+      riku: {
+        name: `鈴木 陸（17歳・高校3年）`,
+        role: `文化祭実行委員・広報担当`,
+        scene: `event`,
+        skill: `advanced`,
+        pain: `当日校内を歩く保護者や中学生は通信状況が不安定で、ITに不慣れな人も多く、複雑な予約フォームだと途中で離脱されてしまう。`,
+        goal: `ポスターのQRコードを読み取ったら即座に混雑状況がわかり、誰でも迷わず模擬店の整理券を取れるようにしたい。`
+      }
+    };
+
+    function loadPersonaPreset(key) {
+      const p = personaPresets[key];
+      if (!p) return;
+      const setVal = function (id, val) {
+        const el = document.getElementById(id);
+        if (el) el.value = val;
+      };
+      setVal('p-name', p.name);
+      setVal('p-role', p.role);
+      setVal('p-scene', p.scene);
+      setVal('p-skill', p.skill);
+      setVal('p-pain', p.pain);
+      setVal('p-goal', p.goal);
+      updatePersona();
+    }
+
+    function updatePersona() {
+      const name = document.getElementById('p-name')?.value || `未設定`;
+      const role = document.getElementById('p-role')?.value || `高校生`;
+      const scene = document.getElementById('p-scene')?.value || 'commute';
+      const skill = document.getElementById('p-skill')?.value || 'standard';
+      const pain = document.getElementById('p-pain')?.value || '';
+      const goal = document.getElementById('p-goal')?.value || '';
+
+      appState.persona = { name, role, scene, skill, pain, goal };
+
+      const skillLabels = { beginner: `初心者`, standard: `標準`, advanced: `得意` };
+      const avatarEl = document.getElementById('p-out-avatar');
+      const nameEl = document.getElementById('p-out-name');
+      const metaEl = document.getElementById('p-out-meta');
+      const painEl = document.getElementById('p-out-pain');
+      const goalEl = document.getElementById('p-out-goal');
+      const tipsEl = document.getElementById('p-out-ux-tips');
+      const journeyEl = document.getElementById('p-out-journey');
+
+      if (avatarEl) avatarEl.textContent = name.trim().slice(0, 1) || `P`;
+      if (nameEl) nameEl.textContent = name;
+      if (metaEl) metaEl.textContent = `${role}｜ITスキル：${skillLabels[skill] || '標準'}`;
+      if (painEl) painEl.textContent = pain;
+      if (goalEl) goalEl.textContent = goal;
+
+      const tips = [];
+      if (scene === 'commute') {
+        tips.push(`片手操作できるよう、タップ領域（44px以上）と親指が届く下部ナビゲーションを重視する`);
+        tips.push(`通信量を抑えた軽量設計にし、進捗を自動保存していつでも中断・再開できるようにする`);
+      } else if (scene === 'club') {
+        tips.push(`結論や今日のタスクをファーストビュー最上部に配置し、3ステップ以内で完了できる導線にする`);
+        tips.push(`疲れた状態でも見間違えないよう、高いコントラストと明確な色分けを行う`);
+      } else if (scene === 'event') {
+        tips.push(`ポスターのQRコード（誤り訂正レベルM〜H）からログイン不要ですぐ開ける体験にする`);
+        tips.push(`屋外の太陽光下でも文字が読める配色と、現在地・混雑度の一覧性を優先する`);
+      } else {
+        tips.push(`PCの広い画面を活かした2カラム比較と、キーボードショートカット等の快適性を高める`);
+        tips.push(`図解やシミュレータと解説文を並べて配置し、視線移動の負担を減らす`);
+      }
+
+      if (skill === 'beginner') {
+        tips.push(`専門用語を避けた平易な日本語ラベルを使い、入力例やエラー時の解決策をすぐ隣に示す`);
+      } else if (skill === 'advanced') {
+        tips.push(`一括プリセットや直接数値入力も用意し、スピーディーに試せる自由度を持たせる`);
+      }
+
+      if (tipsEl) {
+        tipsEl.innerHTML = tips.map(function (t) { return `<li>${t}</li>`; }).join('');
+      }
+
+      const journeySteps = {
+        commute: [`電車で開く（1秒で表示）`, `片手でクイズ・用語を確認`, `駅到着で自動保存して安心`],
+        club: [`通知やホームから1タップ`, `今日の予定・課題だけ表示`, `完了チェックで達成感`],
+        event: [`QRコードをスキャン`, `待ち時間・場所を即把握`, `スムーズに体験して満足`],
+        home: [`PCで課題ページを開く`, `シミュレータで法則を実験`, `理解度チェックで定着確認`]
+      }[scene] || [`利用開始`, `目的を達成`, `満足して完了`];
+
+      if (journeyEl) {
+        journeyEl.innerHTML = `
+          <div class="journey-step"><div class="journey-phase">1. 利用前・開始</div><div>${journeySteps[0]}</div></div>
+          <div class="journey-step"><div class="journey-phase">2. 操作中</div><div>${journeySteps[1]}</div></div>
+          <div class="journey-step"><div class="journey-phase">3. 利用後</div><div>${journeySteps[2]}</div></div>
+        `;
+      }
+    }
+
+    async function savePersonaWithFeedback(btn) {
+      updatePersona();
+      await persistState();
+      const msg = document.getElementById('persona-save-msg');
+      if (msg) {
+        msg.textContent = `ペルソナを保存しました`;
+        setTimeout(function () {
+          if (msg) msg.textContent = '';
+        }, 2500);
+      }
+    }
+
+    /* =========================================
+       Section 8: Quiz Engine (10 Questions)
+       ========================================= */
+    const quizQuestions = [
+      {
+        topic: `01 アラブの春とSNS`,
+        q: `「アラブの春」において、FacebookやTwitter、YouTubeなどのソーシャルメディアが果たした役割として最も適切なものはどれか。`,
+        choices: [
+          `政府によるマスメディアの統制下でも、市民が現場の映像やデモの呼びかけを即座に発信・共有し連帯を広げた`,
+          `国営放送局の衛星電波を強化し、政府の公式発表を高速配信した`,
+          `すべての市民に暗号化された専用端末を無償配布し、インターネットを不要にした`,
+          `情報の真偽をAIが自動保証したため、デマや監視リスクは一切発生しなかった`
+        ],
+        answer: 0,
+        explain: `市民個人が現場の様子をリアルタイムに発信し、共感やデモの組織化・海外世論への伝達につながった一方、真偽不明の情報やネット遮断などの課題も生じました。`
+      },
+      {
+        topic: `02 クラウドファンディング`,
+        q: `クラウドファンディングのうち、「目標金額に達しなかった場合でも、集まった分の資金を起案者が受け取り、プロジェクトの実行義務を負う方式」を何というか。`,
+        choices: [
+          `All-or-Nothing 方式`,
+          `All-in 方式`,
+          `寄付型クラウンド方式`,
+          `サブスクリプション方式`
+        ],
+        answer: 1,
+        explain: `All-in方式は目標未達でも集まった資金を受け取れますが、リターンや実行義務が発生します。All-or-Nothing方式は目標達成時のみ成立・未達なら全額返金です。`
+      },
+      {
+        topic: `03 集団による情報の創造`,
+        q: `ソースコードを公開して世界中の開発者が改良に参加するOSSや、利用者が地図を共同作成するOpenStreetMapのように、多くの人の知識や作業が集まって生まれる高度な知恵を何というか。`,
+        choices: [
+          `エコーチェンバー`,
+          `フィルターバブル`,
+          `集合知（Collective Intelligence）`,
+          `パーソナライゼーション`
+        ],
+        answer: 2,
+        explain: `多数の人々がネットワーク上で知識やデータを持ち寄り、協働して生み出される知恵や価値を「集合知」と呼びます。`
+      },
+      {
+        topic: `04 QRコードの構造`,
+        q: `QRコードの3隅にある「切り出しシンボル（ファインダパターン）」について、どの角度からスキャンしても白黒の幅の比が必ず一定になる比率はどれか。`,
+        choices: [
+          `1 : 1 : 2 : 1 : 1`,
+          `1 : 1 : 3 : 1 : 1`,
+          `1 : 2 : 3 : 2 : 1`,
+          `2 : 1 : 1 : 1 : 2`
+        ],
+        answer: 1,
+        explain: `切り出しシンボルはどの角度で直線状にスキャンしても「黒1：白1：黒3：白1：黒1」になるよう設計されており、360度高速読み取りを可能にしています。`
+      },
+      {
+        topic: `04 QRコードの誤り訂正`,
+        q: `ロゴマークを中央に入れた「デザインQRコード」を作る際によく選ばれる、コード面積の約30%が破損しても復元できる誤り訂正レベルはどれか。`,
+        choices: [
+          `レベル L`,
+          `レベル M`,
+          `レベル Q`,
+          `レベル H`
+        ],
+        answer: 3,
+        explain: `誤り訂正レベルは L(約7%)・M(約15%)・Q(約25%)・H(約30%) の4段階があり、最も復元力の高いレベルHを使うことで中央にロゴを配置しても読み取れるようにできます。`
+      },
+      {
+        topic: `05 情報量の単位とビット`,
+        q: `64通りの異なる状態を2進数で区別して表現するために必要な最小のビット数はいくつか。`,
+        choices: [
+          `5 bit`,
+          `6 bit`,
+          `7 bit`,
+          `8 bit`
+        ],
+        answer: 1,
+        explain: `nビットで表せる通り数は 2のn乗 です。2^5 = 32通り、2^6 = 64通り となるため、最小6ビットが必要です。`
+      },
+      {
+        topic: `05 データの計算`,
+        q: `40 MB（ここでは 1 MB = 1,000,000 B とする）の動画ファイルを、実効通信速度 80 Mbps の回線でダウンロードするのにかかる時間は何秒か。`,
+        choices: [
+          `0.5 秒`,
+          `2.0 秒`,
+          `4.0 秒`,
+          `8.0 秒`
+        ],
+        answer: 2,
+        explain: `通信速度の単位 bps はビット基準なので、まず 40 MB をビットに変換します。40 MB × 8 = 320 Mbit。これを 80 Mbps で割ると 320 ÷ 80 = 4.0 秒になります。`
+      },
+      {
+        topic: `06 文字コード`,
+        q: `現在のWebページ（HTML等）で世界標準として広く使われており、ASCII文字を1バイト、ひらがなや漢字の多くを3バイト、絵文字などを4バイトの可変長で表す符号化方式はどれか。`,
+        choices: [
+          `UTF-8`,
+          `Shift_JIS`,
+          `JIS（ISO-2022-JP）`,
+          `EUC-JP`
+        ],
+        answer: 0,
+        explain: `UTF-8は世界中の文字を統合するUnicodeの代表的な符号化方式で、1〜4バイトの可変長表現によってASCII互換と多言語対応を両立しています。`
+      },
+      {
+        topic: `06 文字化けの原因`,
+        q: `テキストファイルを開いたときに「文字化け」が発生する根本的な原因として正しいものはどれか。`,
+        choices: [
+          `コンピュータが2進数ではなく10進数で計算してしまうから`,
+          `文字を保存したとき（エンコード）と、開くとき（デコード）の文字コードが一致していないから`,
+          `日本語の漢字は1文字が必ず8バイト必要なのに4バイトしか保存されないから`,
+          `画面の解像度（画素数）が足りず文字を描画できないから`
+        ],
+        answer: 1,
+        explain: `保存時の文字コードと表示時の文字コードが食い違うと、バイトの区切りや対応表がズレてしまい、意味不明な文字列（文字化け）として解釈されます。`
+      },
+      {
+        topic: `07 ペルソナ手法とUX設計`,
+        q: `ペルソナ手法に関する説明として、最も適切なものはどれか。`,
+        choices: [
+          `開発者の頭の中だけの理想像を1つ決め、調査データは一切見ずに設計する手法`,
+          `システム画面の配色やフォントの種類だけを指す専門用語`,
+          `調査データをもとに具体的な架空のユーザー像を設定し、チーム全体の設計指針や共感の基準にする手法`,
+          `セキュリティ対策のために利用者全員のアカウント名を匿名化すること`
+        ],
+        answer: 2,
+        explain: `ペルソナ手法では、インタビューやアンケート等の客観的な調査データに基づき、具体的な人物像（年齢・生活・課題・目的）を設定してUX（ユーザー体験）を設計します。`
+      }
+    ];
+
+    function renderQuiz() {
+      const dotsWrap = document.getElementById('quiz-nav-dots');
+      const idx = appState.currentQuizIdx;
+      const qObj = quizQuestions[idx];
+      if (!dotsWrap || !qObj) return;
+
+      dotsWrap.innerHTML = '';
+      let correctCount = 0;
+
+      quizQuestions.forEach(function (item, i) {
+        const userAns = appState.quizAnswers[i];
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'quiz-dot';
+        btn.textContent = `Q${i + 1}`;
+        if (i === idx) btn.classList.add('is-current');
+        if (userAns !== undefined) {
+          if (userAns === item.answer) {
+            btn.classList.add('is-correct');
+            correctCount++;
+          } else {
+            btn.classList.add('is-wrong');
+          }
+        }
+        btn.onclick = function () {
+          appState.currentQuizIdx = i;
+          renderQuiz();
+        };
+        dotsWrap.appendChild(btn);
+      });
+
+      const topicChip = document.getElementById('quiz-topic-chip');
+      const progText = document.getElementById('quiz-progress-text');
+      const qText = document.getElementById('quiz-question-text');
+      const choicesWrap = document.getElementById('quiz-choices-wrap');
+      const fbBox = document.getElementById('quiz-feedback-box');
+      const fbTitle = document.getElementById('quiz-feedback-title');
+      const fbExplain = document.getElementById('quiz-feedback-explain');
+
+      if (topicChip) topicChip.textContent = `第${idx + 1}問｜${qObj.topic}`;
+      if (progText) progText.textContent = `正答数: ${correctCount} / ${quizQuestions.length}`;
+      if (qText) qText.textContent = qObj.q;
+
+      const userChoice = appState.quizAnswers[idx];
+      const hasAnswered = userChoice !== undefined;
+      const keys = ['A', 'B', 'C', 'D'];
+
+      if (choicesWrap) {
+        choicesWrap.innerHTML = '';
+        qObj.choices.forEach(function (choiceText, cIdx) {
+          const cBtn = document.createElement('button');
+          cBtn.type = 'button';
+          cBtn.className = 'choice-btn';
+          if (hasAnswered) {
+            cBtn.disabled = true;
+            if (cIdx === qObj.answer) cBtn.classList.add('is-correct');
+            else if (cIdx === userChoice) cBtn.classList.add('is-wrong');
+          }
+          cBtn.innerHTML = `<span class="choice-key">${keys[cIdx]}.</span><span>${choiceText}</span>`;
+          cBtn.onclick = function () {
+            answerQuiz(idx, cIdx);
+          };
+          choicesWrap.appendChild(cBtn);
+        });
+      }
+
+      if (fbBox && fbTitle && fbExplain) {
+        if (hasAnswered) {
+          const isOk = userChoice === qObj.answer;
+          fbBox.style.display = 'block';
+          fbBox.className = 'quiz-feedback ' + (isOk ? 'is-correct' : 'is-wrong');
+          fbTitle.textContent = isOk
+            ? `正解！（${keys[qObj.answer]}）`
+            : `不正解… 正解は「${keys[qObj.answer]}」です`;
+          fbExplain.textContent = qObj.explain;
+        } else {
+          fbBox.style.display = 'none';
+        }
+      }
+
+      const prevBtn = document.getElementById('quiz-prev-btn');
+      const nextBtn = document.getElementById('quiz-next-btn');
+      if (prevBtn) prevBtn.disabled = idx === 0;
+      if (nextBtn) nextBtn.disabled = idx === quizQuestions.length - 1;
+
+      updateTopStatusPills(correctCount);
+    }
+
+    async function answerQuiz(qIdx, cIdx) {
+      appState.quizAnswers[qIdx] = cIdx;
+      renderQuiz();
+      await persistState();
+    }
+
+    function moveQuiz(delta) {
+      const next = appState.currentQuizIdx + delta;
+      if (next >= 0 && next < quizQuestions.length) {
+        appState.currentQuizIdx = next;
+        renderQuiz();
+      }
+    }
+
+    async function resetQuiz(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `もう一度押すとリセット`;
+        setTimeout(function () {
+          if (btn && btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.textContent = `クイズをリセット`;
+          }
+        }, 3500);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.textContent = `クイズをリセット`;
+      }
+      appState.quizAnswers = {};
+      appState.currentQuizIdx = 0;
+      renderQuiz();
+      await persistState();
+    }
+
+    /* =========================================
+       Section Completion & Top Progress Pills
+       ========================================= */
+    function updateTopStatusPills(correctCountParam) {
+      const doneCount = appState.completedSections.length;
+      const progPill = document.getElementById('progress-pill');
+      const progText = document.getElementById('progress-text');
+      if (progText) progText.textContent = `学習完了: ${doneCount} / 7 テーマ`;
+      if (progPill) progPill.classList.toggle('is-done', doneCount === 7);
+
+      const answeredCount = Object.keys(appState.quizAnswers).length;
+      let correctCount = correctCountParam;
+      if (correctCount === undefined) {
+        correctCount = 0;
+        quizQuestions.forEach(function (q, i) {
+          if (appState.quizAnswers[i] === q.answer) correctCount++;
+        });
+      }
+
+      const qPill = document.getElementById('quiz-score-pill');
+      const qSummary = document.getElementById('quiz-score-summary');
+      if (qSummary) {
+        qSummary.textContent = answeredCount === 0
+          ? `理解度チェック: 未回答`
+          : `理解度チェック: ${correctCount} / ${quizQuestions.length}問 正解（回答済 ${answeredCount}）`;
+      }
+      if (qPill) qPill.classList.toggle('is-done', answeredCount === quizQuestions.length && correctCount >= 8);
+
+      // Sync nav pills & section buttons
+      for (let i = 1; i <= 7; i++) {
+        const isDone = appState.completedSections.includes(i);
+        const navPill = document.querySelector(`[data-nav-sec="${i}"]`);
+        if (navPill) navPill.classList.toggle('is-completed', isDone);
+
+        const doneBtn = document.querySelector(`[data-done-btn="${i}"]`);
+        if (doneBtn) {
+          doneBtn.className = 'btn ' + (isDone ? 'btn-done' : 'btn-secondary');
+          const span = doneBtn.querySelector('span');
+          if (span) span.textContent = isDone ? `テーマ0${i}：学習済み！` : `テーマ0${i}を学習済みにする`;
+        }
+      }
+    }
+
+    async function toggleSectionDone(secNum) {
+      const idx = appState.completedSections.indexOf(secNum);
+      if (idx === -1) {
+        appState.completedSections.push(secNum);
+      } else {
+        appState.completedSections.splice(idx, 1);
+      }
+      updateTopStatusPills();
+      await persistState();
+    }
+
+    /* =========================================
+       Scroll Reveal & App Initialization
+       ========================================= */
+    function initScrollReveal() {
+      const els = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        els.forEach(function (el) { el.classList.add('is-visible'); });
+        return;
+      }
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+
+      els.forEach(function (el) { observer.observe(el); });
+    }
+
+    async function initApp() {
+      // Load persisted state if available
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved) {
+            if (Array.isArray(saved.completedSections)) {
+              appState.completedSections = saved.completedSections;
+            }
+            if (saved.quizAnswers && typeof saved.quizAnswers === 'object') {
+              appState.quizAnswers = saved.quizAnswers;
+            }
+            if (typeof saved.currentQuizIdx === 'number') {
+              appState.currentQuizIdx = saved.currentQuizIdx;
+            }
+            if (saved.persona && typeof saved.persona === 'object') {
+              appState.persona = Object.assign({}, appState.persona, saved.persona);
+              const setVal = function (id, val) {
+                const el = document.getElementById(id);
+                if (el && val !== undefined) el.value = val;
+              };
+              setVal('p-name', appState.persona.name);
+              setVal('p-role', appState.persona.role);
+              setVal('p-scene', appState.persona.scene);
+              setVal('p-skill', appState.persona.skill);
+              setVal('p-pain', appState.persona.pain);
+              setVal('p-goal', appState.persona.goal);
+            }
+          }
+        } catch (err) {
+          // Proceed with defaults
+        }
+      }
+
+      // Initialize all interactive modules
+      setArabStep(1);
+      updateCfSim(80);
+      selectCc('by');
+      renderQrMatrix();
+      updateBitSlider(4);
+      calcMediaSizes();
+      calcNetTime();
+      updateCharsetLab();
+      updatePersona();
+      renderQuiz();
+      updateTopStatusPills();
+      initScrollReveal();
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

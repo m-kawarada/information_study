@@ -1,0 +1,2727 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="sticker">
+  <title>情報Ⅰ｜第2章 14-17 データのデジタル表現と計算</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Sticker) */
+      --background: #fef7ff;
+      --surface-container-low: #ffffff;
+      --surface-container: #f8eef8;
+      --surface-container-high: #f2e8f2;
+
+      /* Ink */
+      --on-surface: #2e1a28;
+      --on-surface-variant: #604868;
+
+      /* Rules */
+      --outline: #907898;
+      --outline-variant: #dcc8e0;
+
+      /* Accents */
+      --primary: #c2207f;
+      --on-primary: #ffffff;
+      --primary-container: #f080c0;
+      --on-primary-container: #2e1a28;
+      --secondary: #7c52aa;
+      --on-secondary: #ffffff;
+      --tertiary: #0096cc;
+      --tertiary-container: #dff4fc;
+      --error: #c53030;
+      --on-error: #ffffff;
+      --error-container: #fde8e8;
+
+      /* Semantic */
+      --positive: #157f4b;
+      --positive-container: #dcfce7;
+      --warning: #b45309;
+      --warning-container: #fef3c7;
+
+      /* Focus ring */
+      --focus: var(--primary);
+
+      /* Data series */
+      --data-1: #c2207f;
+      --data-2: #7c52aa;
+      --data-3: #0096cc;
+      --data-4: #d96a00;
+      --data-context: #c8b8d0;
+
+      /* Diagram / Lab Named Tokens */
+      --rgb-r: #ff2a55;
+      --rgb-g: #00c853;
+      --rgb-b: #1a66ff;
+      --cmy-c: #00b8e6;
+      --cmy-m: #e6007a;
+      --cmy-y: #ffd600;
+      --ink-dark: #1f121b;
+      --pure-white: #ffffff;
+      --code-surface: #2e1a28;
+      --code-ink: #fef7ff;
+      --lab-preview-bg: rgb(0, 150, 204);
+      --lab-preview-ink: #ffffff;
+
+      /* Fonts */
+      --font-headline: 'Noto Sans JP', 'DM Sans', sans-serif;
+      --font-body: 'Noto Sans JP', 'DM Sans', sans-serif;
+      --font-label: 'Noto Sans JP', 'DM Sans', sans-serif;
+
+      /* Shape */
+      --rounded: 1rem;
+      --rounded-lg: 2rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --shadow-pink: 0 4px 16px rgb(224 64 160 / 0.2);
+      --shadow-pink-deep: 0 10px 28px rgb(224 64 160 / 0.32);
+      --shadow-grape: 0 4px 16px rgb(124 82 170 / 0.2);
+      --shadow-sky: 0 4px 16px rgb(0 150 204 / 0.2);
+      --pop-scale: scale(1.03);
+      --lift: translateY(-4px);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.125rem, 1.4rem + 2.8vw, 3.6rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.5vw, 2.25rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Header & Hero */
+    .site-header {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: var(--space-lg) var(--space-lg) 0;
+    }
+    .top-bar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .portal-crumbs {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      border: 2px solid var(--secondary);
+      color: var(--secondary);
+      background: var(--surface-container-low);
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      box-shadow: var(--shadow-grape);
+    }
+
+    .hero-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--shadow-pink);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .display em,
+    .section-title em {
+      font-style: normal;
+      color: var(--primary);
+    }
+    .hero-lede {
+      margin: 0;
+      max-width: 65ch;
+      color: var(--on-surface-variant);
+      font-size: clamp(1rem, 0.95rem + 0.35vw, 1.15rem);
+    }
+
+    .hero-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-card {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .kpi-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .kpi-value {
+      font-size: clamp(1.25rem, 1.1rem + 0.7vw, 1.6rem);
+      font-weight: 900;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
+    .kpi-caption {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Smooth Scroll Navigation */
+    .section-nav {
+      margin-top: var(--space-lg);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+      box-shadow: var(--shadow-sky);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: var(--label-size);
+      transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+    .nav-pill:hover {
+      transform: var(--pop-scale);
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Sections */
+    .lesson-section {
+      display: grid;
+      gap: var(--space-lg);
+      scroll-margin-top: var(--space-lg);
+    }
+    .section-header {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      width: fit-content;
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      background: var(--secondary);
+      color: var(--on-secondary);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .section-intro {
+      margin: 0;
+      max-width: 65ch;
+      color: var(--on-surface-variant);
+    }
+
+    /* Cards & Grids */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .two-col-asymmetric {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .two-col-equal {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .card.shadow-sky { box-shadow: var(--shadow-sky); }
+    .card.shadow-grape { box-shadow: var(--shadow-grape); }
+    .card.shadow-pink { box-shadow: var(--shadow-pink); }
+    .card-title {
+      margin: 0;
+      font-size: var(--subhead-size);
+      font-weight: 800;
+      line-height: 1.3;
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .card p {
+      margin: 0;
+      max-width: 65ch;
+    }
+
+    /* Formula Box */
+    .formula-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-grape);
+      padding: var(--space-lg) var(--space-xl);
+      display: grid;
+      gap: var(--space-md);
+      border: 3px solid var(--primary-container);
+    }
+    .formula-expression {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      font-weight: 800;
+      font-size: clamp(1rem, 0.9rem + 0.5vw, 1.2rem);
+      color: var(--primary);
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+      overflow-x: auto;
+    }
+    .worked-example {
+      background: var(--tertiary-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      color: var(--on-surface);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .worked-example-title {
+      font-weight: 800;
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: var(--rounded);
+    }
+    table.sticker-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+    }
+    .sticker-table th {
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+    }
+    .sticker-table td {
+      padding: var(--space-sm) var(--space-md);
+      color: var(--on-surface);
+    }
+    .sticker-table tbody tr:nth-child(even) {
+      background: var(--surface-container);
+    }
+
+    /* Buttons & Inputs */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: none;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .btn:hover { transform: var(--pop-scale); }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .btn-primary:hover { box-shadow: var(--shadow-pink-deep); }
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+    .btn-ghost {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .btn-ghost:hover {
+      background: var(--surface-container-high);
+    }
+    .btn-chip {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .btn-chip:hover { transform: var(--pop-scale); border-color: var(--primary); }
+    .btn-chip[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-pink);
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .pill-input,
+    .pill-select {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      width: 100%;
+    }
+    .pill-select {
+      padding-right: var(--space-xl);
+    }
+    .pill-input:focus,
+    .pill-select:focus {
+      border-color: var(--primary);
+    }
+
+    /* Slider + Number pair */
+    .slider-pair {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 92px;
+      gap: var(--space-md);
+      align-items: center;
+    }
+    input[type="range"].sticker-range {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 12px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-high);
+      cursor: pointer;
+    }
+    input[type="range"].sticker-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      box-shadow: var(--shadow-pink);
+      cursor: pointer;
+    }
+    input[type="range"].sticker-range.range-g::-webkit-slider-thumb {
+      background: var(--positive);
+    }
+    input[type="range"].sticker-range.range-b::-webkit-slider-thumb {
+      background: var(--tertiary);
+    }
+
+    /* Mini interactive: 8-bit switch */
+    .bit-row {
+      display: grid;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      gap: var(--space-xs);
+    }
+    .bit-cell {
+      display: grid;
+      gap: var(--space-xs);
+      text-align: center;
+    }
+    .bit-weight {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+    .bit-btn {
+      min-height: 44px;
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 900;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-short) var(--ease-out);
+    }
+    .bit-btn:hover { transform: var(--pop-scale); }
+    .bit-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .bit-readout {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .readout-pill {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .readout-pill-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .readout-pill-val {
+      font-weight: 900;
+      font-size: 1.15rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+
+    /* Mojibake diagram */
+    .flow-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-sm);
+      align-items: stretch;
+    }
+    .flow-box {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+    .flow-box.is-alert {
+      background: var(--error-container);
+    }
+    .mono-badge {
+      display: inline-block;
+      background: var(--code-surface);
+      color: var(--code-ink);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-sm);
+      font-weight: 700;
+      font-size: var(--label-size);
+      font-variant-numeric: tabular-nums;
+      width: fit-content;
+    }
+
+    /* Color Venn diagrams & RLE grid */
+    .venn-box {
+      display: grid;
+      place-items: center;
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .venn-box.dark-stage {
+      background: var(--ink-dark);
+      color: var(--pure-white);
+    }
+    .rle-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: var(--space-xs);
+    }
+    .rle-pixel {
+      min-height: 44px;
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline);
+      background: var(--pure-white);
+      color: var(--on-surface);
+      font-weight: 800;
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce);
+    }
+    .rle-pixel:hover { transform: var(--pop-scale); }
+    .rle-pixel[data-color="B"] {
+      background: var(--on-surface);
+      color: var(--pure-white);
+      border-color: var(--on-surface);
+    }
+
+    /* Lab 1: RGB Preview */
+    .rgb-preview-stage {
+      min-height: 190px;
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      background-color: var(--lab-preview-bg);
+      color: var(--lab-preview-ink);
+      display: grid;
+      align-content: space-between;
+      gap: var(--space-md);
+      box-shadow: var(--shadow-sky);
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+    .rgb-hex-hero {
+      font-size: clamp(1.75rem, 1.3rem + 1.5vw, 2.5rem);
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+    .rgb-binary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    /* Lab 2: Audio Visualizer */
+    .viz-frame {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-height: 280px;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .viz-svg {
+      width: 100%;
+      height: 250px;
+      display: block;
+    }
+    .viz-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .legend-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: var(--rounded-full);
+      display: inline-block;
+    }
+    .dot-analog { background: var(--data-context); }
+    .dot-sample { background: var(--data-1); }
+    .dot-quant { background: var(--data-2); }
+
+    /* Lab 3: Calculator */
+    .calc-result-box {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .calc-main-num {
+      font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.1rem);
+      font-weight: 900;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
+    .calc-steps {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Quiz */
+    .quiz-scoreboard {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .scoreboard-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .progress-track {
+      width: 100%;
+      height: 14px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-high);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: var(--rounded-full);
+      background: var(--tertiary);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    .quiz-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-grape);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .quiz-q-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .quiz-q-text {
+      margin: 0;
+      font-weight: 800;
+      font-size: 1.08rem;
+      color: var(--on-surface);
+    }
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .quiz-opt-btn {
+      width: 100%;
+      min-height: 44px;
+      text-align: left;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .quiz-opt-btn:hover {
+      transform: var(--pop-scale);
+      border-color: var(--primary);
+    }
+    .quiz-opt-btn.is-correct {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--on-surface);
+    }
+    .quiz-opt-btn.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+
+    .quiz-feedback {
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-weight: 700;
+      display: none;
+    }
+    .quiz-feedback.is-visible { display: grid; gap: var(--space-xs); }
+    .quiz-feedback.is-ok {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+    .quiz-feedback.is-ng {
+      background: var(--error-container);
+      color: var(--error);
+    }
+
+    .accordion-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      width: fit-content;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--secondary);
+      background: var(--surface-container-low);
+      color: var(--secondary);
+      font-weight: 700;
+      font-size: var(--label-size);
+      cursor: pointer;
+    }
+    .accordion-panel {
+      display: none;
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      color: var(--on-surface);
+      font-size: 0.95rem;
+    }
+    .accordion-panel.is-open { display: block; }
+
+    /* Footer */
+    .site-footer {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: var(--space-xl) var(--space-lg) var(--space-2xl);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+    }
+
+    /* Scroll reveal */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-bounce);
+    }
+    .reveal-item.is-revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 780px) {
+      .two-col-asymmetric,
+      .two-col-equal {
+        grid-template-columns: 1fr;
+      }
+      .bit-row {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+      .rle-grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .site-header {
+        padding: var(--space-md) var(--space-md) 0;
+      }
+      .hero-panel {
+        padding: var(--space-lg);
+      }
+      .slider-pair {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header" id="page-top">
+    <div class="top-bar-row">
+      <div class="portal-crumbs">
+        <span class="badge">情報Ⅰ｜第2章 14-17</span>
+        <span class="tag">個別学習ページ</span>
+      </div>
+      <div class="status-pill" id="header-progress-pill">
+        <i data-lucide="award" aria-hidden="true"></i>
+        <span>理解度チェック：0 / 5 問正解</span>
+      </div>
+    </div>
+
+    <div class="hero-panel">
+      <div class="section-header">
+        <h1 class="display">データの<em>デジタル</em>表現と計算</h1>
+        <p class="hero-lede">
+          文字・音・画像といった身近な情報はどうやって「0と1」の並びになるのか？
+          単位の換算からA/D変換、RGB、データ量の計算式、圧縮技術まで、体験ラボとクイズでマスターしよう。
+        </p>
+      </div>
+
+      <div class="hero-kpi-grid">
+        <div class="kpi-card">
+          <span class="kpi-label">情報量の基本</span>
+          <span class="kpi-value">1 Byte = 8 bit</span>
+          <span class="kpi-caption">8桁の0と1で 256 通りを表現</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">音の3ステップ</span>
+          <span class="kpi-value">標本化 → 量子化 → 符号化</span>
+          <span class="kpi-caption">CD音質は 44.1kHz / 16bit / 2ch</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">フルカラー画像</span>
+          <span class="kpi-value">約 1,677 万色</span>
+          <span class="kpi-caption">RGB各8bit（256階調）の合計24bit</span>
+        </div>
+      </div>
+    </div>
+
+    <nav class="section-nav" aria-label="学習セクションへのナビゲーション">
+      <a class="nav-pill" href="#sec-1">1. 数値と文字</a>
+      <a class="nav-pill" href="#sec-2">2. 音のデジタル化</a>
+      <a class="nav-pill" href="#sec-3">3. 画像と色</a>
+      <a class="nav-pill" href="#sec-4">4. 圧縮と形式</a>
+      <a class="nav-pill" href="#sec-5">体験ラボ</a>
+      <a class="nav-pill" href="#sec-6">理解度チェック</a>
+    </nav>
+  </header>
+
+  <main class="page-grid">
+
+    <!-- Section 1: 数値と文字 -->
+    <section class="lesson-section" id="sec-1">
+      <div class="section-header">
+        <span class="section-kicker">14｜数値と文字のデジタル表現</span>
+        <h2 class="section-title">すべては<em>0と1</em>のスイッチから始まる</h2>
+        <p class="section-intro">
+          連続した量（アナログ）を一定の間隔で区切って数値（デジタル）にすることで、劣化しないコピーや高速な検索・通信が可能になります。
+        </p>
+      </div>
+
+      <div class="two-col-asymmetric">
+        <article class="card shadow-pink reveal-item">
+          <h3 class="card-title">
+            <i data-lucide="binary" aria-hidden="true"></i>
+            2進法とビット・バイトの単位
+          </h3>
+          <p>
+            コンピュータは電気のON/OFFに対応した <strong>0と1の2進法</strong> で情報を扱います。情報量の最小単位は <strong>1ビット（bit）</strong> で、2通りを表現できます。ビットを8個まとめたものが <strong>1バイト（Byte, B）</strong> で、2⁸ = 256通りの表現が可能です。
+          </p>
+          <div class="table-wrap">
+            <table class="sticker-table">
+              <thead>
+                <tr>
+                  <th>単位</th>
+                  <th>記号</th>
+                  <th>大きさの目安（2進接頭）</th>
+                  <th>身近な例</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>バイト</td>
+                  <td>B</td>
+                  <td>8 bit</td>
+                  <td>半角英数字1文字</td>
+                </tr>
+                <tr>
+                  <td>キロバイト</td>
+                  <td>KB</td>
+                  <td>1,024 B（2¹⁰ B）</td>
+                  <td>短いメモ・テキスト</td>
+                </tr>
+                <tr>
+                  <td>メガバイト</td>
+                  <td>MB</td>
+                  <td>1,024 KB（2²⁰ B）</td>
+                  <td>スマホ写真1枚・音楽1曲</td>
+                </tr>
+                <tr>
+                  <td>ギガバイト</td>
+                  <td>GB</td>
+                  <td>1,024 MB（2³⁰ B）</td>
+                  <td>動画・スマホのメモリ</td>
+                </tr>
+                <tr>
+                  <td>テラバイト</td>
+                  <td>TB</td>
+                  <td>1,024 GB（2⁴⁰ B）</td>
+                  <td>外付けSSD / HDD</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            注意：ファイル容量計算では <strong>1,024倍（2¹⁰）</strong> が基本ですが、通信速度（bps）や製品カタログでは <strong>1,000倍（10³）</strong> を使う場合もあります。問題文の注記を必ず確認しよう！
+          </p>
+        </article>
+
+        <article class="card shadow-sky reveal-item">
+          <h3 class="card-title">
+            <i data-lucide="sliders-horizontal" aria-hidden="true"></i>
+            触って覚える 8ビット変換スイッチ
+          </h3>
+          <p>
+            各ビット（0と1）をタップして、2進数・10進数・16進数・ASCII文字がどう連動するか確かめよう。
+          </p>
+          <div class="bit-row" id="bit-switch-row">
+            <div class="bit-cell">
+              <span class="bit-weight">128</span>
+              <button type="button" class="bit-btn" data-bit="7" aria-pressed="false" onclick="toggleBit(7)">0</button>
+            </div>
+            <div class="bit-cell">
+              <span class="bit-weight">64</span>
+              <button type="button" class="bit-btn" data-bit="6" aria-pressed="true" onclick="toggleBit(6)">1</button>
+            </div>
+            <div class="bit-cell">
+              <span class="bit-weight">32</span>
+              <button type="button" class="bit-btn" data-bit="5" aria-pressed="false" onclick="toggleBit(5)">0</button>
+            </div>
+            <div class="bit-cell">
+              <span class="bit-weight">16</span>
+              <button type="button" class="bit-btn" data-bit="4" aria-pressed="false" onclick="toggleBit(4)">0</button>
+            </div>
+            <div class="bit-cell">
+              <span class="bit-weight">8</span>
+              <button type="button" class="bit-btn" data-bit="3" aria-pressed="false" onclick="toggleBit(3)">0</button>
+            </div>
+            <div class="bit-cell">
+              <span class="bit-weight">4</span>
+              <button type="button" class="bit-btn" data-bit="2" aria-pressed="false" onclick="toggleBit(2)">0</button>
+            </div>
+            <div class="bit-cell">
+              <span class="bit-weight">2</span>
+              <button type="button" class="bit-btn" data-bit="1" aria-pressed="false" onclick="toggleBit(1)">0</button>
+            </div>
+            <div class="bit-cell">
+              <span class="bit-weight">1</span>
+              <button type="button" class="bit-btn" data-bit="0" aria-pressed="true" onclick="toggleBit(0)">1</button>
+            </div>
+          </div>
+
+          <div class="bit-readout">
+            <div class="readout-pill">
+              <span class="readout-pill-label">2進数 (8 bit)</span>
+              <span class="readout-pill-val" id="bit-bin-val">01000001</span>
+            </div>
+            <div class="readout-pill">
+              <span class="readout-pill-label">10進数</span>
+              <span class="readout-pill-val" id="bit-dec-val">65</span>
+            </div>
+            <div class="readout-pill">
+              <span class="readout-pill-label">16進数 (4bit×2)</span>
+              <span class="readout-pill-val" id="bit-hex-val">41</span>
+            </div>
+            <div class="readout-pill">
+              <span class="readout-pill-label">ASCII文字</span>
+              <span class="readout-pill-val" id="bit-ascii-val">A</span>
+            </div>
+          </div>
+
+          <div class="preset-row">
+            <button type="button" class="btn-chip" onclick="setByteValue(65)">A (65)</button>
+            <button type="button" class="btn-chip" onclick="setByteValue(97)">a (97)</button>
+            <button type="button" class="btn-chip" onclick="setByteValue(48)">0 (48)</button>
+            <button type="button" class="btn-chip" onclick="setByteValue(255)">最大 255 (FF)</button>
+          </div>
+        </article>
+      </div>
+
+      <div class="card shadow-grape reveal-item">
+        <h3 class="card-title">
+          <i data-lucide="languages" aria-hidden="true"></i>
+          文字コードの仕組みと「文字化け」の理由
+        </h3>
+        <p>
+          コンピュータが文字を扱うには、あらかじめ文字ごとに番号を割り当てた対応表（<strong>文字コード</strong>）が必要です。
+        </p>
+        <div class="card-grid">
+          <div class="flow-box">
+            <span class="mono-badge">ASCII（アスキー）</span>
+            <p>英数字と記号を <strong>7ビット（128通り）</strong> で表す基本コード（通常1バイトで管理）。世界共通の土台です。</p>
+          </div>
+          <div class="flow-box">
+            <span class="mono-badge">Shift_JIS</span>
+            <p>日本のPCで古くから使われてきた規格。英数字は1バイト、ひらがなや漢字は主に <strong>2バイト</strong> で表現します。</p>
+          </div>
+          <div class="flow-box">
+            <span class="mono-badge">Unicode / UTF-8</span>
+            <p>世界中の文字を1つの体系（Unicode）に統合し、Webで標準となった符号化方式。<strong>UTF-8</strong> は英数字1バイト・日本語主に3バイトの可変長です。</p>
+          </div>
+        </div>
+
+        <div class="flow-steps" aria-label="文字化け発生の流れ">
+          <div class="flow-box">
+            <span class="kpi-label">1. 元の文字</span>
+            <strong>「あ」</strong>
+            <span class="kpi-caption">保存時のルール：UTF-8</span>
+          </div>
+          <div class="flow-box">
+            <span class="kpi-label">2. 保存されたビット列</span>
+            <span class="mono-badge">E3 81 82（3バイト）</span>
+            <span class="kpi-caption">0と1のデータ自体は正しい</span>
+          </div>
+          <div class="flow-box is-alert">
+            <span class="kpi-label">3. 開くときのルール違い</span>
+            <strong>Shift_JIS として解釈</strong>
+            <span class="kpi-caption">E3 81 →「縺」、82 → 別文字…</span>
+          </div>
+          <div class="flow-box is-alert">
+            <span class="kpi-label">4. 結果（文字化け）</span>
+            <strong>「縺・」などに変化！</strong>
+            <span class="kpi-caption">符号化と復号の規格不一致が原因</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: 音のデジタル化 -->
+    <section class="lesson-section" id="sec-2">
+      <div class="section-header">
+        <span class="section-kicker">15｜音のデジタル化</span>
+        <h2 class="section-title">連続する空気の波を、<em>3ステップ</em>で数値にする</h2>
+        <p class="section-intro">
+          マイクが捉えた電気信号の波（アナログ）を、コンピュータで記録・編集できるデジタルデータへ変換する標準的な方法が <strong>PCM方式</strong> です。
+        </p>
+      </div>
+
+      <div class="card-grid reveal-item">
+        <article class="card shadow-pink">
+          <h3 class="card-title">1. 標本化（サンプリング）</h3>
+          <p>
+            連続する音の波を、<strong>一定の時間間隔</strong> で区切って値を読み取ります。1秒間に読み取る回数を <strong>サンプリング周波数（Hz）</strong> と呼びます。
+          </p>
+          <span class="kpi-caption">例：音楽CDは 44,100 Hz（1秒に44,100回記録）</span>
+        </article>
+        <article class="card shadow-sky">
+          <h3 class="card-title">2. 量子化</h3>
+          <p>
+            読み取った波の高さを、あらかじめ決めた段階の <strong>整数値に丸める（四捨五入）</strong> 作業です。段階の細かさを <strong>量子化ビット数（bit）</strong> で表します。
+          </p>
+          <span class="kpi-caption">例：16 bit なら 2¹⁶ = 65,536 段階で記録</span>
+        </article>
+        <article class="card shadow-grape">
+          <h3 class="card-title">3. 符号化</h3>
+          <p>
+            量子化によって得られた整数値を、<strong>2進数（0と1のビット列）</strong> に変換してファイルに記録します。
+          </p>
+          <span class="kpi-caption">この3手順をまとめて A/D変換（PCM方式）という</span>
+        </article>
+      </div>
+
+      <div class="card shadow-sky reveal-item">
+        <h3 class="card-title">
+          <i data-lucide="audio-waveform" aria-hidden="true"></i>
+          図解：波が0と1になるまで（A/D変換のイメージ）
+        </h3>
+        <div class="viz-frame" style="min-height: 230px;">
+          <svg class="viz-svg" viewBox="0 0 720 220" role="img" aria-label="標本化・量子化・符号化の図解">
+            <line x1="40" y1="30" x2="680" y2="30" stroke="var(--outline-variant)" stroke-dasharray="4 4" stroke-width="1"/>
+            <line x1="40" y1="70" x2="680" y2="70" stroke="var(--outline-variant)" stroke-dasharray="4 4" stroke-width="1"/>
+            <line x1="40" y1="110" x2="680" y2="110" stroke="var(--outline-variant)" stroke-width="1.5"/>
+            <line x1="40" y1="150" x2="680" y2="150" stroke="var(--outline-variant)" stroke-dasharray="4 4" stroke-width="1"/>
+            <line x1="40" y1="190" x2="680" y2="190" stroke="var(--outline-variant)" stroke-dasharray="4 4" stroke-width="1"/>
+            <path d="M 40 110 C 120 10, 200 10, 280 110 C 360 210, 440 210, 520 110 C 570 40, 630 40, 680 110" fill="none" stroke="var(--data-context)" stroke-width="3"/>
+            <polyline points="40,110 100,110 100,70 160,70 160,30 220,30 220,70 280,70 280,110 340,110 340,150 400,150 400,190 460,190 460,150 520,150 520,110 580,110 580,70 640,70 640,70" fill="none" stroke="var(--data-2)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="40" cy="110" r="6" fill="var(--data-1)"/>
+            <circle cx="100" cy="70" r="6" fill="var(--data-1)"/>
+            <circle cx="160" cy="30" r="6" fill="var(--data-1)"/>
+            <circle cx="220" cy="70" r="6" fill="var(--data-1)"/>
+            <circle cx="280" cy="110" r="6" fill="var(--data-1)"/>
+            <circle cx="340" cy="150" r="6" fill="var(--data-1)"/>
+            <circle cx="400" cy="190" r="6" fill="var(--data-1)"/>
+            <circle cx="460" cy="150" r="6" fill="var(--data-1)"/>
+            <circle cx="520" cy="110" r="6" fill="var(--data-1)"/>
+            <circle cx="580" cy="70" r="6" fill="var(--data-1)"/>
+            <circle cx="640" cy="70" r="6" fill="var(--data-1)"/>
+            <text x="48" y="24" fill="var(--on-surface-variant)" font-size="12" font-weight="700">量子化レベル（整数段階）</text>
+            <text x="160" y="18" fill="var(--primary)" font-size="12" font-weight="700" text-anchor="middle">111 (7)</text>
+            <text x="220" y="58" fill="var(--primary)" font-size="12" font-weight="700" text-anchor="middle">101 (5)</text>
+            <text x="400" y="210" fill="var(--primary)" font-size="12" font-weight="700" text-anchor="middle">001 (1)</text>
+          </svg>
+          <div class="viz-legend">
+            <span class="legend-item"><span class="legend-dot dot-analog"></span>元のアナログ波</span>
+            <span class="legend-item"><span class="legend-dot dot-sample"></span>標本化＆量子化ポイント</span>
+            <span class="legend-item"><span class="legend-dot dot-quant"></span>階段状のデジタル復元波</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="formula-card reveal-item">
+        <h3 class="card-title">
+          <i data-lucide="calculator" aria-hidden="true"></i>
+          音声データ量の計算公式（非圧縮PCM）
+        </h3>
+        <div class="formula-expression">
+          データ量 (Byte) ＝ サンプリング周波数 (Hz) × 量子化ビット数 (bit) × チャンネル数 × 時間 (秒) ÷ 8
+        </div>
+        <div class="worked-example">
+          <span class="worked-example-title">計算例：音楽CDの音質（44,100 Hz / 16 bit / ステレオ 2ch）で 1分間（60秒）録音した場合</span>
+          <span>1. 総ビット数 ＝ 44,100 × 16 × 2 × 60 ＝ 84,672,000 bit</span>
+          <span>2. バイト変換（÷8）＝ 84,672,000 ÷ 8 ＝ <strong>10,584,000 Byte</strong></span>
+          <span>3. KB / MB 変換（÷1,024）＝ 10,584,000 ÷ 1,024 ＝ 10,335.94 KB ÷ 1,024 ≒ <strong>10.09 MB</strong></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: 画像と色 -->
+    <section class="lesson-section" id="sec-3">
+      <div class="section-header">
+        <span class="section-kicker">16｜画像と色のデジタル表現</span>
+        <h2 class="section-title">マス目の集まりと、<em>光の足し算</em>で描く世界</h2>
+        <p class="section-intro">
+          デジタル写真は細かい正方形のマス（画素）の集合でできており、それぞれのマスに「色の数値」を記録します。
+        </p>
+      </div>
+
+      <div class="two-col-asymmetric reveal-item">
+        <article class="card shadow-pink">
+          <h3 class="card-title">
+            <i data-lucide="grid-3x3" aria-hidden="true"></i>
+            画素（ピクセル）・解像度・階調
+          </h3>
+          <p>
+            画像を格子状に分割した最小の1マスを <strong>画素（ピクセル）</strong> と呼びます（この方式をラスタ画像といいます）。1インチ（約2.54cm）あたりの画素の密度を <strong>解像度（ppi / dpi）</strong> と呼び、数値が高いほど精細になります。
+          </p>
+          <p>
+            また、1画素で表現できる明るさや色の段階数を <strong>階調</strong> といい、割り当てるビット数が増えるほど滑らかなグラデーションになります。
+          </p>
+          <div class="table-wrap">
+            <table class="sticker-table">
+              <thead>
+                <tr>
+                  <th>1画素のビット数</th>
+                  <th>階調・色数（2ⁿ）</th>
+                  <th>用途</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>1 bit</td>
+                  <td>2 色（白・黒）</td>
+                  <td>モノクロ2値・FAX</td>
+                </tr>
+                <tr>
+                  <td>8 bit</td>
+                  <td>256 階調（2⁸）</td>
+                  <td>グレースケール・GIF等</td>
+                </tr>
+                <tr>
+                  <td>24 bit</td>
+                  <td>約 1,677 万色（2²⁴）</td>
+                  <td>フルカラー写真・Web</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="card shadow-grape">
+          <h3 class="card-title">
+            <i data-lucide="palette" aria-hidden="true"></i>
+            24ビットフルカラーの内訳
+          </h3>
+          <p>
+            フルカラー画像では、1つの画素に <strong>赤（R）・緑（G）・青（B）それぞれ8ビット（0〜255の256階調）</strong> を使います。
+          </p>
+          <div class="kpi-card">
+            <span class="kpi-label">表現できる色数の計算</span>
+            <span class="kpi-value">256 × 256 × 256 = 16,777,216 色</span>
+            <span class="kpi-caption">合計 8bit × 3 = 24bit（3 Byte / 画素）</span>
+          </div>
+          <p>
+            Webデザインでは2進数8桁を16進数2桁で表し、<strong>#FF0000</strong>（赤）や <strong>#FFFFFF</strong>（白）のように表記します。
+          </p>
+        </article>
+      </div>
+
+      <div class="two-col-equal reveal-item">
+        <article class="card shadow-sky">
+          <h3 class="card-title">光の三原色：RGB（加法混色）</h3>
+          <p>
+            ディスプレイやスマホ画面は自ら光を出します。<strong>赤（R）・緑（G）・青（B）</strong> の光を混ぜるほど明るくなり、3色が最大で <strong>白</strong>、すべて0で <strong>黒</strong> になります。
+          </p>
+          <div class="venn-box dark-stage">
+            <svg width="240" height="190" viewBox="0 0 240 190" role="img" aria-label="光の三原色RGBの加法混色">
+              <g style="mix-blend-mode: screen;">
+                <circle cx="120" cy="68" r="52" fill="var(--rgb-r)"/>
+                <circle cx="84" cy="126" r="52" fill="var(--rgb-g)"/>
+                <circle cx="156" cy="126" r="52" fill="var(--rgb-b)"/>
+              </g>
+              <text x="120" y="45" fill="var(--pure-white)" font-size="14" font-weight="800" text-anchor="middle">R (赤)</text>
+              <text x="64" y="142" fill="var(--pure-white)" font-size="14" font-weight="800" text-anchor="middle">G (緑)</text>
+              <text x="176" y="142" fill="var(--pure-white)" font-size="14" font-weight="800" text-anchor="middle">B (青)</text>
+              <text x="120" y="109" fill="var(--ink-dark)" font-size="13" font-weight="900" text-anchor="middle">白</text>
+            </svg>
+          </div>
+        </article>
+
+        <article class="card shadow-pink">
+          <h3 class="card-title">色材の三原色：CMYK（減法混色）</h3>
+          <p>
+            プリンタのインクは光を吸収して色を見せます。<strong>シアン（C）・マゼンタ（M）・イエロー（Y）</strong> を混ぜるほど暗くなります。印刷では黒をくっきり出すために <strong>黒（K）</strong> を加えた <strong>CMYK</strong> を使います。
+          </p>
+          <div class="venn-box">
+            <svg width="240" height="190" viewBox="0 0 240 190" role="img" aria-label="色材の三原色CMYの減法混色">
+              <g style="mix-blend-mode: multiply;">
+                <circle cx="120" cy="68" r="52" fill="var(--cmy-c)"/>
+                <circle cx="84" cy="126" r="52" fill="var(--cmy-m)"/>
+                <circle cx="156" cy="126" r="52" fill="var(--cmy-y)"/>
+              </g>
+              <text x="120" y="45" fill="var(--ink-dark)" font-size="14" font-weight="800" text-anchor="middle">C</text>
+              <text x="64" y="142" fill="var(--pure-white)" font-size="14" font-weight="800" text-anchor="middle">M</text>
+              <text x="176" y="142" fill="var(--ink-dark)" font-size="14" font-weight="800" text-anchor="middle">Y</text>
+              <text x="120" y="109" fill="var(--pure-white)" font-size="13" font-weight="900" text-anchor="middle">黒</text>
+            </svg>
+          </div>
+        </article>
+      </div>
+
+      <div class="formula-card reveal-item">
+        <h3 class="card-title">
+          <i data-lucide="image" aria-hidden="true"></i>
+          画像データ量の計算公式（非圧縮）
+        </h3>
+        <div class="formula-expression">
+          データ量 (Byte) ＝ 横の画素数 × 縦の画素数 × 1画素のビット数 (bit) ÷ 8
+        </div>
+        <div class="worked-example">
+          <span class="worked-example-title">計算例：フルHD画像（1920 × 1080 ピクセル / 24 bit フルカラー）</span>
+          <span>1. 総画素数 ＝ 1920 × 1080 ＝ 2,073,600 画素（約207万画素）</span>
+          <span>2. 1画素は 24 bit ÷ 8 ＝ 3 Byte なので、2,073,600 × 3 ＝ <strong>6,220,800 Byte</strong></span>
+          <span>3. MB 変換（÷1,024 ÷ 1,024）≒ <strong>5.93 MB</strong></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: 圧縮と形式 -->
+    <section class="lesson-section" id="sec-4">
+      <div class="section-header">
+        <span class="section-kicker">17｜目的に応じたデジタル化と圧縮</span>
+        <h2 class="section-title">なぜデータを縮めるのか？<em>可逆</em>と<em>不可逆</em>の使い分け</h2>
+        <p class="section-intro">
+          非圧縮のままでは保存容量も通信時間も大きくなりすぎます。データの性質に合わせて「元に戻せる圧縮」と「感覚に任せて削る圧縮」を使い分けます。
+        </p>
+      </div>
+
+      <div class="two-col-equal reveal-item">
+        <article class="card shadow-sky">
+          <h3 class="card-title">
+            <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+            可逆圧縮（ロスレス）
+          </h3>
+          <p>
+            圧縮前のデータと、展開（解凍）後のデータが <strong>1ビットも違わず完全に一致</strong> する圧縮方法です。文字・プログラム・イラストなど、少しの欠損も困るものに使います。
+          </p>
+          <div class="preset-row">
+            <span class="badge">ZIP</span>
+            <span class="badge">PNG</span>
+            <span class="badge">GIF</span>
+            <span class="badge">FLAC</span>
+          </div>
+          <p>
+            代表手法に、連続する同じデータを「値＋個数」でまとめる <strong>ランレングス法</strong> や、頻出データに短い符号を割り当てる <strong>ハフマン符号</strong> があります。
+          </p>
+        </article>
+
+        <article class="card shadow-pink">
+          <h3 class="card-title">
+            <i data-lucide="sparkles" aria-hidden="true"></i>
+            不可逆圧縮（ロッシー）
+          </h3>
+          <p>
+            人間の目や耳が気づきにくい情報（高音や細かな色の変化など）を <strong>間引いて捨てる</strong> ことで、データを大幅に小さくします。一度捨てた情報は完全には戻りません。
+          </p>
+          <div class="preset-row">
+            <span class="tag">JPEG</span>
+            <span class="tag">MP3</span>
+            <span class="tag">AAC</span>
+            <span class="tag">MP4</span>
+          </div>
+          <p>
+            写真・音楽・動画の配信では非常に有効です。ただし JPEG を何度も編集・再保存すると画質劣化が蓄積します。
+          </p>
+        </article>
+      </div>
+
+      <article class="card shadow-grape reveal-item">
+        <h3 class="card-title">
+          <i data-lucide="blocks" aria-hidden="true"></i>
+          ミニ体験：ランレングス法（Run-Length Encoding）の仕組み
+        </h3>
+        <p>
+          下の12マスの白（W）・黒（B）ピクセルをクリックして色を変えてみよう。同じ色が長く続くほど、可逆圧縮でも文字数が短くなります！
+        </p>
+        <div class="rle-grid" id="rle-grid"></div>
+        <div class="bit-readout">
+          <div class="readout-pill">
+            <span class="readout-pill-label">圧縮前のデータ（12文字）</span>
+            <span class="readout-pill-val" id="rle-raw">WWWWBBBWWWWW</span>
+          </div>
+          <div class="readout-pill">
+            <span class="readout-pill-label">ランレングス圧縮後</span>
+            <span class="readout-pill-val" id="rle-encoded">W4B3W5</span>
+          </div>
+          <div class="readout-pill">
+            <span class="readout-pill-label">サイズ比較</span>
+            <span class="readout-pill-val" id="rle-ratio">6文字（50%）</span>
+          </div>
+        </div>
+        <div class="preset-row">
+          <button type="button" class="btn-chip" onclick="setRlePattern('WWWWBBBWWWWW')">まとまりあり（圧縮大）</button>
+          <button type="button" class="btn-chip" onclick="setRlePattern('WBWBWBWBWBWB')">交互パターン（逆効果！）</button>
+          <button type="button" class="btn-chip" onclick="setRlePattern('WWWWWWWWWWWW')">すべて白（最小）</button>
+        </div>
+      </article>
+
+      <article class="card shadow-pink reveal-item">
+        <h3 class="card-title">
+          <i data-lucide="folder-check" aria-hidden="true"></i>
+          代表的なファイル形式と使い分け
+        </h3>
+        <div class="table-wrap">
+          <table class="sticker-table">
+            <thead>
+              <tr>
+                <th>拡張子・形式</th>
+                <th>種別</th>
+                <th>圧縮方式</th>
+                <th>特徴と向いている用途</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>JPEG (.jpg)</strong></td>
+                <td>静止画</td>
+                <td>不可逆圧縮</td>
+                <td>フルカラーの写真に最適。背景の透過はできない。</td>
+              </tr>
+              <tr>
+                <td><strong>PNG (.png)</strong></td>
+                <td>静止画</td>
+                <td>可逆圧縮</td>
+                <td>イラスト・図表・スクリーンショット向け。背景透過が可能。</td>
+              </tr>
+              <tr>
+                <td><strong>SVG (.svg)</strong></td>
+                <td>静止画(ベクタ)</td>
+                <td>非圧縮 / テキスト</td>
+                <td>図形を座標と数式で記録するため拡大してもギザギザにならない。</td>
+              </tr>
+              <tr>
+                <td><strong>WAV (.wav)</strong></td>
+                <td>音声</td>
+                <td>非圧縮(PCM)</td>
+                <td>無劣化で音質最高だがデータ量が大きい。編集の元素材向け。</td>
+              </tr>
+              <tr>
+                <td><strong>MP3 / AAC</strong></td>
+                <td>音声</td>
+                <td>不可逆圧縮</td>
+                <td>人の耳に聞こえにくい帯域を削り約1/10に圧縮。音楽再生の定番。</td>
+              </tr>
+              <tr>
+                <td><strong>MP4 (.mp4)</strong></td>
+                <td>動画</td>
+                <td>不可逆圧縮</td>
+                <td>映像と音声を高い圧縮率で1つにまとめるWeb・スマホの標準形式。</td>
+              </tr>
+              <tr>
+                <td><strong>ZIP (.zip)</strong></td>
+                <td>汎用書庫</td>
+                <td>可逆圧縮</td>
+                <td>複数の文書やフォルダを劣化ゼロで1つにまとめて配布するときに使用。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <!-- Section 5: 体験ラボ -->
+    <section class="lesson-section" id="sec-5">
+      <div class="section-header">
+        <span class="section-kicker">INTERACTIVE LAB</span>
+        <h2 class="section-title">手を動かして確かめる、<em>3つの</em>体験ラボ</h2>
+        <p class="section-intro">
+          数値を変えると「色」「音の波」「データ量」がどう変化するか、リアルタイムで実験してみよう。
+        </p>
+      </div>
+
+      <!-- Lab 1: RGB Color Slider Lab -->
+      <article class="card shadow-pink reveal-item" id="lab-rgb">
+        <h3 class="card-title">
+          <i data-lucide="pipette" aria-hidden="true"></i>
+          体験ラボ①｜RGBカラースライダーラボ
+        </h3>
+        <p>
+          赤（R）・緑（G）・青（B）の光を0〜255で混ぜ合わせて、16進数カラーコードと24ビットの2進数表現を確認しよう。
+        </p>
+
+        <div class="two-col-equal">
+          <div class="field-group" style="gap: var(--space-md);">
+            <div class="field-group">
+              <label class="field-label" for="rgb-slider-r">R（赤：0〜255）</label>
+              <div class="slider-pair">
+                <input type="range" id="rgb-slider-r" class="sticker-range" min="0" max="255" value="0" oninput="syncRFromSlider(this.value)">
+                <input type="number" id="rgb-num-r" class="pill-input" min="0" max="255" value="0" oninput="syncRFromNumber(this.value)">
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="rgb-slider-g">G（緑：0〜255）</label>
+              <div class="slider-pair">
+                <input type="range" id="rgb-slider-g" class="sticker-range range-g" min="0" max="255" value="150" oninput="syncGFromSlider(this.value)">
+                <input type="number" id="rgb-num-g" class="pill-input" min="0" max="255" value="150" oninput="syncGFromNumber(this.value)">
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="rgb-slider-b">B（青：0〜255）</label>
+              <div class="slider-pair">
+                <input type="range" id="rgb-slider-b" class="sticker-range range-b" min="0" max="255" value="204" oninput="syncBFromSlider(this.value)">
+                <input type="number" id="rgb-num-b" class="pill-input" min="0" max="255" value="204" oninput="syncBFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="preset-row">
+              <button type="button" class="btn-chip" onclick="setRgbPreset(255, 0, 0)">純赤 #FF0000</button>
+              <button type="button" class="btn-chip" onclick="setRgbPreset(0, 255, 0)">純緑 #00FF00</button>
+              <button type="button" class="btn-chip" onclick="setRgbPreset(0, 0, 255)">純青 #0000FF</button>
+              <button type="button" class="btn-chip" onclick="setRgbPreset(255, 255, 0)">黄(R+G)</button>
+              <button type="button" class="btn-chip" onclick="setRgbPreset(255, 255, 255)">白(全最大)</button>
+              <button type="button" class="btn-chip" onclick="setRgbPreset(0, 0, 0)">黒(全ゼロ)</button>
+            </div>
+          </div>
+
+          <div class="field-group" style="gap: var(--space-md);">
+            <div class="rgb-preview-stage" id="rgb-preview-stage">
+              <div>
+                <span class="field-label" style="color: inherit; opacity: 0.85;">現在のカラー</span>
+                <div class="rgb-hex-hero" id="rgb-hex-display">#0096CC</div>
+              </div>
+              <div id="rgb-func-display" style="font-weight: 700; font-variant-numeric: tabular-nums;">rgb(0, 150, 204)</div>
+            </div>
+
+            <div class="rgb-binary-grid">
+              <div class="readout-pill">
+                <span class="readout-pill-label">R (8bit)</span>
+                <span class="readout-pill-val" id="rgb-bin-r">00000000</span>
+              </div>
+              <div class="readout-pill">
+                <span class="readout-pill-label">G (8bit)</span>
+                <span class="readout-pill-val" id="rgb-bin-g">10010110</span>
+              </div>
+              <div class="readout-pill">
+                <span class="readout-pill-label">B (8bit)</span>
+                <span class="readout-pill-val" id="rgb-bin-b">11001100</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Lab 2: Audio A/D Converter Simulator -->
+      <article class="card shadow-sky reveal-item" id="lab-audio">
+        <h3 class="card-title">
+          <i data-lucide="activity" aria-hidden="true"></i>
+          体験ラボ②｜音のA/D変換シミュレーター
+        </h3>
+        <p>
+          サンプリング周波数（Hz）と量子化ビット数（bit）をスライダーで切り替えて、波形の滑らかさとデータ量（KB/秒）の変化をリアルタイムに視覚化しよう。
+        </p>
+
+        <div class="two-col-asymmetric">
+          <div class="viz-frame">
+            <svg class="viz-svg" id="audio-sim-svg" viewBox="0 0 640 240" role="img" aria-label="音のA/D変換シミュレーション波形"></svg>
+            <div class="viz-legend">
+              <span class="legend-item"><span class="legend-dot dot-analog"></span>原波形（アナログ）</span>
+              <span class="legend-item"><span class="legend-dot dot-sample"></span>標本化点</span>
+              <span class="legend-item"><span class="legend-dot dot-quant"></span>量子化階段波</span>
+            </div>
+          </div>
+
+          <div class="field-group" style="gap: var(--space-md);">
+            <div class="field-group">
+              <label class="field-label" for="audio-freq-slider">サンプリング周波数 (Hz：4,000〜48,000 Hz)</label>
+              <div class="slider-pair">
+                <input type="range" id="audio-freq-slider" class="sticker-range" min="4000" max="48000" step="50" value="16000" oninput="syncFreqFromSlider(this.value)">
+                <input type="number" id="audio-freq-num" class="pill-input" min="4000" max="48000" step="50" value="16000" oninput="syncFreqFromNumber(this.value)">
+              </div>
+              <div class="preset-row">
+                <button type="button" class="btn-chip" onclick="setAudioFreqPreset(8000)">8,000 Hz (電話)</button>
+                <button type="button" class="btn-chip" onclick="setAudioFreqPreset(22050)">22,050 Hz (FM)</button>
+                <button type="button" class="btn-chip" onclick="setAudioFreqPreset(44100)">44,100 Hz (CD)</button>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="audio-qbit-slider">量子化ビット数 (bit：2〜16 bit)</label>
+              <div class="slider-pair">
+                <input type="range" id="audio-qbit-slider" class="sticker-range range-b" min="2" max="16" step="1" value="3" oninput="syncQBitFromSlider(this.value)">
+                <input type="number" id="audio-qbit-num" class="pill-input" min="2" max="16" step="1" value="3" oninput="syncQBitFromNumber(this.value)">
+              </div>
+              <div class="preset-row">
+                <button type="button" class="btn-chip" data-qbit="2" aria-pressed="false" onclick="setAudioQBit(2)">2 bit (4段階)</button>
+                <button type="button" class="btn-chip" data-qbit="4" aria-pressed="false" onclick="setAudioQBit(4)">4 bit (16段階)</button>
+                <button type="button" class="btn-chip" data-qbit="8" aria-pressed="false" onclick="setAudioQBit(8)">8 bit (256段階)</button>
+                <button type="button" class="btn-chip" data-qbit="16" aria-pressed="false" onclick="setAudioQBit(16)">16 bit (CD音質)</button>
+              </div>
+            </div>
+
+            <div class="bit-readout">
+              <div class="readout-pill">
+                <span class="readout-pill-label">1秒のデータ量 (1ch)</span>
+                <span class="readout-pill-val" id="audio-sim-kbps">5.86 KB/秒</span>
+              </div>
+              <div class="readout-pill">
+                <span class="readout-pill-label">10秒ステレオ (2ch)</span>
+                <span class="readout-pill-val" id="audio-sim-10s">117.19 KB</span>
+              </div>
+              <div class="readout-pill">
+                <span class="readout-pill-label">量子化段階数</span>
+                <span class="readout-pill-val" id="audio-sim-levels">8 段階</span>
+              </div>
+            </div>
+
+            <div class="readout-pill">
+              <span class="readout-pill-label">符号化ビット列（先頭サンプルのイメージ）</span>
+              <span class="readout-pill-val" id="audio-sim-code" style="font-size: 0.95rem; word-break: break-all;">100 110 111 111 110 100 010 001</span>
+            </div>
+
+            <div class="preset-row">
+              <button type="button" class="btn btn-primary" onclick="playQuantizedPreview()">
+                <i data-lucide="volume-2" aria-hidden="true"></i>
+                この条件の音イメージを再生
+              </button>
+              <span id="audio-play-status" class="kpi-caption" style="align-self: center;"></span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Lab 3: Audio & Image Data Size Auto Calculator -->
+      <article class="card shadow-grape reveal-item" id="lab-calc">
+        <h3 class="card-title">
+          <i data-lucide="calculator" aria-hidden="true"></i>
+          体験ラボ③｜音声・画像データ量オート計算ツール
+        </h3>
+        <p>
+          数値を入れると自動で KB / MB を算出し、計算の途中式もステップ表示します。教科書やテスト問題の検算にも使えます。
+        </p>
+
+        <div class="preset-row" style="align-items: center;">
+          <span class="field-label">単位変換基準：</span>
+          <button type="button" class="btn-chip" id="unit-1024-btn" aria-pressed="true" onclick="setCalcUnitBase(1024)">1 KB = 1,024 B（情報計算標準）</button>
+          <button type="button" class="btn-chip" id="unit-1000-btn" aria-pressed="false" onclick="setCalcUnitBase(1000)">1 KB = 1,000 B（10進表記）</button>
+        </div>
+
+        <div class="two-col-equal">
+          <!-- Audio Calculator -->
+          <div class="kpi-card" style="gap: var(--space-md); padding: var(--space-lg);">
+            <h4 style="margin: 0; font-size: 1.1rem; font-weight: 800;">音声データ量計算機（非圧縮PCM）</h4>
+            <div class="preset-row">
+              <button type="button" class="btn-chip" onclick="applyAudioPreset(44100, 16, 2, 60)">音楽CD (1分)</button>
+              <button type="button" class="btn-chip" onclick="applyAudioPreset(32000, 16, 2, 8)">テスト例 (8秒)</button>
+              <button type="button" class="btn-chip" onclick="applyAudioPreset(8000, 8, 1, 60)">電話音声 (1分)</button>
+            </div>
+
+            <div class="two-col-equal" style="gap: var(--space-sm);">
+              <div class="field-group">
+                <label class="field-label" for="calc-a-hz">サンプリング周波数 (Hz)</label>
+                <input type="number" id="calc-a-hz" class="pill-input" min="1" value="44100" oninput="updateAudioCalc()">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="calc-a-bit">量子化ビット数 (bit)</label>
+                <input type="number" id="calc-a-bit" class="pill-input" min="1" value="16" oninput="updateAudioCalc()">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="calc-a-ch">チャンネル数</label>
+                <select id="calc-a-ch" class="pill-select" onchange="updateAudioCalc()">
+                  <option value="1">1 (モノラル)</option>
+                  <option value="2" selected>2 (ステレオ)</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="calc-a-sec">時間 (秒)</label>
+                <input type="number" id="calc-a-sec" class="pill-input" min="1" value="60" oninput="updateAudioCalc()">
+              </div>
+            </div>
+
+            <div class="calc-result-box">
+              <span class="kpi-label">計算結果</span>
+              <div class="calc-main-num" id="calc-a-mb">10.09 MB</div>
+              <div id="calc-a-sub" style="font-weight: 700; font-variant-numeric: tabular-nums;">10,584,000 B ／ 10,335.94 KB</div>
+              <div class="calc-steps" id="calc-a-steps"></div>
+            </div>
+          </div>
+
+          <!-- Image Calculator -->
+          <div class="kpi-card" style="gap: var(--space-md); padding: var(--space-lg);">
+            <h4 style="margin: 0; font-size: 1.1rem; font-weight: 800;">画像データ量計算機（非圧縮ラスタ）</h4>
+            <div class="preset-row">
+              <button type="button" class="btn-chip" onclick="applyImagePreset(1920, 1080, 24, 1)">フルHD (24bit)</button>
+              <button type="button" class="btn-chip" onclick="applyImagePreset(3840, 2160, 24, 1)">4K (24bit)</button>
+              <button type="button" class="btn-chip" onclick="applyImagePreset(800, 600, 8, 1)">800×600 (8bit)</button>
+            </div>
+
+            <div class="two-col-equal" style="gap: var(--space-sm);">
+              <div class="field-group">
+                <label class="field-label" for="calc-i-w">横の画素数 (px)</label>
+                <input type="number" id="calc-i-w" class="pill-input" min="1" value="1920" oninput="updateImageCalc()">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="calc-i-h">縦の画素数 (px)</label>
+                <input type="number" id="calc-i-h" class="pill-input" min="1" value="1080" oninput="updateImageCalc()">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="calc-i-bit">1画素のビット数 (bit)</label>
+                <select id="calc-i-bit" class="pill-select" onchange="updateImageCalc()">
+                  <option value="1">1 bit (2色)</option>
+                  <option value="8">8 bit (256階調)</option>
+                  <option value="16">16 bit (65,536色)</option>
+                  <option value="24" selected>24 bit (フルカラー)</option>
+                  <option value="32">32 bit (透過含む)</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="calc-i-count">枚数</label>
+                <input type="number" id="calc-i-count" class="pill-input" min="1" value="1" oninput="updateImageCalc()">
+              </div>
+            </div>
+
+            <div class="calc-result-box">
+              <span class="kpi-label">計算結果</span>
+              <div class="calc-main-num" id="calc-i-mb">5.93 MB</div>
+              <div id="calc-i-sub" style="font-weight: 700; font-variant-numeric: tabular-nums;">6,220,800 B ／ 6,075.00 KB</div>
+              <div class="calc-steps" id="calc-i-steps"></div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Section 6: 理解度チェック -->
+    <section class="lesson-section" id="sec-6">
+      <div class="section-header">
+        <span class="section-kicker">UNDERSTANDING CHECK</span>
+        <h2 class="section-title">第2章 14-17 <em>理解度チェック</em></h2>
+        <p class="section-intro">
+          全5問の選択式クイズです。回答を選ぶとすぐに正誤判定され、詳しい解説アコーディオンを開いて確認できます。
+        </p>
+      </div>
+
+      <div class="quiz-scoreboard reveal-item">
+        <div class="scoreboard-top">
+          <div>
+            <span class="kpi-label">現在のスコア</span>
+            <div class="kpi-value" id="quiz-score-text">0 / 5 問正解（回答済み 0 / 5）</div>
+          </div>
+          <button type="button" class="btn btn-ghost" id="quiz-reset-btn" onclick="resetQuiz(this)">
+            <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+            <span id="quiz-reset-label">回答をリセット</span>
+          </button>
+        </div>
+        <div class="progress-track" aria-label="理解度チェック達成率">
+          <div class="progress-fill" id="quiz-progress-fill"></div>
+        </div>
+      </div>
+
+      <div id="quiz-container" style="display: grid; gap: var(--space-lg);"></div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      出典・学習範囲：高等学校「情報Ⅰ」第2章（14 数値と文字のデジタル表現 / 15 音のデジタル化 / 16 画像と色のデジタル表現 / 17 目的に応じたデジタル化と圧縮）
+    </div>
+    <a href="#page-top" class="btn btn-ghost">
+      <i data-lucide="arrow-up" aria-hidden="true"></i>
+      ページ上部へ戻る
+    </a>
+  </footer>
+
+  <api-shim></api-shim>
+  <script>
+    const quizData = [
+      {
+        id: `q1`,
+        topic: `14. 数値・単位・文字コード`,
+        question: `1文字を2バイトで表す文字コードで、ちょうど 1,024 文字分のテキストデータを記録した場合のデータ量はいくらか。（ただし 1 KB = 1,024 B とする）`,
+        options: [
+          `1 KB`,
+          `2 KB`,
+          `8 KB`,
+          `2,048 KB`
+        ],
+        answerIndex: 1,
+        explanation: `1文字あたり 2 Byte なので、1,024 文字では 2 × 1,024 ＝ 2,048 Byte になります。1 KB = 1,024 B であるため、2,048 ÷ 1,024 ＝ 2 KB です。なお、UTF-8では日本語1文字は主に3バイトで表されます。`
+      },
+      {
+        id: `q2`,
+        topic: `14. 文字コードと文字化け`,
+        question: `Webページやテキストファイルを開いたときに「文字化け」が起きる主な理由として、最も適切なものはどれか。`,
+        options: [
+          `ファイルを保存したときの文字コードと、開くときに使った文字コードが異なっているため`,
+          `2進数を16進数に変換すると、文字の順番が自動的に入れ替わるため`,
+          `ASCIIコードが日本語のひらがな専用に作られているため`,
+          `可逆圧縮でファイルをZIPにまとめると文字情報が削られるため`
+        ],
+        answerIndex: 0,
+        explanation: `文字化けは、データ（0と1の並び）を符号化したときのルール（例：UTF-8）と、ソフトが読み取る際の復号ルール（例：Shift_JIS）が食い違うことで、別の文字番号として解釈されてしまう現象です。`
+      },
+      {
+        id: `q3`,
+        topic: `15. 音のデジタル化とデータ量`,
+        question: `サンプリング周波数 32,000 Hz、量子化ビット数 16 bit、ステレオ（2チャンネル）で 8 秒間録音した非圧縮音声のデータ量はいくらか。（1 KB = 1,024 B とする）`,
+        options: [
+          `500 KB`,
+          `1,000 KB`,
+          `2,000 KB`,
+          `8,000 KB`
+        ],
+        answerIndex: 1,
+        explanation: `公式に当てはめると、データ量(B) ＝ 32,000 × 16 × 2 × 8 ÷ 8 ＝ 1,024,000 Byte になります。1 KB = 1,024 B で割ると、1,024,000 ÷ 1,024 ＝ 1,000 KB となります。`
+      },
+      {
+        id: `q4`,
+        topic: `16. 画像と色のデジタル表現`,
+        question: `24ビットフルカラー画像について、光の三原色（R・G・B）のそれぞれをすべて最大値（255）に設定したとき、画面に表示される色はどれか。`,
+        options: [
+          `黒（#000000）`,
+          `灰色（#808080）`,
+          `白（#FFFFFF）`,
+          `シアン（#00FFFF）`
+        ],
+        answerIndex: 2,
+        explanation: `ディスプレイは光の三原色（RGB）による「加法混色」を用います。赤・緑・青の光をすべて最大（各8bit = 255 = FF）で混ぜ合わせると、最も明るい「白（#FFFFFF）」になります。すべて0にすると「黒（#000000）」になります。`
+      },
+      {
+        id: `q5`,
+        topic: `17. 圧縮とファイル形式`,
+        question: `データ圧縮とファイル形式に関する記述として、正しいものはどれか。`,
+        options: [
+          `JPEGは可逆圧縮であるため、編集と再保存を繰り返しても画質はまったく劣化しない`,
+          `MP3やAACは人間の聴覚の特性を利用し、聞こえにくい音域を間引く不可逆圧縮である`,
+          `ランレングス法は文字や色が毎回バラバラに変化する画像ほど高い圧縮率になる`,
+          `ZIPファイルはプログラムや文書を圧縮する際、重要な単語を間引いて容量を減らす`
+        ],
+        answerIndex: 1,
+        explanation: `MP3やAACは人間の耳に気づかれにくい音の成分を間引く不可逆圧縮で、元のデータに完全復元はできませんがデータ量を大幅に減らせます。JPEGも不可逆圧縮、ZIPやPNG・ランレングス法は完全復元可能な可逆圧縮です。`
+      }
+    ];
+
+    let appState = {
+      byteVal: 65,
+      rlePattern: `WWWWBBBWWWWW`,
+      rgb: { r: 0, g: 150, b: 204 },
+      audioSim: { freq: 16000, qBit: 3 },
+      calcUnitBase: 1024,
+      audioCalc: { hz: 44100, bit: 16, ch: 2, sec: 60 },
+      imageCalc: { w: 1920, h: 1080, bit: 24, count: 1 },
+      quizAnswers: {},
+      quizOpenExplain: {}
+    };
+
+    let saveTimer = null;
+
+    function persistState() {
+      if (saveTimer) clearTimeout(saveTimer);
+      saveTimer = setTimeout(async function () {
+        try {
+          if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+            await window.notebookAppApi.setAppState(appState);
+          }
+        } catch (err) {
+          /* Ignore transient storage errors in preview */
+        }
+      }, 150);
+    }
+
+    function clampInt(val, min, max, fallback) {
+      const n = parseInt(val, 10);
+      if (isNaN(n)) return fallback;
+      return Math.min(max, Math.max(min, n));
+    }
+
+    function toBinaryPadded(num, bits) {
+      return (num >>> 0).toString(2).padStart(bits, `0`);
+    }
+
+    /* Section 1: 8-bit switch */
+    function renderByteSwitch() {
+      const val = clampInt(appState.byteVal, 0, 255, 65);
+      appState.byteVal = val;
+      const bin = toBinaryPadded(val, 8);
+      const hex = val.toString(16).toUpperCase().padStart(2, `0`);
+      const btns = document.querySelectorAll(`.bit-btn`);
+      btns.forEach(function (btn) {
+        const bitPos = parseInt(btn.getAttribute(`data-bit`), 10);
+        const isOn = ((val >> bitPos) & 1) === 1;
+        btn.setAttribute(`aria-pressed`, isOn ? `true` : `false`);
+        btn.textContent = isOn ? `1` : `0`;
+      });
+
+      const binEl = document.getElementById(`bit-bin-val`);
+      const decEl = document.getElementById(`bit-dec-val`);
+      const hexEl = document.getElementById(`bit-hex-val`);
+      const ascEl = document.getElementById(`bit-ascii-val`);
+      if (binEl) binEl.textContent = bin;
+      if (decEl) decEl.textContent = String(val);
+      if (hexEl) hexEl.textContent = hex;
+      if (ascEl) {
+        if (val >= 33 && val <= 126) {
+          ascEl.textContent = String.fromCharCode(val);
+        } else if (val === 32) {
+          ascEl.textContent = `(空白)`;
+        } else if (val < 32 || val === 127) {
+          ascEl.textContent = `(制御文字)`;
+        } else {
+          ascEl.textContent = `(拡張域)`;
+        }
+      }
+    }
+
+    function toggleBit(bitPos) {
+      appState.byteVal = appState.byteVal ^ (1 << bitPos);
+      renderByteSwitch();
+      persistState();
+    }
+
+    function setByteValue(val) {
+      appState.byteVal = clampInt(val, 0, 255, 65);
+      renderByteSwitch();
+      persistState();
+    }
+
+    /* Section 4: RLE interactive */
+    function renderRle() {
+      const pattern = (appState.rlePattern || `WWWWBBBWWWWW`).slice(0, 12).padEnd(12, `W`);
+      appState.rlePattern = pattern;
+      const grid = document.getElementById(`rle-grid`);
+      if (grid) {
+        grid.innerHTML = ``;
+        for (let i = 0; i < 12; i++) {
+          const ch = pattern[i] === `B` ? `B` : `W`;
+          const btn = document.createElement(`button`);
+          btn.type = `button`;
+          btn.className = `rle-pixel`;
+          btn.setAttribute(`data-color`, ch);
+          btn.setAttribute(`aria-label`, `ピクセル ${i + 1}（現在：${ch === `B` ? `黒` : `白`}）`);
+          btn.textContent = ch;
+          btn.onclick = function () {
+            toggleRlePixel(i);
+          };
+          grid.appendChild(btn);
+        }
+      }
+
+      let encoded = ``;
+      let i = 0;
+      while (i < pattern.length) {
+        const ch = pattern[i];
+        let count = 1;
+        while (i + count < pattern.length && pattern[i + count] === ch) {
+          count++;
+        }
+        encoded += ch + String(count);
+        i += count;
+      }
+
+      const rawEl = document.getElementById(`rle-raw`);
+      const encEl = document.getElementById(`rle-encoded`);
+      const ratioEl = document.getElementById(`rle-ratio`);
+      if (rawEl) rawEl.textContent = pattern;
+      if (encEl) encEl.textContent = encoded;
+      if (ratioEl) {
+        const pct = Math.round((encoded.length / pattern.length) * 100);
+        ratioEl.textContent = `${encoded.length}文字（${pct}%）`;
+      }
+    }
+
+    function toggleRlePixel(index) {
+      const arr = appState.rlePattern.split(``);
+      arr[index] = arr[index] === `B` ? `W` : `B`;
+      appState.rlePattern = arr.join(``);
+      renderRle();
+      persistState();
+    }
+
+    function setRlePattern(pat) {
+      appState.rlePattern = pat;
+      renderRle();
+      persistState();
+    }
+
+    /* Lab 1: RGB Color Slider Lab */
+    function renderRgbLab() {
+      const r = clampInt(appState.rgb.r, 0, 255, 0);
+      const g = clampInt(appState.rgb.g, 0, 255, 150);
+      const b = clampInt(appState.rgb.b, 0, 255, 204);
+      appState.rgb = { r: r, g: g, b: b };
+
+      const sr = document.getElementById(`rgb-slider-r`);
+      const nr = document.getElementById(`rgb-num-r`);
+      const sg = document.getElementById(`rgb-slider-g`);
+      const ng = document.getElementById(`rgb-num-g`);
+      const sb = document.getElementById(`rgb-slider-b`);
+      const nb = document.getElementById(`rgb-num-b`);
+      if (sr) sr.value = r;
+      if (nr) nr.value = r;
+      if (sg) sg.value = g;
+      if (ng) ng.value = g;
+      if (sb) sb.value = b;
+      if (nb) nb.value = b;
+
+      const hex = `#` +
+        r.toString(16).toUpperCase().padStart(2, `0`) +
+        g.toString(16).toUpperCase().padStart(2, `0`) +
+        b.toString(16).toUpperCase().padStart(2, `0`);
+
+      const luminance = (0.299 * r + 0.587 * g + 0.114 * b);
+      const inkColor = luminance > 150 ? `var(--on-surface)` : `var(--pure-white)`;
+
+      const stage = document.getElementById(`rgb-preview-stage`);
+      if (stage) {
+        stage.style.setProperty(`--lab-preview-bg`, `rgb(${r}, ${g}, ${b})`);
+        stage.style.setProperty(`--lab-preview-ink`, inkColor);
+      }
+
+      const hexEl = document.getElementById(`rgb-hex-display`);
+      const funcEl = document.getElementById(`rgb-func-display`);
+      const binREl = document.getElementById(`rgb-bin-r`);
+      const binGEl = document.getElementById(`rgb-bin-g`);
+      const binBEl = document.getElementById(`rgb-bin-b`);
+      if (hexEl) hexEl.textContent = hex;
+      if (funcEl) funcEl.textContent = `rgb(${r}, ${g}, ${b})`;
+      if (binREl) binREl.textContent = toBinaryPadded(r, 8);
+      if (binGEl) binGEl.textContent = toBinaryPadded(g, 8);
+      if (binBEl) binBEl.textContent = toBinaryPadded(b, 8);
+    }
+
+    function syncRFromSlider(val) {
+      appState.rgb.r = clampInt(val, 0, 255, 0);
+      const numEl = document.getElementById(`rgb-num-r`);
+      if (numEl) numEl.value = appState.rgb.r;
+      renderRgbLab();
+      persistState();
+    }
+    function syncRFromNumber(val) {
+      appState.rgb.r = clampInt(val, 0, 255, 0);
+      const slEl = document.getElementById(`rgb-slider-r`);
+      if (slEl) slEl.value = appState.rgb.r;
+      renderRgbLab();
+      persistState();
+    }
+    function syncGFromSlider(val) {
+      appState.rgb.g = clampInt(val, 0, 255, 0);
+      const numEl = document.getElementById(`rgb-num-g`);
+      if (numEl) numEl.value = appState.rgb.g;
+      renderRgbLab();
+      persistState();
+    }
+    function syncGFromNumber(val) {
+      appState.rgb.g = clampInt(val, 0, 255, 0);
+      const slEl = document.getElementById(`rgb-slider-g`);
+      if (slEl) slEl.value = appState.rgb.g;
+      renderRgbLab();
+      persistState();
+    }
+    function syncBFromSlider(val) {
+      appState.rgb.b = clampInt(val, 0, 255, 0);
+      const numEl = document.getElementById(`rgb-num-b`);
+      if (numEl) numEl.value = appState.rgb.b;
+      renderRgbLab();
+      persistState();
+    }
+    function syncBFromNumber(val) {
+      appState.rgb.b = clampInt(val, 0, 255, 0);
+      const slEl = document.getElementById(`rgb-slider-b`);
+      if (slEl) slEl.value = appState.rgb.b;
+      renderRgbLab();
+      persistState();
+    }
+    function setRgbPreset(r, g, b) {
+      appState.rgb = { r: r, g: g, b: b };
+      renderRgbLab();
+      persistState();
+    }
+
+    /* Lab 2: Audio A/D Simulator */
+    function getVisualSamplesFromFreq(freq) {
+      return Math.round(5 + ((freq - 4000) / 44000) * 35);
+    }
+
+    function renderAudioSim() {
+      const freq = clampInt(appState.audioSim.freq, 4000, 48000, 16000);
+      const qBit = clampInt(appState.audioSim.qBit, 2, 16, 3);
+      appState.audioSim = { freq: freq, qBit: qBit };
+
+      const fSlider = document.getElementById(`audio-freq-slider`);
+      const fNum = document.getElementById(`audio-freq-num`);
+      if (fSlider) fSlider.value = freq;
+      if (fNum) fNum.value = freq;
+
+      const qSlider = document.getElementById(`audio-qbit-slider`);
+      const qNum = document.getElementById(`audio-qbit-num`);
+      if (qSlider) qSlider.value = qBit;
+      if (qNum) qNum.value = qBit;
+
+      const qBtns = document.querySelectorAll(`[data-qbit]`);
+      qBtns.forEach(function (btn) {
+        const b = parseInt(btn.getAttribute(`data-qbit`), 10);
+        btn.setAttribute(`aria-pressed`, b === qBit ? `true` : `false`);
+      });
+
+      const samples = getVisualSamplesFromFreq(freq);
+      const levels = Math.pow(2, qBit);
+      const maxLevel = levels - 1;
+      const svg = document.getElementById(`audio-sim-svg`);
+      const codeTokens = [];
+
+      if (svg) {
+        const w = 640;
+        const h = 240;
+        const padX = 36;
+        const padY = 22;
+        const plotW = w - padX * 2;
+        const plotH = h - padY * 2;
+        let markup = ``;
+
+        const gridCount = Math.min(levels, 16);
+        for (let lv = 0; lv < gridCount; lv++) {
+          const y = padY + plotH - (lv / Math.max(1, gridCount - 1)) * plotH;
+          markup += `<line x1="${padX}" y1="${y.toFixed(1)}" x2="${w - padX}" y2="${y.toFixed(1)}" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 3"/>`;
+        }
+        markup += `<line x1="${padX}" y1="${(padY + plotH / 2).toFixed(1)}" x2="${w - padX}" y2="${(padY + plotH / 2).toFixed(1)}" stroke="var(--outline)" stroke-width="1.2"/>`;
+
+        let analogPts = ``;
+        const curveSteps = 120;
+        for (let i = 0; i <= curveSteps; i++) {
+          const t = i / curveSteps;
+          const x = padX + t * plotW;
+          const norm = 0.5 + 0.45 * Math.sin(t * Math.PI * 2);
+          const y = padY + plotH - norm * plotH;
+          analogPts += `${x.toFixed(1)},${y.toFixed(1)} `;
+        }
+        markup += `<polyline points="${analogPts.trim()}" fill="none" stroke="var(--data-context)" stroke-width="3"/>`;
+
+        let stairPts = ``;
+        let dotsMarkup = ``;
+        for (let i = 0; i < samples; i++) {
+          const t = i / samples;
+          const nextT = (i + 1) / samples;
+          const x1 = padX + t * plotW;
+          const x2 = padX + nextT * plotW;
+          const norm = 0.5 + 0.45 * Math.sin(t * Math.PI * 2);
+          const qVal = Math.min(maxLevel, Math.max(0, Math.round(norm * maxLevel)));
+          const y = padY + plotH - (qVal / maxLevel) * plotH;
+
+          stairPts += `${x1.toFixed(1)},${y.toFixed(1)} ${x2.toFixed(1)},${y.toFixed(1)} `;
+          dotsMarkup += `<circle cx="${x1.toFixed(1)}" cy="${y.toFixed(1)}" r="${samples > 24 ? 3.5 : 5}" fill="var(--data-1)"/>`;
+
+          if (i < 6) {
+            codeTokens.push(toBinaryPadded(qVal, qBit));
+          }
+        }
+        markup += `<polyline points="${stairPts.trim()}" fill="none" stroke="var(--data-2)" stroke-width="2.5" stroke-linejoin="round"/>`;
+        markup += dotsMarkup;
+        svg.innerHTML = markup;
+      }
+
+      const bytesPerSec = (freq * qBit) / 8;
+      const kbPerSec = bytesPerSec / 1024;
+      const stereo10sKb = (bytesPerSec * 2 * 10) / 1024;
+
+      const kbpsEl = document.getElementById(`audio-sim-kbps`);
+      const s10El = document.getElementById(`audio-sim-10s`);
+      const lvlEl = document.getElementById(`audio-sim-levels`);
+      const codeEl = document.getElementById(`audio-sim-code`);
+
+      if (kbpsEl) kbpsEl.textContent = `${formatNum(kbPerSec, 2)} KB/秒`;
+      if (s10El) {
+        s10El.textContent = stereo10sKb >= 1024
+          ? `${formatNum(stereo10sKb / 1024, 2)} MB`
+          : `${formatNum(stereo10sKb, 2)} KB`;
+      }
+      if (lvlEl) lvlEl.textContent = `${levels.toLocaleString(`ja-JP`)} 段階`;
+      if (codeEl) codeEl.textContent = codeTokens.join(` `);
+    }
+
+    function syncFreqFromSlider(val) {
+      appState.audioSim.freq = clampInt(val, 4000, 48000, 16000);
+      const numEl = document.getElementById(`audio-freq-num`);
+      if (numEl) numEl.value = appState.audioSim.freq;
+      renderAudioSim();
+      persistState();
+    }
+    function syncFreqFromNumber(val) {
+      appState.audioSim.freq = clampInt(val, 4000, 48000, 16000);
+      const slEl = document.getElementById(`audio-freq-slider`);
+      if (slEl) slEl.value = appState.audioSim.freq;
+      renderAudioSim();
+      persistState();
+    }
+    function setAudioFreqPreset(freq) {
+      appState.audioSim.freq = clampInt(freq, 4000, 48000, 16000);
+      renderAudioSim();
+      persistState();
+    }
+    function syncQBitFromSlider(val) {
+      appState.audioSim.qBit = clampInt(val, 2, 16, 3);
+      const numEl = document.getElementById(`audio-qbit-num`);
+      if (numEl) numEl.value = appState.audioSim.qBit;
+      renderAudioSim();
+      persistState();
+    }
+    function syncQBitFromNumber(val) {
+      appState.audioSim.qBit = clampInt(val, 2, 16, 3);
+      const slEl = document.getElementById(`audio-qbit-slider`);
+      if (slEl) slEl.value = appState.audioSim.qBit;
+      renderAudioSim();
+      persistState();
+    }
+    function setAudioQBit(bit) {
+      appState.audioSim.qBit = clampInt(bit, 2, 16, 3);
+      renderAudioSim();
+      persistState();
+    }
+
+    let audioCtxRef = null;
+    function playQuantizedPreview() {
+      const statusEl = document.getElementById(`audio-play-status`);
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) {
+          if (statusEl) statusEl.textContent = `この環境では音声再生に対応していません。`;
+          return;
+        }
+        if (!audioCtxRef) {
+          audioCtxRef = new AudioCtx();
+        }
+        if (audioCtxRef.state === `suspended`) {
+          audioCtxRef.resume();
+        }
+
+        const sr = audioCtxRef.sampleRate;
+        const duration = 0.65;
+        const len = Math.floor(sr * duration);
+        const buf = audioCtxRef.createBuffer(1, len, sr);
+        const data = buf.getChannelData(0);
+
+        const baseFreq = 330;
+        const simFreq = appState.audioSim.freq;
+        const samplesPerCycle = getVisualSamplesFromFreq(simFreq);
+        const levels = Math.pow(2, appState.audioSim.qBit);
+        const maxLv = levels - 1;
+        const samplePeriod = sr / (baseFreq * samplesPerCycle);
+
+        let heldVal = 0;
+        for (let i = 0; i < len; i++) {
+          const stepIndex = Math.floor(i / samplePeriod);
+          const sampleTime = (stepIndex * samplePeriod) / sr;
+          const raw = 0.5 + 0.45 * Math.sin(2 * Math.PI * baseFreq * sampleTime);
+          const q = Math.min(maxLv, Math.max(0, Math.round(raw * maxLv)));
+          heldVal = ((q / maxLv) - 0.5) * 0.45;
+          const env = i < 400 ? i / 400 : (i > len - 1200 ? (len - i) / 1200 : 1);
+          data[i] = heldVal * env;
+        }
+
+        const src = audioCtxRef.createBufferSource();
+        src.buffer = buf;
+        src.connect(audioCtxRef.destination);
+        src.start();
+
+        if (statusEl) {
+          statusEl.textContent = `${simFreq.toLocaleString(`ja-JP`)} Hz・${appState.audioSim.qBit} bit の音イメージを再生しました`;
+        }
+      } catch (err) {
+        if (statusEl) statusEl.textContent = `音声再生をスキップしました。`;
+      }
+    }
+
+    /* Lab 3: Data Size Calculators */
+    function formatNum(n, digits) {
+      return n.toLocaleString(`ja-JP`, { maximumFractionDigits: digits, minimumFractionDigits: digits });
+    }
+
+    function setCalcUnitBase(base) {
+      appState.calcUnitBase = base === 1000 ? 1000 : 1024;
+      const b1024 = document.getElementById(`unit-1024-btn`);
+      const b1000 = document.getElementById(`unit-1000-btn`);
+      if (b1024) b1024.setAttribute(`aria-pressed`, appState.calcUnitBase === 1024 ? `true` : `false`);
+      if (b1000) b1000.setAttribute(`aria-pressed`, appState.calcUnitBase === 1000 ? `true` : `false`);
+      updateAudioCalc(true);
+      updateImageCalc(true);
+      persistState();
+    }
+
+    function updateAudioCalc(skipSave) {
+      const hzEl = document.getElementById(`calc-a-hz`);
+      const bitEl = document.getElementById(`calc-a-bit`);
+      const chEl = document.getElementById(`calc-a-ch`);
+      const secEl = document.getElementById(`calc-a-sec`);
+
+      const hz = clampInt(hzEl ? hzEl.value : appState.audioCalc.hz, 1, 10000000, 44100);
+      const bit = clampInt(bitEl ? bitEl.value : appState.audioCalc.bit, 1, 128, 16);
+      const ch = clampInt(chEl ? chEl.value : appState.audioCalc.ch, 1, 16, 2);
+      const sec = clampInt(secEl ? secEl.value : appState.audioCalc.sec, 1, 86400, 60);
+      appState.audioCalc = { hz: hz, bit: bit, ch: ch, sec: sec };
+
+      const base = appState.calcUnitBase;
+      const totalBits = hz * bit * ch * sec;
+      const bytes = totalBits / 8;
+      const kb = bytes / base;
+      const mb = kb / base;
+
+      const mbEl = document.getElementById(`calc-a-mb`);
+      const subEl = document.getElementById(`calc-a-sub`);
+      const stepsEl = document.getElementById(`calc-a-steps`);
+
+      if (mbEl) {
+        mbEl.textContent = mb >= 1 ? `${formatNum(mb, 2)} MB` : `${formatNum(kb, 2)} KB`;
+      }
+      if (subEl) {
+        subEl.textContent = `${bytes.toLocaleString(`ja-JP`)} B ／ ${formatNum(kb, 2)} KB`;
+      }
+      if (stepsEl) {
+        stepsEl.innerHTML =
+          `<div>① 総ビット数 ＝ ${hz.toLocaleString(`ja-JP`)} × ${bit} × ${ch} × ${sec} ＝ ${totalBits.toLocaleString(`ja-JP`)} bit</div>` +
+          `<div>② バイト換算 ＝ ${totalBits.toLocaleString(`ja-JP`)} ÷ 8 ＝ ${bytes.toLocaleString(`ja-JP`)} B</div>` +
+          `<div>③ 単位変換（÷${base.toLocaleString(`ja-JP`)}）＝ ${formatNum(kb, 2)} KB ＝ ${formatNum(mb, 2)} MB</div>`;
+      }
+      if (!skipSave) persistState();
+    }
+
+    function applyAudioPreset(hz, bit, ch, sec) {
+      const hzEl = document.getElementById(`calc-a-hz`);
+      const bitEl = document.getElementById(`calc-a-bit`);
+      const chEl = document.getElementById(`calc-a-ch`);
+      const secEl = document.getElementById(`calc-a-sec`);
+      if (hzEl) hzEl.value = hz;
+      if (bitEl) bitEl.value = bit;
+      if (chEl) chEl.value = String(ch);
+      if (secEl) secEl.value = sec;
+      updateAudioCalc();
+    }
+
+    function updateImageCalc(skipSave) {
+      const wEl = document.getElementById(`calc-i-w`);
+      const hEl = document.getElementById(`calc-i-h`);
+      const bitEl = document.getElementById(`calc-i-bit`);
+      const cEl = document.getElementById(`calc-i-count`);
+
+      const w = clampInt(wEl ? wEl.value : appState.imageCalc.w, 1, 100000, 1920);
+      const h = clampInt(hEl ? hEl.value : appState.imageCalc.h, 1, 100000, 1080);
+      const bit = clampInt(bitEl ? bitEl.value : appState.imageCalc.bit, 1, 64, 24);
+      const count = clampInt(cEl ? cEl.value : appState.imageCalc.count, 1, 10000, 1);
+      appState.imageCalc = { w: w, h: h, bit: bit, count: count };
+
+      const base = appState.calcUnitBase;
+      const pixels = w * h;
+      const totalBits = pixels * bit * count;
+      const bytes = totalBits / 8;
+      const kb = bytes / base;
+      const mb = kb / base;
+
+      const mbEl = document.getElementById(`calc-i-mb`);
+      const subEl = document.getElementById(`calc-i-sub`);
+      const stepsEl = document.getElementById(`calc-i-steps`);
+
+      if (mbEl) {
+        mbEl.textContent = mb >= 1 ? `${formatNum(mb, 2)} MB` : `${formatNum(kb, 2)} KB`;
+      }
+      if (subEl) {
+        subEl.textContent = `${bytes.toLocaleString(`ja-JP`)} B ／ ${formatNum(kb, 2)} KB（${pixels.toLocaleString(`ja-JP`)} 画素/枚）`;
+      }
+      if (stepsEl) {
+        stepsEl.innerHTML =
+          `<div>① 総画素数 ＝ ${w.toLocaleString(`ja-JP`)} × ${h.toLocaleString(`ja-JP`)} ＝ ${pixels.toLocaleString(`ja-JP`)} 画素</div>` +
+          `<div>② バイト換算 ＝ ${pixels.toLocaleString(`ja-JP`)} × ${bit} bit × ${count} 枚 ÷ 8 ＝ ${bytes.toLocaleString(`ja-JP`)} B</div>` +
+          `<div>③ 単位変換（÷${base.toLocaleString(`ja-JP`)}）＝ ${formatNum(kb, 2)} KB ＝ ${formatNum(mb, 2)} MB</div>`;
+      }
+      if (!skipSave) persistState();
+    }
+
+    function applyImagePreset(w, h, bit, count) {
+      const wEl = document.getElementById(`calc-i-w`);
+      const hEl = document.getElementById(`calc-i-h`);
+      const bitEl = document.getElementById(`calc-i-bit`);
+      const cEl = document.getElementById(`calc-i-count`);
+      if (wEl) wEl.value = w;
+      if (hEl) hEl.value = h;
+      if (bitEl) bitEl.value = String(bit);
+      if (cEl) cEl.value = count;
+      updateImageCalc();
+    }
+
+    /* Section 6: Quiz */
+    function renderQuiz() {
+      const container = document.getElementById(`quiz-container`);
+      if (!container) return;
+      container.innerHTML = ``;
+
+      let answeredCount = 0;
+      let correctCount = 0;
+
+      quizData.forEach(function (q, qIdx) {
+        const chosen = appState.quizAnswers[q.id];
+        const isAnswered = typeof chosen === `number`;
+        const isCorrect = isAnswered && chosen === q.answerIndex;
+        if (isAnswered) answeredCount++;
+        if (isCorrect) correctCount++;
+
+        const card = document.createElement(`article`);
+        card.className = `quiz-card`;
+
+        const header = document.createElement(`div`);
+        header.className = `quiz-q-header`;
+        const qBadge = document.createElement(`span`);
+        qBadge.className = `badge`;
+        qBadge.textContent = `Q${qIdx + 1}｜${q.topic}`;
+        header.appendChild(qBadge);
+        card.appendChild(header);
+
+        const qText = document.createElement(`p`);
+        qText.className = `quiz-q-text`;
+        qText.textContent = q.question;
+        card.appendChild(qText);
+
+        const optsWrap = document.createElement(`div`);
+        optsWrap.className = `quiz-options`;
+        q.options.forEach(function (optText, optIdx) {
+          const optBtn = document.createElement(`button`);
+          optBtn.type = `button`;
+          optBtn.className = `quiz-opt-btn`;
+          if (isAnswered) {
+            if (optIdx === q.answerIndex) {
+              optBtn.classList.add(`is-correct`);
+            } else if (optIdx === chosen) {
+              optBtn.classList.add(`is-wrong`);
+            }
+          }
+          const spanLabel = document.createElement(`span`);
+          spanLabel.textContent = `${optIdx + 1}. ${optText}`;
+          optBtn.appendChild(spanLabel);
+
+          if (isAnswered && optIdx === q.answerIndex) {
+            const mark = document.createElement(`span`);
+            mark.textContent = `正解`;
+            optBtn.appendChild(mark);
+          } else if (isAnswered && optIdx === chosen && optIdx !== q.answerIndex) {
+            const mark = document.createElement(`span`);
+            mark.textContent = `選択中`;
+            optBtn.appendChild(mark);
+          }
+
+          optBtn.onclick = function () {
+            selectQuizAnswer(q.id, optIdx);
+          };
+          optsWrap.appendChild(optBtn);
+        });
+        card.appendChild(optsWrap);
+
+        const feedback = document.createElement(`div`);
+        feedback.className = `quiz-feedback`;
+        if (isAnswered) {
+          feedback.classList.add(`is-visible`, isCorrect ? `is-ok` : `is-ng`);
+          feedback.textContent = isCorrect
+            ? `正解！よく理解できています。`
+            : `惜しい！正解は「${q.answerIndex + 1}. ${q.options[q.answerIndex]}」です。`;
+        }
+        card.appendChild(feedback);
+
+        const isExplainOpen = Boolean(appState.quizOpenExplain[q.id]);
+        const accBtn = document.createElement(`button`);
+        accBtn.type = `button`;
+        accBtn.className = `accordion-btn`;
+        accBtn.setAttribute(`aria-expanded`, isExplainOpen ? `true` : `false`);
+        accBtn.textContent = isExplainOpen ? `解説を閉じる` : `詳しい解説を見る`;
+        accBtn.onclick = function () {
+          toggleQuizExplain(q.id);
+        };
+        card.appendChild(accBtn);
+
+        const accPanel = document.createElement(`div`);
+        accPanel.className = `accordion-panel` + (isExplainOpen ? ` is-open` : ``);
+        accPanel.textContent = q.explanation;
+        card.appendChild(accPanel);
+
+        container.appendChild(card);
+      });
+
+      const scoreText = document.getElementById(`quiz-score-text`);
+      const progFill = document.getElementById(`quiz-progress-fill`);
+      const headerPill = document.getElementById(`header-progress-pill`);
+
+      if (scoreText) {
+        scoreText.textContent = `${correctCount} / ${quizData.length} 問正解（回答済み ${answeredCount} / ${quizData.length}）`;
+      }
+      if (progFill) {
+        const pct = Math.round((correctCount / quizData.length) * 100);
+        progFill.style.width = `${pct}%`;
+      }
+      if (headerPill) {
+        const spanEl = headerPill.querySelector(`span`);
+        if (spanEl) {
+          spanEl.textContent = `理解度チェック：${correctCount} / ${quizData.length} 問正解`;
+        }
+      }
+    }
+
+    function selectQuizAnswer(qId, optIdx) {
+      appState.quizAnswers[qId] = optIdx;
+      appState.quizOpenExplain[qId] = true;
+      renderQuiz();
+      persistState();
+    }
+
+    function toggleQuizExplain(qId) {
+      appState.quizOpenExplain[qId] = !appState.quizOpenExplain[qId];
+      renderQuiz();
+      persistState();
+    }
+
+    function resetQuiz(btn) {
+      if (!btn) return;
+      const labelEl = document.getElementById(`quiz-reset-label`);
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        if (labelEl) labelEl.textContent = `もう一度押すとリセット`;
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            if (labelEl) labelEl.textContent = `回答をリセット`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      if (labelEl) labelEl.textContent = `回答をリセット`;
+      appState.quizAnswers = {};
+      appState.quizOpenExplain = {};
+      renderQuiz();
+      persistState();
+    }
+
+    /* Scroll reveal */
+    function initScrollReveal() {
+      const items = document.querySelectorAll(`.reveal-item`);
+      if (!(`IntersectionObserver` in window)) {
+        items.forEach(function (el) { el.classList.add(`is-revealed`); });
+        return;
+      }
+      const obs = new IntersectionObserver(function (entries, observer) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`is-revealed`);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      items.forEach(function (el) { obs.observe(el); });
+    }
+
+    function syncInputsFromState() {
+      const hzEl = document.getElementById(`calc-a-hz`);
+      const bitEl = document.getElementById(`calc-a-bit`);
+      const chEl = document.getElementById(`calc-a-ch`);
+      const secEl = document.getElementById(`calc-a-sec`);
+      if (hzEl) hzEl.value = appState.audioCalc.hz;
+      if (bitEl) bitEl.value = appState.audioCalc.bit;
+      if (chEl) chEl.value = String(appState.audioCalc.ch);
+      if (secEl) secEl.value = appState.audioCalc.sec;
+
+      const wEl = document.getElementById(`calc-i-w`);
+      const hEl = document.getElementById(`calc-i-h`);
+      const iBitEl = document.getElementById(`calc-i-bit`);
+      const cEl = document.getElementById(`calc-i-count`);
+      if (wEl) wEl.value = appState.imageCalc.w;
+      if (hEl) hEl.value = appState.imageCalc.h;
+      if (iBitEl) iBitEl.value = String(appState.imageCalc.bit);
+      if (cEl) cEl.value = appState.imageCalc.count;
+
+      const b1024 = document.getElementById(`unit-1024-btn`);
+      const b1000 = document.getElementById(`unit-1000-btn`);
+      if (b1024) b1024.setAttribute(`aria-pressed`, appState.calcUnitBase === 1024 ? `true` : `false`);
+      if (b1000) b1000.setAttribute(`aria-pressed`, appState.calcUnitBase === 1000 ? `true` : `false`);
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (typeof saved.byteVal === `number`) appState.byteVal = saved.byteVal;
+            if (typeof saved.rlePattern === `string`) appState.rlePattern = saved.rlePattern;
+            if (saved.rgb && typeof saved.rgb === `object`) appState.rgb = saved.rgb;
+            if (saved.audioSim && typeof saved.audioSim === `object`) appState.audioSim = saved.audioSim;
+            if (saved.calcUnitBase === 1000 || saved.calcUnitBase === 1024) appState.calcUnitBase = saved.calcUnitBase;
+            if (saved.audioCalc && typeof saved.audioCalc === `object`) appState.audioCalc = saved.audioCalc;
+            if (saved.imageCalc && typeof saved.imageCalc === `object`) appState.imageCalc = saved.imageCalc;
+            if (saved.quizAnswers && typeof saved.quizAnswers === `object`) appState.quizAnswers = saved.quizAnswers;
+            if (saved.quizOpenExplain && typeof saved.quizOpenExplain === `object`) appState.quizOpenExplain = saved.quizOpenExplain;
+          }
+        }
+      } catch (err) {
+        /* Fallback to default initial state */
+      }
+
+      syncInputsFromState();
+      renderByteSwitch();
+      renderRle();
+      renderRgbLab();
+      renderAudioSim();
+      updateAudioCalc(true);
+      updateImageCalc(true);
+      renderQuiz();
+      initScrollReveal();
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

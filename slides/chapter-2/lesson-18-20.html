@@ -1,0 +1,2617 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="vitals">
+  <title>18〜20 情報デザインと問題解決｜情報Ⅰ 第2章</title>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Figtree:wght@400;600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js" defer></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Vitals) */
+      --background: #ffffff;
+      --surface-container-low: #f1f7f8;
+      --surface-container: #e3f1f3;
+      --surface-container-high: #d5e9ec;
+
+      /* Ink */
+      --on-surface: #1b2b33;
+      --on-surface-variant: #46585f;
+
+      /* Rules */
+      --outline: #7b9198;
+      --outline-variant: #d5e3e5;
+
+      /* Accents */
+      --primary: #0f7c8a;
+      --on-primary: #ffffff;
+      --primary-container: #e3f1f3;
+      --on-primary-container: #0a5560;
+      --secondary: #1d5e3a;
+      --tertiary: #2e7d4f;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #2e7d4f;
+      --warning: #b86e00;
+      --warning-text: #7d4900;
+      --warning-container: #fef4e3;
+      --error-container: #fdeceb;
+      --focus: #0f7c8a;
+
+      /* Data series */
+      --data-1: #0f7c8a;
+      --data-2: #2e7d4f;
+      --data-3: #b86e00;
+      --data-4: #5c5fb0;
+      --data-context: #b8c7ca;
+
+      /* Lab simulation tokens (for before/after & CUD demos) */
+      --sim-ng-bg: #eef2f3;
+      --sim-ng-card: #d9e2e6;
+      --sim-ng-text: #8b99a1;
+      --sim-ng-accent: #f39c12;
+      --sim-ng-red: #d93829;
+      --sim-ng-green: #2fa84f;
+      --sim-ng-yellow: #f7e645;
+      --sim-ok-blue: #0072b2;
+      --sim-ok-orange: #d55e00;
+      --sim-ok-teal: #009e73;
+      --sim-ok-navy: #142b47;
+
+      /* Contrast checker presets */
+      --cp1-bg: #ffffff;
+      --cp1-fg: #90d5e0;
+      --cp2-bg: #fff176;
+      --cp2-fg: #ffffff;
+      --cp3-bg: #1b2b33;
+      --cp3-fg: #ffffff;
+      --cp4-bg: #0f7c8a;
+      --cp4-fg: #ffffff;
+      --cp5-bg: #f1f7f8;
+      --cp5-fg: #0a5560;
+      --cp6-bg: #d93829;
+      --cp6-fg: #2fa84f;
+
+      /* Fonts (Noto Sans JP first for Japanese script) */
+      --font-headline: 'Noto Sans JP', 'Figtree', sans-serif;
+      --font-body: 'Noto Sans JP', 'Atkinson Hyperlegible', sans-serif;
+      --font-label: 'Noto Sans JP', 'Figtree', sans-serif;
+      --font-serif-sample: 'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif JP', serif;
+
+      /* Type scale */
+      --display-size: clamp(1.875rem, 1.35rem + 2.2vw, 2.85rem);
+      --headline-size: clamp(1.375rem, 1.15rem + 1vw, 1.95rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      --body-size: clamp(1rem, 0.96rem + 0.15vw, 1.0625rem);
+      --label-size: 0.8125rem;
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 0.875rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --top-bar: 6px solid var(--primary);
+      --status-bar-width: 4px;
+      --card-border: 1px solid var(--outline-variant);
+      --card-lift: 0 1px 2px rgb(27 43 51 / 0.05), 0 6px 16px rgb(27 43 51 / 0.05);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      border-top: var(--top-bar);
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Layout containers */
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding-inline: var(--space-lg);
+    }
+
+    .band {
+      padding-block: var(--space-2xl);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .band-wash {
+      background-color: var(--surface-container-low);
+    }
+
+    /* Header */
+    .site-header {
+      background: linear-gradient(180deg, var(--surface-container-low) 0%, var(--background) 100%);
+      padding-block: var(--space-xl) var(--space-lg);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .header-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--surface-container-high);
+    }
+    .progress-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background-color: var(--background);
+      border: var(--card-border);
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+    .progress-pill strong {
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .site-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.15;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .site-lede {
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.2rem);
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+      margin-top: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+
+    /* Navigation bar */
+    .main-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+    }
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      background-color: var(--background);
+      border: var(--card-border);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-family: var(--font-label);
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+    .nav-link:hover {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+    .nav-link-accent {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+
+    /* Section Headings */
+    .section-head {
+      margin-bottom: var(--space-xl);
+    }
+    .section-kicker {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-primary-container);
+      background-color: var(--primary-container);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      margin-bottom: var(--space-sm);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 800;
+      line-height: 1.22;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .section-lead {
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin-top: var(--space-sm);
+      margin-bottom: 0;
+    }
+
+    h3.sub-heading {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      line-height: 1.3;
+      margin-top: var(--space-xl);
+      margin-bottom: var(--space-md);
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .sub-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 1.75rem;
+      height: 1.75rem;
+      padding-inline: var(--space-xs);
+      border-radius: var(--rounded);
+      background-color: var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Cards & Vitals status bar */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .card-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .card-grid > *, .card-grid-2 > *, .split-panel > * {
+      min-width: 0;
+    }
+
+    .status-card {
+      background-color: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+    }
+    .status-card[data-status="ok"] { border-left-color: var(--tertiary); }
+    .status-card[data-status="warn"] { border-left-color: var(--warning); }
+    .status-card[data-status="alert"] { border-left-color: var(--error); }
+    .status-card[data-status="indigo"] { border-left-color: var(--data-4); }
+
+    .card-title {
+      font-family: var(--font-headline);
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .card-body {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+    }
+    .card-body strong {
+      color: var(--on-surface);
+    }
+
+    /* Chips */
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .chip[data-status="ok"] {
+      background-color: color-mix(in srgb, var(--tertiary) 14%, var(--background));
+      color: var(--secondary);
+    }
+    .chip[data-status="warn"] {
+      background-color: var(--warning-container);
+      color: var(--warning-text);
+    }
+    .chip[data-status="alert"] {
+      background-color: var(--error-container);
+      color: var(--error);
+    }
+
+    /* Callout */
+    .callout {
+      background-color: var(--primary-container);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      margin-top: var(--space-lg);
+      color: var(--on-primary-container);
+    }
+    .callout strong {
+      display: block;
+      margin-bottom: var(--space-xs);
+      color: var(--on-primary-container);
+    }
+    .callout p {
+      margin: 0;
+      max-width: 68ch;
+    }
+
+    /* Split Panel with container query */
+    .panel-wrapper {
+      container-type: inline-size;
+      margin-top: var(--space-md);
+    }
+    .split-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    @container (max-width: 720px) {
+      .split-panel {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    /* Diagram & Graph Selector */
+    .pill-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .pill-btn:hover {
+      background-color: var(--surface-container-low);
+      border-color: var(--primary);
+    }
+    .pill-btn.active,
+    .pill-btn[aria-pressed="true"] {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .svg-stage {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .svg-stage svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Pictogram Grid */
+    .picto-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .picto-item {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .picto-badge {
+      width: 52px;
+      height: 52px;
+      flex-shrink: 0;
+      border-radius: var(--rounded);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--on-primary);
+    }
+    .picto-badge.safe { background-color: var(--tertiary); }
+    .picto-badge.info { background-color: var(--primary); }
+    .picto-badge.warn { background-color: var(--warning); }
+    .picto-badge.stop { background-color: var(--error); }
+
+    /* Graph Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      background-color: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table.info-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+    table.info-table th {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 700;
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    table.info-table td {
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: middle;
+    }
+    table.info-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Typography Font Sample */
+    .font-sample-mincho {
+      font-family: var(--font-serif-sample);
+      font-size: 1.25rem;
+      line-height: 1.6;
+      padding: var(--space-md);
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded);
+      margin-top: var(--space-sm);
+    }
+    .font-sample-gothic {
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      font-weight: 700;
+      line-height: 1.4;
+      padding: var(--space-md);
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded);
+      margin-top: var(--space-sm);
+    }
+
+    /* UD 7 Principles */
+    .principles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .principle-card {
+      background-color: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .principle-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+    }
+    .principle-title {
+      font-weight: 700;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+    .principle-desc {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Process 5-step timeline */
+    .process-stepper {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .step-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-xs);
+      min-height: 82px;
+      padding: var(--space-md);
+      border-radius: var(--rounded-lg);
+      border: 1px solid var(--outline-variant);
+      background-color: var(--background);
+      color: var(--on-surface);
+      text-align: left;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .step-btn:hover {
+      border-color: var(--primary);
+      background-color: var(--surface-container-low);
+    }
+    .step-btn.active {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--card-lift);
+    }
+    .step-btn .step-tag {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 700;
+      opacity: 0.9;
+    }
+    .step-btn .step-name {
+      font-family: var(--font-headline);
+      font-size: 0.95rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    /* Lab Containers */
+    .lab-card {
+      background-color: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+      margin-bottom: var(--space-xl);
+    }
+    .lab-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      margin-bottom: var(--space-lg);
+    }
+    .lab-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Lab 1: UI Improvement Switches */
+    .switch-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .toggle-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background-color: var(--surface-container-low);
+      cursor: pointer;
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .toggle-row:hover {
+      border-color: var(--primary);
+    }
+    .toggle-row.is-on {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+    }
+    .toggle-label-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .toggle-title {
+      font-weight: 700;
+      color: var(--on-surface);
+      font-size: 0.95rem;
+    }
+    .toggle-hint {
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+    }
+    .toggle-input {
+      width: 22px;
+      height: 22px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    /* Lab 1 Live Mockup (states controlled by classes) */
+    .ui-mockup-frame {
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+      background-color: var(--sim-ng-bg);
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+    .ui-mockup-frame.fix-contrast {
+      background-color: var(--background);
+    }
+    .mockup-topbar {
+      background-color: var(--sim-ng-card);
+      color: var(--sim-ng-text);
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .ui-mockup-frame.fix-contrast .mockup-topbar {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      font-weight: 700;
+      padding: var(--space-sm) var(--space-md);
+    }
+    .mockup-body {
+      padding: var(--space-sm);
+      color: var(--sim-ng-text);
+      font-size: 0.85rem;
+      line-height: 1.3;
+      text-align: center;
+    }
+    .ui-mockup-frame.fix-layout .mockup-body {
+      padding: var(--space-lg);
+      text-align: left;
+      line-height: 1.6;
+    }
+    .ui-mockup-frame.fix-contrast .mockup-body {
+      color: var(--on-surface);
+    }
+    .mockup-heading {
+      font-size: 0.95rem;
+      font-weight: 400;
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .ui-mockup-frame.fix-layout .mockup-heading {
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: var(--space-md);
+    }
+    .ui-mockup-frame.fix-contrast .mockup-heading {
+      color: var(--on-surface);
+    }
+
+    .mockup-info-group {
+      display: inline;
+    }
+    .ui-mockup-frame.fix-layout .mockup-info-group {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+      padding: var(--space-md);
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded);
+    }
+    .mockup-info-item strong {
+      font-weight: 400;
+    }
+    .ui-mockup-frame.fix-layout .mockup-info-item strong {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .ui-mockup-frame.fix-contrast .mockup-info-item strong {
+      color: var(--on-primary-container);
+    }
+
+    .mockup-status-row {
+      margin-block: var(--space-sm);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-sm);
+    }
+    .ui-mockup-frame.fix-layout .mockup-status-row {
+      justify-content: flex-start;
+      margin-block: var(--space-md);
+    }
+    .status-dot-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background-color: var(--background);
+    }
+    .dot-marker {
+      width: 14px;
+      height: 14px;
+      border-radius: var(--rounded-full);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: var(--on-primary);
+    }
+    .dot-marker.dot-ok { background-color: var(--sim-ng-green); }
+    .dot-marker.dot-full { background-color: var(--sim-ng-red); }
+    .ui-mockup-frame.fix-cud .dot-marker.dot-ok {
+      background-color: var(--sim-ok-blue);
+      border-radius: var(--rounded-full);
+    }
+    .ui-mockup-frame.fix-cud .dot-marker.dot-full {
+      background-color: var(--sim-ok-orange);
+      border-radius: 2px;
+    }
+    .dot-text-label {
+      color: var(--sim-ng-text);
+    }
+    .ui-mockup-frame.fix-contrast .dot-text-label {
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+    .cud-extra-badge {
+      display: none;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: var(--rounded-full);
+    }
+    .ui-mockup-frame.fix-cud .cud-extra-badge {
+      display: inline-block;
+    }
+    .cud-extra-badge.ok {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .cud-extra-badge.full {
+      background-color: var(--warning-container);
+      color: var(--warning-text);
+    }
+
+    .mockup-btn-row {
+      display: flex;
+      justify-content: center;
+      gap: 2px;
+      margin-top: var(--space-sm);
+    }
+    .ui-mockup-frame.fix-safety .mockup-btn-row {
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+      flex-wrap: wrap;
+    }
+    .mock-btn {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background-color: var(--sim-ng-red);
+      color: var(--on-primary);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .ui-mockup-frame.fix-safety .mock-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-lg);
+    }
+    .ui-mockup-frame.fix-safety .mock-btn.primary {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+      order: 2;
+    }
+    .ui-mockup-frame.fix-safety .mock-btn.danger {
+      background-color: var(--background);
+      border-color: var(--error);
+      color: var(--error);
+      order: 1;
+    }
+    .mock-feedback {
+      margin-top: var(--space-sm);
+      font-size: 0.85rem;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      display: none;
+    }
+    .mock-feedback.show {
+      display: block;
+    }
+
+    /* Lab 2: CUD Simulation & Contrast Checker */
+    .cud-controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .control-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .cud-preview-box {
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      background-color: var(--surface-container-low);
+      transition: filter var(--dur-short) var(--ease-out);
+    }
+    .cud-preview-box.vision-p { filter: url(#cud-protan); }
+    .cud-preview-box.vision-d { filter: url(#cud-deutan); }
+    .cud-preview-box.vision-low { filter: blur(1.2px) sepia(0.28) contrast(0.75) brightness(1.06); }
+
+    /* Contrast Preset Buttons */
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .preset-btn {
+      min-height: 44px;
+      padding: var(--space-sm);
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline-variant);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      text-align: center;
+      transition: transform var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .preset-btn:hover {
+      transform: translateY(-1px);
+    }
+    .preset-btn.active {
+      border-color: var(--on-surface);
+      box-shadow: 0 0 0 2px var(--primary);
+    }
+    .preset-btn.p1 { background-color: var(--cp1-bg); color: var(--cp1-fg); }
+    .preset-btn.p2 { background-color: var(--cp2-bg); color: var(--cp2-fg); }
+    .preset-btn.p3 { background-color: var(--cp3-bg); color: var(--cp3-fg); }
+    .preset-btn.p4 { background-color: var(--cp4-bg); color: var(--cp4-fg); }
+    .preset-btn.p5 { background-color: var(--cp5-bg); color: var(--cp5-fg); }
+    .preset-btn.p6 { background-color: var(--cp6-bg); color: var(--cp6-fg); }
+
+    .contrast-result-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      gap: var(--space-md);
+      align-items: center;
+      padding: var(--space-lg);
+      border-radius: var(--rounded-lg);
+      border: var(--card-border);
+      background-color: var(--surface-container-low);
+    }
+    .contrast-sample-card {
+      padding: var(--space-lg);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+    }
+    .contrast-sample-card.p1 { background-color: var(--cp1-bg); color: var(--cp1-fg); }
+    .contrast-sample-card.p2 { background-color: var(--cp2-bg); color: var(--cp2-fg); }
+    .contrast-sample-card.p3 { background-color: var(--cp3-bg); color: var(--cp3-fg); }
+    .contrast-sample-card.p4 { background-color: var(--cp4-bg); color: var(--cp4-fg); }
+    .contrast-sample-card.p5 { background-color: var(--cp5-bg); color: var(--cp5-fg); }
+    .contrast-sample-card.p6 { background-color: var(--cp6-bg); color: var(--cp6-fg); }
+    .contrast-ratio-num {
+      font-family: var(--font-headline);
+      font-size: 2.25rem;
+      font-weight: 800;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Quiz */
+    .quiz-summary-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background-color: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      margin-bottom: var(--space-lg);
+    }
+    .quiz-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .quiz-card {
+      background-color: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+    }
+    .quiz-q-head {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .quiz-q-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+    .quiz-q-text {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .quiz-opt-btn {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background-color: var(--background);
+      color: var(--on-surface);
+      text-align: left;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt-btn:hover:not(:disabled) {
+      background-color: var(--surface-container-low);
+      border-color: var(--primary);
+    }
+    .quiz-opt-btn:disabled {
+      cursor: default;
+    }
+    .quiz-opt-btn.correct {
+      background-color: color-mix(in srgb, var(--tertiary) 14%, var(--background));
+      border-color: var(--tertiary);
+      color: var(--secondary);
+      font-weight: 700;
+    }
+    .quiz-opt-btn.wrong {
+      background-color: var(--error-container);
+      border-color: var(--error);
+      color: var(--error);
+      font-weight: 700;
+    }
+    .quiz-feedback {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border-left: var(--status-bar-width) solid var(--primary);
+      background-color: var(--surface-container-low);
+      font-size: 0.95rem;
+      display: none;
+    }
+    .quiz-feedback.show { display: block; }
+    .quiz-feedback.is-correct {
+      border-left-color: var(--tertiary);
+      background-color: color-mix(in srgb, var(--tertiary) 10%, var(--background));
+    }
+    .quiz-feedback.is-wrong {
+      border-left-color: var(--error);
+      background-color: var(--error-container);
+    }
+
+    /* Buttons */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-lg);
+      border-radius: var(--rounded);
+      border: 1px solid var(--primary);
+      background-color: var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary:hover { opacity: 0.9; }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--primary);
+      background-color: var(--background);
+      color: var(--primary);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-secondary:hover {
+      background-color: var(--surface-container-low);
+    }
+
+    /* Footer & Lesson Nav */
+    .lesson-footer {
+      padding-block: var(--space-xl) var(--space-2xl);
+      background-color: var(--surface-container-low);
+    }
+    .lesson-nav-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .lesson-nav-card {
+      background-color: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .lesson-nav-dir {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .lesson-nav-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .lesson-nav-note {
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+    }
+    .source-credit {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 640px) {
+      .container { padding-inline: var(--space-md); }
+      .band { padding-block: var(--space-xl); }
+      .process-stepper { grid-template-columns: minmax(0, 1fr); }
+      .picto-grid { grid-template-columns: minmax(0, 1fr); }
+      .contrast-result-panel { grid-template-columns: minmax(0, 1fr); }
+      .lesson-nav-grid { grid-template-columns: minmax(0, 1fr); }
+      .split-panel { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hidden SVG color-blindness simulation filters -->
+  <svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
+    <defs>
+      <filter id="cud-protan">
+        <feColorMatrix type="matrix" values="0.567 0.433 0 0 0  0.558 0.442 0 0 0  0 0.242 0.758 0 0  0 0 0 1 0" />
+      </filter>
+      <filter id="cud-deutan">
+        <feColorMatrix type="matrix" values="0.625 0.375 0 0 0  0.700 0.300 0 0 0  0 0.300 0.700 0 0  0 0 0 1 0" />
+      </filter>
+    </defs>
+  </svg>
+
+  <header class="site-header">
+    <div class="container">
+      <div class="header-meta-row">
+        <span class="brand-badge">情報Ⅰ｜第2章 18-20</span>
+        <div class="progress-pill" aria-live="polite">
+          <span>体験ラボ改善: <strong id="header-lab-score">0 / 4</strong></span>
+          <span>・</span>
+          <span>クイズ正解: <strong id="header-quiz-score">0 / 6</strong></span>
+        </div>
+      </div>
+
+      <h1 class="site-title">18〜20 情報デザインと問題解決</h1>
+      <p class="site-lede">相手に伝わる工夫・誰もが使いやすいユニバーサルデザインとUIの基本をマスター！</p>
+
+      <nav class="main-nav" aria-label="章内ナビゲーション">
+        <a class="nav-link" href="#sec-design-basics">1. 情報デザインの基本</a>
+        <a class="nav-link" href="#sec-ud-ui">2. ユニバーサルデザインとUI</a>
+        <a class="nav-link" href="#sec-process">3. デザインの流れと手法</a>
+        <a class="nav-link nav-link-accent" href="#sec-lab">体験ラボ（UI改善・カラーユニバーサル体験）</a>
+        <a class="nav-link" href="#sec-quiz">理解度チェック</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================================================================
+         SECTION 1: 18 情報デザインの基本
+         ================================================================ -->
+    <section id="sec-design-basics" class="band">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">18 情報デザイン</span>
+          <h2 class="section-title">1. 情報デザインの基本：整理・構造化・可視化で「伝わる」をつくる</h2>
+          <p class="section-lead">情報デザインとは、単に見た目をきれいに飾ることではなく、<strong>目的や受け手に応じて情報を整理・構造化・可視化し、誤解なく素早く伝える工夫</strong>のことです。</p>
+        </div>
+
+        <h3 class="sub-heading"><span class="sub-num">1</span>情報の整理・構造化・可視化の3ステップ</h3>
+        <div class="card-grid">
+          <article class="status-card">
+            <h4 class="card-title">Step A：整理（取捨選択・分類） <span class="chip">まとめる</span></h4>
+            <p class="card-body">伝えたい目的に照らし合わせて<strong>不要な情報を削り</strong>、関連する情報どうしを近くにまとめてグループ化（近接）します。情報が散らばらないように整理することが出発点です。</p>
+          </article>
+          <article class="status-card" data-status="ok">
+            <h4 class="card-title">Step B：構造化（順序・階層化） <span class="chip" data-status="ok">組み立てる</span></h4>
+            <p class="card-body">「一番重要な見出し → 要点 → 補足」のように<strong>優先順位と上下関係（階層）</strong>をつけます。文字サイズや太さの強弱、整列、余白によって情報の構造が一目で分かるようになります。</p>
+          </article>
+          <article class="status-card" data-status="indigo">
+            <h4 class="card-title">Step C：可視化（図解・記号・グラフ） <span class="chip">見せる</span></h4>
+            <p class="card-body">文章だけでは捉えにくい関係性や数値の変化を、<strong>ピクトグラム・図解・グラフ</strong>に置き換えて視覚的に表現します。受け手が直感的に全体像をつかめるようになります。</p>
+          </article>
+        </div>
+
+        <h3 class="sub-heading"><span class="sub-num">2</span>ピクトグラムと図解表現（ダイアグラム）</h3>
+        <div class="panel-wrapper">
+          <div class="split-panel">
+            <!-- Pictogram explanation -->
+            <div class="status-card">
+              <h4 class="card-title">ピクトグラム（絵文字・案内用図記号）</h4>
+              <p class="card-body">文字や言語に頼らず、<strong>単純化された絵や記号だけで意味を瞬時に伝える</strong>視覚記号です。空港・駅・学校などの案内表示で広く使われ、JIS規格やISO規格で形と色のルールが標準化されています。</p>
+              <div class="picto-grid">
+                <div class="picto-item">
+                  <div class="picto-badge safe" aria-hidden="true">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 4v6l5 3"/><circle cx="13" cy="4" r="1.5" fill="currentColor"/><path d="M7 20l3-6 4 2v4"/><path d="M5 10h6"/></svg>
+                  </div>
+                  <div>
+                    <strong>緑色：安全・避難</strong>
+                    <div class="card-body">非常口や避難経路など安全を示す表示</div>
+                  </div>
+                </div>
+                <div class="picto-item">
+                  <div class="picto-badge stop" aria-hidden="true">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                  </div>
+                  <div>
+                    <strong>赤色：禁止・危険</strong>
+                    <div class="card-body">立入禁止・火気厳禁などの強い禁止</div>
+                  </div>
+                </div>
+                <div class="picto-item">
+                  <div class="picto-badge warn" aria-hidden="true">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3L2 20h20L12 3z"/><line x1="12" y1="10" x2="12" y2="14"/><circle cx="12" cy="17" r="0.8" fill="currentColor"/></svg>
+                  </div>
+                  <div>
+                    <strong>黄・橙：注意・警告</strong>
+                    <div class="card-body">段差注意・頭上注意などの注意喚起</div>
+                  </div>
+                </div>
+                <div class="picto-item">
+                  <div class="picto-badge info" aria-hidden="true">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="19.5" r="1" fill="currentColor"/></svg>
+                  </div>
+                  <div>
+                    <strong>青・黒：案内・指示</strong>
+                    <div class="card-body">Wi-Fi・トイレ・エレベーター等の施設案内</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Interactive Diagram Switcher -->
+            <div class="status-card" data-status="ok">
+              <h4 class="card-title">目的に合った図解表現を選ぼう</h4>
+              <div class="pill-tabs" role="group" aria-label="図解表現の種類を切り替え">
+                <button type="button" class="pill-btn active" id="diag-btn-flow" onclick="selectDiagram('flow')">フローチャート</button>
+                <button type="button" class="pill-btn" id="diag-btn-tree" onclick="selectDiagram('tree')">ツリー図</button>
+                <button type="button" class="pill-btn" id="diag-btn-venn" onclick="selectDiagram('venn')">ベン図</button>
+                <button type="button" class="pill-btn" id="diag-btn-matrix" onclick="selectDiagram('matrix')">マトリクス図</button>
+              </div>
+              <div class="svg-stage" id="diagram-stage" aria-live="polite">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="sub-heading"><span class="sub-num">3</span>グラフの適切な選択と「誤解を生まない」工夫</h3>
+        <div class="table-wrap">
+          <table class="info-table">
+            <thead>
+              <tr>
+                <th>グラフの種類</th>
+                <th>見た目の特徴</th>
+                <th>適したデータ・目的</th>
+                <th>高校生の身近な例</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>棒グラフ</strong></td>
+                <td>
+                  <svg width="64" height="32" viewBox="0 0 64 32" aria-hidden="true">
+                    <rect x="6" y="14" width="10" height="16" rx="2" fill="var(--data-1)"/>
+                    <rect x="22" y="6" width="10" height="24" rx="2" fill="var(--data-1)"/>
+                    <rect x="38" y="18" width="10" height="12" rx="2" fill="var(--data-1)"/>
+                    <line x1="2" y1="30" x2="60" y2="30" stroke="var(--outline)" stroke-width="1.5"/>
+                  </svg>
+                </td>
+                <td>項目どうしの<strong>大きさ・数量の比較</strong></td>
+                <td>クラス別の模擬店売上数、部員数の比較</td>
+              </tr>
+              <tr>
+                <td><strong>折れ線グラフ</strong></td>
+                <td>
+                  <svg width="64" height="32" viewBox="0 0 64 32" aria-hidden="true">
+                    <polyline points="6,24 22,16 38,19 54,6" fill="none" stroke="var(--data-2)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="54" cy="6" r="3" fill="var(--data-2)"/>
+                    <line x1="2" y1="30" x2="60" y2="30" stroke="var(--outline)" stroke-width="1.5"/>
+                  </svg>
+                </td>
+                <td>時間経過による<strong>推移・変化の傾向</strong></td>
+                <td>1年間の月別平均気温、アクセス数の推移</td>
+              </tr>
+              <tr>
+                <td><strong>円・帯グラフ</strong></td>
+                <td>
+                  <svg width="64" height="32" viewBox="0 0 64 32" aria-hidden="true">
+                    <circle cx="32" cy="16" r="13" fill="var(--surface-container)"/>
+                    <path d="M32 16 L32 3 A13 13 0 0 1 44.5 19.5 Z" fill="var(--data-1)"/>
+                    <path d="M32 16 L44.5 19.5 A13 13 0 0 1 22 24.3 Z" fill="var(--data-3)"/>
+                  </svg>
+                </td>
+                <td>全体（100%）に対する<strong>割合・構成比</strong></td>
+                <td>通学手段の割合、1日の時間配分の内訳</td>
+              </tr>
+              <tr>
+                <td><strong>散布図</strong></td>
+                <td>
+                  <svg width="64" height="32" viewBox="0 0 64 32" aria-hidden="true">
+                    <circle cx="14" cy="24" r="2.5" fill="var(--data-4)"/>
+                    <circle cx="24" cy="19" r="2.5" fill="var(--data-4)"/>
+                    <circle cx="32" cy="15" r="2.5" fill="var(--data-4)"/>
+                    <circle cx="44" cy="10" r="2.5" fill="var(--data-4)"/>
+                    <circle cx="52" cy="7" r="2.5" fill="var(--data-4)"/>
+                    <line x1="6" y1="29" x2="60" y2="29" stroke="var(--outline)" stroke-width="1.5"/>
+                    <line x1="6" y1="4" x2="6" y2="29" stroke="var(--outline)" stroke-width="1.5"/>
+                  </svg>
+                </td>
+                <td>2つの変数の<strong>相関関係・分布</strong></td>
+                <td>気温とアイスの売上数、勉強時間と得点</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout" style="margin-top: var(--space-lg);">
+          <strong>グラフの「見た目のトリック」に注意！</strong>
+          <p>棒グラフで縦軸の「0」を省略して途中から描くと、わずかな差が何倍もの大差に見えてしまい受け手を誤解させます。また、3Dグラフの傾きは手前を大きく・奥を小さく見せるため、情報デザインでは<strong>原則「縦軸0から・平面（2D）」で正確に表す</strong>ことが重要です。</p>
+        </div>
+
+        <h3 class="sub-heading"><span class="sub-num">4</span>文字の読みやすさ（タイポグラフィ）と視線誘導</h3>
+        <div class="card-grid-2">
+          <div class="status-card">
+            <h4 class="card-title">書体の使い分けと可読性</h4>
+            <p class="card-body">目的に応じて書体を使い分けます。また、文字どうしや行間が詰まりすぎると読みづらくなるため、本文では<strong>行間を文字サイズの1.5〜1.7倍程度</strong>とり、周囲に十分な余白を確保します。</p>
+            <div class="font-sample-gothic">ゴシック体：線の太さが均一で見出し・Web・案内板で見やすい</div>
+            <div class="font-sample-mincho">明朝体：線の強弱とうろこがあり、長文の印刷物でも目が疲れにくい</div>
+          </div>
+
+          <div class="status-card" data-status="ok">
+            <h4 class="card-title">視線誘導の3パターンを体験</h4>
+            <div class="pill-tabs" role="group" aria-label="視線誘導パターンを切り替え">
+              <button type="button" class="pill-btn active" id="gaze-btn-z" onclick="selectGaze('z')">Z型（横書き・Web）</button>
+              <button type="button" class="pill-btn" id="gaze-btn-f" onclick="selectGaze('f')">F型（Web流し読み）</button>
+              <button type="button" class="pill-btn" id="gaze-btn-n" onclick="selectGaze('n')">N型（縦書き紙面）</button>
+            </div>
+            <div class="svg-stage" id="gaze-stage" aria-live="polite">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 2: 19 ユニバーサルデザインとUI
+         ================================================================ -->
+    <section id="sec-ud-ui" class="band band-wash">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">19 ユニバーサルデザインとUI</span>
+          <h2 class="section-title">2. ユニバーサルデザインとUI：最初から「誰にとっても使いやすい」を設計する</h2>
+          <p class="section-lead">情報デザインは「平均的な人」だけを対象にすると、高齢者・子ども・障害のある人・外国人などが使えなくなります。多様性を前提にした設計思想を学びましょう。</p>
+        </div>
+
+        <h3 class="sub-heading"><span class="sub-num">1</span>バリアフリーとユニバーサルデザインの違い</h3>
+        <div class="card-grid-2">
+          <article class="status-card" data-status="warn">
+            <h4 class="card-title">バリアフリー（Barrier-Free） <span class="chip" data-status="warn">障壁を取り除く</span></h4>
+            <p class="card-body">特定の障害のある人や高齢者にとって不便な「障壁（バリア）」を<strong>後から取り除く・補う</strong>考え方です。</p>
+            <div class="svg-stage" style="margin-top: var(--space-md);">
+              <svg viewBox="0 0 320 96" aria-hidden="true">
+                <rect x="10" y="64" width="60" height="22" fill="var(--surface-container-high)"/>
+                <rect x="70" y="44" width="60" height="42" fill="var(--surface-container-high)"/>
+                <rect x="130" y="24" width="60" height="62" fill="var(--surface-container-high)"/>
+                <polygon points="195,86 305,24 305,86" fill="var(--warning-container)" stroke="var(--warning)" stroke-width="2"/>
+                <text x="250" y="68" text-anchor="middle" font-size="11" font-weight="700" fill="var(--warning-text)">後付けスロープ</text>
+                <text x="100" y="76" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-surface)">元の階段</text>
+              </svg>
+              <span class="card-body">例：既存の階段の横に車いす用スロープやリフトを後付けする。</span>
+            </div>
+          </article>
+
+          <article class="status-card" data-status="ok">
+            <h4 class="card-title">ユニバーサルデザイン（UD） <span class="chip" data-status="ok">最初から全員向け</span></h4>
+            <p class="card-body">年齢・性別・体格・障害・言語などにかかわらず、<strong>最初からできるだけ多くの人が使いやすい</strong>ように設計する考え方です。</p>
+            <div class="svg-stage" style="margin-top: var(--space-md);">
+              <svg viewBox="0 0 320 96" aria-hidden="true">
+                <polygon points="15,86 305,24 305,86" fill="var(--primary-container)" stroke="var(--tertiary)" stroke-width="2"/>
+                <line x1="15" y1="74" x2="305" y2="12" stroke="var(--primary)" stroke-width="3" stroke-linecap="round"/>
+                <text x="175" y="68" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-primary-container)">段差のない一体型スロープ（誰でも通れる）</text>
+              </svg>
+              <span class="card-body">例：最初から段差をなくした玄関、ノンステップバス、両面差し込み可能なUSB Type-C。</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="principles-grid" aria-label="ユニバーサルデザインの7原則">
+          <div class="principle-card">
+            <div class="principle-num">原則 1</div>
+            <div class="principle-title">公平な利用</div>
+            <p class="principle-desc">誰にでも公平に、同じ手段で使えること。</p>
+          </div>
+          <div class="principle-card">
+            <div class="principle-num">原則 2</div>
+            <div class="principle-title">利用における柔軟性</div>
+            <p class="principle-desc">右利き・左利きや操作速度の違いに対応できる。</p>
+          </div>
+          <div class="principle-card">
+            <div class="principle-num">原則 3</div>
+            <div class="principle-title">単純で直感的な利用</div>
+            <p class="principle-desc">経験や言語力に関係なく直感的に使える。</p>
+          </div>
+          <div class="principle-card">
+            <div class="principle-num">原則 4</div>
+            <div class="principle-title">認知できる情報</div>
+            <p class="principle-desc">視覚・聴覚など複数の手段で情報が伝わる。</p>
+          </div>
+          <div class="principle-card">
+            <div class="principle-num">原則 5</div>
+            <div class="principle-title">うっかりミスへの寛容さ</div>
+            <p class="principle-desc">誤操作しにくく、間違えてもやり直せる。</p>
+          </div>
+          <div class="principle-card">
+            <div class="principle-num">原則 6</div>
+            <div class="principle-title">少ない身体的負担</div>
+            <p class="principle-desc">無理な姿勢や大きな力を使わずに操作できる。</p>
+          </div>
+          <div class="principle-card">
+            <div class="principle-num">原則 7</div>
+            <div class="principle-title">接近と利用のスペース</div>
+            <p class="principle-desc">車いすや体格差でも余裕をもって近づける。</p>
+          </div>
+        </div>
+
+        <h3 class="sub-heading"><span class="sub-num">2</span>カラーユニバーサルデザイン（CUD）</h3>
+        <div class="card-grid">
+          <article class="status-card">
+            <h4 class="card-title">1. 色だけに頼らず形や文字を併用</h4>
+            <p class="card-body">P型・D型など赤と緑の区別がつきにくい色覚の人もいます。路線図やグラフでは<strong>色だけでなく「丸・三角・破線・文字ラベル」</strong>を組み合わせて情報を伝えます。</p>
+          </article>
+          <article class="status-card" data-status="ok">
+            <h4 class="card-title">2. 見分けやすい配色を選ぶ</h4>
+            <p class="card-body">赤と緑の組み合わせを避け、<strong>青とオレンジ</strong>のように色覚タイプが異なっても明度差・色相差がはっきり保たれる色の組み合わせを選びます。</p>
+          </article>
+          <article class="status-card" data-status="indigo">
+            <h4 class="card-title">3. 明度差（コントラスト）を確保</h4>
+            <p class="card-body">高齢者（白内障など）や屋外の強い日差しの下でも読めるよう、背景色と文字色の明度差を大きくとります（WCAG基準では通常文字で<strong>4.5:1以上</strong>が推奨）。</p>
+          </article>
+        </div>
+
+        <h3 class="sub-heading"><span class="sub-num">3</span>UI（ユーザインタフェース）と UX（ユーザエクスペリエンス）</h3>
+        <div class="panel-wrapper">
+          <div class="split-panel">
+            <div class="svg-stage">
+              <svg viewBox="0 0 380 210" aria-hidden="true">
+                <rect x="14" y="14" width="352" height="182" rx="18" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2"/>
+                <text x="32" y="42" font-size="15" font-weight="800" fill="var(--on-primary-container)">UX（ユーザエクスペリエンス：顧客体験全体）</text>
+                <text x="32" y="64" font-size="12" fill="var(--on-primary-container)">「迷わず予約できた」「使って心地よかった」「また使いたい」</text>
+                <rect x="34" y="84" width="312" height="92" rx="12" fill="var(--background)" stroke="var(--tertiary)" stroke-width="2"/>
+                <text x="50" y="112" font-size="15" font-weight="800" fill="var(--secondary)">UI（ユーザインタフェース：人とシステムの接点）</text>
+                <text x="50" y="136" font-size="12" fill="var(--on-surface)">画面レイアウト・ボタン・アイコン・文字・音声案内・操作性</text>
+                <text x="50" y="158" font-size="11.5" font-weight="700" fill="var(--primary)">分かりやすいUIが、優れたUX（満足体験）を生み出す</text>
+              </svg>
+            </div>
+            <div class="status-card" data-status="ok">
+              <h4 class="card-title">使いやすさと誤操作防止の工夫</h4>
+              <p class="card-body"><strong>1. 直感的な手がかり（シグニファイア）：</strong>ボタンらしい立体感や枠線、「保存する」「削除する」のような具体的な動詞ラベルで、迷わず操作できるようにします。</p>
+              <p class="card-body" style="margin-top: var(--space-sm);"><strong>2. 誤操作防止（フールプルーフ）：</strong>削除や決済など取り返しのつかない操作は、通常ボタンから離して配置し、実行前に<strong>確認メッセージ</strong>を出したり<strong>取り消し（Undo）</strong>ができるように設計します。</p>
+              <p class="card-body" style="margin-top: var(--space-sm);"><strong>3. エラー時の親切な案内：</strong>「エラーです」だけでなく、「何が原因で・どう直せばよいか」を具体的に入力欄の近くに表示します。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 3: 20 情報デザインの流れと手法
+         ================================================================ -->
+    <section id="sec-process" class="band">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">20 情報デザインの流れ</span>
+          <h2 class="section-title">3. デザインの流れと手法：ペルソナを想定し、試作と評価を繰り返す</h2>
+          <p class="section-lead">情報デザインはセンスだけで一気に完成させるのではなく、<strong>問題の発見から評価・改善までの5つのステップを循環（反復）</strong>させて質を高めていきます。下のステップをクリックして具体例を確認しましょう。</p>
+        </div>
+
+        <div class="process-stepper" role="tablist" aria-label="情報デザインの5ステップ">
+          <button type="button" class="step-btn active" id="proc-btn-0" role="tab" aria-selected="true" onclick="selectProcessStep(0)">
+            <span class="step-tag">STEP 1</span>
+            <span class="step-name">問題の発見・明確化</span>
+          </button>
+          <button type="button" class="step-btn" id="proc-btn-1" role="tab" aria-selected="false" onclick="selectProcessStep(1)">
+            <span class="step-tag">STEP 2</span>
+            <span class="step-name">対象（ペルソナ）の想定</span>
+          </button>
+          <button type="button" class="step-btn" id="proc-btn-2" role="tab" aria-selected="false" onclick="selectProcessStep(2)">
+            <span class="step-tag">STEP 3</span>
+            <span class="step-name">情報の収集・構造化</span>
+          </button>
+          <button type="button" class="step-btn" id="proc-btn-3" role="tab" aria-selected="false" onclick="selectProcessStep(3)">
+            <span class="step-tag">STEP 4</span>
+            <span class="step-name">表現・試作</span>
+          </button>
+          <button type="button" class="step-btn" id="proc-btn-4" role="tab" aria-selected="false" onclick="selectProcessStep(4)">
+            <span class="step-tag">STEP 5</span>
+            <span class="step-name">評価・改善</span>
+          </button>
+        </div>
+
+        <div class="status-card" id="process-detail-card" aria-live="polite">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 4: 体験ラボ（UI改善・カラーユニバーサル体験）
+         ================================================================ -->
+    <section id="sec-lab" class="band band-wash">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">体験ラボ</span>
+          <h2 class="section-title">4. 体験ラボ：UI改善＆カラーユニバーサルデザインを実験しよう</h2>
+          <p class="section-lead">「見づらい画面」を自分の手で改善したり、色覚の多様性シミュレーションで「色の罠」を確かめたりして、情報デザインの原則を体感できます。</p>
+        </div>
+
+        <!-- LAB 1: UI Improvement Before/After -->
+        <div class="lab-card">
+          <div class="lab-header">
+            <div>
+              <h3 class="card-title" style="margin:0;">ラボA：見づらい案内UIを「伝わるデザイン」に改善しよう！</h3>
+              <p class="card-body" style="margin-top: var(--space-xs);">左の4つの改善スイッチを順番にONにして、右側の「文化祭・体験ブース予約画面」がどう変わるか観察しよう。</p>
+            </div>
+            <div class="lab-actions">
+              <button type="button" class="btn-secondary" onclick="setAllLabFixes(false)">Before（改善前）</button>
+              <button type="button" class="btn-primary" onclick="setAllLabFixes(true)">After（すべて改善）</button>
+            </div>
+          </div>
+
+          <div class="panel-wrapper">
+            <div class="split-panel">
+              <!-- Controls -->
+              <div>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: var(--space-sm);">
+                  <span class="control-label">改善スイッチ（チェックで適用）</span>
+                  <span class="chip" id="lab-fix-badge" data-status="warn">改善度：0 / 4</span>
+                </div>
+                <div class="switch-list">
+                  <label class="toggle-row" id="row-fix-layout" for="chk-fix-layout">
+                    <span class="toggle-label-wrap">
+                      <span class="toggle-title">1. 情報の整理・余白と階層（近接・整列・強弱）</span>
+                      <span class="toggle-hint">詰め込み・中央揃えバラバラを直し、見出し・日時・場所をグループ化</span>
+                    </span>
+                    <input type="checkbox" class="toggle-input" id="chk-fix-layout" onchange="toggleLabFix()">
+                  </label>
+
+                  <label class="toggle-row" id="row-fix-contrast" for="chk-fix-contrast">
+                    <span class="toggle-label-wrap">
+                      <span class="toggle-title">2. 視認性・コントラスト比の改善</span>
+                      <span class="toggle-hint">背景に溶けていた薄い文字を濃い文字に変え、Z型視線誘導に合わせる</span>
+                    </span>
+                    <input type="checkbox" class="toggle-input" id="chk-fix-contrast" onchange="toggleLabFix()">
+                  </label>
+
+                  <label class="toggle-row" id="row-fix-cud" for="chk-fix-cud">
+                    <span class="toggle-label-wrap">
+                      <span class="toggle-title">3. カラーユニバーサルデザイン（色＋形・ラベル）</span>
+                      <span class="toggle-hint">赤と緑の色丸だけでなく、青/橙＋形（●/■）＋文字ラベルを併用</span>
+                    </span>
+                    <input type="checkbox" class="toggle-input" id="chk-fix-cud" onchange="toggleLabFix()">
+                  </label>
+
+                  <label class="toggle-row" id="row-fix-safety" for="chk-fix-safety">
+                    <span class="toggle-label-wrap">
+                      <span class="toggle-title">4. UIの誤操作防止（安全なデザイン）</span>
+                      <span class="toggle-hint">「予約確定」と「全削除」を色・配置で明確に分け、押し間違いを防ぐ</span>
+                    </span>
+                    <input type="checkbox" class="toggle-input" id="chk-fix-safety" onchange="toggleLabFix()">
+                  </label>
+                </div>
+              </div>
+
+              <!-- Live Preview -->
+              <div>
+                <div class="ui-mockup-frame" id="lab-mockup">
+                  <div class="mockup-topbar">
+                    <span>高校文化祭2026｜体験ブース予約</span>
+                    <span>第2体育館 2F</span>
+                  </div>
+                  <div class="mockup-body">
+                    <h4 class="mockup-heading">プログラミング＆VR体験コーナー 参加予約</h4>
+                    <div class="mockup-info-group">
+                      <div class="mockup-info-item">
+                        <strong>開催日時</strong>
+                        <span>11月3日(祝) 10:00〜15:30</span>
+                      </div>
+                      <div class="mockup-info-item">
+                        <strong>場所</strong>
+                        <span>第2体育館 情報実験室B</span>
+                      </div>
+                      <div class="mockup-info-item">
+                        <strong>所要時間</strong>
+                        <span>1回 20分（定員12名）</span>
+                      </div>
+                    </div>
+
+                    <div class="mockup-status-row">
+                      <div class="status-dot-item">
+                        <span class="dot-marker dot-ok" id="mock-dot-1" aria-hidden="true"></span>
+                        <span class="dot-text-label">11:00の回</span>
+                        <span class="cud-extra-badge ok">空きあり</span>
+                      </div>
+                      <div class="status-dot-item">
+                        <span class="dot-marker dot-full" id="mock-dot-2" aria-hidden="true"></span>
+                        <span class="dot-text-label">13:00の回</span>
+                        <span class="cud-extra-badge full">満席</span>
+                      </div>
+                    </div>
+
+                    <div class="mockup-btn-row">
+                      <button type="button" class="mock-btn primary" onclick="triggerMockAction('reserve')">11:00を予約する</button>
+                      <button type="button" class="mock-btn danger" onclick="triggerMockAction('delete')">予約をすべて消去</button>
+                    </div>
+                    <div class="mock-feedback" id="mock-feedback" aria-live="polite"></div>
+                  </div>
+                </div>
+
+                <div class="callout" id="lab-explain-box" style="margin-top: var(--space-md);">
+                  <strong>現在の状態（Before）：問題点がたくさん！</strong>
+                  <p id="lab-explain-text">文字と背景のコントラストが弱く、情報が1か所に詰め込まれて視線が定まりません。さらに「空き/満席」が赤と緑の丸だけで区別され、予約ボタンと全削除ボタンも同じ赤色で隣り合っているため誤操作が起きやすい状態です。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- LAB 2: CUD Simulator + WCAG Contrast Checker -->
+        <div class="lab-card" style="margin-bottom: 0;">
+          <div class="lab-header">
+            <div>
+              <h3 class="card-title" style="margin:0;">ラボB：カラーユニバーサルデザイン（CUD）＆コントラスト体験</h3>
+              <p class="card-body" style="margin-top: var(--space-xs);">色覚特性シミュレーションで「赤と緑だけの危険性」を確認し、WCAGコントラスト比の基準もチェックしよう。</p>
+            </div>
+          </div>
+
+          <div class="cud-controls-grid">
+            <div class="control-group">
+              <span class="control-label">1. 色覚シミュレーションを切り替え</span>
+              <div class="pill-tabs" role="group" aria-label="色覚シミュレーションモード">
+                <button type="button" class="pill-btn active" id="vis-btn-c" onclick="setVisionMode('c')">C型（一般色覚）</button>
+                <button type="button" class="pill-btn" id="vis-btn-p" onclick="setVisionMode('p')">P型（赤が暗め）</button>
+                <button type="button" class="pill-btn" id="vis-btn-d" onclick="setVisionMode('d')">D型（赤緑が近い）</button>
+                <button type="button" class="pill-btn" id="vis-btn-low" onclick="setVisionMode('low')">ロービジョン（ぼやけ）</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <span class="control-label">2. デザインの対策を切り替え</span>
+              <div class="pill-tabs" role="group" aria-label="CUD対策の有無">
+                <button type="button" class="pill-btn active" id="cud-btn-ng" onclick="setCudImproved(false)">対策前（NG：赤×緑・色のみ）</button>
+                <button type="button" class="pill-btn" id="cud-btn-ok" onclick="setCudImproved(true)">対策後（CUD：青×橙＋形・線種）</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="cud-preview-box" id="cud-preview-box" aria-live="polite">
+            <div class="card-grid-2">
+              <!-- Subway map SVG -->
+              <div style="background: var(--background); padding: var(--space-md); border-radius: var(--rounded); border: var(--card-border);">
+                <strong style="display:block; margin-bottom: var(--space-xs);">図1：路線案内図の識別テスト</strong>
+                <svg id="cud-map-svg" viewBox="0 0 340 150" aria-hidden="true"></svg>
+              </div>
+              <!-- Bar chart SVG -->
+              <div style="background: var(--background); padding: var(--space-md); border-radius: var(--rounded); border: var(--card-border);">
+                <strong style="display:block; margin-bottom: var(--space-xs);">図2：2グループ比較グラフの識別テスト</strong>
+                <svg id="cud-chart-svg" viewBox="0 0 340 150" aria-hidden="true"></svg>
+              </div>
+            </div>
+          </div>
+          <p class="card-body" id="cud-sim-caption" style="margin-top: var(--space-sm); font-weight: 600; color: var(--on-surface);"></p>
+
+          <hr style="border: 0; border-top: 1px solid var(--outline-variant); margin-block: var(--space-xl);">
+
+          <h4 class="card-title">コントラスト比チェッカー（文字の読みやすさ判定）</h4>
+          <p class="card-body" style="margin-bottom: var(--space-md);">背景色と文字色の組み合わせをクリックして、WCAG基準（通常文字は<strong>4.5:1以上</strong>で合格、7.0:1以上でAAA最良）を満たすか確かめましょう。</p>
+
+          <div class="preset-grid" role="group" aria-label="配色の組み合わせプリセット">
+            <button type="button" class="preset-btn p1 active" id="cp-btn-1" onclick="selectContrastPreset(1)">白 × 薄い水色</button>
+            <button type="button" class="preset-btn p2" id="cp-btn-2" onclick="selectContrastPreset(2)">黄色 × 白文字</button>
+            <button type="button" class="preset-btn p6" id="cp-btn-6" onclick="selectContrastPreset(6)">赤背景 × 緑文字</button>
+            <button type="button" class="preset-btn p4" id="cp-btn-4" onclick="selectContrastPreset(4)">ティール × 白文字</button>
+            <button type="button" class="preset-btn p5" id="cp-btn-5" onclick="selectContrastPreset(5)">淡水色 × 濃青緑</button>
+            <button type="button" class="preset-btn p3" id="cp-btn-3" onclick="selectContrastPreset(3)">濃紺 × 白文字</button>
+          </div>
+
+          <div class="contrast-result-panel" aria-live="polite">
+            <div class="contrast-sample-card p1" id="contrast-sample-card">
+              <div style="font-size: 1.2rem; font-weight: 800; margin-bottom: var(--space-xs);">重要な案内：持ち物・集合時間</div>
+              <div style="font-size: 0.95rem;">このように小さい通常サイズの文字が、背景からくっきり浮き上がって読めるかをチェックします。</div>
+            </div>
+            <div>
+              <div style="font-size: var(--label-size); font-weight: 700; color: var(--on-surface-variant);">計算されたコントラスト比</div>
+              <div class="contrast-ratio-num" id="contrast-ratio-value">-- : 1</div>
+              <div style="margin-top: var(--space-xs);">
+                <span class="chip" id="contrast-grade-badge">判定中</span>
+              </div>
+              <p class="card-body" id="contrast-advice" style="margin-top: var(--space-xs); font-size: 0.9rem;"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 5: 理解度チェック
+         ================================================================ -->
+    <section id="sec-quiz" class="band">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">理解度チェック</span>
+          <h2 class="section-title">5. 理解度チェック：全6問にチャレンジ！</h2>
+          <p class="section-lead">選択肢をクリックすると、その場で正誤判定と解説が表示されます。すべて正解を目指して確認しましょう。</p>
+        </div>
+
+        <div class="quiz-summary-bar" aria-live="polite">
+          <div>
+            <span style="font-weight: 700; font-size: 1.05rem;">現在のスコア：<span id="quiz-score-text" style="color: var(--primary);">0 / 6</span> 問正解</span>
+            <span id="quiz-progress-text" style="margin-left: var(--space-md); color: var(--on-surface-variant); font-size: 0.92rem;">（回答済み 0 / 6 問）</span>
+          </div>
+          <button type="button" class="btn-secondary" id="btn-reset-quiz" onclick="resetQuiz(this)">クイズをやり直す</button>
+        </div>
+
+        <div class="quiz-list" id="quiz-container">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="lesson-footer">
+    <div class="container">
+      <nav class="lesson-nav-grid" aria-label="前後の単元案内">
+        <div class="lesson-nav-card">
+          <span class="lesson-nav-dir">← 前へ</span>
+          <span class="lesson-nav-title">14〜17 データのデジタル表現と計算</span>
+          <span class="lesson-nav-note">2進法・文字コード・画像と音のデジタル化（別単元ページ）</span>
+        </div>
+        <div class="lesson-nav-card" style="text-align: right;">
+          <span class="lesson-nav-dir">次へ →</span>
+          <span class="lesson-nav-title">第2章 重要資料まとめ</span>
+          <span class="lesson-nav-note">情報Ⅰ 第2章の用語・計算・デザイン総復習（別単元ページ）</span>
+        </div>
+      </nav>
+      <p class="source-credit">出典：高等学校「情報Ⅰ」学習範囲（情報デザイン、ユニバーサルデザイン、UI/UX、問題解決のデザインプロセス）</p>
+    </div>
+  </footer>
+
+  <api-shim></api-shim>
+
+  <script>
+    /* =====================================================================
+       State Model (persisted via notebookAppApi)
+       ===================================================================== */
+    const appState = {
+      diagramType: 'flow',
+      gazeType: 'z',
+      processStep: 0,
+      labFixes: {
+        layout: false,
+        contrast: false,
+        cud: false,
+        safety: false
+      },
+      visionMode: 'c',
+      cudImproved: false,
+      contrastPreset: 1,
+      quizAnswers: {}
+    };
+
+    /* =====================================================================
+       Data Definitions (using backtick template literals for safety)
+       ===================================================================== */
+    const DIAGRAM_DATA = {
+      flow: {
+        title: `フローチャート（手順・条件分岐）`,
+        desc: `処理の順番や「もし〜なら」という条件分岐を矢印でつなぎ、作業の流れを明確にします。例：文化祭当日の受付手順。`,
+        svg: `
+          <svg viewBox="0 0 360 150" aria-hidden="true">
+            <rect x="20" y="55" width="78" height="40" rx="20" fill="var(--primary)" />
+            <text x="59" y="79" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-primary)">受付開始</text>
+            <line x1="98" y1="75" x2="124" y2="75" stroke="var(--outline)" stroke-width="2" />
+            <polygon points="168,42 214,75 168,108 124,75" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2" />
+            <text x="168" y="79" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--on-primary-container)">予約あり？</text>
+            <line x1="214" y1="75" x2="250" y2="75" stroke="var(--outline)" stroke-width="2" />
+            <text x="232" y="68" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--tertiary)">Yes</text>
+            <rect x="250" y="55" width="90" height="40" rx="6" fill="var(--surface-container-low)" stroke="var(--tertiary)" stroke-width="2" />
+            <text x="295" y="79" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--secondary)">優先案内へ</text>
+            <line x1="168" y1="108" x2="168" y2="125" stroke="var(--outline)" stroke-width="2" />
+            <text x="184" y="121" font-size="10.5" font-weight="700" fill="var(--error)">No</text>
+            <rect x="208" y="114" width="132" height="28" rx="6" fill="var(--warning-container)" stroke="var(--warning)" stroke-width="1.5" />
+            <text x="274" y="132" text-anchor="middle" font-size="11" font-weight="700" fill="var(--warning-text)">当日整理券を配布</text>
+            <line x1="168" y1="125" x2="208" y2="128" stroke="var(--outline)" stroke-width="2" />
+          </svg>`
+      },
+      tree: {
+        title: `ツリー図（階層構造・分類）`,
+        desc: `全体のテーマから枝分かれさせ、上下関係や内訳を整理します。例：Webサイトのメニュー構成、実行委員会の組織図。`,
+        svg: `
+          <svg viewBox="0 0 360 150" aria-hidden="true">
+            <rect x="125" y="10" width="110" height="32" rx="6" fill="var(--primary)" />
+            <text x="180" y="30" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-primary)">文化祭サイト</text>
+            <line x1="180" y1="42" x2="180" y2="60" stroke="var(--outline)" stroke-width="2" />
+            <line x1="65" y1="60" x2="295" y2="60" stroke="var(--outline)" stroke-width="2" />
+            <line x1="65" y1="60" x2="65" y2="80" stroke="var(--outline)" stroke-width="2" />
+            <line x1="180" y1="60" x2="180" y2="80" stroke="var(--outline)" stroke-width="2" />
+            <line x1="295" y1="60" x2="295" y2="80" stroke="var(--outline)" stroke-width="2" />
+            <rect x="20" y="80" width="90" height="30" rx="6" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5" />
+            <text x="65" y="99" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--on-primary-container)">ステージ企画</text>
+            <rect x="135" y="80" width="90" height="30" rx="6" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5" />
+            <text x="180" y="99" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--on-primary-container)">クラス模擬店</text>
+            <rect x="250" y="80" width="90" height="30" rx="6" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5" />
+            <text x="295" y="99" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--on-primary-container)">校内マップ</text>
+          </svg>`
+      },
+      venn: {
+        title: `ベン図（重なり・共通点と相違点）`,
+        desc: `複数の集合が重なる部分と独立した部分を示します。例：情報デザインの要素の重なりや、ターゲット層の共通関心事。`,
+        svg: `
+          <svg viewBox="0 0 360 150" aria-hidden="true">
+            <circle cx="145" cy="75" r="54" fill="var(--primary)" fill-opacity="0.22" stroke="var(--primary)" stroke-width="2" />
+            <circle cx="215" cy="75" r="54" fill="var(--tertiary)" fill-opacity="0.22" stroke="var(--tertiary)" stroke-width="2" />
+            <text x="112" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-primary-container)">見やすさ</text>
+            <text x="112" y="89" text-anchor="middle" font-size="10.5" fill="var(--on-surface-variant)">(視認性)</text>
+            <text x="248" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="var(--secondary)">使いやすさ</text>
+            <text x="248" y="89" text-anchor="middle" font-size="10.5" fill="var(--on-surface-variant)">(操作性)</text>
+            <text x="180" y="72" text-anchor="middle" font-size="12" font-weight="800" fill="var(--on-surface)">良い</text>
+            <text x="180" y="88" text-anchor="middle" font-size="12" font-weight="800" fill="var(--on-surface)">UI/UD</text>
+          </svg>`
+      },
+      matrix: {
+        title: `マトリクス図（2軸による位置づけ・比較）`,
+        desc: `縦軸と横軸の2つの評価基準で項目を4象限に整理し、優先度や特徴を比べます。例：改善アイデアの「効果×コスト」比較。`,
+        svg: `
+          <svg viewBox="0 0 360 150" aria-hidden="true">
+            <line x1="180" y1="16" x2="180" y2="134" stroke="var(--outline)" stroke-width="2" />
+            <line x1="40" y1="75" x2="320" y2="75" stroke="var(--outline)" stroke-width="2" />
+            <text x="180" y="12" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-surface)">効果・大</text>
+            <text x="180" y="146" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-surface-variant)">効果・小</text>
+            <text x="34" y="79" text-anchor="end" font-size="11" font-weight="700" fill="var(--on-surface-variant)">低手間</text>
+            <text x="326" y="79" text-anchor="start" font-size="11" font-weight="700" fill="var(--on-surface-variant)">高手間</text>
+            <rect x="64" y="24" width="102" height="40" rx="6" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5" />
+            <text x="115" y="48" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--on-primary-container)">最優先で改善！</text>
+            <circle cx="240" cy="44" r="14" fill="var(--surface-container)" stroke="var(--outline)" />
+            <text x="240" y="48" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--on-surface)">計画的</text>
+          </svg>`
+      }
+    };
+
+    const GAZE_DATA = {
+      z: {
+        title: `Z型（横書きポスター・Webトップ・広告）`,
+        desc: `視線は「左上 → 右上 → 左下 → 右下」とZ字に動きます。最も伝えたい見出しを左上、行動ボタン（予約・申込）を右下に置くと自然です。`,
+        svg: `
+          <svg viewBox="0 0 320 140" aria-hidden="true">
+            <rect x="16" y="10" width="288" height="120" rx="8" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+            <rect x="30" y="22" width="110" height="22" rx="4" fill="var(--primary-container)"/>
+            <text x="85" y="37" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-primary-container)">1. 見出し（左上）</text>
+            <rect x="205" y="22" width="84" height="22" rx="4" fill="var(--surface-container)"/>
+            <text x="247" y="37" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-surface)">2. 日時</text>
+            <rect x="30" y="94" width="110" height="22" rx="4" fill="var(--surface-container)"/>
+            <text x="85" y="109" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-surface)">3. 補足情報</text>
+            <rect x="205" y="94" width="84" height="22" rx="11" fill="var(--primary)"/>
+            <text x="247" y="109" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-primary)">4. 申込(右下)</text>
+            <polyline points="85,48 247,48 85,90 247,90" fill="none" stroke="var(--warning)" stroke-width="3" stroke-dasharray="5 3" stroke-linecap="round"/>
+          </svg>`
+      },
+      f: {
+        title: `F型（Web記事・検索結果の流し読み）`,
+        desc: `情報量の多いWebページでは、人はまず上の見出しを横に読み、少し下がって2つ目の見出しを読み、あとは左端に沿って縦に視線を落とします。`,
+        svg: `
+          <svg viewBox="0 0 320 140" aria-hidden="true">
+            <rect x="16" y="10" width="288" height="120" rx="8" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+            <rect x="30" y="22" width="240" height="14" rx="3" fill="var(--primary-container)"/>
+            <rect x="30" y="54" width="170" height="12" rx="3" fill="var(--primary-container)"/>
+            <rect x="30" y="84" width="95" height="10" rx="3" fill="var(--surface-container)"/>
+            <rect x="30" y="104" width="85" height="10" rx="3" fill="var(--surface-container)"/>
+            <path d="M40 29 L265 29 M40 29 L40 112 M40 60 L195 60" fill="none" stroke="var(--warning)" stroke-width="3.5" stroke-linecap="round"/>
+            <text x="210" y="108" font-size="11" font-weight="700" fill="var(--on-surface-variant)">左揃え＋小見出しが有効</text>
+          </svg>`
+      },
+      n: {
+        title: `N型（縦書きの新聞・チラシ・書籍）`,
+        desc: `日本語の縦書きでは「右上 → 右下 → 左上 → 左下」と逆N字に視線が移動します。右上に大きな縦書き見出しを配置します。`,
+        svg: `
+          <svg viewBox="0 0 320 140" aria-hidden="true">
+            <rect x="16" y="10" width="288" height="120" rx="8" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+            <rect x="245" y="22" width="38" height="94" rx="4" fill="var(--primary-container)"/>
+            <text x="264" y="72" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-primary-container)">1.見出</text>
+            <rect x="145" y="22" width="70" height="94" rx="4" fill="var(--surface-container)"/>
+            <text x="180" y="72" text-anchor="middle" font-size="11" fill="var(--on-surface)">2.本文</text>
+            <rect x="36" y="22" width="76" height="94" rx="4" fill="var(--surface-container)"/>
+            <text x="74" y="72" text-anchor="middle" font-size="11" fill="var(--on-surface)">3.まとめ</text>
+            <polyline points="264,26 264,110 180,26 74,110" fill="none" stroke="var(--warning)" stroke-width="3" stroke-dasharray="5 3" stroke-linecap="round"/>
+          </svg>`
+      }
+    };
+
+    const PROCESS_STEPS = [
+      {
+        tag: `STEP 1｜問題の発見・明確化`,
+        title: `「誰が・何に困っているか」ゴールをはっきりさせる`,
+        summary: `いきなりデザインソフトや画用紙に向かうのではなく、まず解決すべき問題と伝達の目的を明確にします。`,
+        example: `校内事例：「新入生や来校者が、文化祭当日に『特別教室や購買の場所』『今どこが空いているか』が分からず校内で迷ってしまう問題を解決したい。」`
+      },
+      {
+        tag: `STEP 2｜対象（ペルソナ手法）の想定`,
+        title: `架空の代表的な利用者像「ペルソナ」を具体的に描く`,
+        summary: `「みんな向け」とぼんやり考えるのではなく、年齢・性格・利用状況・困りごとまで具体化した架空の人物像（ペルソナ）を設定し、チームの視点を揃えます。`,
+        example: `ペルソナ例：「初めて本校に来る中学3年生のミカさん（15歳）。スマホで案内を見るが、校舎が広く北館と南館の違いが分からない。混雑を避けてVR体験をしたい。」`
+      },
+      {
+        tag: `STEP 3｜情報の収集・構造化`,
+        title: `必要な情報を集め、優先順位とグループを組み立てる`,
+        summary: `ターゲットにとって本当に必要な情報を洗い出し、不要な情報を削ぎ落とします。関連情報をグループ化し、見出し・要約・詳細の階層構造を決めます。`,
+        example: `構造化例：「最優先は『現在地からのルート』と『各ブースの混雑状況』。運営スタッフの内部連絡番号など来校者に不要な情報は削除する。」`
+      },
+      {
+        tag: `STEP 4｜表現・試作（プロトタイピング）`,
+        title: `レイアウト・配色・UIを決めて試作品を作る`,
+        summary: `構造化した情報を、視線誘導やユニバーサルデザイン（CUD・ピクトグラム・分かりやすいボタン）を取り入れて具体的な試作品（プロトタイプ）に落とし込みます。`,
+        example: `試作例：「紙のラフスケッチ（ワイヤーフレーム）を描き、赤×緑を避けたCUD配色とピクトグラムを使った簡易案内画面を試作する。」`
+      },
+      {
+        tag: `STEP 5｜評価・改善（テストと反復）`,
+        title: `実際に使ってもらい、問題点を見つけて改善を繰り返す`,
+        summary: `想定対象者に近い人に試作品を使ってもらい（ユーザビリティテスト）、迷う場所や誤操作を観察します。課題が見つかればStep 3やStep 4に戻って改善します。`,
+        example: `改善例：「実際に中学生に見てもらったところ『北館2F』の文字が小さく見落とされたため、階層表示を大きく色分けし直して再テストした。」`
+      }
+    ];
+
+    const CONTRAST_PRESETS = {
+      1: { fg: [144, 213, 224], bg: [255, 255, 255], label: `白背景 × 薄い水色文字`, advice: `明度差が小さすぎて、晴れた屋外や視力の弱い人にはほとんど読めません。文字色をもっと濃くしましょう。` },
+      2: { fg: [255, 255, 255], bg: [255, 241, 118], label: `黄色背景 × 白文字`, advice: `黄色はもともと明るい色のため、白文字を重ねると境界が溶けて非常に読みづらくなります。黄色背景には黒・濃紺の文字を使います。` },
+      3: { fg: [255, 255, 255], bg: [27, 43, 51], label: `濃紺背景 × 白文字`, advice: `非常に高いコントラスト（AAA基準合格）で、タイトルや重要ボタンでくっきり読みやすい組み合わせです。` },
+      4: { fg: [255, 255, 255], bg: [15, 124, 138], label: `ティール背景 × 白文字`, advice: `WCAG AA基準（4.5:1以上）を満たすさわやかで視認性の高い配色です。ボタンや見出し帯に適しています。` },
+      5: { fg: [10, 85, 96], bg: [241, 247, 248], label: `淡い水色背景 × 濃青緑文字`, advice: `非常に高いコントラストを保ちつつ、画面全体のまぶしさを抑えた目に優しい情報パネル向け配色です。` },
+      6: { fg: [47, 168, 79], bg: [217, 56, 41], label: `赤背景 × 緑文字`, advice: `コントラスト比が極めて低いだけでなく、色覚多様性（P型・D型）の環境ではほぼ同じ色に見えて文字が消えてしまう最悪の組み合わせです。` }
+    };
+
+    const QUIZ_QUESTIONS = [
+      {
+        q: `ある期間におけるSNS利用者数の「時間経過による変化の傾向」を伝えたいとき、最も適切なグラフはどれですか？`,
+        options: [
+          `棒グラフ`,
+          `折れ線グラフ`,
+          `円グラフ`,
+          `散布図`
+        ],
+        answer: 1,
+        explanation: `時間経過による推移や変化の傾向を直感的に表すには「折れ線グラフ」が最適です。棒グラフは項目どうしの大小比較、円グラフは全体に対する割合、散布図は2変数の相関関係に向いています。`
+      },
+      {
+        q: `情報デザインのレイアウトにおいて、関連する情報どうしを近くに配置し、異なるグループとの間に余白を設ける工夫（近接）の主な目的は何ですか？`,
+        options: [
+          `ページの余白をなくして文字数を増やすため`,
+          `情報のまとまりと関係性を一目で理解しやすくするため`,
+          `印刷時のインク消費量を増やすため`,
+          `すべての文章を中央揃えにするため`
+        ],
+        answer: 1,
+        explanation: `関連する情報を近づけてグループ化（近接）し、余白で区切ることで、受け手は「どこまでが同じ話題か」を瞬時に構造として把握できるようになります。`
+      },
+      {
+        q: `「バリアフリー」と比較したときの「ユニバーサルデザイン（UD）」の特徴として、最も適切な説明はどれですか？`,
+        options: [
+          `障害のある人専用の施設や装置を後から追加で設置すること`,
+          `年齢・障害・言語などの違いにかかわらず、最初から多くの人が使いやすいように設計すること`,
+          `製品のデザインをすべてモノクロ（白黒）に統一すること`,
+          `熟練した専門家だけが操作できるように高度な機能だけを残すこと`
+        ],
+        answer: 1,
+        explanation: `バリアフリーは特定の障壁を「後から取り除く」考え方であるのに対し、ユニバーサルデザインは「最初からすべての人にとって使いやすく設計する」考え方です。`
+      },
+      {
+        q: `カラーユニバーサルデザイン（CUD）に配慮した図表や案内画面の工夫として、正しいものはどれですか？`,
+        options: [
+          `赤色と緑色だけを使って「危険」と「安全」を区別する`,
+          `色だけで意味を伝えず、形・模様（斜線や点線）・文字ラベルなどを併用する`,
+          `薄い灰色の背景に白色の細い文字を使って柔らかい印象にする`,
+          `できるだけ多くの鮮やかな原色（7色以上）を狭い場所に並べる`
+        ],
+        answer: 1,
+        explanation: `P型・D型などの色覚特性やモノクロ印刷でも情報が正確に伝わるよう、色だけに頼らず「形・模様・線種・文字ラベル」を併用し、十分なコントラストを確保するのがCUDの基本です。`
+      },
+      {
+        q: `UI（ユーザインタフェース）とUX（ユーザエクスペリエンス）、および誤操作防止の設計に関する説明として、最も適切なものはどれですか？`,
+        options: [
+          `UIは利用者が得る満足体験の全体であり、UXは画面のボタンそのものを指す`,
+          `UIは利用者とシステムの接点（画面やボタン等）であり、使いやすいUIが優れたUXにつながる`,
+          `誤操作を防ぐには、「決定」と「全削除」のボタンを同じ色・同じ大きさで隣に並べるとよい`,
+          `入力エラーが起きたときは、「エラー」とだけ表示して理由は書かない方がすっきりする`
+        ],
+        answer: 1,
+        explanation: `UI（接点）を使いやすく設計し、重要操作の確認や「元に戻す（Undo）」、具体的なエラー案内を取り入れることで、利用者の体験全体であるUX（満足度）が高まります。`
+      },
+      {
+        q: `情報デザインによる問題解決の流れにおいて、架空の典型的な利用者像を具体的に設定する「ペルソナ手法」を行う主な目的は何ですか？`,
+        options: [
+          `開発者自身の好みだけで配色やボタン配置を素早く決めるため`,
+          `「誰のどんな困りごとを解決するか」という視点を具体化し、設計の判断基準を共有するため`,
+          `試作品を作った後のユーザビリティテストを完全に省略するため`,
+          `対象者を1人に限定して、他のすべての人の利用を禁止するため`
+        ],
+        answer: 1,
+        explanation: `ペルソナを設定することで「平均的な誰か」という曖昧な想定をなくし、具体的な利用場面や困りごとに基づいて情報収集・構造化・UI設計を一貫して判断できるようになります。`
+      }
+    ];
+
+    /* =====================================================================
+       Interactive Functions
+       ===================================================================== */
+    function selectDiagram(type) {
+      if (!DIAGRAM_DATA[type]) return;
+      appState.diagramType = type;
+
+      const keys = ['flow', 'tree', 'venn', 'matrix'];
+      keys.forEach(function (k) {
+        const btn = document.getElementById('diag-btn-' + k);
+        if (btn) {
+          btn.classList.toggle('active', k === type);
+        }
+      });
+
+      const stage = document.getElementById('diagram-stage');
+      if (stage) {
+        const item = DIAGRAM_DATA[type];
+        stage.innerHTML = item.svg +
+          `<div style="font-weight:700; color:var(--on-surface);">` + item.title + `</div>` +
+          `<p class="card-body" style="font-size:0.92rem;">` + item.desc + `</p>`;
+      }
+      saveState();
+    }
+
+    function selectGaze(type) {
+      if (!GAZE_DATA[type]) return;
+      appState.gazeType = type;
+
+      ['z', 'f', 'n'].forEach(function (k) {
+        const btn = document.getElementById('gaze-btn-' + k);
+        if (btn) {
+          btn.classList.toggle('active', k === type);
+        }
+      });
+
+      const stage = document.getElementById('gaze-stage');
+      if (stage) {
+        const item = GAZE_DATA[type];
+        stage.innerHTML = item.svg +
+          `<div style="font-weight:700; color:var(--on-surface);">` + item.title + `</div>` +
+          `<p class="card-body" style="font-size:0.92rem;">` + item.desc + `</p>`;
+      }
+      saveState();
+    }
+
+    function selectProcessStep(idx) {
+      if (idx < 0 || idx >= PROCESS_STEPS.length) return;
+      appState.processStep = idx;
+
+      for (let i = 0; i < PROCESS_STEPS.length; i++) {
+        const btn = document.getElementById('proc-btn-' + i);
+        if (btn) {
+          const active = (i === idx);
+          btn.classList.toggle('active', active);
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        }
+      }
+
+      const card = document.getElementById('process-detail-card');
+      if (card) {
+        const step = PROCESS_STEPS[idx];
+        card.innerHTML =
+          `<div class="card-title">` +
+          `<span>` + step.tag + `：` + step.title + `</span>` +
+          `<span class="chip">Step ` + (idx + 1) + ` / 5</span>` +
+          `</div>` +
+          `<p class="card-body">` + step.summary + `</p>` +
+          `<div class="callout" style="margin-top: var(--space-md);">` +
+          `<strong>高校生プロジェクトでの具体例</strong>` +
+          `<p>` + step.example + `</p>` +
+          `</div>`;
+      }
+      saveState();
+    }
+
+    function toggleLabFix() {
+      const l = document.getElementById('chk-fix-layout');
+      const c = document.getElementById('chk-fix-contrast');
+      const u = document.getElementById('chk-fix-cud');
+      const s = document.getElementById('chk-fix-safety');
+      if (!l || !c || !u || !s) return;
+
+      appState.labFixes.layout = l.checked;
+      appState.labFixes.contrast = c.checked;
+      appState.labFixes.cud = u.checked;
+      appState.labFixes.safety = s.checked;
+
+      applyLabView();
+      saveState();
+    }
+
+    function setAllLabFixes(enable) {
+      appState.labFixes.layout = enable;
+      appState.labFixes.contrast = enable;
+      appState.labFixes.cud = enable;
+      appState.labFixes.safety = enable;
+
+      const l = document.getElementById('chk-fix-layout');
+      const c = document.getElementById('chk-fix-contrast');
+      const u = document.getElementById('chk-fix-cud');
+      const s = document.getElementById('chk-fix-safety');
+      if (l) l.checked = enable;
+      if (c) c.checked = enable;
+      if (u) u.checked = enable;
+      if (s) s.checked = enable;
+
+      applyLabView();
+      saveState();
+    }
+
+    function applyLabView() {
+      const fixes = appState.labFixes;
+      const mockup = document.getElementById('lab-mockup');
+      if (mockup) {
+        mockup.classList.toggle('fix-layout', fixes.layout);
+        mockup.classList.toggle('fix-contrast', fixes.contrast);
+        mockup.classList.toggle('fix-cud', fixes.cud);
+        mockup.classList.toggle('fix-safety', fixes.safety);
+      }
+
+      const rowMap = [
+        ['row-fix-layout', fixes.layout],
+        ['row-fix-contrast', fixes.contrast],
+        ['row-fix-cud', fixes.cud],
+        ['row-fix-safety', fixes.safety]
+      ];
+      rowMap.forEach(function (pair) {
+        const el = document.getElementById(pair[0]);
+        if (el) el.classList.toggle('is-on', pair[1]);
+      });
+
+      const d1 = document.getElementById('mock-dot-1');
+      const d2 = document.getElementById('mock-dot-2');
+      if (d1) d1.textContent = fixes.cud ? `○` : ``;
+      if (d2) d2.textContent = fixes.cud ? `×` : ``;
+
+      const count = (fixes.layout ? 1 : 0) + (fixes.contrast ? 1 : 0) + (fixes.cud ? 1 : 0) + (fixes.safety ? 1 : 0);
+      const badge = document.getElementById('lab-fix-badge');
+      if (badge) {
+        badge.textContent = `改善度：` + count + ` / 4`;
+        badge.setAttribute('data-status', count === 4 ? 'ok' : (count > 0 ? 'info' : 'warn'));
+      }
+
+      const headerLab = document.getElementById('header-lab-score');
+      if (headerLab) headerLab.textContent = count + ` / 4`;
+
+      const explainText = document.getElementById('lab-explain-text');
+      const explainBox = document.getElementById('lab-explain-box');
+      if (explainText && explainBox) {
+        if (count === 0) {
+          explainBox.querySelector('strong').textContent = `現在の状態（Before）：問題点がたくさん！`;
+          explainText.textContent = `文字と背景のコントラストが弱く、情報が1か所に詰め込まれて視線が定まりません。さらに「空き/満席」が赤と緑の丸だけで区別され、予約ボタンと全削除ボタンも同じ赤色で隣り合っているため誤操作が起きやすい状態です。`;
+        } else if (count < 4) {
+          explainBox.querySelector('strong').textContent = `改善進行中（` + count + ` / 4 適用）：変化を見比べよう！`;
+          const notes = [];
+          if (fixes.layout) notes.push(`情報のグループ化と余白で日時・場所がすぐ見つかるようになりました`);
+          if (fixes.contrast) notes.push(`高いコントラストで見出しと文字がはっきり読めます`);
+          if (fixes.cud) notes.push(`色覚を問わず空き/満席を形と文字で確実に識別できます`);
+          if (fixes.safety) notes.push(`予約ボタンと削除ボタンが離れ、誤タップしにくくなりました`);
+          explainText.textContent = notes.join(`。`) + `。残りのスイッチも試してみましょう。`;
+        } else {
+          explainBox.querySelector('strong').textContent = `完全改善（After）：誰もが迷わず安全に使えるUIが完成！`;
+          explainText.textContent = `情報の整理（近接・階層）、十分なコントラスト比、色＋形・文字のCUD対応、誤操作を防ぐボタン設計のすべてが揃い、誰にとっても分かりやすく安心な画面になりました。`;
+        }
+      }
+    }
+
+    function triggerMockAction(action) {
+      const fb = document.getElementById('mock-feedback');
+      if (!fb) return;
+      fb.classList.add('show');
+      if (action === 'reserve') {
+        fb.textContent = `「11:00の回」の予約確認画面へ進みます（安全な主操作）。`;
+      } else {
+        if (appState.labFixes.safety) {
+          fb.textContent = `削除操作が押されました。改善後は「本当にすべての予約を削除しますか？」という確認ステップを挟んで誤削除を防ぎます。`;
+        } else {
+          fb.textContent = `注意！改善前は予約ボタンと色・位置が近いため、うっかり全削除を押してしまう危険があります。`;
+        }
+      }
+    }
+
+    function setVisionMode(mode) {
+      appState.visionMode = mode;
+      ['c', 'p', 'd', 'low'].forEach(function (m) {
+        const btn = document.getElementById('vis-btn-' + m);
+        if (btn) btn.classList.toggle('active', m === mode);
+      });
+
+      const box = document.getElementById('cud-preview-box');
+      if (box) {
+        box.classList.remove('vision-p', 'vision-d', 'vision-low');
+        if (mode === 'p') box.classList.add('vision-p');
+        if (mode === 'd') box.classList.add('vision-d');
+        if (mode === 'low') box.classList.add('vision-low');
+      }
+      updateCudCaption();
+      saveState();
+    }
+
+    function setCudImproved(improved) {
+      appState.cudImproved = improved;
+      const btnNg = document.getElementById('cud-btn-ng');
+      const btnOk = document.getElementById('cud-btn-ok');
+      if (btnNg) btnNg.classList.toggle('active', !improved);
+      if (btnOk) btnOk.classList.toggle('active', improved);
+
+      renderCudSvgs();
+      updateCudCaption();
+      saveState();
+    }
+
+    function renderCudSvgs() {
+      const mapSvg = document.getElementById('cud-map-svg');
+      const chartSvg = document.getElementById('cud-chart-svg');
+      const ok = appState.cudImproved;
+
+      const c1 = ok ? `var(--sim-ok-blue)` : `var(--sim-ng-red)`;
+      const c2 = ok ? `var(--sim-ok-orange)` : `var(--sim-ng-green)`;
+
+      if (mapSvg) {
+        if (!ok) {
+          mapSvg.innerHTML =
+            `<line x1="25" y1="45" x2="315" y2="45" stroke="` + c1 + `" stroke-width="7" stroke-linecap="round"/>` +
+            `<line x1="25" y1="100" x2="315" y2="100" stroke="` + c2 + `" stroke-width="7" stroke-linecap="round"/>` +
+            `<circle cx="95" cy="45" r="7" fill="var(--background)" stroke="` + c1 + `" stroke-width="3"/>` +
+            `<circle cx="235" cy="45" r="7" fill="var(--background)" stroke="` + c1 + `" stroke-width="3"/>` +
+            `<circle cx="95" cy="100" r="7" fill="var(--background)" stroke="` + c2 + `" stroke-width="3"/>` +
+            `<circle cx="235" cy="100" r="7" fill="var(--background)" stroke="` + c2 + `" stroke-width="3"/>` +
+            `<text x="25" y="25" font-size="11" font-weight="700" fill="var(--on-surface)">中央線 / 山手線（色だけの凡例：赤・緑）</text>` +
+            `<rect x="25" y="124" width="12" height="12" fill="` + c1 + `"/><text x="42" y="134" font-size="11" fill="var(--on-surface)">急行線</text>` +
+            `<rect x="130" y="124" width="12" height="12" fill="` + c2 + `"/><text x="147" y="134" font-size="11" fill="var(--on-surface)">各駅線</text>`;
+        } else {
+          mapSvg.innerHTML =
+            `<line x1="25" y1="45" x2="315" y2="45" stroke="` + c1 + `" stroke-width="7" stroke-linecap="round"/>` +
+            `<line x1="25" y1="100" x2="315" y2="100" stroke="` + c2 + `" stroke-width="7" stroke-dasharray="14 6" stroke-linecap="round"/>` +
+            `<circle cx="95" cy="45" r="9" fill="` + c1 + `"/>` +
+            `<text x="95" y="49" text-anchor="middle" font-size="10" font-weight="800" fill="var(--on-primary)">A</text>` +
+            `<circle cx="235" cy="45" r="9" fill="` + c1 + `"/>` +
+            `<text x="235" y="49" text-anchor="middle" font-size="10" font-weight="800" fill="var(--on-primary)">A</text>` +
+            `<rect x="86" y="91" width="18" height="18" rx="3" fill="` + c2 + `"/>` +
+            `<text x="95" y="104" text-anchor="middle" font-size="10" font-weight="800" fill="var(--on-primary)">B</text>` +
+            `<rect x="226" y="91" width="18" height="18" rx="3" fill="` + c2 + `"/>` +
+            `<text x="235" y="104" text-anchor="middle" font-size="10" font-weight="800" fill="var(--on-primary)">B</text>` +
+            `<text x="25" y="25" font-size="11" font-weight="700" fill="var(--on-surface)">CUD対応：青・実線・●A ／ 橙・破線・■B</text>` +
+            `<text x="25" y="135" font-size="11" font-weight="700" fill="var(--on-surface)">●A線（急行・実線） ／ ■B線（各駅・破線）</text>`;
+        }
+      }
+
+      if (chartSvg) {
+        if (!ok) {
+          chartSvg.innerHTML =
+            `<line x1="30" y1="115" x2="315" y2="115" stroke="var(--outline)" stroke-width="1.5"/>` +
+            `<rect x="55" y="45" width="32" height="70" fill="` + c1 + `"/>` +
+            `<rect x="92" y="65" width="32" height="50" fill="` + c2 + `"/>` +
+            `<rect x="175" y="30" width="32" height="85" fill="` + c1 + `"/>` +
+            `<rect x="212" y="55" width="32" height="60" fill="` + c2 + `"/>` +
+            `<text x="89" y="132" text-anchor="middle" font-size="11" fill="var(--on-surface)">前半</text>` +
+            `<text x="209" y="132" text-anchor="middle" font-size="11" fill="var(--on-surface)">後半</text>` +
+            `<rect x="255" y="20" width="12" height="12" fill="` + c1 + `"/><text x="272" y="30" font-size="11" fill="var(--on-surface)">A組</text>` +
+            `<rect x="255" y="40" width="12" height="12" fill="` + c2 + `"/><text x="272" y="50" font-size="11" fill="var(--on-surface)">B組</text>`;
+        } else {
+          chartSvg.innerHTML =
+            `<defs><pattern id="stripe-pat" width="6" height="6" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="` + c2 + `"/><line x1="0" y1="0" x2="0" y2="6" stroke="var(--background)" stroke-width="2.5"/></pattern></defs>` +
+            `<line x1="30" y1="115" x2="315" y2="115" stroke="var(--outline)" stroke-width="1.5"/>` +
+            `<rect x="55" y="45" width="32" height="70" fill="` + c1 + `" rx="3"/>` +
+            `<text x="71" y="39" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--on-surface)">A:70</text>` +
+            `<rect x="92" y="65" width="32" height="50" fill="url(#stripe-pat)" stroke="` + c2 + `" stroke-width="1.5" rx="3"/>` +
+            `<text x="108" y="59" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--on-surface)">B:50</text>` +
+            `<rect x="175" y="30" width="32" height="85" fill="` + c1 + `" rx="3"/>` +
+            `<text x="191" y="24" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--on-surface)">A:85</text>` +
+            `<rect x="212" y="55" width="32" height="60" fill="url(#stripe-pat)" stroke="` + c2 + `" stroke-width="1.5" rx="3"/>` +
+            `<text x="228" y="49" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--on-surface)">B:60</text>` +
+            `<text x="89" y="132" text-anchor="middle" font-size="11" fill="var(--on-surface)">前半</text>` +
+            `<text x="209" y="132" text-anchor="middle" font-size="11" fill="var(--on-surface)">後半</text>` +
+            `<rect x="255" y="20" width="12" height="12" fill="` + c1 + `"/><text x="272" y="30" font-size="11" fill="var(--on-surface)">A組</text>` +
+            `<rect x="255" y="40" width="12" height="12" fill="url(#stripe-pat)" stroke="` + c2 + `"/><text x="272" y="50" font-size="11" fill="var(--on-surface)">B組</text>`;
+        }
+      }
+    }
+
+    function updateCudCaption() {
+      const el = document.getElementById('cud-sim-caption');
+      if (!el) return;
+      const mode = appState.visionMode;
+      const ok = appState.cudImproved;
+      if (!ok && (mode === 'p' || mode === 'd')) {
+        el.textContent = `注目！P型・D型シミュレーションに切り替えると、「赤の線・棒」と「緑の線・棒」がほぼ同じ黄土色に見えて区別できなくなります。これが色だけに頼るデザインの危険性です。`;
+      } else if (ok && (mode === 'p' || mode === 'd')) {
+        el.textContent = `CUD対策後なら、P型・D型でも青とオレンジの色相差に加えて「実線/破線」「●A/■B」「斜線模様・直接ラベル」があるため、100%迷わず見分けられます！`;
+      } else if (mode === 'low') {
+        el.textContent = `ロービジョン（ぼやけ・コントラスト低下）の環境では、細い文字や色の違いがぼやけます。直接ラベルと太い記号・明度差が助けになります。`;
+      } else {
+        el.textContent = ok
+          ? `C型（一般色覚）でも、形・線種・模様・直接ラベルがあると情報の読み取りスピードが格段に上がります。`
+          : `C型（一般色覚）では赤と緑がくっきり見えますが、色覚モードを「P型」「D型」に切り替えて違いを確かめてみてください。`;
+      }
+    }
+
+    function getRelativeLuminance(rgb) {
+      const srgb = rgb.map(function (v) {
+        const c = v / 255;
+        return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+      });
+      return 0.2126 * srgb[0] + 0.7152 * srgb[1] + 0.0722 * srgb[2];
+    }
+
+    function selectContrastPreset(id) {
+      if (!CONTRAST_PRESETS[id]) return;
+      appState.contrastPreset = id;
+
+      [1, 2, 3, 4, 5, 6].forEach(function (k) {
+        const btn = document.getElementById('cp-btn-' + k);
+        if (btn) btn.classList.toggle('active', k === id);
+      });
+
+      const preset = CONTRAST_PRESETS[id];
+      const l1 = getRelativeLuminance(preset.fg);
+      const l2 = getRelativeLuminance(preset.bg);
+      const ratio = (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+      const ratioRounded = ratio.toFixed(2);
+
+      const sampleCard = document.getElementById('contrast-sample-card');
+      if (sampleCard) {
+        sampleCard.className = 'contrast-sample-card p' + id;
+      }
+      const ratioEl = document.getElementById('contrast-ratio-value');
+      if (ratioEl) ratioEl.textContent = ratioRounded + ` : 1`;
+
+      const badge = document.getElementById('contrast-grade-badge');
+      if (badge) {
+        if (ratio >= 7.0) {
+          badge.textContent = `AAA 合格（極めて読みやすい）`;
+          badge.setAttribute('data-status', 'ok');
+        } else if (ratio >= 4.5) {
+          badge.textContent = `AA 合格（通常文字で推奨）`;
+          badge.setAttribute('data-status', 'ok');
+        } else if (ratio >= 3.0) {
+          badge.textContent = `通常文字は不合格（大きい見出しのみ可）`;
+          badge.setAttribute('data-status', 'warn');
+        } else {
+          badge.textContent = `不合格（読みにくく要改善）`;
+          badge.setAttribute('data-status', 'alert');
+        }
+      }
+
+      const advice = document.getElementById('contrast-advice');
+      if (advice) advice.textContent = preset.label + `：` + preset.advice;
+
+      saveState();
+    }
+
+    /* =====================================================================
+       Quiz Logic
+       ===================================================================== */
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      if (!container) return;
+
+      let html = ``;
+      QUIZ_QUESTIONS.forEach(function (item, qIdx) {
+        const chosen = appState.quizAnswers[qIdx];
+        const isAnswered = (typeof chosen === 'number');
+        const isCorrect = isAnswered && chosen === item.answer;
+
+        html += `<article class="quiz-card">`;
+        html += `<div class="quiz-q-head"><span class="quiz-q-num">Q` + (qIdx + 1) + `</span><h3 class="quiz-q-text">` + item.q + `</h3></div>`;
+        html += `<div class="quiz-options">`;
+
+        item.options.forEach(function (opt, oIdx) {
+          let cls = `quiz-opt-btn`;
+          if (isAnswered) {
+            if (oIdx === item.answer) cls += ` correct`;
+            else if (oIdx === chosen) cls += ` wrong`;
+          }
+          const dis = isAnswered ? ` disabled` : ``;
+          html += `<button type="button" class="` + cls + `"` + dis + ` onclick="answerQuiz(` + qIdx + `, ` + oIdx + `)">` +
+                  `<span>` + (oIdx + 1) + `. ` + opt + `</span></button>`;
+        });
+
+        html += `</div>`;
+        if (isAnswered) {
+          const fbCls = isCorrect ? `quiz-feedback show is-correct` : `quiz-feedback show is-wrong`;
+          const prefix = isCorrect ? `正解！ ` : `不正解…（正解は ` + (item.answer + 1) + `. ` + item.options[item.answer] + `） `;
+          html += `<div class="` + fbCls + `"><strong>` + prefix + `</strong>` + item.explanation + `</div>`;
+        } else {
+          html += `<div class="quiz-feedback"></div>`;
+        }
+        html += `</article>`;
+      });
+
+      container.innerHTML = html;
+      updateQuizSummary();
+    }
+
+    function answerQuiz(qIdx, optIdx) {
+      if (typeof appState.quizAnswers[qIdx] === 'number') return;
+      appState.quizAnswers[qIdx] = optIdx;
+      renderQuiz();
+      saveState();
+    }
+
+    function resetQuiz(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `もう一度クリックでリセット`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.textContent = `クイズをやり直す`;
+      }
+      appState.quizAnswers = {};
+      renderQuiz();
+      saveState();
+    }
+
+    function updateQuizSummary() {
+      let answered = 0;
+      let correct = 0;
+      QUIZ_QUESTIONS.forEach(function (item, qIdx) {
+        const ans = appState.quizAnswers[qIdx];
+        if (typeof ans === 'number') {
+          answered++;
+          if (ans === item.answer) correct++;
+        }
+      });
+
+      const scoreText = document.getElementById('quiz-score-text');
+      const progText = document.getElementById('quiz-progress-text');
+      const headerQuiz = document.getElementById('header-quiz-score');
+      if (scoreText) scoreText.textContent = correct + ` / ` + QUIZ_QUESTIONS.length;
+      if (progText) progText.textContent = `（回答済み ` + answered + ` / ` + QUIZ_QUESTIONS.length + ` 問）`;
+      if (headerQuiz) headerQuiz.textContent = correct + ` / ` + QUIZ_QUESTIONS.length;
+    }
+
+    /* =====================================================================
+       Persistence via notebookAppApi
+       ===================================================================== */
+    async function saveState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        // Ignore persistence errors silently in non-hosted previews
+      }
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (saved.diagramType && DIAGRAM_DATA[saved.diagramType]) appState.diagramType = saved.diagramType;
+            if (saved.gazeType && GAZE_DATA[saved.gazeType]) appState.gazeType = saved.gazeType;
+            if (typeof saved.processStep === 'number') appState.processStep = saved.processStep;
+            if (saved.labFixes && typeof saved.labFixes === 'object') {
+              appState.labFixes.layout = Boolean(saved.labFixes.layout);
+              appState.labFixes.contrast = Boolean(saved.labFixes.contrast);
+              appState.labFixes.cud = Boolean(saved.labFixes.cud);
+              appState.labFixes.safety = Boolean(saved.labFixes.safety);
+            }
+            if (saved.visionMode) appState.visionMode = saved.visionMode;
+            if (typeof saved.cudImproved === 'boolean') appState.cudImproved = saved.cudImproved;
+            if (typeof saved.contrastPreset === 'number') appState.contrastPreset = saved.contrastPreset;
+            if (saved.quizAnswers && typeof saved.quizAnswers === 'object') {
+              appState.quizAnswers = saved.quizAnswers;
+            }
+          }
+        }
+      } catch (e) {
+        // Proceed with defaults
+      }
+
+      // Sync checkboxes from restored state
+      const l = document.getElementById('chk-fix-layout');
+      const c = document.getElementById('chk-fix-contrast');
+      const u = document.getElementById('chk-fix-cud');
+      const s = document.getElementById('chk-fix-safety');
+      if (l) l.checked = appState.labFixes.layout;
+      if (c) c.checked = appState.labFixes.contrast;
+      if (u) u.checked = appState.labFixes.cud;
+      if (s) s.checked = appState.labFixes.safety;
+
+      selectDiagram(appState.diagramType);
+      selectGaze(appState.gazeType);
+      selectProcessStep(appState.processStep);
+      applyLabView();
+      setVisionMode(appState.visionMode);
+      setCudImproved(appState.cudImproved);
+      selectContrastPreset(appState.contrastPreset);
+      renderQuiz();
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
