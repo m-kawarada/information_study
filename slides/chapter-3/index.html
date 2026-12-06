@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第3章 コンピュータを活用する｜解説スライド一覧</title>
+</head>
+<body>
+  <main class="chapter-index">
+    <a class="back-link" href="../../index.html">学習ポータルへ戻る</a>
+
+    <header class="chapter-header">
+      <p class="chapter-kicker">CHAPTER 03</p>
+      <h1>コンピュータを活用する</h1>
+      <p>コンピュータの仕組みからプログラミング、モデル化・シミュレーションまで、全10単元と補足資料をまとめています。</p>
+    </header>
+
+    <section aria-labelledby="core-heading">
+      <h2 id="core-heading">基本の10単元</h2>
+      <div class="slide-grid">
+        <a class="slide-card" href="lesson-21.html"><span>21</span><strong>コンピュータとは何か</strong><small>入力・出処理・記憶・出力と五大装置</small></a>
+        <a class="slide-card" href="lesson-22.html"><span>22</span><strong>ソフトウェアの仕組み</strong><small>プログラム言語とOSの役割</small></a>
+        <a class="slide-card" href="lesson-23.html"><span>23</span><strong>演算の仕組みとコンピュータの限界</strong><small>2進数、演算、誤差のしくみ</small></a>
+        <a class="slide-card" href="lesson-24.html"><span>24</span><strong>アルゴリズムの表現</strong><small>フローチャートと疑似言語</small></a>
+        <a class="slide-card" href="lesson-25.html"><span>25</span><strong>プログラムの基本構造1</strong><small>変数、演算子、順次処理</small></a>
+        <a class="slide-card" href="lesson-26.html"><span>26</span><strong>プログラムの基本構造2</strong><small>条件分岐と繰り返し</small></a>
+        <a class="slide-card" href="lesson-27.html"><span>27</span><strong>プログラミングの工夫</strong><small>リスト、入れ子、プログラムの構造化</small></a>
+        <a class="slide-card" href="lesson-28.html"><span>28</span><strong>発展的なプログラム</strong><small>乱数、関数、APIの活用</small></a>
+        <a class="slide-card" href="lesson-29.html"><span>29</span><strong>モデル化とシミュレーション</strong><small>現実を単純化して未来を予測する</small></a>
+        <a class="slide-card" href="lesson-30.html"><span>30</span><strong>シミュレーションの活用</strong><small>確率実験と活用場面のメリット・限界</small></a>
+      </div>
+    </section>
+
+    <section aria-labelledby="extra-heading">
+      <h2 id="extra-heading">補足資料</h2>
+      <a class="slide-card slide-card-wide" href="lesson-other3.html">
+        <span>補足</span>
+        <strong>重要資料1〜5</strong>
+        <small>CPUとメモリ、処理能力、足し算回路、チューリングテスト、自動運転</small>
+      </a>
+    </section>
+  </main>
+
+  <style>
+    :root {
+      --ink: #1d2440;
+      --muted: #5f6685;
+      --line: #dcdff2;
+      --paper: #f7f8ff;
+      --white: #ffffff;
+      --grape: #7758a5;
+      --grape-dark: #5b3f82;
+      --grape-soft: #eee8fa;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Noto Sans JP", "Yu Gothic", sans-serif;
+    }
+    .chapter-index {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 32px 0 64px;
+    }
+    .back-link {
+      display: inline-flex;
+      min-height: 44px;
+      align-items: center;
+      color: var(--grape-dark);
+      font-weight: 800;
+    }
+    .chapter-header {
+      margin: 16px 0 32px;
+      padding: 32px;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: var(--white);
+    }
+    .chapter-kicker {
+      margin: 0 0 8px;
+      color: var(--grape);
+      font-weight: 900;
+      letter-spacing: 0.08em;
+    }
+    h1, h2, p { line-height: 1.5; }
+    h1 { margin: 0 0 8px; font-size: clamp(28px, 5vw, 44px); }
+    h2 { margin: 0 0 16px; }
+    .chapter-header p:last-child { max-width: 760px; margin: 0; color: var(--muted); }
+    section { margin-top: 28px; }
+    .slide-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .slide-card {
+      display: grid;
+      grid-template-columns: 52px 1fr;
+      align-content: center;
+      column-gap: 12px;
+      min-height: 132px;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--white);
+      color: var(--ink);
+      text-decoration: none;
+      transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+    }
+    .slide-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--grape);
+      box-shadow: 0 10px 24px rgb(91 63 130 / 12%);
+    }
+    .slide-card:focus-visible {
+      outline: 3px solid var(--grape);
+      outline-offset: 3px;
+    }
+    .slide-card > span {
+      grid-row: 1 / span 2;
+      display: grid;
+      place-items: center;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--grape-soft);
+      color: var(--grape-dark);
+      font-size: 13px;
+      font-weight: 900;
+    }
+    .slide-card strong { align-self: end; font-size: 18px; }
+    .slide-card small { align-self: start; margin-top: 6px; color: var(--muted); }
+    .slide-card-wide { grid-template-columns: 52px 1fr; max-width: 560px; }
+    @media (max-width: 680px) {
+      .chapter-index { width: min(100% - 24px, 1120px); padding-top: 20px; }
+      .chapter-header { padding: 22px; }
+      .slide-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</body>
+</html>
