@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="artifact-type" content="narrative">
-  <meta name="design-style" content="showroom">
+  <meta name="design-style" content="sticker">
   <title>情報Ⅰ｜第4章 33-34 インターネットの仕組みとサービス</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..900;1,9..40,400..900&family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js" defer></script>
   <style>
     :root {
@@ -1389,6 +1389,246 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 0.5rem;
+    }
+
+  
+    /* ===== Sticker Design Unification (aligned with lesson-31-32.html) ===== */
+    :root {
+      --font-headline: 'Noto Sans JP', 'DM Sans', sans-serif;
+      --font-body: 'Noto Sans JP', 'DM Sans', sans-serif;
+      --font-label: 'Noto Sans JP', 'DM Sans', sans-serif;
+      --font-mono: 'JetBrains Mono', 'Noto Sans JP', monospace;
+      --rounded-sm: 0.75rem;
+      --rounded: 1.25rem;
+      --rounded-md: 1rem;
+      --rounded-lg: 2rem;
+      --rounded-full: 9999px;
+      --sticker-shadow: 0 6px 20px rgb(194 89 0 / 0.13);
+      --sticker-shadow-deep: 0 12px 28px rgb(194 89 0 / 0.22);
+      --sticker-shadow-teal: 0 6px 20px rgb(15 118 110 / 0.14);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    body {
+      background-color: var(--background) !important;
+      font-family: var(--font-body) !important;
+    }
+
+    /* Sticker Hero Card (replaces full-width Showroom/Vitals header band) */
+    header.site-header,
+    header.hero-header {
+      max-width: 1120px;
+      margin: 1.5rem auto 0;
+      padding: 2rem 2.25rem !important;
+      background: var(--surface-container-low) !important;
+      border-radius: 2rem !important;
+      border: 1.5px solid var(--outline-variant) !important;
+      box-shadow: var(--sticker-shadow) !important;
+    }
+    header.site-header > .container,
+    header.hero-header > .hero-inner {
+      padding-inline: 0 !important;
+      max-width: none !important;
+    }
+    @media (max-width: 640px) {
+      header.site-header,
+      header.hero-header {
+        margin: 1rem 0.75rem 0;
+        padding: 1.5rem 1.25rem !important;
+        border-radius: 1.5rem !important;
+      }
+    }
+
+    /* Left-aligned bold Sticker typography & pill kickers */
+    .headline-stack,
+    .hero-stack,
+    .section-header {
+      text-align: left !important;
+      padding-block: 0 1.25rem !important;
+    }
+    .headline-stack .lede,
+    .hero-stack .lede {
+      margin: 0.75rem 0 0 !important;
+      max-width: 66ch !important;
+    }
+    .hero-actions {
+      justify-content: flex-start !important;
+    }
+    .headline-stack h1,
+    .hero-stack h1,
+    .hero-title {
+      font-family: var(--font-headline) !important;
+      font-weight: 900 !important;
+      letter-spacing: 0 !important;
+      line-height: 1.2 !important;
+    }
+    .headline-stack h2,
+    .section-title {
+      font-family: var(--font-headline) !important;
+      font-weight: 900 !important;
+      letter-spacing: 0 !important;
+    }
+    .eyebrow,
+    .section-kicker {
+      display: inline-flex !important;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.28rem 0.9rem !important;
+      border-radius: 9999px !important;
+      background: var(--primary-container) !important;
+      color: var(--on-primary-container) !important;
+      font-size: 0.8rem !important;
+      font-weight: 800 !important;
+      margin-bottom: 0.65rem !important;
+      border: 1.5px solid var(--outline-variant);
+    }
+    .course-badge {
+      background: var(--primary) !important;
+      color: var(--on-primary) !important;
+      border-radius: 9999px !important;
+      padding: 0.35rem 0.95rem !important;
+      box-shadow: var(--sticker-shadow) !important;
+    }
+
+    /* Remove alternating full-width Showroom bands; keep warm unified canvas */
+    .band,
+    .band.alt {
+      background-color: transparent !important;
+      padding-block: 2rem !important;
+    }
+    .container,
+    .page-grid {
+      max-width: 1120px;
+      margin-inline: auto;
+    }
+
+    /* Sticker Cards (rounded slabs with tinted soft shadow & bounce hover) */
+    .tile,
+    .band.alt .tile,
+    .status-card,
+    .callout,
+    .lab-stage,
+    .quiz-card {
+      background-color: var(--surface-container-low) !important;
+      border-radius: 1.5rem !important;
+      border: 1.5px solid var(--outline-variant) !important;
+      box-shadow: var(--sticker-shadow) !important;
+      transition: transform 0.22s var(--ease-bounce), box-shadow 0.22s ease !important;
+    }
+    .tile.interactive:hover,
+    .status-card:hover {
+      transform: translateY(-4px) !important;
+      box-shadow: var(--sticker-shadow-deep) !important;
+    }
+    .tile.figure {
+      background-color: var(--surface-container) !important;
+      border-radius: 1.25rem !important;
+      box-shadow: none !important;
+    }
+    .example-box,
+    .band.alt .example-box {
+      background-color: var(--surface-container) !important;
+      border-radius: 1rem !important;
+      border: 1px solid var(--outline-variant);
+    }
+
+    /* Sticker Pill Nav & Buttons */
+    .nav-pill,
+    .nav-link {
+      border-radius: 9999px !important;
+      background-color: var(--surface-container) !important;
+      color: var(--on-surface) !important;
+      border: 1.5px solid var(--outline-variant) !important;
+      font-weight: 700 !important;
+      transition: transform 0.2s var(--ease-bounce), background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease !important;
+    }
+    .nav-pill:hover,
+    .nav-link:hover {
+      background-color: var(--primary) !important;
+      color: var(--on-primary) !important;
+      border-color: var(--primary) !important;
+      transform: scale(1.03) !important;
+      box-shadow: var(--sticker-shadow) !important;
+    }
+
+    .btn,
+    .seg-btn,
+    .quiz-opt-btn {
+      transition: transform 0.18s var(--ease-bounce), background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease !important;
+    }
+    .btn {
+      border-radius: 9999px !important;
+      font-weight: 700 !important;
+    }
+    .btn:hover:not(:disabled) {
+      transform: scale(1.03) !important;
+    }
+    .btn-primary {
+      background-color: var(--primary) !important;
+      color: var(--on-primary) !important;
+      box-shadow: var(--sticker-shadow) !important;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: #a34a00 !important;
+      box-shadow: var(--sticker-shadow-deep) !important;
+    }
+
+    /* Fix & style choice pill buttons (including lesson-35 CIA mini-check contrast) */
+    .btn-pill-choice,
+    .band.alt .btn-pill-choice {
+      background-color: var(--surface-container) !important;
+      color: var(--on-surface) !important;
+      border: 1.5px solid var(--outline) !important;
+    }
+    .btn-pill-choice:hover:not(.active):not([aria-pressed="true"]),
+    .band.alt .btn-pill-choice:hover:not(.active):not([aria-pressed="true"]) {
+      background-color: var(--primary-container) !important;
+      color: var(--on-primary-container) !important;
+      border-color: var(--primary) !important;
+    }
+    .btn-pill-choice.active,
+    .btn-pill-choice[aria-pressed="true"],
+    .band.alt .btn-pill-choice.active,
+    .band.alt .btn-pill-choice[aria-pressed="true"] {
+      background-color: var(--primary) !important;
+      color: var(--on-primary) !important;
+      border-color: var(--primary) !important;
+      box-shadow: var(--sticker-shadow) !important;
+    }
+
+    /* Segmented controls & chips */
+    .segmented,
+    .segment-bar {
+      border-radius: 9999px !important;
+      background-color: var(--surface-container) !important;
+      border: 1.5px solid var(--outline-variant);
+      padding: 0.3rem !important;
+    }
+    .seg-btn[aria-pressed="true"],
+    .seg-btn.active {
+      background-color: var(--primary) !important;
+      color: var(--on-primary) !important;
+      box-shadow: var(--sticker-shadow) !important;
+    }
+    .quiz-opt-btn {
+      border-radius: 1rem !important;
+      border: 1.5px solid var(--outline-variant) !important;
+      background-color: var(--background) !important;
+    }
+    .quiz-opt-btn:hover:not(:disabled) {
+      border-color: var(--primary) !important;
+      background-color: var(--primary-container) !important;
+      transform: translateY(-2px) !important;
+    }
+    .quiz-opt-btn.correct {
+      background-color: #dcfce7 !important;
+      border-color: #15803d !important;
+      color: #14532d !important;
+    }
+    .quiz-opt-btn.wrong {
+      background-color: #fee2e2 !important;
+      border-color: #dc2626 !important;
+      color: #7f1d1d !important;
     }
 
   </style>
