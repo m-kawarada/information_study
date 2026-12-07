@@ -990,6 +990,21 @@
         transform: none;
       }
     }
+
+    /* Chapter-specific accents matching slides & quizzes */
+    .ch-card-1 { border-top: 5px solid #0b7d63; }
+    .ch-card-2 { border-top: 5px solid #c2207f; }
+    .ch-card-3 { border-top: 5px solid #006cc7; }
+    .ch-card-4 { border-top: 5px solid #c25900; }
+    .fill-ch1 { background: #0b7d63 !important; }
+    .fill-ch2 { background: #c2207f !important; }
+    .fill-ch3 { background: #006cc7 !important; }
+    .fill-ch4 { background: #c25900 !important; }
+    .badge-ch1 { background: #c8f2e4; color: #074436; }
+    .badge-ch2 { background: #f9d8ec; color: #4a0d32; }
+    .badge-ch3 { background: #d2e8ff; color: #063566; }
+    .badge-ch4 { background: #ffe3c2; color: #5c2700; }
+    a.resource-chip { text-decoration: none; }
   </style>
 </head>
 <body>
@@ -1067,7 +1082,7 @@
               <span class="badge badge-grape">拡張設計</span>
             </div>
             <div class="kpi-value">4章 × 4コンテンツ</div>
-            <p class="kpi-caption">スライド・クイズ・連動アプリ・考査解説へリンク予定</p>
+            <p class="kpi-caption">全4章スライド・確認クイズ・連動アプリ・考査解説を収録</p>
           </div>
         </div>
       </div>
@@ -1080,7 +1095,7 @@
           <span class="en-kicker">CONTENT HUBS</span>
           <h2 id="hub-heading" class="section-title">目的別コンテンツハブ</h2>
           <p class="section-desc">
-            今後追加していく4つの学習コンテンツカテゴリです。カードを選ぶと、各章へのリンク構成マップを下に展開します。
+            4つの学習コンテンツカテゴリです。カードを選ぶと、各章へのリンク一覧を下に展開します。
           </p>
         </div>
       </div>
@@ -1098,7 +1113,7 @@
             <p class="hub-text">授業の要点や仕組みを図解でわかりやすく整理したスライド資料集。</p>
           </div>
           <div class="hub-footer">
-            <span class="tag-outline">全4章・40単元対応</span>
+            <span class="tag-outline">全4章・25資料公開中</span>
             <span aria-hidden="true"><i data-lucide="arrow-down-right" width="18" height="18"></i></span>
           </div>
         </button>
@@ -1115,7 +1130,7 @@
             <p class="hub-text">重要キーワードや計算・アルゴリズムの理解をその場で試せる小テスト。</p>
           </div>
           <div class="hub-footer">
-            <span class="tag-outline">章別・単元別テスト</span>
+            <span class="tag-outline">全4章・165問公開中</span>
             <span aria-hidden="true"><i data-lucide="arrow-down-right" width="18" height="18"></i></span>
           </div>
         </button>
@@ -1280,28 +1295,40 @@
         code: `CHAPTER 01`,
         title: `1章 情報で問題を解決する`,
         summary: `情報とメディアの特性から問題解決・発想法、情報モラルや知的財産権、AI時代のリテラシーまでを学びます。`,
-        accent: `pink`
+        accent: `ch1`,
+        slideHref: `./slides/chapter-1/lesson-1-3.html`,
+        quizHref: `./quizzes/quiz-chapter1.html`,
+        examHref: `./exams/term1-final.html`
       },
       {
         id: '2',
         code: `CHAPTER 02`,
         title: `2章 情報を伝える`,
         summary: `コミュニケーションの変化とデジタル表現（数値・文字・音・画像・色）、情報デザインとユニバーサルデザインを扱います。`,
-        accent: `sky`
+        accent: `ch2`,
+        slideHref: `./slides/chapter-2/lesson-11-13.html`,
+        quizHref: `./quizzes/quiz-chapter2.html`,
+        examHref: `./exams/term1-final.html`
       },
       {
         id: '3',
         code: `CHAPTER 03`,
         title: `3章 コンピュータを活用する`,
         summary: `コンピュータとソフトウェアの仕組み、アルゴリズムとプログラムの基本構造、モデル化とシミュレーションを学びます。`,
-        accent: `grape`
+        accent: `ch3`,
+        slideHref: `./slides/chapter-3/lesson-21.html`,
+        quizHref: `./quizzes/quiz-chapter3.html`,
+        examHref: `./exams/term2-final.html`
       },
       {
         id: '4',
         code: `CHAPTER 04`,
         title: `4章 データを活用する`,
         summary: `インターネットやサーバの仕組み、情報セキュリティ、データベース、データ分析と相関関係までを体系的に学びます。`,
-        accent: `pink`
+        accent: `ch4`,
+        slideHref: `./slides/chapter-4/lesson-31-32.html`,
+        quizHref: `./quizzes/quiz-chapter4.html`,
+        examHref: `./exams/term2-final.html`
       }
     ];
 
@@ -1386,7 +1413,7 @@
     const HUB_DATA = {
       slides: {
         title: `各章の解説スライド`,
-        desc: `章ごとの授業スライドを閲覧できます。1章は単元別3資料と補足資料、2章は単元別3資料と補足資料、3章は21〜30の単元と補足資料を公開しています。`,
+        desc: `全4章（単元1〜40と各章の補足資料）のインタラクティブ解説スライドを公開しています。`,
         filterType: `core`,
         slots: [
           { ch: `1`, label: `1〜3. 情報と問題解決のステップ`, detail: `情報社会と問題解決の基本`, route: `slides/chapter-1/lesson-1-3.html`, href: `./slides/chapter-1/lesson-1-3.html` },
@@ -1408,18 +1435,23 @@
           { ch: `3`, label: `29. モデル化とシミュレーション`, detail: `モデルを使って未来をシミュレーション`, route: `slides/chapter-3/lesson-29.html`, href: `./slides/chapter-3/lesson-29.html` },
           { ch: `3`, label: `30. シミュレーションの活用`, detail: `コンピュータを活用したシミュレーション`, route: `slides/chapter-3/lesson-30.html`, href: `./slides/chapter-3/lesson-30.html` },
           { ch: `3`, label: `3章 補足資料｜重要資料1〜5`, detail: `コンピュータの仕組みから未来のAIまで`, route: `slides/chapter-3/lesson-other3.html`, href: `./slides/chapter-3/lesson-other3.html` },
-          { ch: `4`, label: `4章 解説スライド`, detail: `ネットワーク・データベース・データ分析（10単元）`, route: `slides/chapter-4` }
+          { ch: `4`, label: `31〜32. ネットワークの基礎と通信の仕組み`, detail: `LAN/WAN・ネットワーク機器・パケット交換・TCP/IP`, route: `slides/chapter-4/lesson-31-32.html`, href: `./slides/chapter-4/lesson-31-32.html` },
+          { ch: `4`, label: `33〜34. インターネットの仕組みとサービス`, detail: `クライアントサーバ・DNS・HTTPS・メール・クラウド`, route: `slides/chapter-4/lesson-33-34.html`, href: `./slides/chapter-4/lesson-33-34.html` },
+          { ch: `4`, label: `35. 情報セキュリティ`, detail: `CIA・暗号化・ディジタル署名・多要素認証・マルウェア対策`, route: `slides/chapter-4/lesson-35.html`, href: `./slides/chapter-4/lesson-35.html` },
+          { ch: `4`, label: `36〜37. データベースとデータの活用`, detail: `RDB・主キーと外部キー・正規化・排他制御`, route: `slides/chapter-4/lesson-36-37.html`, href: `./slides/chapter-4/lesson-36-37.html` },
+          { ch: `4`, label: `38〜40. データの形式・分析の流れ・2つの事柄の関係`, detail: `JSON/CSV・オープンデータ・散布図・相関係数・疑似相関`, route: `slides/chapter-4/lesson-38-40.html`, href: `./slides/chapter-4/lesson-38-40.html` },
+          { ch: `4`, label: `4章 補足資料｜重要資料1〜6`, detail: `IPアドレス・ルートDNS・多要素認証・IoT・安全設計・予約システム`, route: `slides/chapter-4/lesson-other4.html`, href: `./slides/chapter-4/lesson-other4.html` }
         ]
       },
       quiz: {
-        title: `確認クイズ｜リンク予定マップ`,
-        desc: `授業後や定期考査前の定着度チェック用クイズの接続先スロットです。`,
+        title: `各章の確認クイズ（全165問）`,
+        desc: `授業後や定期考査前の定着度チェック用クイズです。クイック10問・単元別・全問マラソン・苦手復習に対応しています。`,
         filterType: `all`,
         slots: [
-          { ch: `1`, label: `1章 確認クイズ`, detail: `情報モラル・著作権・問題解決の基本チェック`, route: `quiz/chapter-1` },
-          { ch: `2`, label: `2章 確認クイズ`, detail: `2進法・文字コード・配色・情報デザイン問題`, route: `quiz/chapter-2` },
-          { ch: `3`, label: `3章 確認クイズ`, detail: `プログラム構造1・2とトレース演習クイズ`, route: `quiz/chapter-3` },
-          { ch: `4`, label: `4章 確認クイズ`, detail: `IP・DNS・DBモデル・相関分析の確認テスト`, route: `quiz/chapter-4` }
+          { ch: `1`, label: `1章 確認クイズ（全40問）`, detail: `情報モラル・著作権・問題解決・重要資料の定着チェック`, route: `quizzes/quiz-chapter1.html`, href: `./quizzes/quiz-chapter1.html` },
+          { ch: `2`, label: `2章 確認クイズ（全40問）`, detail: `2進法・文字コード・音と画像・情報デザイン問題`, route: `quizzes/quiz-chapter2.html`, href: `./quizzes/quiz-chapter2.html` },
+          { ch: `3`, label: `3章 確認クイズ（全40問）`, detail: `2の補数・論理回路・アルゴリズム・シミュレーション演習`, route: `quizzes/quiz-chapter3.html`, href: `./quizzes/quiz-chapter3.html` },
+          { ch: `4`, label: `4章 確認クイズ（全45問）`, detail: `IP・DNS・暗号化・DBモデル・相関分析の確認テスト`, route: `quizzes/quiz-chapter4.html`, href: `./quizzes/quiz-chapter4.html` }
         ]
       },
       cases: {
@@ -1430,10 +1462,10 @@
           { label: `色あてゲーム`, detail: `RGBの値を調整して、お題の色に近づけるゲームです。`, route: `colorMaster/index.html`, href: `./colorMaster/index.html` },
           { label: `イメージ変換`, detail: `画像の標本化・量子化を調整し、デジタル画像の変化を確認できます。`, route: `DigitalImage/index.html`, href: `./DigitalImage/index.html` },
           { label: `音のデジタル化`, detail: `標本化・量子化の設定を変えて、音のデジタル化を体験できます。`, route: `DigitalSound/index.html`, href: `./DigitalSound/index.html` },
-          { label: `ハフマン符号シミュレータ`, detail: `文字列とハフマン符号の仕組み、符号化の変化を確認できます。`, route: `HuffmanCoding/index.html`, href: `./HuffmanCoding/index.html` },
+          { label: `ハフマン符号シミュレーター`, detail: `文字列とハフマン符号の仕組み、符号化の変化を確認できます。`, route: `HuffmanCoding/index.html`, href: `./HuffmanCoding/index.html` },
           { label: `ランレングス圧縮`, detail: `連続するデータの繰り返しを圧縮し、ランレングス符号を学べます。`, route: `RunLengthEncoding/index.html`, href: `./RunLengthEncoding/index.html` },
-          { label: `TCP/IPシミュレータ`, detail: `ネットワーク層ごとの通信やパケットの流れを体験できます。`, route: `tcpip_sim/index.html`, href: `./tcpip_sim/index.html` },
-          { label: `HTTPSシミュレータ`, detail: `偽Wi-Fiや通信の盗聴・改ざんを通してHTTPSの役割を学べます。`, route: `https_simulation/index.html`, href: `./https_simulation/index.html` },
+          { label: `TCP/IPシミュレーター`, detail: `ネットワーク層ごとの通信やパケットの流れを体験できます。`, route: `tcpip_sim/index.html`, href: `./tcpip_sim/index.html` },
+          { label: `HTTPSシミュレーター`, detail: `偽Wi-Fiや通信の盗聴・改ざんを通してHTTPSの役割を学べます。`, route: `https_simulation/index.html`, href: `./https_simulation/index.html` },
           { label: `疑似相関ケーススタディ`, detail: `相関関係と因果関係を区別し、データから読み取れることを考えます。`, route: `Correlation Simulator`, href: `https://script.google.com/macros/s/AKfycbxoKbwnKkTn6BtQiKN4InXowgZ7KR2t0agymObdC3zorbTsDV4y8aVQxGXUFgZzVBhu/exec` },
           { label: `食卓データラボ`, detail: `身近な食卓データを使い、統計と分析の問いを探ります。`, route: `情報統計探偵`, href: `https://script.google.com/macros/s/AKfycbxgeC8GEMvMD7kPOr_TAsZIzOFCiaT7At62xGTEfw2GSI7lvyxu6Elr5uT3JZ28BK9v2w/exec` }
         ]
@@ -1462,16 +1494,22 @@
       return new Set(appState.checkedIds);
     }
 
+    const PORTAL_LS_KEY = `info_study_portal_state`;
+
     async function persistState() {
+      const payload = {
+        checkedIds: appState.checkedIds,
+        selectedHub: appState.selectedHub,
+        chapterFilter: appState.chapterFilter,
+        typeFilter: appState.typeFilter,
+        searchQuery: appState.searchQuery
+      };
+      try {
+        localStorage.setItem(PORTAL_LS_KEY, JSON.stringify(payload));
+      } catch (err) {}
       if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
         try {
-          await window.notebookAppApi.setAppState({
-            checkedIds: appState.checkedIds,
-            selectedHub: appState.selectedHub,
-            chapterFilter: appState.chapterFilter,
-            typeFilter: appState.typeFilter,
-            searchQuery: appState.searchQuery
-          });
+          await window.notebookAppApi.setAppState(payload);
         } catch (err) {
           // Ignore transient host errors safely
         }
@@ -1510,18 +1548,30 @@
       if (descEl) descEl.textContent = hub.desc;
       if (!slotsEl) return;
 
-      slotsEl.innerHTML = hub.slots.map((slot) => `
+      const previewBadge = document.getElementById('hub-preview-badge');
+      const badgeLabels = { slides: '解説スライド（全4章公開中）', quiz: '確認クイズ（全4章公開中）', cases: '体験アプリ（9種類）', exams: '定期考査アーカイブ' };
+      if (previewBadge) previewBadge.textContent = badgeLabels[appState.selectedHub] || 'コンテンツ一覧';
+
+      slotsEl.innerHTML = hub.slots.map((slot) => {
+        const isExternal = slot.href && slot.href.startsWith('http');
+        const chBadge = slot.ch && appState.selectedHub !== 'exams'
+          ? `<span class="badge badge-ch${slot.ch}" style="margin-right: 0.35rem;">${slot.ch}章</span>`
+          : '';
+        return `
         <div class="slot-card">
           <div>
-            <span class="slot-route">${slot.href ? `リンク先：${slot.route}` : `リンク枠：/${slot.route}`}</span>
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.25rem;">
+              ${chBadge}
+              <span class="slot-route">${slot.href ? slot.route : `準備中：/${slot.route}`}</span>
+            </div>
             <h4 class="slot-title" style="margin-top: var(--space-sm);">${slot.label}</h4>
             <p class="slot-meta" style="margin-top: var(--space-xs);">${slot.detail}</p>
           </div>
           <div style="display: flex; align-items: center; justify-content: space-between; gap: var(--space-xs); margin-top: var(--space-xs);">
             ${slot.href
-              ? `<a class="resource-chip" href="${slot.href}" target="_blank" rel="noopener noreferrer">
-                  <span>リンクを開く</span>
-                  <i data-lucide="external-link" aria-hidden="true" width="14" height="14"></i>
+              ? `<a class="resource-chip" href="${slot.href}"${isExternal ? ' target="_blank" rel="noopener noreferrer"' : ''}>
+                  <span>開く</span>
+                  <i data-lucide="${isExternal ? 'external-link' : 'arrow-right'}" aria-hidden="true" width="14" height="14"></i>
                 </a>`
               : `<span class="badge badge-sky">準備中</span>
                 <button type="button" class="resource-chip" onclick="filterToChapter('${slot.ch}', '${hub.filterType}')">
@@ -1530,7 +1580,8 @@
                 </button>`}
           </div>
         </div>
-      `).join('');
+      `;
+      }).join('');
 
       refreshIcons();
     }
@@ -1546,8 +1597,8 @@
         const extraItems = items.filter((item) => item.type === 'extra');
         const doneCount = items.filter((item) => checkedSet.has(item.id)).length;
         const pct = Math.round((doneCount / items.length) * 100);
-        const tintClass = ch.accent === 'sky' ? 'tint-sky' : (ch.accent === 'grape' ? 'tint-grape' : '');
-        const fillClass = ch.accent === 'pink' ? 'fill-pink' : (ch.accent === 'grape' ? 'fill-grape' : '');
+        const tintClass = `ch-card-${ch.id}`;
+        const fillClass = `fill-ch${ch.id}`;
         const previewPills = coreItems.slice(0, 3).map((u) => `<span class="mini-unit-pill">${u.num}. ${u.title}</span>`).join('');
 
         return `
@@ -1579,10 +1630,10 @@
 
               <div class="chapter-actions">
                 <div class="chapter-resource-pills">
-                  <button type="button" class="resource-chip" onclick="announceSlot('${ch.id}', '解説スライド')">スライド</button>
-                  <button type="button" class="resource-chip" onclick="announceSlot('${ch.id}', '確認クイズ')">クイズ</button>
+                  <a class="resource-chip" href="${ch.slideHref}">スライド</a>
+                  <a class="resource-chip" href="${ch.quizHref}">クイズ</a>
                   <button type="button" class="resource-chip" onclick="filterToChapter('${ch.id}', 'extra')">事例(${extraItems.length})</button>
-                  <button type="button" class="resource-chip" onclick="announceSlot('${ch.id}', '定期考査解説')">考査</button>
+                  <a class="resource-chip" href="${ch.examHref}">考査</a>
                 </div>
                 <button type="button" class="btn btn-primary" onclick="filterToChapter('${ch.id}', 'all')">
                   <span>単元を見る</span>
@@ -1658,14 +1709,15 @@
       empty.style.display = 'none';
       grid.innerHTML = filtered.map((item) => {
         const isDone = checkedSet.has(item.id);
-        const typeLabel = item.type === 'core' ? `単元 ${item.num}` : `その他 ${item.num}`;
+        const seqNum = item.type === 'core' ? (Number(item.chapter) - 1) * 10 + item.num : null;
+        const typeLabel = item.type === 'core' ? `単元 ${item.num}（通し ${seqNum}）` : `その他 ${item.num}`;
         const typeBadgeClass = item.type === 'core' ? 'badge-sky' : 'badge-grape';
 
         return `
           <article class="unit-card ${isDone ? 'is-done' : ''}">
             <div>
               <div class="unit-card-top">
-                <span class="badge">${item.chapter}章</span>
+                <span class="badge badge-ch${item.chapter}">${item.chapter}章</span>
                 <span class="badge ${typeBadgeClass}">${typeLabel}</span>
               </div>
               <h3 class="unit-title" style="margin-top: var(--space-sm);">${item.title}</h3>
@@ -1818,10 +1870,21 @@
     }
 
     async function initApp() {
+      let saved = null;
       if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
         try {
-          const saved = await window.notebookAppApi.getAppState();
-          if (saved && typeof saved === 'object') {
+          saved = await window.notebookAppApi.getAppState();
+        } catch (err) {}
+      }
+      if (!saved) {
+        try {
+          const raw = localStorage.getItem(PORTAL_LS_KEY);
+          if (raw) saved = JSON.parse(raw);
+        } catch (err) {}
+      }
+      if (saved && typeof saved === 'object') {
+        try {
+          if (true) {
             if (Array.isArray(saved.checkedIds)) {
               const validIds = new Set(TOC_ITEMS.map((i) => i.id));
               appState.checkedIds = saved.checkedIds.filter((id) => validIds.has(id));
