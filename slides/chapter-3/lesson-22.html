@@ -1090,9 +1090,270 @@
         scroll-behavior:     auto !important;
       }
     }
+  
+    /* ===== Unified Chapter 3 Theme, Header, Footer & Quiz UI ===== */
+    :root {
+      --background: #f3f9ff;
+      --surface-container-low: #ffffff;
+      --surface-container: #e7f2fe;
+      --surface-container-high: #d9eafd;
+      --on-surface: #142238;
+      --on-surface-variant: #445875;
+      --outline: #7b93b5;
+      --outline-variant: #c4daf5;
+      --primary: #006cc7;
+      --on-primary: #ffffff;
+      --primary-container: #d2e8ff;
+      --on-primary-container: #063566;
+      --secondary: #4f46e5;
+      --on-secondary: #ffffff;
+      --secondary-container: #e4e3ff;
+      --on-secondary-container: #241d80;
+      --tertiary: #d63384;
+      --on-tertiary: #ffffff;
+      --tertiary-container: #fce2ef;
+      --on-tertiary-container: #6b1340;
+      --focus: #006cc7;
+      --uni-shadow: 0 6px 20px rgb(0 108 199 / 0.14);
+      --uni-shadow-sm: 0 3px 12px rgb(0 108 199 / 0.10);
+    }
+
+    body {
+      background-color: var(--background) !important;
+      color: var(--on-surface);
+    }
+
+    /* Prevent awkward single-character wraps */
+    h1, h2, h3, .display, .section-title, .card-title, .quiz-q {
+      text-wrap: pretty;
+      overflow-wrap: anywhere;
+    }
+
+    /* Unified Sticky Top Portal Bar */
+    .uni-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      background: color-mix(in srgb, var(--surface-container-low) 92%, transparent);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--outline-variant);
+      box-shadow: var(--uni-shadow-sm);
+    }
+    .uni-topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.55rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem 0.75rem;
+    }
+    .uni-topbar-left,
+    .uni-topbar-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .uni-portal-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.38rem 0.85rem;
+      border-radius: 9999px;
+      background: var(--primary);
+      color: var(--on-primary) !important;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none !important;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .uni-portal-link:hover {
+      transform: translateY(-1px);
+      opacity: 0.92;
+    }
+    .uni-chapter-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.32rem 0.78rem;
+      border-radius: 9999px;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-size: 0.8rem;
+      font-weight: 700;
+      border: 1.5px solid var(--outline-variant);
+    }
+    .uni-nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.34rem 0.75rem;
+      border-radius: 9999px;
+      background: var(--surface-container);
+      color: var(--on-surface) !important;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-decoration: none !important;
+      border: 1.5px solid var(--outline-variant);
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+    }
+    .uni-nav-btn:hover {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container) !important;
+      transform: translateY(-1px);
+    }
+    .uni-nav-btn.uni-quiz-jump {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container) !important;
+      border-color: var(--tertiary);
+    }
+    .uni-nav-btn.uni-quiz-jump:hover {
+      background: var(--tertiary);
+      color: var(--on-tertiary) !important;
+    }
+
+    /* Unified Quiz Section Polish */
+    #sec-quiz, #section-quiz, #quiz {
+      scroll-margin-top: 72px;
+    }
+    #sec-quiz .quiz-card, #section-quiz .quiz-card, #quiz .quiz-card,
+    #sec-quiz .q-card, #section-quiz .q-card, #quiz .q-card {
+      border: 2px solid var(--outline-variant);
+      border-radius: 1.25rem;
+      background: var(--surface-container-low);
+      box-shadow: var(--uni-shadow-sm);
+    }
+    #sec-quiz .quiz-opt, #section-quiz .quiz-opt, #quiz .quiz-opt,
+    #sec-quiz .quiz-option, #section-quiz .quiz-option, #quiz .quiz-option {
+      border-radius: 0.85rem;
+      transition: transform 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
+    }
+    #sec-quiz .quiz-opt:hover:not(:disabled), #section-quiz .quiz-opt:hover:not(:disabled), #quiz .quiz-opt:hover:not(:disabled),
+    #sec-quiz .quiz-option:hover:not(:disabled), #section-quiz .quiz-option:hover:not(:disabled), #quiz .quiz-option:hover:not(:disabled) {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    /* Unified Footer Navigation */
+    .uni-footer {
+      max-width: 1120px;
+      margin: 3rem auto 2rem;
+      padding: 1.5rem 1.25rem 0;
+      border-top: 2px solid var(--outline-variant);
+    }
+    .uni-footer-nav {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    @media (max-width: 640px) {
+      .uni-footer-nav {
+        grid-template-columns: 1fr;
+      }
+    }
+    .uni-footer-card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      padding: 1rem 1.25rem;
+      border-radius: 1.25rem;
+      background: var(--surface-container-low);
+      border: 2px solid var(--outline-variant);
+      box-shadow: var(--uni-shadow-sm);
+      text-decoration: none !important;
+      color: var(--on-surface) !important;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .uni-footer-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      box-shadow: var(--uni-shadow);
+    }
+    .uni-footer-card.is-next {
+      text-align: right;
+    }
+    .uni-footer-card.is-placeholder {
+      opacity: 0.65;
+      pointer-events: none;
+    }
+    .uni-footer-dir {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .uni-footer-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--on-surface);
+    }
+    .uni-footer-related {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+      margin-bottom: 1rem;
+      padding: 0.75rem 1rem;
+      border-radius: 1rem;
+      background: var(--surface-container);
+      font-size: 0.82rem;
+    }
+    .uni-footer-related strong {
+      color: var(--on-surface-variant);
+      margin-right: 0.25rem;
+    }
+    .uni-footer-related a {
+      display: inline-flex;
+      padding: 0.25rem 0.65rem;
+      border-radius: 9999px;
+      background: var(--surface-container-low);
+      border: 1.5px solid var(--outline-variant);
+      color: var(--primary) !important;
+      font-weight: 700;
+      text-decoration: none !important;
+    }
+    .uni-footer-related a:hover {
+      background: var(--primary);
+      color: var(--on-primary) !important;
+      border-color: var(--primary);
+    }
+    .uni-footer-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1rem;
+      padding: 1rem 0 0.5rem;
+      font-size: 0.84rem;
+      color: var(--on-surface-variant);
+    }
+    .uni-footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
   </style>
 </head>
 <body>
+  <nav class="uni-topbar" aria-label="情報Ⅰ 学習ポータル 共通ナビゲーション">
+    <div class="uni-topbar-inner">
+      <div class="uni-topbar-left">
+        <a class="uni-portal-link" href="../../index.html">← 情報Ⅰ 学習ポータル</a>
+        <span class="uni-chapter-pill">第3章｜単元 2（通し 22）</span>
+      </div>
+      <div class="uni-topbar-right">
+        <a class="uni-nav-btn" href="lesson-21.html" title="21. コンピュータとは何か">← 前の単元</a>
+        <a class="uni-nav-btn" href="lesson-23.html" title="23. 演算の仕組みとコンピュータの限界">次の単元 →</a>
+        <a class="uni-nav-btn uni-quiz-jump" href="#sec-quiz">理解度チェック ↓</a>
+      </div>
+    </div>
+  </nav>
+
   <div class="page-grid">
     <!-- Top Portal Bar -->
     <header class="portal-bar">
@@ -1196,7 +1457,7 @@
         <div class="lab-header">
           <div class="lab-title-group">
             <h3 class="lab-title" id="lab1-title">体験ラボ：ソースコード → 機械語（0と1）翻訳機</h3>
-            <p class="lab-desc">プリセットの命令を選ぶか文字を入力して、人間用の言葉とコンピュータ用の「0と1」を見比べてみよう。</p>
+            <p class="lab-desc">プリセットの命令を選ぶか文字を入力して、人間用の言葉とコンピュータ用の「0と1」を見比べてみよう。<br><small>※ここでは「0と1で表現されるイメージ」をつかむため、入力文字を文字コード（ASCII）の2進数に変換して表示しています。</small></p>
           </div>
           <div class="segmented" role="group" aria-label="サンプル命令の選択">
             <button type="button" class="seg-btn active" onclick="selectCodePreset(0, this)">あいさつ表示</button>
@@ -1480,10 +1741,26 @@
     </section>
 
     <!-- Footer -->
-    <footer class="portal-footer">
-      <span>情報Ⅰ 学習ポータル｜第3章 コンピュータを活用する「22. ソフトウェアの仕組み」</span>
-      <span>出典：新編情報Ⅰ 第3章テキスト文字起こしデータ</span>
-    </footer>
+      <footer class="uni-footer" aria-label="単元ナビゲーションと出典">
+    <nav class="uni-footer-nav" aria-label="前後の単元へ移動">
+      <a class="uni-footer-card" href="lesson-21.html">
+        <span class="uni-footer-dir">← 前の単元</span>
+        <span class="uni-footer-title">21. コンピュータとは何か</span>
+      </a>
+      <a class="uni-footer-card is-next" href="lesson-23.html">
+        <span class="uni-footer-dir">次の単元 →</span>
+        <span class="uni-footer-title">23. 演算の仕組みとコンピュータの限界</span>
+      </a>
+    </nav>
+    <div class="uni-footer-meta">
+      <div>出典：高等学校『新編 情報Ⅰ』第3章（22 ソフトウェアの仕組み）</div>
+      <div class="uni-footer-actions">
+        
+        <a class="uni-nav-btn" href="../../index.html">ポータルへ戻る</a>
+        <a class="uni-nav-btn" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑ ページ先頭へ</a>
+      </div>
+    </div>
+  </footer>
   </div>
 
   <script>

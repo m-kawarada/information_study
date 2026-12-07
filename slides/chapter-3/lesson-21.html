@@ -1063,9 +1063,270 @@
       }
       .reveal { opacity: 1; transform: none; }
     }
+  
+    /* ===== Unified Chapter 3 Theme, Header, Footer & Quiz UI ===== */
+    :root {
+      --background: #f3f9ff;
+      --surface-container-low: #ffffff;
+      --surface-container: #e7f2fe;
+      --surface-container-high: #d9eafd;
+      --on-surface: #142238;
+      --on-surface-variant: #445875;
+      --outline: #7b93b5;
+      --outline-variant: #c4daf5;
+      --primary: #006cc7;
+      --on-primary: #ffffff;
+      --primary-container: #d2e8ff;
+      --on-primary-container: #063566;
+      --secondary: #4f46e5;
+      --on-secondary: #ffffff;
+      --secondary-container: #e4e3ff;
+      --on-secondary-container: #241d80;
+      --tertiary: #d63384;
+      --on-tertiary: #ffffff;
+      --tertiary-container: #fce2ef;
+      --on-tertiary-container: #6b1340;
+      --focus: #006cc7;
+      --uni-shadow: 0 6px 20px rgb(0 108 199 / 0.14);
+      --uni-shadow-sm: 0 3px 12px rgb(0 108 199 / 0.10);
+    }
+
+    body {
+      background-color: var(--background) !important;
+      color: var(--on-surface);
+    }
+
+    /* Prevent awkward single-character wraps */
+    h1, h2, h3, .display, .section-title, .card-title, .quiz-q {
+      text-wrap: pretty;
+      overflow-wrap: anywhere;
+    }
+
+    /* Unified Sticky Top Portal Bar */
+    .uni-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      background: color-mix(in srgb, var(--surface-container-low) 92%, transparent);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--outline-variant);
+      box-shadow: var(--uni-shadow-sm);
+    }
+    .uni-topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.55rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem 0.75rem;
+    }
+    .uni-topbar-left,
+    .uni-topbar-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .uni-portal-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.38rem 0.85rem;
+      border-radius: 9999px;
+      background: var(--primary);
+      color: var(--on-primary) !important;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none !important;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .uni-portal-link:hover {
+      transform: translateY(-1px);
+      opacity: 0.92;
+    }
+    .uni-chapter-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.32rem 0.78rem;
+      border-radius: 9999px;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-size: 0.8rem;
+      font-weight: 700;
+      border: 1.5px solid var(--outline-variant);
+    }
+    .uni-nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.34rem 0.75rem;
+      border-radius: 9999px;
+      background: var(--surface-container);
+      color: var(--on-surface) !important;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-decoration: none !important;
+      border: 1.5px solid var(--outline-variant);
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+    }
+    .uni-nav-btn:hover {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container) !important;
+      transform: translateY(-1px);
+    }
+    .uni-nav-btn.uni-quiz-jump {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container) !important;
+      border-color: var(--tertiary);
+    }
+    .uni-nav-btn.uni-quiz-jump:hover {
+      background: var(--tertiary);
+      color: var(--on-tertiary) !important;
+    }
+
+    /* Unified Quiz Section Polish */
+    #sec-quiz, #section-quiz, #quiz {
+      scroll-margin-top: 72px;
+    }
+    #sec-quiz .quiz-card, #section-quiz .quiz-card, #quiz .quiz-card,
+    #sec-quiz .q-card, #section-quiz .q-card, #quiz .q-card {
+      border: 2px solid var(--outline-variant);
+      border-radius: 1.25rem;
+      background: var(--surface-container-low);
+      box-shadow: var(--uni-shadow-sm);
+    }
+    #sec-quiz .quiz-opt, #section-quiz .quiz-opt, #quiz .quiz-opt,
+    #sec-quiz .quiz-option, #section-quiz .quiz-option, #quiz .quiz-option {
+      border-radius: 0.85rem;
+      transition: transform 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
+    }
+    #sec-quiz .quiz-opt:hover:not(:disabled), #section-quiz .quiz-opt:hover:not(:disabled), #quiz .quiz-opt:hover:not(:disabled),
+    #sec-quiz .quiz-option:hover:not(:disabled), #section-quiz .quiz-option:hover:not(:disabled), #quiz .quiz-option:hover:not(:disabled) {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    /* Unified Footer Navigation */
+    .uni-footer {
+      max-width: 1120px;
+      margin: 3rem auto 2rem;
+      padding: 1.5rem 1.25rem 0;
+      border-top: 2px solid var(--outline-variant);
+    }
+    .uni-footer-nav {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    @media (max-width: 640px) {
+      .uni-footer-nav {
+        grid-template-columns: 1fr;
+      }
+    }
+    .uni-footer-card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      padding: 1rem 1.25rem;
+      border-radius: 1.25rem;
+      background: var(--surface-container-low);
+      border: 2px solid var(--outline-variant);
+      box-shadow: var(--uni-shadow-sm);
+      text-decoration: none !important;
+      color: var(--on-surface) !important;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .uni-footer-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      box-shadow: var(--uni-shadow);
+    }
+    .uni-footer-card.is-next {
+      text-align: right;
+    }
+    .uni-footer-card.is-placeholder {
+      opacity: 0.65;
+      pointer-events: none;
+    }
+    .uni-footer-dir {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .uni-footer-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--on-surface);
+    }
+    .uni-footer-related {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+      margin-bottom: 1rem;
+      padding: 0.75rem 1rem;
+      border-radius: 1rem;
+      background: var(--surface-container);
+      font-size: 0.82rem;
+    }
+    .uni-footer-related strong {
+      color: var(--on-surface-variant);
+      margin-right: 0.25rem;
+    }
+    .uni-footer-related a {
+      display: inline-flex;
+      padding: 0.25rem 0.65rem;
+      border-radius: 9999px;
+      background: var(--surface-container-low);
+      border: 1.5px solid var(--outline-variant);
+      color: var(--primary) !important;
+      font-weight: 700;
+      text-decoration: none !important;
+    }
+    .uni-footer-related a:hover {
+      background: var(--primary);
+      color: var(--on-primary) !important;
+      border-color: var(--primary);
+    }
+    .uni-footer-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1rem;
+      padding: 1rem 0 0.5rem;
+      font-size: 0.84rem;
+      color: var(--on-surface-variant);
+    }
+    .uni-footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
   </style>
 </head>
 <body>
+  <nav class="uni-topbar" aria-label="情報Ⅰ 学習ポータル 共通ナビゲーション">
+    <div class="uni-topbar-inner">
+      <div class="uni-topbar-left">
+        <a class="uni-portal-link" href="../../index.html">← 情報Ⅰ 学習ポータル</a>
+        <span class="uni-chapter-pill">第3章｜単元 1（通し 21）</span>
+      </div>
+      <div class="uni-topbar-right">
+        <a class="uni-nav-btn" href="../chapter-2/lesson-other2.html" title="2章 補足資料｜重要資料 1〜7">← 前の単元</a>
+        <a class="uni-nav-btn" href="lesson-22.html" title="22. ソフトウェアの仕組み">次の単元 →</a>
+        <a class="uni-nav-btn uni-quiz-jump" href="#sec-quiz">理解度チェック ↓</a>
+      </div>
+    </div>
+  </nav>
+
   <div class="page-grid">
 
     <!-- Header Navigation (static, non-sticky) -->
@@ -1146,7 +1407,7 @@
       </div>
 
       <!-- Interactive Comparison Stepper -->
-      <div class="sim-card" aria-label="人間と自動運転システムの比較シミュレータ">
+      <div class="sim-card" aria-label="人間と自動運転システムの比較シミュレーター">
         <div class="sim-top">
           <div class="signal-pill">
             <span class="signal-dot" aria-hidden="true"></span>
@@ -1234,17 +1495,17 @@
               </marker>
             </defs>
 
-            <!-- Data flow lines -->
-            <path d="M 135 125 L 222 125" stroke="var(--primary)" stroke-width="3.5" stroke-linecap="round" fill="none" marker-end="url(#arrow-data)" />
-            <path d="M 380 125 L 492 125" stroke="var(--primary)" stroke-width="3.5" stroke-linecap="round" fill="none" marker-end="url(#arrow-data)" />
-            <path d="M 285 170 L 285 222" stroke="var(--primary)" stroke-width="3.5" stroke-linecap="round" fill="none" marker-end="url(#arrow-data)" />
-            <path d="M 320 225 L 320 173" stroke="var(--primary)" stroke-width="3.5" stroke-linecap="round" fill="none" marker-end="url(#arrow-data)" />
+            <!-- Data flow lines (Input -> Memory -> Output, Memory <-> ALU) -->
+            <path d="M 136 124 L 222 124" stroke="var(--primary)" stroke-width="3.5" stroke-linecap="round" fill="none" marker-end="url(#arrow-data)" />
+            <path d="M 378 124 L 492 124" stroke="var(--primary)" stroke-width="3.5" stroke-linecap="round" fill="none" marker-end="url(#arrow-data)" />
+            <path d="M 358 168 L 468 222" stroke="var(--primary)" stroke-width="3.5" stroke-linecap="round" fill="none" marker-end="url(#arrow-data)" />
+            <path d="M 488 226 L 378 172" stroke="var(--primary)" stroke-width="3.5" stroke-linecap="round" fill="none" marker-end="url(#arrow-data)" />
 
-            <!-- Control flow dashed lines -->
-            <path d="M 178 265 L 82 265 L 82 173" stroke="var(--pop)" stroke-width="2.5" stroke-dasharray="6 5" fill="none" marker-end="url(#arrow-ctrl)" />
-            <path d="M 225 225 L 258 173" stroke="var(--pop)" stroke-width="2.5" stroke-dasharray="6 5" fill="none" marker-end="url(#arrow-ctrl)" />
-            <path d="M 380 265 L 418 265" stroke="var(--pop)" stroke-width="2.5" stroke-dasharray="6 5" fill="none" marker-end="url(#arrow-ctrl)" />
-            <path d="M 480 225 L 550 173" stroke="var(--pop)" stroke-width="2.5" stroke-dasharray="6 5" fill="none" marker-end="url(#arrow-ctrl)" />
+            <!-- Control flow dashed lines (Control -> Input, Memory, ALU, Output) -->
+            <path d="M 180 268 L 77 268 L 77 174" stroke="var(--pop)" stroke-width="2.5" stroke-dasharray="6 5" fill="none" marker-end="url(#arrow-ctrl)" />
+            <path d="M 280 226 L 280 174" stroke="var(--pop)" stroke-width="2.5" stroke-dasharray="6 5" fill="none" marker-end="url(#arrow-ctrl)" />
+            <path d="M 380 268 L 418 268" stroke="var(--pop)" stroke-width="2.5" stroke-dasharray="6 5" fill="none" marker-end="url(#arrow-ctrl)" />
+            <path d="M 310 226 L 310 194 L 560 194 L 560 174" stroke="var(--pop)" stroke-width="2.5" stroke-dasharray="6 5" fill="none" marker-end="url(#arrow-ctrl)" />
 
             <!-- 1. Input -->
             <g id="svg-unit-input" class="svg-node is-selected" onclick="selectUnit('input')" tabindex="0" role="button" aria-label="入力装置を選択">
@@ -1321,9 +1582,9 @@
 
         <article class="card card--pop card-wrapper">
           <span class="kicker kicker--pop">用語ポイント 2</span>
-          <h3 class="subhead" style="margin-top: var(--space-sm);">ユーザインタフェース（UI）</h3>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">ユーザーインターフェース（UI）</h3>
           <p class="prose-muted" style="margin-top: var(--space-sm);">
-            ハードウェアどうしを結ぶための規格や概念を<strong>インタフェース</strong>と呼び、特に<strong>人と機械をつなぐ接点</strong>のことを<strong>ユーザインタフェース（UI）</strong>と呼びます。
+            ハードウェアどうしを結ぶための規格や概念を<strong>インタフェース</strong>と呼び、特に<strong>人と機械をつなぐ接点</strong>のことを<strong>ユーザーインターフェース（UI）</strong>と呼びます。
           </p>
           <div class="ui-bridge" aria-label="人と機械をつなぐUIの図解">
             <div class="ui-node">人間（操作・見る）</div>
@@ -1416,7 +1677,7 @@
       </div>
 
       <!-- Interactive OS Abstraction Demo -->
-      <div class="os-lab" aria-label="OSの仲介と違いの吸収シミュレータ">
+      <div class="os-lab" aria-label="OSの仲介と違いの吸収シミュレーター">
         <div class="layer-stack">
           <div class="layer-box layer-box--app">
             <div>
@@ -1537,10 +1798,26 @@
     </section>
 
     <!-- Footer -->
-    <footer class="site-footer">
-      <span>出典：高等学校 情報Ⅰ「コンピュータを活用する」第3章 21 コンピュータとは何か</span>
-      <span>PC・スマートフォン対応 レスポンシブ学習コンテンツ</span>
-    </footer>
+      <footer class="uni-footer" aria-label="単元ナビゲーションと出典">
+    <nav class="uni-footer-nav" aria-label="前後の単元へ移動">
+      <a class="uni-footer-card" href="../chapter-2/lesson-other2.html">
+        <span class="uni-footer-dir">← 前の単元</span>
+        <span class="uni-footer-title">2章 補足資料｜重要資料 1〜7</span>
+      </a>
+      <a class="uni-footer-card is-next" href="lesson-22.html">
+        <span class="uni-footer-dir">次の単元 →</span>
+        <span class="uni-footer-title">22. ソフトウェアの仕組み</span>
+      </a>
+    </nav>
+    <div class="uni-footer-meta">
+      <div>出典：高等学校『新編 情報Ⅰ』第3章（21 コンピュータとは何か）</div>
+      <div class="uni-footer-actions">
+        
+        <a class="uni-nav-btn" href="../../index.html">ポータルへ戻る</a>
+        <a class="uni-nav-btn" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑ ページ先頭へ</a>
+      </div>
+    </div>
+  </footer>
   </div>
 
   <script>
@@ -1781,9 +2058,9 @@
       },
       {
         q: `ハードウェアどうしを結ぶ規格や概念をインタフェースと呼びますが、特に「人と機械をつなぐ接点」のことを何と呼ぶ？`,
-        options: [`基本ソフトウェア（OS）`, `周辺装置`, `ユーザインタフェース（UI）`, `応用ソフトウェア`],
+        options: [`基本ソフトウェア（OS）`, `周辺装置`, `ユーザーインターフェース（UI）`, `応用ソフトウェア`],
         answer: 2,
-        explain: `正解は「ユーザインタフェース（UI）」です。画面表示や操作ボタンなど、人間と機械がやり取りするための接点を指します。`
+        explain: `正解は「ユーザーインターフェース（UI）」です。画面表示や操作ボタンなど、人間と機械がやり取りするための接点を指します。`
       },
       {
         q: `自動運転システムで「赤信号をカメラやセンサーで読み取る」処理は、五大装置のどれにあたる？`,
