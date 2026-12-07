@@ -1,0 +1,3348 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="sticker">
+  <title>情報Ⅰ｜第2章 確認クイズハブ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..900&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Refreshing high-school pop palette inspired by Sticker) */
+      --background: #f4f9ff;
+      --surface-container-low: #ffffff;
+      --surface-container: #eaf3ff;
+      --surface-container-high: #dcebff;
+
+      /* Ink */
+      --on-surface: #132238;
+      --on-surface-variant: #42546e;
+
+      /* Rules */
+      --outline: #7e95b5;
+      --outline-variant: #cfe0f5;
+
+      /* Accents */
+      --primary: #0369a1;
+      --primary-hover: #075985;
+      --on-primary: #ffffff;
+      --primary-container: #bae6fd;
+      --on-primary-container: #0c4a6e;
+      --secondary: #0f766e;
+      --secondary-container: #ccfbf1;
+      --on-secondary-container: #115e59;
+      --tertiary: #0ea5e9;
+      --accent-indigo: #4f46e5;
+      --accent-indigo-container: #e0e7ff;
+      --on-accent-indigo-container: #3730a3;
+      --error: #c81e1e;
+      --on-error: #ffffff;
+      --error-container: #fee2e2;
+      --on-error-container: #7f1d1d;
+
+      /* Semantic */
+      --positive: #15803d;
+      --positive-container: #dcfce7;
+      --on-positive-container: #14532d;
+      --warning: #b45309;
+      --warning-container: #fef3c7;
+      --on-warning-container: #78350f;
+      --focus: #0369a1;
+
+      /* Data series */
+      --data-1: #0369a1;
+      --data-2: #0f766e;
+      --data-3: #4f46e5;
+      --data-4: #b45309;
+      --data-context: #cbd5e1;
+
+      /* Fonts */
+      --font-headline: 'Noto Sans JP', 'DM Sans', sans-serif;
+      --font-body: 'Noto Sans JP', 'DM Sans', sans-serif;
+      --font-label: 'Noto Sans JP', 'DM Sans', sans-serif;
+      --font-mono: 'JetBrains Mono', 'Noto Sans JP', monospace;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.35rem + 1.4vw, 2.35rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.55rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.2rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Shape */
+      --rounded: 1.125rem;
+      --rounded-lg: 1.75rem;
+      --rounded-full: 9999px;
+
+      /* Sticker tinted shadows & motion */
+      --shadow-sky: 0 4px 16px rgb(3 105 161 / 0.14);
+      --shadow-sky-deep: 0 10px 28px rgb(3 105 161 / 0.24);
+      --shadow-mint: 0 4px 16px rgb(15 118 110 / 0.14);
+      --shadow-mint-deep: 0 10px 28px rgb(15 118 110 / 0.24);
+      --shadow-indigo: 0 4px 16px rgb(79 70 229 / 0.14);
+      --shadow-positive: 0 4px 16px rgb(21 128 61 / 0.18);
+      --shadow-error: 0 4px 16px rgb(200 30 30 / 0.16);
+      --shadow-amber: 0 4px 16px rgb(180 83 9 / 0.15);
+
+      --pop-scale: scale(1.025);
+      --lift: translateY(-4px);
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+
+      /* Rank accents */
+      --rank-s-bg: #fef3c7;
+      --rank-s-fg: #92400e;
+      --rank-a-bg: #bae6fd;
+      --rank-a-fg: #0c4a6e;
+      --rank-b-bg: #ccfbf1;
+      --rank-b-fg: #115e59;
+      --rank-c-bg: #e0e7ff;
+      --rank-c-fg: #3730a3;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-md) var(--space-lg) var(--space-2xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Header & Mode Navigation */
+    .site-header {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-sky);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      color: var(--on-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-sky);
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .brand-title {
+      font-family: var(--font-headline);
+      font-size: clamp(1.0625rem, 1rem + 0.4vw, 1.3rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: var(--on-surface);
+      margin: 0;
+      line-height: 1.2;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .nav-pills {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--surface-container);
+      padding: var(--space-xs);
+      border-radius: var(--rounded-full);
+      flex-wrap: wrap;
+    }
+
+    .nav-pill {
+      border: 0;
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-weight: 700;
+      font-size: 0.875rem;
+      padding: 0.5rem 0.95rem;
+      min-height: 40px;
+      border-radius: var(--rounded-full);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .nav-pill:hover {
+      background: var(--surface-container-low);
+      color: var(--primary);
+      transform: var(--pop-scale);
+    }
+
+    .nav-pill.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-sky);
+    }
+
+    .btn-icon-pill {
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      border-radius: var(--rounded-full);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .btn-icon-pill:hover {
+      transform: var(--pop-scale);
+      background: var(--surface-container);
+      color: var(--primary);
+    }
+
+    .btn-icon-pill.is-on {
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+      border-color: transparent;
+    }
+
+    /* Buttons (Sticker Pills) */
+    .btn {
+      border: 0;
+      border-radius: var(--rounded-full);
+      min-height: 46px;
+      padding: 0.65rem 1.4rem;
+      font-weight: 700;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-sky);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      box-shadow: var(--shadow-sky-deep);
+      transform: var(--pop-scale);
+    }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-mint);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      box-shadow: var(--shadow-mint-deep);
+      transform: var(--pop-scale);
+    }
+
+    .btn-soft {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    .btn-soft:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      transform: var(--pop-scale);
+    }
+
+    .btn-warning {
+      background: var(--warning-container);
+      color: var(--on-warning-container);
+      box-shadow: var(--shadow-amber);
+    }
+
+    .btn-warning:hover:not(:disabled) {
+      transform: var(--pop-scale);
+    }
+
+    .btn-quiet {
+      background: transparent;
+      color: var(--primary);
+      padding: 0.5rem 0.9rem;
+    }
+
+    .btn-quiet:hover:not(:disabled) {
+      background: var(--surface-container);
+      transform: var(--pop-scale);
+    }
+
+    /* Views */
+    .view-panel {
+      display: none;
+      gap: var(--space-lg);
+      animation: popIn var(--dur-long) var(--ease-out);
+    }
+
+    .view-panel.is-visible {
+      display: grid;
+    }
+
+    @keyframes popIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.99);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Hero & Mastery Banner */
+    .hero-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-sky);
+      padding: var(--space-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+      width: fit-content;
+      margin-bottom: var(--space-sm);
+    }
+
+    .display-title {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+
+    .display-title em {
+      font-style: normal;
+      color: var(--primary);
+    }
+
+    .hero-lede {
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-lg);
+      max-width: 58ch;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Mastery Widget */
+    .mastery-card {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .mastery-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+
+    .mastery-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    .mastery-stat {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: 1.85rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+      line-height: 1.1;
+    }
+
+    .mastery-stat span {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    .progress-fill.is-mint { background: var(--secondary); }
+    .progress-fill.is-indigo { background: var(--accent-indigo); }
+    .progress-fill.is-positive { background: var(--positive); }
+
+    .mastery-mini-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .mini-chip-stat {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .mini-chip-stat .k {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    .mini-chip-stat .v {
+      font-weight: 900;
+      font-size: 1.05rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+
+    .mastery-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    /* Section Headings */
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--headline-size);
+      letter-spacing: -0.02em;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .section-sub {
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+      margin: 0;
+    }
+
+    /* Mode Cards Grid */
+    .mode-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-sky);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .card:nth-child(3n+2) { box-shadow: var(--shadow-mint); }
+    .card:nth-child(3n+3) { box-shadow: var(--shadow-indigo); }
+
+    .card-interactive {
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .card-interactive:hover {
+      transform: var(--lift);
+      box-shadow: var(--shadow-sky-deep);
+    }
+
+    .card-tag-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 0.25rem 0.75rem;
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .pill-tag.is-mint {
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+    }
+
+    .pill-tag.is-indigo {
+      background: var(--accent-indigo-container);
+      color: var(--on-accent-indigo-container);
+    }
+
+    .pill-tag.is-amber {
+      background: var(--warning-container);
+      color: var(--on-warning-container);
+    }
+
+    .pill-tag.is-positive {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+    }
+
+    .pill-tag.is-error {
+      background: var(--error-container);
+      color: var(--on-error-container);
+    }
+
+    .card-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.2rem;
+      margin: 0;
+      color: var(--on-surface);
+      line-height: 1.3;
+    }
+
+    .card-desc {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+      flex: 1;
+    }
+
+    /* Segmented toggle for marathon order */
+    .segmented-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .segmented-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    .segmented {
+      display: inline-flex;
+      background: var(--surface-container);
+      padding: 4px;
+      border-radius: var(--rounded-full);
+      gap: 4px;
+      width: fit-content;
+    }
+
+    .segmented button {
+      border: 0;
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-weight: 700;
+      font-size: 0.8125rem;
+      padding: 0.4rem 0.9rem;
+      min-height: 36px;
+      border-radius: var(--rounded-full);
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out);
+    }
+
+    .segmented button.is-selected {
+      background: var(--surface-container-low);
+      color: var(--primary);
+      box-shadow: var(--shadow-sky);
+    }
+
+    /* Unit Category Grid (4 categories A, B, C, D) */
+    .unit-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .unit-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-sky);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      text-align: left;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+
+    .unit-card:nth-child(2) { box-shadow: var(--shadow-mint); }
+    .unit-card:nth-child(3) { box-shadow: var(--shadow-indigo); }
+    .unit-card:nth-child(4) { box-shadow: var(--shadow-amber); }
+
+    .unit-card:hover {
+      transform: var(--lift);
+      box-shadow: var(--shadow-sky-deep);
+    }
+
+    .unit-card-code {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.8125rem;
+      color: var(--primary);
+    }
+
+    .unit-card:nth-child(2) .unit-card-code { color: var(--secondary); }
+    .unit-card:nth-child(3) .unit-card-code { color: var(--accent-indigo); }
+    .unit-card:nth-child(4) .unit-card-code { color: var(--warning); }
+
+    .unit-card-title {
+      font-weight: 800;
+      font-size: 1.0625rem;
+      color: var(--on-surface);
+      line-height: 1.35;
+    }
+
+    .unit-card-topics {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+      flex: 1;
+    }
+
+    .unit-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      width: 100%;
+      padding-top: var(--space-xs);
+    }
+
+    /* Quiz Stage */
+    .quiz-topbar {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-sky);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .quiz-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .quiz-meta-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .quiz-meta-right {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+
+    .quiz-counter {
+      font-weight: 900;
+      font-size: 1rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+
+    .quiz-score-pill {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+      padding: 0.25rem 0.75rem;
+      border-radius: var(--rounded-full);
+      font-size: 0.8125rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Question & Explanation Layout */
+    .quiz-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-sky);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .question-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .question-text {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.35rem);
+      line-height: 1.55;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .question-text code, .explanation-body code, .review-item code {
+      font-family: var(--font-mono);
+      background: var(--surface-container);
+      color: var(--on-primary-container);
+      padding: 0.1em 0.45em;
+      border-radius: 0.45rem;
+      font-size: 0.92em;
+      font-weight: 700;
+    }
+
+    .choices-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .choice-btn {
+      width: 100%;
+      min-height: 54px;
+      text-align: left;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: 2px solid transparent;
+      border-radius: var(--rounded);
+      padding: 0.85rem var(--space-lg);
+      font-size: 0.975rem;
+      font-weight: 600;
+      line-height: 1.45;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .choice-btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      transform: var(--pop-scale);
+      box-shadow: var(--shadow-sky);
+    }
+
+    .choice-btn:disabled {
+      cursor: default;
+    }
+
+    .choice-num {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      color: var(--primary);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.875rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .choice-label {
+      flex: 1;
+    }
+
+    .choice-status-icon {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .choice-btn.is-correct {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+      box-shadow: var(--shadow-positive);
+      outline: 2px solid var(--positive);
+    }
+
+    .choice-btn.is-correct .choice-num {
+      background: var(--positive);
+      color: var(--on-primary);
+    }
+
+    .choice-btn.is-wrong {
+      background: var(--error-container);
+      color: var(--on-error-container);
+      box-shadow: var(--shadow-error);
+      outline: 2px solid var(--error);
+    }
+
+    .choice-btn.is-wrong .choice-num {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    .choice-btn.is-dimmed {
+      opacity: 0.58;
+    }
+
+    /* Feedback Burst Banner */
+    .feedback-banner {
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+      animation: bouncePop var(--dur-short) var(--ease-bounce);
+    }
+
+    .feedback-banner.is-visible {
+      display: flex;
+    }
+
+    .feedback-banner.is-correct {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+    }
+
+    .feedback-banner.is-wrong {
+      background: var(--error-container);
+      color: var(--on-error-container);
+    }
+
+    .feedback-title-group {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-weight: 900;
+      font-size: 1.125rem;
+    }
+
+    @keyframes bouncePop {
+      0% { opacity: 0; transform: scale(0.92); }
+      70% { opacity: 1; transform: scale(1.02); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    /* Explanation Card */
+    .explanation-box {
+      display: none;
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      gap: var(--space-md);
+      animation: popIn var(--dur-short) var(--ease-out);
+    }
+
+    .explanation-box.is-visible {
+      display: grid;
+    }
+
+    .explanation-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .explanation-title {
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .explanation-body {
+      margin: 0;
+      color: var(--on-surface);
+      font-size: 0.95rem;
+      line-height: 1.75;
+    }
+
+    .formula-box {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      line-height: 1.7;
+      color: var(--on-surface);
+      box-shadow: var(--shadow-sky);
+      white-space: pre-wrap;
+      overflow-x: auto;
+    }
+
+    .visual-aid-wrap {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-md);
+    }
+
+    .quiz-next-row {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    /* Result View */
+    .result-hero {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-sky);
+      padding: var(--space-xl);
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+
+    .rank-badge {
+      width: 120px;
+      height: 120px;
+      border-radius: var(--rounded-lg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-headline);
+      box-shadow: var(--shadow-sky);
+      animation: bouncePop var(--dur-long) var(--ease-bounce);
+    }
+
+    .rank-badge .rank-label {
+      font-size: var(--label-size);
+      font-weight: 800;
+      letter-spacing: 0.06em;
+    }
+
+    .rank-badge .rank-letter {
+      font-size: 3.25rem;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .rank-badge.rank-s { background: var(--rank-s-bg); color: var(--rank-s-fg); }
+    .rank-badge.rank-a { background: var(--rank-a-bg); color: var(--rank-a-fg); }
+    .rank-badge.rank-b { background: var(--rank-b-bg); color: var(--rank-b-fg); }
+    .rank-badge.rank-c { background: var(--rank-c-bg); color: var(--rank-c-fg); }
+
+    .result-summary-text h2 {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--headline-size);
+      margin: 0 0 var(--space-xs);
+      color: var(--on-surface);
+    }
+
+    .result-summary-text p {
+      margin: 0 0 var(--space-md);
+      color: var(--on-surface-variant);
+    }
+
+    .result-metrics-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+
+    .result-metric-pill {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-direction: column;
+      min-width: 120px;
+    }
+
+    .result-metric-pill .k {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    .result-metric-pill .v {
+      font-weight: 900;
+      font-size: 1.35rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+    }
+
+    .result-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Breakdown & Review Cards */
+    .breakdown-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-mint);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .breakdown-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .breakdown-item {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .breakdown-item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-xs);
+      font-weight: 800;
+      font-size: 0.875rem;
+    }
+
+    .review-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .review-item {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-sky);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .review-item-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .review-q-title {
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: 0;
+      flex: 1;
+    }
+
+    .review-answers {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      font-size: 0.875rem;
+    }
+
+    .review-exp-toggle {
+      align-self: start;
+      width: fit-content;
+    }
+
+    .review-exp-body {
+      display: none;
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-size: 0.9rem;
+      line-height: 1.65;
+    }
+
+    .review-exp-body.is-open {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    /* Inline status toast */
+    .inline-note {
+      font-size: 0.8125rem;
+      color: var(--secondary);
+      font-weight: 700;
+    }
+
+    .shortcut-hint {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+
+    /* Visual aid helpers */
+    .bit-table {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(42px, 1fr));
+      gap: 6px;
+      text-align: center;
+    }
+
+    .bit-cell {
+      background: var(--surface-container);
+      border-radius: 0.65rem;
+      padding: 6px 4px;
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+    }
+
+    .bit-cell.is-on {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 700;
+    }
+
+    .bit-cell small {
+      display: block;
+      font-size: 0.7rem;
+      color: var(--on-surface-variant);
+    }
+
+    .footer-note {
+      text-align: center;
+      color: var(--on-surface-variant);
+      font-size: 0.8125rem;
+      padding-top: var(--space-md);
+    }
+
+    /* Container query for cards */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 360px) {
+      .unit-card-footer {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 780px) {
+      .hero-panel {
+        grid-template-columns: 1fr;
+        padding: var(--space-lg);
+      }
+      .result-hero {
+        grid-template-columns: 1fr;
+        justify-items: start;
+        padding: var(--space-lg);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm) var(--space-sm) var(--space-xl);
+        gap: var(--space-md);
+      }
+      .site-header {
+        padding: var(--space-md);
+      }
+      .quiz-card {
+        padding: var(--space-lg) var(--space-md);
+      }
+      .nav-pills {
+        width: 100%;
+      }
+      .nav-pill {
+        flex: 1;
+        justify-content: center;
+        font-size: 0.8125rem;
+        padding: 0.45rem 0.6rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  
+    /* ===== Unified Chapter 2 Quiz Theme & Portal Navigation ===== */
+    :root {
+      --background: #fef7ff;
+      --surface-container-low: #ffffff;
+      --surface-container: #f8eef8;
+      --surface-container-high: #f2e8f2;
+      --on-surface: #2e1a28;
+      --on-surface-variant: #604868;
+      --outline: #907898;
+      --outline-variant: #dcc8e0;
+      --primary: #c2207f;
+      --on-primary: #ffffff;
+      --primary-container: #f9d8ec;
+      --on-primary-container: #4a0d32;
+      --secondary: #7c52aa;
+      --on-secondary: #ffffff;
+      --secondary-container: #ede4f8;
+      --on-secondary-container: #3a1e5a;
+      --tertiary: #0096cc;
+      --on-tertiary: #ffffff;
+      --tertiary-container: #dff4fc;
+      --on-tertiary-container: #004661;
+      --focus: #c2207f;
+      --uni-shadow: 0 6px 20px rgb(194 32 127 / 0.14);
+      --uni-shadow-sm: 0 3px 12px rgb(194 32 127 / 0.10);
+    }
+
+    body {
+      background-color: var(--background) !important;
+      color: var(--on-surface);
+    }
+
+    /* Disable programming font ligatures so ==, !=, <=, >= render as distinct chars */
+    code, pre, .code-block, .inline-code, svg text {
+      font-variant-ligatures: none;
+      font-feature-settings: "liga" 0, "calt" 0;
+    }
+
+    /* Unified Sticky Top Portal Bar */
+    .uni-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      background: color-mix(in srgb, var(--surface-container-low) 92%, transparent);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--outline-variant);
+      box-shadow: var(--uni-shadow-sm);
+    }
+    .uni-topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.55rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem 0.75rem;
+    }
+    .uni-topbar-left,
+    .uni-topbar-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .uni-portal-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.38rem 0.85rem;
+      border-radius: 9999px;
+      background: var(--primary);
+      color: var(--on-primary) !important;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none !important;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .uni-portal-link:hover {
+      transform: translateY(-1px);
+      opacity: 0.92;
+    }
+    .uni-chapter-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.32rem 0.78rem;
+      border-radius: 9999px;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-size: 0.8rem;
+      font-weight: 700;
+      border: 1.5px solid var(--outline-variant);
+    }
+    .uni-nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.32rem 0.7rem;
+      border-radius: 9999px;
+      background: var(--surface-container);
+      color: var(--on-surface) !important;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-decoration: none !important;
+      border: 1.5px solid var(--outline-variant);
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+    }
+    .uni-nav-btn:hover {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container) !important;
+      transform: translateY(-1px);
+    }
+    .uni-nav-btn.is-current {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary) !important;
+      pointer-events: none;
+    }
+    .uni-nav-btn.uni-slide-link {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container) !important;
+      border-color: var(--tertiary);
+    }
+    .uni-nav-btn.uni-slide-link:hover {
+      background: var(--tertiary);
+      color: var(--on-tertiary) !important;
+    }
+
+    /* Unified Footer Navigation */
+    .uni-footer {
+      max-width: 1120px;
+      margin: 2.5rem auto 2rem;
+      padding: 1.5rem 1.25rem 0;
+      border-top: 2px solid var(--outline-variant);
+    }
+    .uni-footer-nav {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    @media (max-width: 640px) {
+      .uni-footer-nav {
+        grid-template-columns: 1fr;
+      }
+    }
+    .uni-footer-card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      padding: 1rem 1.25rem;
+      border-radius: 1.25rem;
+      background: var(--surface-container-low);
+      border: 2px solid var(--outline-variant);
+      box-shadow: var(--uni-shadow-sm);
+      text-decoration: none !important;
+      color: var(--on-surface) !important;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .uni-footer-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      box-shadow: var(--uni-shadow);
+    }
+    .uni-footer-card.is-next {
+      text-align: right;
+    }
+    .uni-footer-dir {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .uni-footer-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--on-surface);
+    }
+    .uni-footer-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1rem;
+      padding: 0.85rem 0 0.5rem;
+      font-size: 0.84rem;
+      color: var(--on-surface-variant);
+    }
+    .uni-footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
+  </style>
+</head>
+<body>
+  <nav class="uni-topbar" aria-label="情報Ⅰ 学習ポータル 共通ナビゲーション">
+    <div class="uni-topbar-inner">
+      <div class="uni-topbar-left">
+        <a class="uni-portal-link" href="../index.html">← 情報Ⅰ 学習ポータル</a>
+        <span class="uni-chapter-pill">確認クイズ｜第2章 情報を伝える</span>
+      </div>
+      <div class="uni-topbar-right">
+        <a class="uni-nav-btn" href="quiz-chapter1.html">1章</a><a class="uni-nav-btn is-current" href="quiz-chapter2.html">2章</a><a class="uni-nav-btn" href="quiz-chapter3.html">3章</a><a class="uni-nav-btn" href="quiz-chapter4.html">4章</a>
+        <a class="uni-nav-btn uni-slide-link" href="../slides/chapter-2/lesson-11-13.html">第2章スライド →</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page-grid">
+    <!-- Header -->
+    <header class="site-header">
+      <div class="brand-group">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+            <path d="M2 17l10 5 10-5"/>
+            <path d="M2 12l10 5 10-5"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-kicker">高校「情報Ⅰ」学習シリーズ ／ 第2章：情報を伝える</span>
+          <h1 class="brand-title">情報Ⅰ｜第2章 確認クイズハブ</h1>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <nav class="nav-pills" aria-label="学習モード切替">
+          <button type="button" id="nav-home" class="nav-pill is-active" onclick="goHome()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            ポータル・選択
+          </button>
+          <button type="button" id="nav-quick" class="nav-pill" onclick="startQuizMode('quick')">
+            クイック10問
+          </button>
+          <button type="button" id="nav-units" class="nav-pill" onclick="focusUnitsSection()">
+            単元別集中
+          </button>
+          <button type="button" id="nav-marathon" class="nav-pill" onclick="startQuizMode('marathon')">
+            全問マラソン
+          </button>
+        </nav>
+
+        <button type="button" id="btn-sound-toggle" class="btn-icon-pill is-on" onclick="toggleSound()" aria-pressed="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          <span id="sound-label">効果音 ON</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- VIEW 1: Home / Mode Selection -->
+    <main id="view-home" class="view-panel is-visible">
+      <section class="hero-panel">
+        <div>
+          <div class="hero-badge">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            単元11〜20 ＋ 重要資料（全40問）
+          </div>
+          <h2 class="display-title">第2章の知識を<em>スッキリ</em>総チェック！</h2>
+          <p class="hero-lede">
+            デジタルの仕組み、2進数・16進数、音と画像の計算、情報デザイン、QRコードやペルソナ手法までを4択クイズでテンポよく復習しよう。計算問題は途中式つきで解説するよ！
+          </p>
+          <div class="hero-cta-row">
+            <button type="button" class="btn btn-primary" onclick="startQuizMode('quick')">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              まずはクイック10問！
+            </button>
+            <button type="button" id="btn-home-review-wrong" class="btn btn-warning" onclick="startWrongReviewMode()" style="display:none;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+              <span id="home-wrong-text">前回の弱点（0問）を復習</span>
+            </button>
+            <button type="button" class="btn btn-soft" onclick="focusUnitsSection()">
+              単元を選んで解く
+            </button>
+          </div>
+        </div>
+
+        <!-- Mastery Tracker -->
+        <aside class="mastery-card" aria-label="学習進捗ステータス">
+          <div class="mastery-top">
+            <span class="mastery-label">第2章 マスター率（40問中）</span>
+            <div class="mastery-stat"><span id="mastery-count">0</span> <span>/ 40問</span></div>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="40" aria-valuenow="0" id="mastery-progressbar">
+            <div class="progress-fill is-positive" id="mastery-bar-fill" style="width: 0%;"></div>
+          </div>
+          <div class="mastery-mini-grid">
+            <div class="mini-chip-stat">
+              <span class="k">前回のスコア</span>
+              <span class="v" id="last-score-val">未挑戦</span>
+            </div>
+            <div class="mini-chip-stat">
+              <span class="k">要復習のミス問題</span>
+              <span class="v" id="wrong-count-val">0問</span>
+            </div>
+          </div>
+          <div class="mastery-footer">
+            <span class="inline-note" id="mastery-hint">まずは1セット解いてみよう！</span>
+            <button type="button" id="btn-reset-progress" class="btn btn-quiet" onclick="handleResetProgress(this)" style="min-height: 36px; font-size: 0.8125rem;">
+              記録をリセット
+            </button>
+          </div>
+        </aside>
+      </section>
+
+      <!-- 3 Main Modes Overview -->
+      <section aria-labelledby="heading-modes">
+        <div class="section-head">
+          <h2 id="heading-modes" class="section-title">学習モードを選ぶ</h2>
+          <p class="section-sub">目的や空き時間に合わせて3つのスタイルから選べます</p>
+        </div>
+
+        <div class="mode-cards-grid" style="margin-top: var(--space-md);">
+          <!-- Mode 1: Quick 10 -->
+          <article class="card card-interactive">
+            <div class="card-tag-row">
+              <span class="pill-tag">所要時間：約3分</span>
+              <span class="pill-tag is-mint">全範囲ランダム</span>
+            </div>
+            <h3 class="card-title">クイック10問モード</h3>
+            <p class="card-desc">
+              第2章の全40問プールからランダムに10問をピックアップ。通学時間やテスト直前の腕試しにぴったり！
+            </p>
+            <button type="button" class="btn btn-primary" onclick="startQuizMode('quick')">
+              10問スタート
+            </button>
+          </article>
+
+          <!-- Mode 2: Unit Focus -->
+          <article class="card card-interactive">
+            <div class="card-tag-row">
+              <span class="pill-tag is-mint">各10問集中</span>
+              <span class="pill-tag">苦手克服</span>
+            </div>
+            <h3 class="card-title">単元別集中モード</h3>
+            <p class="card-desc">
+              コミュニケーション・計算・デザイン・重要資料の4カテゴリから1つを選んで集中的に攻略しよう。
+            </p>
+            <button type="button" class="btn btn-secondary" onclick="focusUnitsSection()">
+              下の単元カードから選ぶ ↓
+            </button>
+          </article>
+
+          <!-- Mode 3: All 40 Marathon -->
+          <article class="card card-interactive">
+            <div class="card-tag-row">
+              <span class="pill-tag is-indigo">全40問完全網羅</span>
+              <span class="pill-tag is-amber">総復習</span>
+            </div>
+            <h3 class="card-title">全問マラソンモード</h3>
+            <p class="card-desc">
+              収録された40問すべてを一気に総復習。定期考査や共通テスト対策の仕上げにおすすめ！
+            </p>
+            <div class="segmented-wrap">
+              <span class="segmented-label">出題順</span>
+              <div class="segmented" role="group" aria-label="全問マラソンの出題順">
+                <button type="button" id="order-seq" class="is-selected" onclick="setMarathonOrder('seq')">単元順</button>
+                <button type="button" id="order-shuffle" onclick="setMarathonOrder('shuffle')">シャッフル</button>
+              </div>
+            </div>
+            <button type="button" class="btn btn-primary" onclick="startQuizMode('marathon')">
+              全40問に挑戦
+            </button>
+          </article>
+        </div>
+      </section>
+
+      <!-- Unit Selection (A, B, C, D) -->
+      <section id="section-units" aria-labelledby="heading-units">
+        <div class="section-head">
+          <h2 id="heading-units" class="section-title">単元別集中モード（全4カテゴリ）</h2>
+          <p class="section-sub">カードをクリックすると、その単元の10問クイズがすぐ始まります</p>
+        </div>
+
+        <div class="unit-grid" style="margin-top: var(--space-md);">
+          <button type="button" class="unit-card card-wrapper" onclick="startUnitQuiz('A')">
+            <span class="unit-card-code">CATEGORY A ｜ 11〜13</span>
+            <span class="unit-card-title">コミュニケーションとデジタルの基本</span>
+            <span class="unit-card-topics">同期/非同期、ネットコミュニケーション、エコーチェンバー、アナログとデジタル、bitとByte</span>
+            <div class="unit-card-footer">
+              <span class="pill-tag" id="unit-badge-A">0 / 10 クリア</span>
+              <span class="inline-note">10問に挑戦 →</span>
+            </div>
+          </button>
+
+          <button type="button" class="unit-card card-wrapper" onclick="startUnitQuiz('B')">
+            <span class="unit-card-code">CATEGORY B ｜ 14〜17</span>
+            <span class="unit-card-title">データのデジタル表現・計算・圧縮</span>
+            <span class="unit-card-topics">2進数/16進数、文字コード、標本化定理、音・画像のデータ量計算、可逆/不可逆圧縮</span>
+            <div class="unit-card-footer">
+              <span class="pill-tag is-mint" id="unit-badge-B">0 / 10 クリア</span>
+              <span class="inline-note">10問に挑戦 →</span>
+            </div>
+          </button>
+
+          <button type="button" class="unit-card card-wrapper" onclick="startUnitQuiz('C')">
+            <span class="unit-card-code">CATEGORY C ｜ 18〜20</span>
+            <span class="unit-card-title">情報デザインとユニバーサルデザイン</span>
+            <span class="unit-card-topics">情報デザイン、グラフ選択、ピクトグラム、CUD、アクセシビリティ、UI/UX、プロトタイプ</span>
+            <div class="unit-card-footer">
+              <span class="pill-tag is-indigo" id="unit-badge-C">0 / 10 クリア</span>
+              <span class="inline-note">10問に挑戦 →</span>
+            </div>
+          </button>
+
+          <button type="button" class="unit-card card-wrapper" onclick="startUnitQuiz('D')">
+            <span class="unit-card-code">CATEGORY D ｜ 第2章 重要資料</span>
+            <span class="unit-card-title">QRコード・文字コード・ペルソナ等</span>
+            <span class="unit-card-topics">アラブの春、クラウドファンディング、集合知、QRコード、転送時間計算、UTF-8、ペルソナ手法</span>
+            <div class="unit-card-footer">
+              <span class="pill-tag is-amber" id="unit-badge-D">0 / 10 クリア</span>
+              <span class="inline-note">10問に挑戦 →</span>
+            </div>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- VIEW 2: Active Quiz -->
+    <section id="view-quiz" class="view-panel" aria-label="クイズ出題画面">
+      <div class="quiz-topbar">
+        <div class="quiz-meta-row">
+          <div class="quiz-meta-left">
+            <span class="pill-tag" id="quiz-mode-badge">クイック10問</span>
+            <span class="pill-tag is-mint" id="quiz-cat-badge">単元A</span>
+          </div>
+          <div class="quiz-meta-right">
+            <span class="quiz-counter" id="quiz-progress-text">第 1 問 / 全 10 問</span>
+            <span class="quiz-score-pill" id="quiz-live-score">正解: 0</span>
+            <button type="button" id="btn-quit-quiz" class="btn btn-quiet" onclick="handleQuitQuiz(this)" style="min-height:36px; font-size:0.8125rem;">
+              モード選択に戻る
+            </button>
+          </div>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="quiz-progressbar">
+          <div class="progress-fill" id="quiz-bar-fill" style="width: 10%;"></div>
+        </div>
+      </div>
+
+      <article class="quiz-card">
+        <div class="question-header">
+          <span class="pill-tag is-indigo" id="question-unit-tag">11 コミュニケーション手段の変化</span>
+          <span class="shortcut-hint">キーボード：1〜4で選択 / Enterで次へ</span>
+        </div>
+
+        <h2 class="question-text" id="question-prompt">問題文を読み込んでいます…</h2>
+
+        <div class="choices-list" id="choices-container" role="group" aria-label="4択の選択肢">
+          <!-- Dynamically populated -->
+        </div>
+
+        <!-- Immediate feedback banner -->
+        <div class="feedback-banner" id="feedback-banner" role="status" aria-live="polite">
+          <div class="feedback-title-group" id="feedback-title-group">
+            <!-- Icon + 正解 / 不正解 -->
+          </div>
+          <span class="inline-note" id="feedback-sub"></span>
+        </div>
+
+        <!-- Detailed explanation card -->
+        <div class="explanation-box" id="explanation-box">
+          <div class="explanation-head">
+            <span class="explanation-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+              わかりやすい解説
+            </span>
+          </div>
+          <p class="explanation-body" id="explanation-text"></p>
+          <div class="formula-box" id="explanation-formula" style="display:none;"></div>
+          <div class="visual-aid-wrap" id="explanation-visual" style="display:none;"></div>
+
+          <div class="quiz-next-row">
+            <button type="button" class="btn btn-primary" id="btn-next-question" onclick="nextQuestion()">
+              次の問題へ →
+            </button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- VIEW 3: Result & Review -->
+    <section id="view-result" class="view-panel" aria-label="クイズ結果画面">
+      <div class="result-hero">
+        <div class="rank-badge rank-s" id="result-rank-badge">
+          <span class="rank-label">RANK</span>
+          <span class="rank-letter" id="result-rank-letter">S</span>
+        </div>
+        <div class="result-summary-text">
+          <h2 id="result-headline">おつかれさま！</h2>
+          <p id="result-advice">結果を集計しました。</p>
+
+          <div class="result-metrics-row">
+            <div class="result-metric-pill">
+              <span class="k">スコア</span>
+              <span class="v" id="result-score-text">0 / 10 問</span>
+            </div>
+            <div class="result-metric-pill">
+              <span class="k">正答率</span>
+              <span class="v" id="result-rate-text">0%</span>
+            </div>
+            <div class="result-metric-pill">
+              <span class="k">要復習</span>
+              <span class="v" id="result-wrong-text">0 問</span>
+            </div>
+          </div>
+
+          <div class="result-actions">
+            <button type="button" class="btn btn-warning" id="btn-retry-wrong" onclick="retryWrongFromResult()" style="display:none;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+              <span id="btn-retry-wrong-label">間違えた問題だけ再挑戦</span>
+            </button>
+            <button type="button" class="btn btn-primary" onclick="retrySameMode()">
+              もう一度チャレンジ
+            </button>
+            <button type="button" class="btn btn-soft" onclick="goHome()">
+              モード選択に戻る
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category Breakdown -->
+      <div class="breakdown-card" id="result-breakdown-card">
+        <div class="section-head" style="margin-top:0;">
+          <h3 class="card-title">カテゴリ別の正答状況</h3>
+          <span class="section-sub">今回の出題範囲ごとのバランスを確認しよう</span>
+        </div>
+        <div class="breakdown-grid" id="result-breakdown-grid">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Full Review List -->
+      <div>
+        <div class="section-head">
+          <h3 class="section-title">解答のふりかえり</h3>
+          <p class="section-sub">「解説を見る」をクリックすると途中式やポイントを確認できます</p>
+        </div>
+        <div class="review-list" id="result-review-list" style="margin-top: var(--space-md);">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+      <footer class="uni-footer" aria-label="章末クイズナビゲーションと出典">
+    <nav class="uni-footer-nav" aria-label="前後の章のクイズへ移動">
+      <a class="uni-footer-card" href="quiz-chapter1.html">
+        <span class="uni-footer-dir">← 前の章のクイズ</span>
+        <span class="uni-footer-title">第1章 情報で問題を解決する</span>
+      </a>
+      <a class="uni-footer-card is-next" href="quiz-chapter3.html">
+        <span class="uni-footer-dir">次の章のクイズ →</span>
+        <span class="uni-footer-title">第3章 コンピュータを活用する</span>
+      </a>
+    </nav>
+    <div class="uni-footer-meta">
+      <div>出典：高等学校『新編 情報Ⅰ』第2章「情報を伝える」・章末重要資料（全40問）</div>
+      <div class="uni-footer-actions">
+        <a class="uni-nav-btn" href="../index.html">ポータルへ戻る</a>
+        <a class="uni-nav-btn" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑ ページ先頭へ</a>
+      </div>
+    </div>
+  </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // Question Bank: 40 Questions across 4 Categories (A, B, C, D)
+    // =========================================================================
+    const CATEGORY_META = {
+      A: { code: `単元A`, title: `コミュニケーションとデジタルの基本 (11〜13)`, short: `A: 基本 (11〜13)` },
+      B: { code: `単元B`, title: `データのデジタル表現・計算・圧縮 (14〜17)`, short: `B: 表現・計算 (14〜17)` },
+      C: { code: `単元C`, title: `情報デザインとユニバーサルデザイン (18〜20)`, short: `C: デザイン (18〜20)` },
+      D: { code: `重要資料`, title: `第2章 重要資料 (QRコード・文字コード・ペルソナ等)`, short: `D: 重要資料` }
+    };
+
+    const QUESTIONS = [
+      // --- Category A (11〜13): 10問 ---
+      {
+        id: `A01`,
+        category: `A`,
+        unitTag: `11 コミュニケーション手段の変化`,
+        prompt: `相手と同時にやりとりを行う「同期型（リアルタイム型）」と、時間をずらしてやりとりできる「非同期型」の組み合わせとして、最も適切なものはどれか。`,
+        choices: [
+          `同期型：電子メール ／ 非同期型：電話`,
+          `同期型：ビデオ通話・電話 ／ 非同期型：電子メール・Web掲示板`,
+          `同期型：郵便・手紙 ／ 非同期型：対面会話`,
+          `同期型：録画動画の視聴 ／ 非同期型：ライブ通話`
+        ],
+        answer: 1,
+        explanation: `同期型は送信側と受信側が同じ時間を共有して即時やりとりする方式（対面会話、電話、ビデオ通話など）です。非同期型は相手の都合を気にせず自分のタイミングで送受信できる方式（手紙、電子メール、Web掲示板、SNSの投稿など）です。`
+      },
+      {
+        id: `A02`,
+        category: `A`,
+        unitTag: `11 コミュニケーション手段の変化`,
+        prompt: `少数の相手に向けたコミュニケーションと、テレビや新聞などのマスメディアの特性に関する記述として、誤っているものはどれか。`,
+        choices: [
+          `マスメディアは、不特定多数の人々に一斉に同じ情報を伝達できる。`,
+          `1対1の電話やメールは、受け手に応じて内容を柔軟に調整しやすい。`,
+          `SNSは個人間のやりとりだけでなく、不特定多数への情報発信にも利用される。`,
+          `インターネットの普及により、1対多の一斉情報伝達は社会から完全に消滅した。`
+        ],
+        answer: 3,
+        explanation: `インターネットやSNSによって双方向の情報発信が身近になりましたが、テレビ・ラジオ・新聞といったマスメディアによる1対多の一斉伝達も、災害報道や広範な情報共有において重要な役割を持ち続けています。`
+      },
+      {
+        id: `A03`,
+        category: `A`,
+        unitTag: `12 ネットコミュニケーションの特徴`,
+        prompt: `SNSやチャットなどのテキストを中心としたネットコミュニケーションで、相手とのすれ違いや誤解が生じやすくなる主な理由はどれか。`,
+        choices: [
+          `データの転送速度が遅く、文字の一部が毎回欠落するため。`,
+          `表情・声のトーン・身振りなどの非言語情報が伝わりにくいため。`,
+          `送信ボタンを押した瞬間に文字列の順番が入れ替わるため。`,
+          `非同期型ではなく同期型でしか送信できないため。`
+        ],
+        answer: 1,
+        explanation: `対面会話では言葉（言語情報）に加えて、表情・声の抑揚・視線・うなずきなどの「非言語情報」が感情や冗談のニュアンスを伝えます。文字だけのやりとりでは非言語情報が欠けやすいため、意図と違う受け取られ方に注意が必要です。`
+      },
+      {
+        id: `A04`,
+        category: `A`,
+        unitTag: `12 ネットコミュニケーションの特徴`,
+        prompt: `SNSで自分と似た意見や価値観を持つ人ばかりをフォローした結果、同じような主張ばかりが反響し合い、自分の考えが常に正しいと思い込んでしまう現象を何というか。`,
+        choices: [
+          `フィルターバブル`,
+          `エコーチェンバー現象`,
+          `ソーシャルエンジニアリング`,
+          `デジタルディバイド`
+        ],
+        answer: 1,
+        explanation: `閉じた空間で同じ意見が反響（エコー）して増幅される現象を「エコーチェンバー現象」といいます。なお、検索エンジンやSNSのアルゴリズムによって好みに合う情報ばかりが表示され、異なる情報から隔離される現象は「フィルターバブル」と呼びます。`
+      },
+      {
+        id: `A05`,
+        category: `A`,
+        unitTag: `12 ネットコミュニケーションの特徴`,
+        prompt: `インターネットやSNSを利用する際のマナーやリスク管理として、適切でないものはどれか。`,
+        choices: [
+          `一度ネットで拡散されたデジタル情報は完全に消すこと（デジタルタトゥーの消去）が難しいと意識する。`,
+          `匿名アカウントであっても、相手を傷つける誹謗中傷や名誉毀損にあたる投稿はしない。`,
+          `文字だけの連絡では冷たく感じられることがあるため、相手への配慮を込めて言葉を選ぶ。`,
+          `仲の良い友人の限定アカウント内であれば、他人の個人情報や写真を無断で載せても問題ない。`
+        ],
+        answer: 3,
+        explanation: `限定公開であってもスクリーンショットなどで外部に拡散されるリスクがあります。他人の個人情報や写真（肖像権・プライバシー）を本人の許可なく投稿してはいけません。`
+      },
+      {
+        id: `A06`,
+        category: `A`,
+        unitTag: `13 デジタルの世界へ`,
+        prompt: `「アナログ情報」と「デジタル情報」の特徴を比較した説明として、正しいものはどれか。`,
+        choices: [
+          `アナログ情報は飛び飛びの数値（離散的）で表され、デジタル情報は連続的に変化する量で表される。`,
+          `デジタル情報は複製を繰り返すたびにノイズが混ざり、少しずつ音質や画質が劣化する。`,
+          `アナログ情報は連続的な量であり、デジタル情報は一定の区切りで数値化された離散的な量である。`,
+          `デジタル情報はコンピュータで直接処理できないため、常にアナログ信号に戻してから計算する。`
+        ],
+        answer: 2,
+        explanation: `アナログは温度や針時計の針の動きのように途切れなく連続的な表現です。デジタルは一定の間隔で区切って数値（0と1の並びなど）にした離散的な表現であるため、コンピュータで高速に処理・複製できます。`
+      },
+      {
+        id: `A07`,
+        category: `A`,
+        unitTag: `13 デジタルの世界へ`,
+        prompt: `情報をデジタル化することによるメリットの組み合わせとして、最も適切なものはどれか。`,
+        choices: [
+          `コピーしても品質が劣化しない ／ 編集・検索・圧縮やネットワークでの高速な伝送が容易になる`,
+          `元の連続データを100%誤差なく記録できる ／ 電力を使わず永遠に再生できる`,
+          `コピーするたびに色や音が少しずつ変化する ／ 機器を使わず肉眼で直接読み取れる`,
+          `データ量がアナログより必ず大きくなる ／ 暗号化が一切不要になる`
+        ],
+        answer: 0,
+        explanation: `デジタルデータは0と1の数値の列で表されるため、何回複製しても劣化しません。また、検索・加工・圧縮・暗号化・ネット送信などが簡単に行えます（ただし連続量を区切るためわずかな量子化誤差は生じます）。`
+      },
+      {
+        id: `A08`,
+        category: `A`,
+        unitTag: `13 デジタルの世界へ`,
+        prompt: `コンピュータが扱う情報量の最小単位「1 bit（ビット）」と「1 Byte（バイト）」の関係として、正しいものはどれか。`,
+        choices: [
+          `1 bit は0〜9の10通りを表し、1 Byte = 10 bit である。`,
+          `1 bit は0か1の2通りを表し、1 Byte = 8 bit（256通り）である。`,
+          `1 bit は256通りを表し、1 Byte = 4 bit（16通り）である。`,
+          `1 bit は日本語1文字分の容量であり、1 Byte = 1024 bit である。`
+        ],
+        answer: 1,
+        explanation: `1 bit は「0」か「1」の2通り（2¹通り）を表す最小単位です。これが8個集まった 1 Byte（= 8 bit）では、2⁸ = 256通りの情報を表現できます。`,
+        formula: `1 bit ＝ 2通り（0 または 1）\n1 Byte ＝ 8 bit ＝ 2⁸ ＝ 256通り`
+      },
+      {
+        id: `A09`,
+        category: `A`,
+        unitTag: `13 デジタルの世界へ`,
+        prompt: `<code>6 bit</code> のデータを使うと、最大で何通りの情報を区別して表現することができるか。`,
+        choices: [
+          `12通り`,
+          `32通り`,
+          `64通り`,
+          `128通り`
+        ],
+        answer: 2,
+        explanation: `1 bit で2通り表せるので、n bit では 2ⁿ 通りの情報を表現できます。6 bit では 2⁶ = 64通りになります。`,
+        formula: `2⁶ ＝ 2 × 2 × 2 × 2 × 2 × 2 ＝ 64通り\n（参考：4 bit＝16通り、5 bit＝32通り、7 bit＝128通り、8 bit＝256通り）`
+      },
+      {
+        id: `A10`,
+        category: `A`,
+        unitTag: `13 デジタルの世界へ`,
+        prompt: `情報量の単位の接頭辞「KB（キロバイト）」「MB（メガバイト）」「GB（ギガバイト）」「TB（テラバイト）」を小さい順に並べたものはどれか。`,
+        choices: [
+          `KB ＜ GB ＜ MB ＜ TB`,
+          `MB ＜ KB ＜ GB ＜ TB`,
+          `KB ＜ MB ＜ GB ＜ TB`,
+          `KB ＜ MB ＜ TB ＜ GB`
+        ],
+        answer: 2,
+        explanation: `情報量の接頭辞は小さい順に K（キロ）＜ M（メガ）＜ G（ギガ）＜ T（テラ）と約1,000倍（または2¹⁰ = 1,024倍）ずつ大きくなります。`,
+        formula: `1 KB 約 1,000 Byte (10³)\n1 MB 約 1,000 KB (10⁶ Byte)\n1 GB 約 1,000 MB (10⁹ Byte)\n1 TB 約 1,000 GB (10¹² Byte)`
+      },
+
+      // --- Category B (14〜17): 10問 ---
+      {
+        id: `B01`,
+        category: `B`,
+        unitTag: `14 数値と文字のデジタル表現`,
+        prompt: `2進数で表された数値「<code>10110</code>」を10進数に変換した値はどれか。`,
+        choices: [
+          `18`,
+          `20`,
+          `22`,
+          `26`
+        ],
+        answer: 2,
+        explanation: `2進数の各桁の重み（右から1, 2, 4, 8, 16…）のうち、「1」が立っている桁の重みを足し合わせます。`,
+        formula: `桁の重み：16   8   4   2   1\n2進数  ： 1   0   1   1   0\n\n計算：(1×16) ＋ (0×8) ＋ (1×4) ＋ (1×2) ＋ (0×1)\n　　＝ 16 ＋ 4 ＋ 2 ＝ 22`,
+        visualType: `binary10110`
+      },
+      {
+        id: `B02`,
+        category: `B`,
+        unitTag: `14 数値と文字のデジタル表現`,
+        prompt: `10進数の「<code>45</code>」を2進数に変換した表現として正しいものはどれか。`,
+        choices: [
+          `101011`,
+          `101101`,
+          `110101`,
+          `100111`
+        ],
+        answer: 1,
+        explanation: `10進数を2進数にするには、商が0になるまで「2で割り続けて余りを下（最後）から順に並べる」か、2の累乗（32, 16, 8, 4, 2, 1）の組み合わせに分解します。`,
+        formula: `45 ÷ 2 ＝ 22 余り 1  ↑\n22 ÷ 2 ＝ 11 余り 0  │\n11 ÷ 2 ＝  5 余り 1  │ 下から読む\n 5 ÷ 2 ＝  2 余り 1  │\n 2 ÷ 2 ＝  1 余り 0  │\n 1 ÷ 2 ＝  0 余り 1  │\n\n答え：101101 （検算：32 ＋ 8 ＋ 4 ＋ 1 ＝ 45）`
+      },
+      {
+        id: `B03`,
+        category: `B`,
+        unitTag: `14 数値と文字のデジタル表現`,
+        prompt: `8ビットの2進数「<code>11011010</code>」を16進数で表したものはどれか。`,
+        choices: [
+          `C9`,
+          `DA`,
+          `DB`,
+          `EA`
+        ],
+        answer: 1,
+        explanation: `2進数の4桁（2⁴ = 16通り）が16進数の1桁にぴったり対応します。右から4桁ずつ区切って、10〜15をA〜Fに置き換えましょう。`,
+        formula: `上位4桁：1101 → 8＋4＋1 ＝ 13 → 16進数で「D」\n下位4桁：1010 → 8＋2   ＝ 10 → 16進数で「A」\n（10=A, 11=B, 12=C, 13=D, 14=E, 15=F）\n\n答え：DA`
+      },
+      {
+        id: `B04`,
+        category: `B`,
+        unitTag: `14 数値と文字のデジタル表現`,
+        prompt: `2進数の「<code>0110</code>」（10進数で6）を左に2ビットシフト（末尾に0を2つ追加して <code>11000</code>）にすると、元の数の何倍になるか。`,
+        choices: [
+          `2倍（10進数で12）`,
+          `4倍（10進数で24）`,
+          `8倍（10進数で48）`,
+          `1/4倍（10進数で1.5）`
+        ],
+        answer: 1,
+        explanation: `10進数で左に1桁ずらすと10倍になるのと同じように、2進数では左に1ビットシフトすると2倍、2ビットシフトすると2² = 4倍になります。`,
+        formula: `元の数　：0110 ＝ 4 ＋ 2 ＝ 6\n2bit左シフト：11000 ＝ 16 ＋ 8 ＝ 24\n24 ÷ 6 ＝ 4倍（2²倍）`
+      },
+      {
+        id: `B05`,
+        category: `B`,
+        unitTag: `14 数値と文字のデジタル表現`,
+        prompt: `文字のデジタル表現（文字コード）に関する記述として、最も適切なものはどれか。`,
+        choices: [
+          `ASCIIコードは世界中のすべての漢字や絵文字を表現できるコードである。`,
+          `シフトJIS（Shift_JIS）は英数字専用であり、ひらがなや漢字には対応していない。`,
+          `Unicode（UTF-8など）は、世界中の多様な言語の文字や記号を統一的に扱える文字コード体系である。`,
+          `文字コードが異なるソフトで開いても、日本語の文字化けは絶対に起きない。`
+        ],
+        answer: 2,
+        explanation: `ASCIIは英数字と基本記号を7ビット（128文字）で表すコードです。日本語用のシフトJISやEUC-JPなど異なる文字コード間で解釈を誤ると「文字化け」が起きます。現在主流のUnicodeは世界中の文字を単一の体系で扱えます。`
+      },
+      {
+        id: `B06`,
+        category: `B`,
+        unitTag: `15 音と画像のデジタル表現`,
+        prompt: `アナログの音声波形をデジタルデータに変換（PCM方式）する際の3つの手順の正しい順序はどれか。`,
+        choices: [
+          `量子化 → 標本化 → 符号化`,
+          `標本化 → 符号化 → 量子化`,
+          `符号化 → 標本化 → 量子化`,
+          `標本化 → 量子化 → 符号化`
+        ],
+        answer: 3,
+        explanation: `音のデジタル化は「①一定の時間間隔で波形の高さを測る（標本化）→ ②測った値を最も近い目盛りの整数値に丸める（量子化）→ ③その整数値を2進数の0と1で表す（符号化）」の順に行います。`,
+        formula: `1. 標本化（サンプリング）：時間で区切って値を読み取る\n2. 量子化：値を決まった段階（ビット数）の整数に丸める\n3. 符号化：丸めた値を2進数に変換する`
+      },
+      {
+        id: `B07`,
+        category: `B`,
+        unitTag: `15 音と画像のデジタル表現`,
+        prompt: `人間の可聴域の上限とされる約 <code>20 kHz</code>（20,000 Hz）までの音を正確に録音・再現したい場合、標本化定理（サンプリング定理）によれば標本化周波数は最低何 Hz 以上にする必要があるか。`,
+        choices: [
+          `10,000 Hz 以上`,
+          `20,000 Hz 以上`,
+          `40,000 Hz 以上`,
+          `80,000 Hz 以上`
+        ],
+        answer: 2,
+        explanation: `標本化定理により、元の波に含まれる最大周波数の「2倍以上（2倍より高い）」の標本化周波数で読み取らないと元の波形を正しく復元できません。20,000 Hz × 2 = 40,000 Hz（音楽CDが44.1 kHzなのもこれが理由です）。`,
+        formula: `必要となる標本化周波数 ≧ 最大周波数 × 2\n20,000 Hz × 2 ＝ 40,000 Hz（40 kHz）`
+      },
+      {
+        id: `B08`,
+        category: `B`,
+        unitTag: `15 音と画像のデジタル表現`,
+        prompt: `標本化周波数 <code>44.1 kHz</code>（44,100 Hz）、量子化ビット数 <code>16 bit</code>、ステレオ（2チャネル）の非圧縮音声を <code>10秒間</code> 録音したときのデータ量（Byte単位）を求める式として正しいものはどれか。`,
+        choices: [
+          `44100 × 16 × 2 × 10 ÷ 8 Byte`,
+          `44100 × 16 × 10 ÷ 8 Byte`,
+          `44100 × 16 × 2 × 10 Byte`,
+          `44100 × 2 × 10 ÷ 16 Byte`
+        ],
+        answer: 0,
+        explanation: `音声データ量（bit）＝「標本化周波数 × 量子化ビット数 × チャネル数 × 秒数」です。ステレオは左右2チャネル（×2）なので、最後に8で割ってbitからByteに直します。`,
+        formula: `1秒間のデータ量（bit）＝ 44,100(Hz) × 16(bit) × 2(ch) ＝ 1,411,200 bit\n10秒間のデータ量（bit）＝ 1,411,200 × 10 ＝ 14,112,000 bit\nByte単位に変換（÷8）  ＝ 14,112,000 ÷ 8 ＝ 1,764,000 Byte（約1.76 MB）`
+      },
+      {
+        id: `B09`,
+        category: `B`,
+        unitTag: `16 色と画像のデジタル表現`,
+        prompt: `縦 <code>1,000</code> 画素 × 横 <code>2,000</code> 画素のフルカラー画像（光の三原色RGB各8ビット＝計24ビット）を非圧縮で保存する場合、データ量はおよそ何 MB になるか。（1 MB = 1,000,000 Byte で計算）`,
+        choices: [
+          `約 2 MB`,
+          `約 6 MB`,
+          `約 24 MB`,
+          `約 48 MB`
+        ],
+        answer: 1,
+        explanation: `フルカラーは光の三原色（R:赤・G:緑・B:青の加法混色）が各8 bit = 合計24 bit = 3 Byte（1画素あたり）で構成されます。総画素数に3 Byteを掛けて求めます。`,
+        formula: `総画素数 ＝ 1,000 × 2,000 ＝ 2,000,000 画素\n1画素の情報量 ＝ 8 bit × 3色 ＝ 24 bit ＝ 3 Byte\n総データ量 ＝ 2,000,000 × 3 Byte ＝ 6,000,000 Byte ＝ 6 MB`
+      },
+      {
+        id: `B10`,
+        category: `B`,
+        unitTag: `17 目的に応じたデジタル化`,
+        prompt: `連続する文字列 <code>AAAAABBBCC</code> を「ランレングス圧縮」で <code>A5B3C2</code>（6文字）に圧縮する手法や、圧縮形式に関する説明として正しいものはどれか。`,
+        choices: [
+          `ランレングス圧縮は展開すると元のデータが一部失われる不可逆圧縮である。`,
+          `JPEGやMP3は、展開すると完全に元のデータに戻る可逆圧縮の代表例である。`,
+          `ランレングス圧縮やZIP、PNGは、展開すると完全に元のデータに復元できる可逆圧縮である。`,
+          `文章やプログラムのファイルは、多少文字が欠けてもよいため不可逆圧縮が一般的である。`
+        ],
+        answer: 2,
+        explanation: `ランレングス圧縮（連長圧縮）、ZIP、PNGなどは元のデータに100%復元できる「可逆圧縮」です。一方、JPEG（写真）やMP3（音楽）は人間の感覚で気づきにくい情報を間引いてデータ量を大幅に減らす「不可逆圧縮」です。`,
+        formula: `圧縮前：A A A A A B B B C C （10文字）\n圧縮後：A5 B3 C2              （6文字：圧縮率 60%）\n※「Aが5個, Bが3個, Cが2個」と完全に元に戻せる！`
+      },
+
+      // --- Category C (18〜20): 10問 ---
+      {
+        id: `C01`,
+        category: `C`,
+        unitTag: `18 情報デザイン`,
+        prompt: `「情報デザイン」の目的や考え方に関する説明として、最も適切なものはどれか。`,
+        choices: [
+          `発信者の芸術性を最優先し、見た目が派手であれば受け手が理解しにくくてもよい。`,
+          `受け手が情報を正確に・迷わず理解し、適切に行動できるように情報の構造や表現を設計すること。`,
+          `すべての情報を長い文章だけで説明し、図やアイコンは極力使わないこと。`,
+          `コンピュータの処理速度を上げるためにプログラムの行数を減らす技術のこと。`
+        ],
+        answer: 1,
+        explanation: `情報デザインとは単なる「見た目の装飾」ではなく、受け手（読み手・利用者）の視点に立って情報を整理・構造化・視覚化し、わかりやすく正確に伝えるための設計です。`
+      },
+      {
+        id: `C02`,
+        category: `C`,
+        unitTag: `18 情報デザイン`,
+        prompt: `データの種類や目的に合わせたグラフの選び方として、最も適切な組み合わせはどれか。`,
+        choices: [
+          `円グラフ：1年間の気温の推移（時系列変化）を表す`,
+          `折れ線グラフ：全体に対する各項目の割合（構成比）を表す`,
+          `レーダーチャート：複数の評価項目のバランスや特徴を一覧で比較する`,
+          `散布図：作業の手順や条件分岐の流れを表す`
+        ],
+        answer: 2,
+        explanation: `レーダーチャートは複数項目のバランス比較に適しています。時系列の変化には折れ線グラフ、全体の割合には円グラフ・帯グラフ、2つの数値の相関には散布図、手順の流れにはフローチャートを使います。`
+      },
+      {
+        id: `C03`,
+        category: `C`,
+        unitTag: `18 情報デザイン`,
+        prompt: `非常口やトイレ、Wi-Fiなどの案内表示のように、文字や言語が通じない人にも直感的に意味が伝わるよう単純化された絵文字・図記号を何というか。`,
+        choices: [
+          `ヒストグラム`,
+          `ピクトグラム`,
+          `ダイアグラム`,
+          `パノラマ`
+        ],
+        answer: 1,
+        explanation: `ピクトグラム（絵文字・案内用図記号）は、言葉や文字の違いを越えて誰にでも一目で意味が伝わるように単純化・記号化されたグラフィックです。1964年の東京オリンピックを契機に国際的に広まりました。`
+      },
+      {
+        id: `C04`,
+        category: `C`,
+        unitTag: `19 ユニバーサルデザイン`,
+        prompt: `「ユニバーサルデザイン」の考え方について、「バリアフリー」と比較した説明として最も適切なものはどれか。`,
+        choices: [
+          `バリアフリーは主に障がい者や高齢者の障壁を取り除く発想だが、ユニバーサルデザインは年齢・性別・国籍・障がいの有無を問わず最初からすべての人が使いやすいように設計する。`,
+          `ユニバーサルデザインは特定の障がい者専用であり、一般の人が使いにくくなっても構わない。`,
+          `バリアフリーはWebサイト専用、ユニバーサルデザインは建物専用の言葉である。`,
+          `ユニバーサルデザインは完成した建物の段差に後からスロープを足すことだけを指す。`
+        ],
+        answer: 0,
+        explanation: `バリアフリーは既存の障壁（バリア）をなくす考え方であるのに対し、ユニバーサルデザインは企画・設計の最初から「多様なすべての人」が無理なく使えるようにデザインする考え方です。`
+      },
+      {
+        id: `C05`,
+        category: `C`,
+        unitTag: `19 ユニバーサルデザイン`,
+        prompt: `色覚の多様性に配慮した「カラーユニバーサルデザイン（CUD）」の工夫として、最も適切なものはどれか。`,
+        choices: [
+          `グラフや路線図を赤色と緑色の違いだけで区別し、文字の説明は省く。`,
+          `色分けに加えて、斜線やドットなどの模様、線種の違い、文字ラベルや記号を併用する。`,
+          `背景色と文字色の明るさの差（コントラスト）をできるだけ小さくする。`,
+          `視認性を上げるために、文字をすべて蛍光色の黄色で白背景に書く。`
+        ],
+        answer: 1,
+        explanation: `赤と緑など特定の色の組み合わせを区別しにくい人は多くいます。CUDでは「色だけに頼らず形・模様・ラベルを併用する」「明度差（コントラスト）を大きく取る」といった工夫を行います。`
+      },
+      {
+        id: `C06`,
+        category: `C`,
+        unitTag: `19 ユニバーサルデザイン`,
+        prompt: `視覚に障がいのある人がスクリーンリーダー（画面音声読み上げソフト）でWebページを利用するとき、特に重要となる工夫はどれか。`,
+        choices: [
+          `画像の内容を説明する代替テキスト（alt属性）を設定し、見出しや本文を正しいHTML構造で記述する。`,
+          `すべての文章をテキストにせず、おしゃれな画像ファイルとして貼り付ける。`,
+          `操作手順を「右上の青い文字を押してください」のように色と位置だけで説明する。`,
+          `アクセスした瞬間に背景音楽が最大音量で自動再生されるようにする。`
+        ],
+        answer: 0,
+        explanation: `スクリーンリーダーはHTMLの文字情報や見出し構造、画像のalt属性（代替テキスト）を読み上げます。文字を画像化したりaltを省略したりすると音声で内容が伝わらなくなるため、Webアクセシビリティ上とても重要です。`
+      },
+      {
+        id: `C07`,
+        category: `C`,
+        unitTag: `19 ユニバーサルデザイン`,
+        prompt: `アプリやWeb画面の「UI（ユーザーインターフェース）」の設計において、直感的で誤操作を防ぐための工夫として不適切なものはどれか。`,
+        choices: [
+          `ボタンを押したときに色や形が変化し、操作が反応したフィードバックを返す。`,
+          `データ削除などの重大な操作の前に確認メッセージを出し、誤操作を防ぐ（フールプルーフ）。`,
+          `タップできるボタンと単なる見出しテキストの見た目をまったく同じにして装飾を減らす。`,
+          `「決定」「戻る」などの配置やアイコンの意味をすべての画面で統一する。`
+        ],
+        answer: 2,
+        explanation: `押せる部品が押せそうに見えること（アフォーダンス／シグニファイアの表現）や、操作へのフィードバック、一貫したルールは良いUIの基本です。ボタンと通常テキストが見分けられないと利用者は迷ってしまいます。`
+      },
+      {
+        id: `C08`,
+        category: `C`,
+        unitTag: `19 ユニバーサルデザイン`,
+        prompt: `情報デザインにおける「UI（ユーザーインターフェース）」と「UX（ユーザーエクスペリエンス）」の関係として、正しいものはどれか。`,
+        choices: [
+          `UIは利用者がサービス全体から得る体験のことで、UXはその中のボタンの大きさだけを指す。`,
+          `UIは利用者とシステムが接する画面や操作部品などの接点であり、UXはその利用を通じて得られる体験・満足感全体を指す。`,
+          `UIとUXはまったく無関係であり、UIが使いにくくてもUXは必ず良くなる。`,
+          `UXは開発者がプログラムを書き終えるまでの作業感想のことを指す。`
+        ],
+        answer: 1,
+        explanation: `UI（User Interface）は画面やボタンなど「人とシステムの接点」です。UX（User Experience）は「迷わずすぐ答えが見つかって嬉しかった」といった利用前後の「体験全体」を指し、良いUIは優れたUXを支える重要な要素です。`
+      },
+      {
+        id: `C09`,
+        category: `C`,
+        unitTag: `20 情報デザインの流れ`,
+        prompt: `情報デザインの制作プロセスの一般的な順序として、最も適切なものはどれか。`,
+        choices: [
+          `いきなり配色やイラストを完成させる → 誰に伝えるかを後から考える`,
+          `目的と受け手の明確化・調査 → 情報の整理と構造化 → 表現の設計（試作） → 評価と改善`,
+          `評価と改善 → 情報の収集 → 配色の決定 → 目的の設定`,
+          `完成品の公開 → 目的の設定 → 情報の整理（評価は行わない）`
+        ],
+        answer: 1,
+        explanation: `情報デザインは「何のために誰へ伝えるか（目的と対象者の把握）」からスタートし、情報の収集・整理（構造化）、プロトタイプ（試作）の設計、そして実際の受け手による評価と改善を繰り返して仕上げます。`
+      },
+      {
+        id: `C10`,
+        category: `C`,
+        unitTag: `20 情報デザインの流れ`,
+        prompt: `情報デザインの途中で「プロトタイプ（試作品）」を素早く作り、テストと改善を繰り返す理由として最も適切なものはどれか。`,
+        choices: [
+          `最初から完璧なものを作り、利用者の意見を聞かずに公開するため。`,
+          `作り手の思い込みによる分かりにくさを早い段階で発見し、少ない手戻りで使いやすさを高めるため。`,
+          `開発期間をできるだけ長く引き延ばして予算を増やすため。`,
+          `テストを1回でもすれば、その後は一切デザインを変更できなくなる規則があるため。`
+        ],
+        answer: 1,
+        explanation: `作り手には当然に見える表現でも、初めて見る人には伝わりにくい箇所が見つかるものです。早い段階で簡単な試作品（プロトタイプ）を作って試してもらい、改善を重ねることで完成度を高められます。`
+      },
+
+      // --- Category D (第2章 重要資料): 10問 ---
+      {
+        id: `D01`,
+        category: `D`,
+        unitTag: `重要資料1 アラブの春`,
+        prompt: `2010年末から中東・北アフリカで広がった民主化運動「アラブの春」において、SNSやインターネットが果たした役割として最も適切なものはどれか。`,
+        choices: [
+          `政府がSNSを独占し、市民の抗議映像が海外に一切出ないように完全に遮断した。`,
+          `既存メディアが規制される中、市民が現場の映像や情報をSNSで瞬時に発信・共有し、国内外への拡散と人々の連帯を促した。`,
+          `SNSのシステムが通信衛星を停止させたため、電話しか使えなくなった。`,
+          `文字しか送れなかったため、写真や動画は一切共有されなかった。`
+        ],
+        answer: 1,
+        explanation: `アラブの春では、従来のマスメディアによる報道が制限される状況下で、市民がスマートフォンとSNSを使って現地の様子を直接発信し、情報が国境を越えて一気に拡散して大きな社会運動につながりました。`
+      },
+      {
+        id: `D02`,
+        category: `D`,
+        unitTag: `重要資料2 クラウドファンディング`,
+        prompt: `インターネットを通じて不特定多数の人から少額ずつ資金を募る「クラウドファンディング」の説明として、正しいものはどれか。`,
+        choices: [
+          `銀行からの大口融資だけを指す専門用語であり、一般の人は支援できない。`,
+          `起案者のアイデアや活動に共感した人々が支援し、購入型では完成した商品やサービスなどがリターン（返礼品）として届く。`,
+          `目標金額に達しなかった場合でも、支援者は毎年追加の維持費を払い続ける必要がある。`,
+          `匿名性を保つため、プロジェクトの目的や使い道を公開してはいけない決まりがある。`
+        ],
+        answer: 1,
+        explanation: `クラウド（Crowd＝群衆）＋ファンディング（Funding＝資金調達）の言葉通り、SNS等を通じて多くの人の共感を集め資金を募る仕組みです。製品などを返す「購入型」、見返りのない「寄付型」、分配金のある「投資・融資型」などがあります。`
+      },
+      {
+        id: `D03`,
+        category: `D`,
+        unitTag: `重要資料3 集団による情報の創造`,
+        prompt: `オンライン百科事典（Wikipedia）や災害時の市民参加型マップのように、インターネット上で多くの人が知識や作業を持ち寄り、協力して価値ある情報を作り上げる仕組みを何というか。`,
+        choices: [
+          `集団による情報の創造（集合知）`,
+          `ワンウェイ・メディア`,
+          `情報オーバーロード`,
+          `排他的情報独占`
+        ],
+        answer: 0,
+        explanation: `多数の利用者がそれぞれの知識や気づきを持ち寄って編集・更新し合うことで、個人や単一組織を超える大規模で最新の情報資源を生み出すことを「集団による情報の創造（集合知）」といいます。ただし内容の真偽や出典を検証する意識も大切です。`
+      },
+      {
+        id: `D04`,
+        category: `D`,
+        unitTag: `重要資料4 QRコード`,
+        prompt: `QRコードの3つの角に配置されている二重の四角形（「切り出しシンボル」／ファインダパターン）の主な役割はどれか。`,
+        choices: [
+          `作成した企業のロゴマークを飾るためのデザイン枠である。`,
+          `カメラで読み取る際、360度どの向きや傾きからでもコードの位置と大きさを瞬時に認識するため。`,
+          `保存されたURLを人間の目で直接暗算できるようにするため。`,
+          `1次元バーコードより情報量を少なく制限するため。`
+        ],
+        answer: 1,
+        explanation: `3隅にある切り出しシンボルの白黒の幅の比率（1:1:3:1:1）は、どの角度の直線で横切っても同じ比率になるよう設計されています。そのためスマホ等のカメラが360度どの方向からでも瞬時にQRコードを検出できます。`,
+        visualType: `qrcode`
+      },
+      {
+        id: `D05`,
+        category: `D`,
+        unitTag: `重要資料4 QRコード`,
+        prompt: `QRコードの表面が少し汚れたり一部が欠けたりしても、正しく元の情報を読み取れる理由として正しいものはどれか。`,
+        choices: [
+          `「誤り訂正符号」を用いて、欠損部分を計算で復元できる冗長データが記録されているため。`,
+          `読み取り時にカメラが毎回インターネット検索して元の文字列を推測しているため。`,
+          `同じ1文字を必ず100回繰り返して書き込んでいるため。`,
+          `汚れの部分をカメラのフラッシュで自動的に消去できるため。`
+        ],
+        answer: 0,
+        explanation: `QRコードは「誤り訂正機能（最大約30%の欠損まで復元可能なレベルHなど）」を備えています。この仕組みのおかげで、多少の汚れや傷があっても読み取れるほか、中央にイラストやロゴを入れたQRコードも機能します。`
+      },
+      {
+        id: `D06`,
+        category: `D`,
+        unitTag: `重要資料5 データの計算`,
+        prompt: `<code>30 MB</code>（= 30,000,000 Byte）の動画ファイルを、実効通信速度 <code>24 Mbps</code>（1秒間に 24,000,000 bit 送信可能）の回線でダウンロードすると、理論上何秒かかるか。`,
+        choices: [
+          `1.25 秒`,
+          `8 秒`,
+          `10 秒`,
+          `80 秒`
+        ],
+        answer: 2,
+        explanation: `ファイル容量の「MB（メガバイト）」と通信速度の「Mbps（メガビット毎秒）」では単位が違うため、Byteを8倍して bit に揃えてから割り算します！`,
+        formula: `1. ファイル容量を bit に変換（×8）：\n   30 MB ＝ 30,000,000 Byte × 8 ＝ 240,000,000 bit（240 Mbit）\n\n2. 通信速度（24 Mbps ＝ 24 Mbit/秒）で割る：\n   240 Mbit ÷ 24 Mbit/秒 ＝ 10秒`
+      },
+      {
+        id: `D07`,
+        category: `D`,
+        unitTag: `重要資料5 データの計算`,
+        prompt: `同じ画素数（800×600画素）の画像を、①白黒2値（1画素1 bit）、②256階調グレースケール（1画素8 bit）、③フルカラー（1画素24 bit）で非圧縮保存するとき、③のデータ量は①の何倍になるか。`,
+        choices: [
+          `3倍`,
+          `8倍`,
+          `16倍`,
+          `24倍`
+        ],
+        answer: 3,
+        explanation: `画像の縦横の画素数（800×600）がすべて共通なので、データ量の倍率は「1画素あたりのビット数」の比だけで求められます。`,
+        formula: `① 白黒2値       ： 1 bit / 画素\n② 256階調       ： 8 bit / 画素（2⁸＝256通り）\n③ フルカラー    ：24 bit / 画素（RGB各8 bit）\n\n③ ÷ ① ＝ 24 bit ÷ 1 bit ＝ 24倍`
+      },
+      {
+        id: `D08`,
+        category: `D`,
+        unitTag: `重要資料6 文字コードの世界をつなぐ`,
+        prompt: `世界中の文字を統一して扱うUnicodeの符号化方式として現在広く普及している「<code>UTF-8</code>」の特徴として、正しいものはどれか。`,
+        choices: [
+          `英数字は1バイト、日本語の漢字などは3〜4バイトという可変長で表し、多言語を1つの文書に文字化けなく混在させられる。`,
+          `日本語専用の文字コードであり、英語や韓国語を混ぜるとエラーになる。`,
+          `すべての文字を必ず1ビットで保存するため、テキストサイズが極端に小さくなる。`,
+          `文字をすべて画像データとして保存する方式である。`
+        ],
+        answer: 0,
+        explanation: `UTF-8はASCII互換の英数字を1バイトのまま効率よく扱い、日本語などの文字を3〜4バイトの可変長で表現します。これにより世界中の言語や絵文字を同じWebページやデータ内で文字化けさせずに扱えます。`
+      },
+      {
+        id: `D09`,
+        category: `D`,
+        unitTag: `重要資料7 ペルソナ手法`,
+        prompt: `情報デザインやサービス開発で用いられる「ペルソナ手法」の説明として、最も適切なものはどれか。`,
+        choices: [
+          `製品を使う架空の「具体的な人物像（年齢・学年・生活スタイル・悩みなど）」を詳細に設定し、チーム全員で共通のユーザー像を共有して設計する手法。`,
+          `開発者自身の好みだけで機能やデザインを決め、ユーザー調査を一切行わない手法。`,
+          `全校生徒へのアンケートの平均値だけを計算し、具体的な利用場面は想像しない手法。`,
+          `ポスターに起用するイメージキャラクターの着ぐるみを制作する手法。`
+        ],
+        answer: 0,
+        explanation: `「高校生全般」といった漠然とした対象ではなく、「通学中の電車15分でスマホ片手に復習する高校2年生のAさん」のように具体的な人物像（ペルソナ）を描くことで、「この人ならここで迷うはず」とチームで同じ視点に立って判断できます。`
+      },
+      {
+        id: `D10`,
+        category: `D`,
+        unitTag: `重要資料7 ペルソナ手法`,
+        prompt: `ペルソナ手法を活用する際に気をつけるべき重要な注意点として、適切なものはどれか。`,
+        choices: [
+          `インタビューや行動観察などの実データに基づかず、作り手の勝手な思い込みや偏見だけでペルソナを作らないようにする。`,
+          `ペルソナは一度設定したら、社会や利用者の変化があっても絶対に見直してはいけない。`,
+          `欠点や悩みが一切ないスーパーマンのような理想像だけを設定する。`,
+          `ペルソナを作った時点で完成とみなし、試作品のユーザーテストは省略する。`
+        ],
+        answer: 0,
+        explanation: `ペルソナは実在するユーザー群の代表モデルです。作り手の願望や先入観だけで設定すると実際のニーズからズレてしまうため、調査データに基づくことや、状況に応じて見直すことが大切です。`
+      }
+    ];
+
+    // =========================================================================
+    // Application State
+    // =========================================================================
+    const appState = {
+      masteredIds: [],
+      wrongIds: [],
+      lastScore: null,
+      soundEnabled: true,
+      marathonOrder: `seq`,
+      currentSession: null
+    };
+
+    let audioCtx = null;
+
+    // =========================================================================
+    // Initialization & Persistence (notebookAppApi)
+    // =========================================================================
+    const QUIZ_LS_KEY = `info_study_quiz_ch2`;
+    async function initApp() {
+      try {
+        let saved = null;
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          saved = await window.notebookAppApi.getAppState();
+        }
+        if (!saved) {
+          const raw = localStorage.getItem(QUIZ_LS_KEY);
+          if (raw) saved = JSON.parse(raw);
+        }
+        if (true) {
+          if (saved && typeof saved === `object`) {
+            if (Array.isArray(saved.masteredIds)) appState.masteredIds = saved.masteredIds;
+            if (Array.isArray(saved.wrongIds)) appState.wrongIds = saved.wrongIds;
+            if (saved.lastScore && typeof saved.lastScore === `object`) appState.lastScore = saved.lastScore;
+            if (typeof saved.soundEnabled === `boolean`) appState.soundEnabled = saved.soundEnabled;
+            if (saved.marathonOrder === `seq` || saved.marathonOrder === `shuffle`) {
+              appState.marathonOrder = saved.marathonOrder;
+            }
+          }
+        }
+      } catch (err) {
+        // Fallback to clean initial state if state retrieval is unavailable
+      }
+
+      updateSoundUI();
+      updateMarathonOrderUI();
+      renderHomeStats();
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+          window.notebookAppApi.notifyAppReady();
+        }
+      } catch (err) {
+        // Ignore if host shim is absent
+      }
+    }
+
+    async function persistState() {
+      const payload = {
+        masteredIds: appState.masteredIds,
+        wrongIds: appState.wrongIds,
+        lastScore: appState.lastScore,
+        soundEnabled: appState.soundEnabled,
+        marathonOrder: appState.marathonOrder
+      };
+      try {
+        localStorage.setItem(QUIZ_LS_KEY, JSON.stringify(payload));
+      } catch (err) {}
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(payload);
+        }
+      } catch (err) {
+        // Ignore persistence error in non-host preview
+      }
+    }
+
+    // =========================================================================
+    // Web Audio Chimes (No external audio files)
+    // =========================================================================
+    function playChime(isCorrect) {
+      if (!appState.soundEnabled) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        if (!audioCtx) audioCtx = new AudioCtx();
+        if (audioCtx.state === `suspended`) audioCtx.resume();
+
+        const now = audioCtx.currentTime;
+        if (isCorrect) {
+          // Crisp "Ping-Pong" 2-tone chime
+          playTone(659.25, now, 0.11, `sine`, 0.14);
+          playTone(880.0, now + 0.11, 0.24, `sine`, 0.16);
+        } else {
+          // Gentle low "Bzz" 2-pulse tone
+          playTone(220.0, now, 0.13, `triangle`, 0.14);
+          playTone(196.0, now + 0.14, 0.20, `triangle`, 0.14);
+        }
+      } catch (err) {
+        // Ignore Web Audio errors
+      }
+    }
+
+    function playTone(freq, startTime, duration, type, gainVal) {
+      if (!audioCtx) return;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, startTime);
+      gain.gain.setValueAtTime(0.001, startTime);
+      gain.gain.exponentialRampToValueAtTime(gainVal, startTime + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(startTime);
+      osc.stop(startTime + duration + 0.02);
+    }
+
+    function toggleSound() {
+      appState.soundEnabled = !appState.soundEnabled;
+      updateSoundUI();
+      persistState();
+    }
+
+    function updateSoundUI() {
+      const btn = document.getElementById(`btn-sound-toggle`);
+      const label = document.getElementById(`sound-label`);
+      if (!btn || !label) return;
+      if (appState.soundEnabled) {
+        btn.classList.add(`is-on`);
+        btn.setAttribute(`aria-pressed`, `true`);
+        label.textContent = `効果音 ON`;
+      } else {
+        btn.classList.remove(`is-on`);
+        btn.setAttribute(`aria-pressed`, `false`);
+        label.textContent = `効果音 OFF`;
+      }
+    }
+
+    // =========================================================================
+    // View Switching & Navigation
+    // =========================================================================
+    function showView(viewId) {
+      const views = [`view-home`, `view-quiz`, `view-result`];
+      views.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) {
+          if (id === viewId) el.classList.add(`is-visible`);
+          else el.classList.remove(`is-visible`);
+        }
+      });
+      window.scrollTo({ top: 0, behavior: `smooth` });
+    }
+
+    function setActiveNav(navId) {
+      const ids = [`nav-home`, `nav-quick`, `nav-units`, `nav-marathon`];
+      ids.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) {
+          if (id === navId) el.classList.add(`is-active`);
+          else el.classList.remove(`is-active`);
+        }
+      });
+    }
+
+    function goHome() {
+      appState.currentSession = null;
+      resetQuitButton();
+      setActiveNav(`nav-home`);
+      renderHomeStats();
+      showView(`view-home`);
+    }
+
+    function focusUnitsSection() {
+      appState.currentSession = null;
+      resetQuitButton();
+      setActiveNav(`nav-units`);
+      renderHomeStats();
+      showView(`view-home`);
+      const target = document.getElementById(`section-units`);
+      if (target) {
+        setTimeout(() => {
+          target.scrollIntoView({ behavior: `smooth`, block: `start` });
+        }, 60);
+      }
+    }
+
+    function setMarathonOrder(order) {
+      appState.marathonOrder = order === `shuffle` ? `shuffle` : `seq`;
+      updateMarathonOrderUI();
+      persistState();
+    }
+
+    function updateMarathonOrderUI() {
+      const seqBtn = document.getElementById(`order-seq`);
+      const shufBtn = document.getElementById(`order-shuffle`);
+      if (!seqBtn || !shufBtn) return;
+      if (appState.marathonOrder === `seq`) {
+        seqBtn.classList.add(`is-selected`);
+        shufBtn.classList.remove(`is-selected`);
+      } else {
+        shufBtn.classList.add(`is-selected`);
+        seqBtn.classList.remove(`is-selected`);
+      }
+    }
+
+    // =========================================================================
+    // Home Stats & Reset
+    // =========================================================================
+    function renderHomeStats() {
+      const total = QUESTIONS.length;
+      const masteredCount = appState.masteredIds.length;
+      const pct = Math.round((masteredCount / total) * 100);
+
+      const countEl = document.getElementById(`mastery-count`);
+      const barFill = document.getElementById(`mastery-bar-fill`);
+      const progressEl = document.getElementById(`mastery-progressbar`);
+      if (countEl) countEl.textContent = String(masteredCount);
+      if (barFill) barFill.style.width = `${pct}%`;
+      if (progressEl) progressEl.setAttribute(`aria-valuenow`, String(masteredCount));
+
+      const lastEl = document.getElementById(`last-score-val`);
+      if (lastEl) {
+        if (appState.lastScore) {
+          lastEl.textContent = `${appState.lastScore.correct}/${appState.lastScore.total} (${appState.lastScore.rate}%)`;
+        } else {
+          lastEl.textContent = `未挑戦`;
+        }
+      }
+
+      const wrongCount = appState.wrongIds.length;
+      const wrongEl = document.getElementById(`wrong-count-val`);
+      if (wrongEl) wrongEl.textContent = `${wrongCount}問`;
+
+      const homeReviewBtn = document.getElementById(`btn-home-review-wrong`);
+      const homeReviewTxt = document.getElementById(`home-wrong-text`);
+      if (homeReviewBtn && homeReviewTxt) {
+        if (wrongCount > 0) {
+          homeReviewBtn.style.display = `inline-flex`;
+          homeReviewTxt.textContent = `前回の弱点（${wrongCount}問）を復習`;
+        } else {
+          homeReviewBtn.style.display = `none`;
+        }
+      }
+
+      const hintEl = document.getElementById(`mastery-hint`);
+      if (hintEl) {
+        if (masteredCount === 0) hintEl.textContent = `まずは1セット解いてみよう！`;
+        else if (masteredCount < total) hintEl.textContent = `全問マスターまであと ${total - masteredCount} 問！`;
+        else hintEl.textContent = `全40問コンプリート！完璧です！`;
+      }
+
+      // Per-category badges
+      [`A`, `B`, `C`, `D`].forEach((cat) => {
+        const catTotal = QUESTIONS.filter((q) => q.category === cat).length;
+        const catMastered = QUESTIONS.filter((q) => q.category === cat && appState.masteredIds.includes(q.id)).length;
+        const badge = document.getElementById(`unit-badge-${cat}`);
+        if (badge) badge.textContent = `${catMastered} / ${catTotal} クリア`;
+      });
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `もう一度押して確定`;
+        setTimeout(() => {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `記録をリセット`;
+          }
+        }, 3500);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `記録をリセット`;
+      appState.masteredIds = [];
+      appState.wrongIds = [];
+      appState.lastScore = null;
+      persistState();
+      renderHomeStats();
+    }
+
+    // =========================================================================
+    // Quiz Session Start Helpers
+    // =========================================================================
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = tmp;
+      }
+      return copy;
+    }
+
+    function startQuizMode(mode) {
+      let pool = [];
+      let label = ``;
+      let navId = `nav-home`;
+
+      if (mode === `quick`) {
+        pool = shuffleArray(QUESTIONS).slice(0, 10);
+        label = `クイック10問モード`;
+        navId = `nav-quick`;
+      } else if (mode === `marathon`) {
+        pool = appState.marathonOrder === `shuffle` ? shuffleArray(QUESTIONS) : QUESTIONS.slice();
+        label = `全問マラソンモード（40問）`;
+        navId = `nav-marathon`;
+      }
+
+      launchSession({
+        mode: mode,
+        modeLabel: label,
+        unitCat: null,
+        questions: pool,
+        navId: navId
+      });
+    }
+
+    function startUnitQuiz(cat) {
+      const meta = CATEGORY_META[cat];
+      if (!meta) return;
+      const pool = QUESTIONS.filter((q) => q.category === cat);
+      launchSession({
+        mode: `unit`,
+        modeLabel: `単元別集中：${meta.short}`,
+        unitCat: cat,
+        questions: pool,
+        navId: `nav-units`
+      });
+    }
+
+    function startWrongReviewMode() {
+      const pool = QUESTIONS.filter((q) => appState.wrongIds.includes(q.id));
+      if (pool.length === 0) return;
+      launchSession({
+        mode: `wrong`,
+        modeLabel: `弱点復習モード（${pool.length}問）`,
+        unitCat: null,
+        questions: shuffleArray(pool),
+        navId: `nav-home`
+      });
+    }
+
+
+    function shuffleQuestionChoices(q) {
+      if (!q || !Array.isArray(q.choices) || q.choices.length <= 2) return q;
+      const indexed = q.choices.map(function (text, i) { return { text: text, isCorrect: i === q.answer }; });
+      const shuffled = shuffleArray(indexed);
+      return Object.assign({}, q, {
+        choices: shuffled.map(function (item) { return item.text; }),
+        answer: shuffled.findIndex(function (item) { return item.isCorrect; })
+      });
+    }
+
+    function launchSession(config) {
+      resetQuitButton();
+      appState.currentSession = {
+        mode: config.mode,
+        modeLabel: config.modeLabel,
+        unitCat: config.unitCat,
+        questions: config.questions.map(shuffleQuestionChoices),
+        index: 0,
+        answered: false,
+        records: [] // { questionId, chosenIndex, isCorrect }
+      };
+      setActiveNav(config.navId);
+      showView(`view-quiz`);
+      renderCurrentQuestion();
+    }
+
+    // =========================================================================
+    // Active Quiz Rendering & Answering
+    // =========================================================================
+    function renderCurrentQuestion() {
+      const session = appState.currentSession;
+      if (!session) return;
+
+      const q = session.questions[session.index];
+      const total = session.questions.length;
+      const num = session.index + 1;
+
+      session.answered = false;
+
+      const modeBadge = document.getElementById(`quiz-mode-badge`);
+      const catBadge = document.getElementById(`quiz-cat-badge`);
+      const progressText = document.getElementById(`quiz-progress-text`);
+      const liveScore = document.getElementById(`quiz-live-score`);
+      const barFill = document.getElementById(`quiz-bar-fill`);
+      const progressEl = document.getElementById(`quiz-progressbar`);
+      const unitTag = document.getElementById(`question-unit-tag`);
+      const promptEl = document.getElementById(`question-prompt`);
+
+      if (modeBadge) modeBadge.textContent = session.modeLabel;
+      if (catBadge && CATEGORY_META[q.category]) {
+        catBadge.textContent = CATEGORY_META[q.category].short;
+      }
+      if (progressText) progressText.textContent = `第 ${num} 問 / 全 ${total} 問`;
+
+      const correctSoFar = session.records.filter((r) => r.isCorrect).length;
+      if (liveScore) liveScore.textContent = `正解: ${correctSoFar}`;
+
+      const pct = Math.round((num / total) * 100);
+      if (barFill) barFill.style.width = `${pct}%`;
+      if (progressEl) progressEl.setAttribute(`aria-valuenow`, String(pct));
+
+      if (unitTag) unitTag.textContent = q.unitTag;
+      if (promptEl) promptEl.innerHTML = q.prompt;
+
+      // Reset feedback & explanation
+      const fbBanner = document.getElementById(`feedback-banner`);
+      const expBox = document.getElementById(`explanation-box`);
+      if (fbBanner) {
+        fbBanner.classList.remove(`is-visible`, `is-correct`, `is-wrong`);
+      }
+      if (expBox) {
+        expBox.classList.remove(`is-visible`);
+      }
+
+      // Render 4 choices
+      const container = document.getElementById(`choices-container`);
+      if (container) {
+        container.innerHTML = ``;
+        q.choices.forEach((choiceText, idx) => {
+          const btn = document.createElement(`button`);
+          btn.type = `button`;
+          btn.className = `choice-btn`;
+          btn.dataset.choiceIndex = String(idx);
+          btn.onclick = function () { selectAnswer(idx); };
+
+          const numSpan = document.createElement(`span`);
+          numSpan.className = `choice-num`;
+          numSpan.textContent = String(idx + 1);
+
+          const labelSpan = document.createElement(`span`);
+          labelSpan.className = `choice-label`;
+          labelSpan.innerHTML = choiceText;
+
+          const statusSpan = document.createElement(`span`);
+          statusSpan.className = `choice-status-icon`;
+          statusSpan.setAttribute(`aria-hidden`, `true`);
+
+          btn.appendChild(numSpan);
+          btn.appendChild(labelSpan);
+          btn.appendChild(statusSpan);
+          container.appendChild(btn);
+        });
+      }
+
+      const nextBtn = document.getElementById(`btn-next-question`);
+      if (nextBtn) {
+        nextBtn.textContent = num === total ? `結果を見る →` : `次の問題へ →`;
+      }
+    }
+
+    function selectAnswer(chosenIndex) {
+      const session = appState.currentSession;
+      if (!session || session.answered) return;
+
+      session.answered = true;
+      const q = session.questions[session.index];
+      const isCorrect = chosenIndex === q.answer;
+
+      session.records.push({
+        questionId: q.id,
+        chosenIndex: chosenIndex,
+        isCorrect: isCorrect
+      });
+
+      // Update persistent mastery & wrong tracking
+      if (isCorrect) {
+        if (!appState.masteredIds.includes(q.id)) {
+          appState.masteredIds.push(q.id);
+        }
+        appState.wrongIds = appState.wrongIds.filter((id) => id !== q.id);
+      } else {
+        if (!appState.wrongIds.includes(q.id)) {
+          appState.wrongIds.push(q.id);
+        }
+      }
+      persistState();
+
+      // Play chime
+      playChime(isCorrect);
+
+      // Update live score
+      const correctSoFar = session.records.filter((r) => r.isCorrect).length;
+      const liveScore = document.getElementById(`quiz-live-score`);
+      if (liveScore) liveScore.textContent = `正解: ${correctSoFar}`;
+
+      // Style choice buttons
+      const container = document.getElementById(`choices-container`);
+      if (container) {
+        const buttons = container.querySelectorAll(`.choice-btn`);
+        buttons.forEach((btn, idx) => {
+          btn.disabled = true;
+          const iconSlot = btn.querySelector(`.choice-status-icon`);
+          if (idx === q.answer) {
+            btn.classList.add(`is-correct`);
+            if (iconSlot) {
+              iconSlot.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
+            }
+          } else if (idx === chosenIndex && !isCorrect) {
+            btn.classList.add(`is-wrong`);
+            if (iconSlot) {
+              iconSlot.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`;
+            }
+          } else {
+            btn.classList.add(`is-dimmed`);
+          }
+        });
+      }
+
+      // Show feedback banner
+      const fbBanner = document.getElementById(`feedback-banner`);
+      const fbGroup = document.getElementById(`feedback-title-group`);
+      const fbSub = document.getElementById(`feedback-sub`);
+      if (fbBanner && fbGroup && fbSub) {
+        fbBanner.classList.remove(`is-correct`, `is-wrong`);
+        if (isCorrect) {
+          fbBanner.classList.add(`is-visible`, `is-correct`);
+          fbGroup.innerHTML = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="16 9 10.5 15 8 12.5"/></svg> ピンポーン！正解！`;
+          fbSub.textContent = `ナイス！この調子でいこう！`;
+        } else {
+          fbBanner.classList.add(`is-visible`, `is-wrong`);
+          fbGroup.innerHTML = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg> ざんねん… 不正解`;
+          fbSub.textContent = `正解は ${q.answer + 1} 番です。下の解説で確認しよう！`;
+        }
+      }
+
+      // Show explanation card
+      const expBox = document.getElementById(`explanation-box`);
+      const expText = document.getElementById(`explanation-text`);
+      const expFormula = document.getElementById(`explanation-formula`);
+      const expVisual = document.getElementById(`explanation-visual`);
+
+      if (expText) expText.innerHTML = q.explanation;
+
+      if (expFormula) {
+        if (q.formula) {
+          expFormula.style.display = `block`;
+          expFormula.textContent = q.formula;
+        } else {
+          expFormula.style.display = `none`;
+        }
+      }
+
+      if (expVisual) {
+        if (q.visualType) {
+          expVisual.style.display = `flex`;
+          expVisual.innerHTML = buildVisualAid(q.visualType);
+        } else {
+          expVisual.style.display = `none`;
+          expVisual.innerHTML = ``;
+        }
+      }
+
+      if (expBox) expBox.classList.add(`is-visible`);
+    }
+
+    function buildVisualAid(type) {
+      if (type === `binary10110`) {
+        return `
+          <div style="width:100%; max-width:360px;">
+            <div style="font-size:0.75rem; font-weight:700; color:var(--on-surface-variant); margin-bottom:6px; text-align:center;">各ビットの重み（2進数 10110）</div>
+            <div class="bit-table">
+              <div class="bit-cell is-on"><small>2⁴=16</small>1</div>
+              <div class="bit-cell"><small>2³=8</small>0</div>
+              <div class="bit-cell is-on"><small>2²=4</small>1</div>
+              <div class="bit-cell is-on"><small>2¹=2</small>1</div>
+              <div class="bit-cell"><small>2⁰=1</small>0</div>
+            </div>
+          </div>
+        `;
+      }
+      if (type === `qrcode`) {
+        return `
+          <svg width="110" height="110" viewBox="0 0 110 110" aria-hidden="true">
+            <rect x="4" y="4" width="102" height="102" rx="10" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="2"/>
+            <!-- Top-left finder -->
+            <rect x="12" y="12" width="28" height="28" rx="3" fill="var(--primary)"/>
+            <rect x="16" y="16" width="20" height="20" rx="2" fill="var(--surface-container-low)"/>
+            <rect x="20" y="20" width="12" height="12" rx="1" fill="var(--primary)"/>
+            <!-- Top-right finder -->
+            <rect x="70" y="12" width="28" height="28" rx="3" fill="var(--primary)"/>
+            <rect x="74" y="16" width="20" height="20" rx="2" fill="var(--surface-container-low)"/>
+            <rect x="78" y="20" width="12" height="12" rx="1" fill="var(--primary)"/>
+            <!-- Bottom-left finder -->
+            <rect x="12" y="70" width="28" height="28" rx="3" fill="var(--primary)"/>
+            <rect x="16" y="74" width="20" height="20" rx="2" fill="var(--surface-container-low)"/>
+            <rect x="20" y="78" width="12" height="12" rx="1" fill="var(--primary)"/>
+            <!-- Data modules -->
+            <rect x="48" y="16" width="8" height="8" fill="var(--on-surface)"/>
+            <rect x="48" y="30" width="8" height="8" fill="var(--on-surface)"/>
+            <rect x="16" y="48" width="8" height="8" fill="var(--on-surface)"/>
+            <rect x="30" y="54" width="8" height="8" fill="var(--on-surface)"/>
+            <rect x="48" y="48" width="14" height="14" rx="2" fill="var(--secondary)"/>
+            <rect x="70" y="48" width="10" height="10" fill="var(--on-surface)"/>
+            <rect x="86" y="52" width="10" height="10" fill="var(--on-surface)"/>
+            <rect x="50" y="72" width="10" height="10" fill="var(--on-surface)"/>
+            <rect x="72" y="72" width="12" height="12" fill="var(--on-surface)"/>
+            <rect x="88" y="88" width="8" height="8" fill="var(--on-surface)"/>
+          </svg>
+          <div style="font-size:0.85rem; color:var(--on-surface-variant); max-width:260px;">
+            3隅の青い二重四角が<strong>「切り出しシンボル」</strong>。どの向きから撮っても位置と傾きを一瞬で判別できます。
+          </div>
+        `;
+      }
+      return ``;
+    }
+
+    function nextQuestion() {
+      const session = appState.currentSession;
+      if (!session || !session.answered) return;
+
+      if (session.index + 1 < session.questions.length) {
+        session.index += 1;
+        renderCurrentQuestion();
+        window.scrollTo({ top: 0, behavior: `smooth` });
+      } else {
+        finishSession();
+      }
+    }
+
+    function handleQuitQuiz(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `本当に戻る？（再クリック）`;
+        setTimeout(() => {
+          resetQuitButton();
+        }, 3000);
+        return;
+      }
+      goHome();
+    }
+
+    function resetQuitButton() {
+      const btn = document.getElementById(`btn-quit-quiz`);
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `モード選択に戻る`;
+      }
+    }
+
+    // =========================================================================
+    // Result Screen & Review
+    // =========================================================================
+    function finishSession() {
+      const session = appState.currentSession;
+      if (!session) return;
+
+      const total = session.questions.length;
+      const correct = session.records.filter((r) => r.isCorrect).length;
+      const wrongCount = total - correct;
+      const rate = Math.round((correct / total) * 100);
+
+      appState.lastScore = { correct: correct, total: total, rate: rate };
+      persistState();
+
+      // Determine Rank (S, A, B, C)
+      let rank = `C`;
+      let rankClass = `rank-c`;
+      let headline = `基礎から一歩ずつ確認しよう！`;
+      let advice = `間違えた問題の「解説」と「途中式」を読み直してから、もう一度チャレンジすると定着がグッと早くなります。`;
+
+      if (rate >= 90) {
+        rank = `S`;
+        rankClass = `rank-s`;
+        headline = `情報Ⅰマスター！完璧に近い理解度です！`;
+        advice = `素晴らしい成績です！テスト本番でも自信を持って問題に取り組めるレベルに達しています。`;
+      } else if (rate >= 75) {
+        rank = `A`;
+        rankClass = `rank-a`;
+        headline = `あと少しでパーフェクト！とても順調です！`;
+        advice = `基本はしっかり押さえられています。間違えた数問を復習してSランクを目指そう！`;
+      } else if (rate >= 50) {
+        rank = `B`;
+        rankClass = `rank-b`;
+        headline = `ナイスチャレンジ！ここからの伸びしろ大！`;
+        advice = `まずは下の「間違えた問題だけ再挑戦」ボタンを使って、ミスしたポイントを確実に潰しておこう。`;
+      }
+
+      const rankBadge = document.getElementById(`result-rank-badge`);
+      const rankLetter = document.getElementById(`result-rank-letter`);
+      const headlineEl = document.getElementById(`result-headline`);
+      const adviceEl = document.getElementById(`result-advice`);
+      const scoreText = document.getElementById(`result-score-text`);
+      const rateText = document.getElementById(`result-rate-text`);
+      const wrongText = document.getElementById(`result-wrong-text`);
+
+      if (rankBadge) {
+        rankBadge.className = `rank-badge ${rankClass}`;
+      }
+      if (rankLetter) rankLetter.textContent = rank;
+      if (headlineEl) headlineEl.textContent = headline;
+      if (adviceEl) adviceEl.textContent = advice;
+      if (scoreText) scoreText.textContent = `${correct} / ${total} 問`;
+      if (rateText) rateText.textContent = `${rate}%`;
+      if (wrongText) wrongText.textContent = `${wrongCount} 問`;
+
+      const retryWrongBtn = document.getElementById(`btn-retry-wrong`);
+      const retryWrongLabel = document.getElementById(`btn-retry-wrong-label`);
+      if (retryWrongBtn && retryWrongLabel) {
+        if (wrongCount > 0) {
+          retryWrongBtn.style.display = `inline-flex`;
+          retryWrongLabel.textContent = `間違えた問題だけ再挑戦（${wrongCount}問）`;
+        } else {
+          retryWrongBtn.style.display = `none`;
+        }
+      }
+
+      // Render Category Breakdown
+      const breakdownGrid = document.getElementById(`result-breakdown-grid`);
+      if (breakdownGrid) {
+        breakdownGrid.innerHTML = ``;
+        [`A`, `B`, `C`, `D`].forEach((cat) => {
+          const catRecords = session.records.filter((r) => {
+            const q = session.questions.find((item) => item.id === r.questionId);
+            return q && q.category === cat;
+          });
+          if (catRecords.length === 0) return;
+          const catCorrect = catRecords.filter((r) => r.isCorrect).length;
+          const catPct = Math.round((catCorrect / catRecords.length) * 100);
+
+          const item = document.createElement(`div`);
+          item.className = `breakdown-item`;
+          item.innerHTML = `
+            <div class="breakdown-item-head">
+              <span>${CATEGORY_META[cat].short}</span>
+              <span>${catCorrect} / ${catRecords.length} (${catPct}%)</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill ${catPct >= 80 ? `is-positive` : `is-mint`}" style="width: ${catPct}%;"></div>
+            </div>
+          `;
+          breakdownGrid.appendChild(item);
+        });
+      }
+
+      // Render Review List
+      const reviewList = document.getElementById(`result-review-list`);
+      if (reviewList) {
+        reviewList.innerHTML = ``;
+        session.records.forEach((rec, i) => {
+          const q = session.questions.find((item) => item.id === rec.questionId);
+          if (!q) return;
+
+          const card = document.createElement(`div`);
+          card.className = `review-item`;
+
+          const statusTag = rec.isCorrect
+            ? `<span class="pill-tag is-positive">○ 正解</span>`
+            : `<span class="pill-tag is-error">× 不正解</span>`;
+
+          const expId = `rev-exp-${i}`;
+          const chosenText = q.choices[rec.chosenIndex] || `-`;
+          const rightText = q.choices[q.answer];
+
+          card.innerHTML = `
+            <div class="review-item-head">
+              <p class="review-q-title"><strong>Q${i + 1}.</strong> ${q.prompt}</p>
+              ${statusTag}
+            </div>
+            <div class="review-answers">
+              <span class="pill-tag ${rec.isCorrect ? `is-positive` : `is-error`}">あなたの解答：${chosenText}</span>
+              ${!rec.isCorrect ? `<span class="pill-tag is-mint">正解：${rightText}</span>` : ``}
+            </div>
+            <button type="button" class="btn btn-soft review-exp-toggle" style="min-height:36px; font-size:0.8125rem;" onclick="toggleReviewExp('${expId}', this)">
+              解説を見る ▼
+            </button>
+            <div id="${expId}" class="review-exp-body">
+              <div>${q.explanation}</div>
+              ${q.formula ? `<div class="formula-box">${q.formula}</div>` : ``}
+            </div>
+          `;
+          reviewList.appendChild(card);
+        });
+      }
+
+      showView(`view-result`);
+    }
+
+    function toggleReviewExp(expId, btn) {
+      const box = document.getElementById(expId);
+      if (!box || !btn) return;
+      const isOpen = box.classList.toggle(`is-open`);
+      btn.textContent = isOpen ? `解説を閉じる ▲` : `解説を見る ▼`;
+    }
+
+    function retryWrongFromResult() {
+      const session = appState.currentSession;
+      if (!session) return;
+      const wrongQs = session.records
+        .filter((r) => !r.isCorrect)
+        .map((r) => session.questions.find((q) => q.id === r.questionId))
+        .filter(Boolean);
+
+      if (wrongQs.length === 0) return;
+
+      launchSession({
+        mode: `retry-wrong`,
+        modeLabel: `間違えた問題リベンジ（${wrongQs.length}問）`,
+        unitCat: session.unitCat,
+        questions: wrongQs,
+        navId: `nav-home`
+      });
+    }
+
+    function retrySameMode() {
+      const session = appState.currentSession;
+      if (!session) {
+        goHome();
+        return;
+      }
+      if (session.mode === `quick`) {
+        startQuizMode(`quick`);
+      } else if (session.mode === `marathon`) {
+        startQuizMode(`marathon`);
+      } else if (session.mode === `unit` && session.unitCat) {
+        startUnitQuiz(session.unitCat);
+      } else {
+        launchSession({
+          mode: session.mode,
+          modeLabel: session.modeLabel,
+          unitCat: session.unitCat,
+          questions: shuffleArray(session.questions),
+          navId: `nav-home`
+        });
+      }
+    }
+
+    // =========================================================================
+    // Keyboard Shortcuts (1-4 to select, Enter to advance)
+    // =========================================================================
+    document.addEventListener(`keydown`, function (e) {
+      const quizView = document.getElementById(`view-quiz`);
+      if (!quizView || !quizView.classList.contains(`is-visible`)) return;
+      const session = appState.currentSession;
+      if (!session) return;
+
+      if (!session.answered && [`1`, `2`, `3`, `4`].includes(e.key)) {
+        const idx = Number(e.key) - 1;
+        selectAnswer(idx);
+      } else if (session.answered && e.key === `Enter`) {
+        e.preventDefault();
+        nextQuestion();
+      }
+    });
+
+    // Boot
+    initApp();
+  </script>
+</body>
+</html>

@@ -1,0 +1,3165 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="sticker">
+  <title>情報Ⅰ｜第3章 確認クイズハブ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..900;1,9..40,400..900&family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Sticker style) */
+      --background: #fef7ff;
+      --surface-container-low: #ffffff;
+      --surface-container: #f8eef8;
+      --surface-container-high: #f2e8f2;
+
+      /* Ink */
+      --on-surface: #2e1a28;
+      --on-surface-variant: #604868;
+
+      /* Rules */
+      --outline: #907898;
+      --outline-variant: #dcc8e0;
+
+      /* Accents */
+      --primary: #c2207f;
+      --on-primary: #ffffff;
+      --primary-container: #f080c0;
+      --on-primary-container: #2e1a28;
+      --secondary: #7c52aa;
+      --on-secondary: #ffffff;
+      --tertiary: #0096cc;
+      --error: #c53030;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #c2207f;
+      --data-2: #7c52aa;
+      --data-3: #0096cc;
+      --data-4: #d96a00;
+      --data-context: #c8b8d0;
+
+      /* Fonts */
+      --font-headline: 'Noto Sans JP', 'DM Sans', sans-serif;
+      --font-body: 'Noto Sans JP', 'DM Sans', sans-serif;
+      --font-label: 'Noto Sans JP', 'DM Sans', sans-serif;
+      --font-mono: 'JetBrains Mono', 'Noto Sans JP', monospace;
+
+      /* Shape */
+      --rounded: 1rem;
+      --rounded-lg: 2rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --shadow-pink: 0 4px 16px rgb(224 64 160 / 0.18);
+      --shadow-pink-deep: 0 10px 28px rgb(224 64 160 / 0.3);
+      --shadow-grape: 0 4px 16px rgb(124 82 170 / 0.18);
+      --shadow-grape-deep: 0 10px 28px rgb(124 82 170 / 0.28);
+      --shadow-sky: 0 4px 16px rgb(0 150 204 / 0.18);
+      --shadow-sky-deep: 0 10px 28px rgb(0 150 204 / 0.28);
+      --shadow-positive: 0 4px 16px rgb(13 138 85 / 0.18);
+      --shadow-error: 0 4px 16px rgb(197 48 48 / 0.18);
+      --pop-scale: scale(1.03);
+      --lift: translateY(-4px);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+      /* Semantic tokens */
+      --positive: #0d8a55;
+      --on-positive: #ffffff;
+      --positive-container: #e3f7ee;
+      --error-container: #fdeaea;
+      --warning: #b45309;
+      --warning-container: #fef3c7;
+      --sky-container: #e2f5fc;
+      --grape-container: #f1eaf9;
+      --pink-container-soft: #fde8f4;
+      --code-bg: #261924;
+      --code-ink: #fdf4fc;
+      --focus: var(--primary);
+
+      /* Type scale (Focused Tool + Japanese readability) */
+      --display-size: clamp(1.75rem, 1.35rem + 1.5vw, 2.35rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.55rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.2rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.02rem);
+      --label-size: 0.78rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    .hidden { display: none !important; }
+
+    /* Header */
+    .site-header {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .brand-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background: transparent;
+      border: 0;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      cursor: pointer;
+      color: var(--on-surface);
+      text-align: left;
+      transition: transform var(--dur-short) var(--ease-bounce);
+    }
+    .brand-btn:hover { transform: var(--pop-scale); }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: 1.05rem;
+      line-height: 1.2;
+      color: var(--on-surface);
+    }
+    .brand-sub {
+      display: block;
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+    }
+
+    .header-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid transparent;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .nav-pill:hover {
+      transform: var(--pop-scale);
+      background: var(--surface-container-high);
+    }
+    .nav-pill.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .nav-pill.portal-btn {
+      background: var(--grape-container);
+      color: var(--secondary);
+    }
+    .nav-pill.portal-btn.open {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+
+    /* Portal Drawer */
+    .portal-drawer {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-grape);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      animation: popIn var(--dur-short) var(--ease-bounce);
+    }
+    .portal-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .portal-head h2 {
+      margin: 0;
+      font-size: var(--headline-size);
+      font-weight: 800;
+      color: var(--on-surface);
+    }
+    .portal-note {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      background: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+    }
+    .portal-links-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .portal-unit-link {
+      display: grid;
+      gap: var(--space-xs);
+      text-align: left;
+      background: var(--surface-container);
+      border: 0;
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+    .portal-unit-link:hover {
+      transform: var(--lift);
+      background: var(--pink-container-soft);
+    }
+    .portal-unit-link strong {
+      font-weight: 800;
+      color: var(--primary);
+      font-size: 0.95rem;
+    }
+    .portal-unit-link span {
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: 0;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) { transform: var(--pop-scale); }
+    .btn:active:not(:disabled) { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .btn-primary:hover:not(:disabled) { box-shadow: var(--shadow-pink-deep); }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+    .btn-secondary:hover:not(:disabled) { box-shadow: var(--shadow-grape-deep); }
+
+    .btn-sky {
+      background: var(--tertiary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-sky);
+    }
+    .btn-sky:hover:not(:disabled) { box-shadow: var(--shadow-sky-deep); }
+
+    .btn-soft {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .btn-soft:hover:not(:disabled) { background: var(--surface-container-high); }
+
+    .btn-quiet {
+      background: transparent;
+      color: var(--primary);
+      padding: var(--space-xs) var(--space-md);
+    }
+    .btn-quiet:hover:not(:disabled) { background: var(--pink-container-soft); }
+
+    /* Hero Panel */
+    .hero-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+
+    .eyebrow-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+      margin-bottom: var(--space-md);
+    }
+
+    .display {
+      margin: 0 0 var(--space-md) 0;
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      line-height: 1.22;
+      color: var(--on-surface);
+    }
+    .display em {
+      font-style: normal;
+      color: var(--primary);
+    }
+
+    .hero-lede {
+      margin: 0 0 var(--space-lg) 0;
+      color: var(--on-surface-variant);
+      max-width: 58ch;
+      font-size: 1rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Stats Summary Grid inside Hero */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .stat-tile {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .stat-tile.highlight {
+      background: var(--pink-container-soft);
+    }
+    .stat-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .stat-value {
+      font-size: 1.5rem;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      line-height: 1.15;
+    }
+    .stat-value.accent { color: var(--primary); }
+    .stat-caption {
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Section Headings */
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .section-head h2 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 800;
+      color: var(--on-surface);
+    }
+    .section-head p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Mode Cards Grid */
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+    .mode-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-pink);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .mode-card:nth-child(2) { box-shadow: var(--shadow-sky); }
+    .mode-card:nth-child(3) { box-shadow: var(--shadow-grape); }
+
+    .mode-pill {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .mode-pill.pink { background: var(--pink-container-soft); color: var(--primary); }
+    .mode-pill.sky { background: var(--sky-container); color: var(--on-surface); }
+    .mode-pill.grape { background: var(--grape-container); color: var(--secondary); }
+
+    .mode-card h3 {
+      margin: var(--space-xs) 0;
+      font-size: var(--subhead-size);
+      font-weight: 800;
+      color: var(--on-surface);
+    }
+    .mode-card p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Unit Selector Grid (4 categories A-D) */
+    .unit-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .unit-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-pink);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+      border: 0;
+      text-align: left;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .unit-card:nth-child(2) { box-shadow: var(--shadow-sky); }
+    .unit-card:nth-child(3) { box-shadow: var(--shadow-grape); }
+    .unit-card:nth-child(4) { box-shadow: var(--shadow-pink); }
+    .unit-card:hover { transform: var(--lift); }
+
+    .unit-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      width: 100%;
+    }
+    .unit-code {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: var(--rounded-full);
+      font-weight: 900;
+      font-size: 1rem;
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .unit-card:nth-child(2) .unit-code { background: var(--tertiary); }
+    .unit-card:nth-child(3) .unit-code { background: var(--secondary); }
+    .unit-card:nth-child(4) .unit-code { background: var(--data-4); }
+
+    .unit-mastery {
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+    .unit-card h3 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--on-surface);
+    }
+    .unit-topics {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+    }
+
+    .mini-progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .mini-progress-fill {
+      height: 100%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    /* Reference / Cheatsheet Toggle */
+    .cheatsheet-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-sky);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .cheatsheet-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .cheat-box {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .cheat-box h4 {
+      margin: 0 0 var(--space-xs) 0;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--secondary);
+    }
+    .cheat-box p, .cheat-box ul {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--on-surface);
+      padding-left: 1.1rem;
+    }
+    .cheat-box p { padding-left: 0; }
+
+    /* Recent History Panel */
+    .history-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-grape);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .history-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .history-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      background: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.88rem;
+    }
+    .rank-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 32px;
+      height: 28px;
+      padding: 0 var(--space-sm);
+      border-radius: var(--rounded-full);
+      font-weight: 900;
+      font-size: 0.82rem;
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .rank-chip.rank-a { background: var(--secondary); }
+    .rank-chip.rank-b { background: var(--tertiary); }
+    .rank-chip.rank-c { background: var(--outline); }
+
+    /* Quiz View */
+    .quiz-shell {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .quiz-topbar {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-sky);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .quiz-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .quiz-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .tag-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+      border: 2px solid var(--secondary);
+      color: var(--secondary);
+      background: var(--surface-container-low);
+    }
+    .tag-pill.diff {
+      border-color: transparent;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .tag-pill.streak {
+      border-color: transparent;
+      background: var(--warning-container);
+      color: var(--warning);
+    }
+
+    .quiz-controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .progress-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+      width: 0%;
+    }
+
+    /* Question Card */
+    .question-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .question-topic-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+    }
+    .question-text {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: clamp(1.125rem, 1.05rem + 0.45vw, 1.35rem);
+      font-weight: 800;
+      line-height: 1.55;
+      color: var(--on-surface);
+    }
+    .question-text code, .choice-text code, .explain-body code {
+      font-family: var(--font-mono);
+      background: var(--surface-container);
+      color: var(--primary);
+      padding: 0.1rem 0.4rem;
+      border-radius: 0.45rem;
+      font-size: 0.9em;
+      font-weight: 700;
+    }
+
+    .prompt-visual {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      overflow-x: auto;
+    }
+    .code-block {
+      margin: 0;
+      background: var(--code-bg);
+      color: var(--code-ink);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      line-height: 1.6;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    /* Choices */
+    .choices-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .choice-btn {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      width: 100%;
+      min-height: 54px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      text-align: left;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .choice-btn:hover:not(:disabled) {
+      transform: var(--pop-scale);
+      background: var(--surface-container);
+      box-shadow: var(--shadow-pink);
+    }
+    .choice-btn:disabled { cursor: default; }
+
+    .choice-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--secondary);
+      font-weight: 900;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+    .choice-btn.correct {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      box-shadow: var(--shadow-positive);
+    }
+    .choice-btn.correct .choice-letter {
+      background: var(--positive);
+      color: var(--on-positive);
+    }
+    .choice-btn.wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      box-shadow: var(--shadow-error);
+    }
+    .choice-btn.wrong .choice-letter {
+      background: var(--error);
+      color: var(--on-error);
+    }
+    .choice-btn.dimmed { opacity: 0.58; }
+
+    .choice-status {
+      margin-left: auto;
+      font-size: 0.85rem;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    /* Feedback & Explanation Card */
+    .feedback-panel {
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      animation: popIn var(--dur-short) var(--ease-bounce);
+    }
+    .feedback-panel.is-correct {
+      background: var(--positive-container);
+      box-shadow: var(--shadow-positive);
+    }
+    .feedback-panel.is-wrong {
+      background: var(--error-container);
+      box-shadow: var(--shadow-error);
+    }
+    .feedback-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .feedback-verdict {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: 1.15rem;
+      font-weight: 900;
+    }
+    .feedback-panel.is-correct .feedback-verdict { color: var(--positive); }
+    .feedback-panel.is-wrong .feedback-verdict { color: var(--error); }
+
+    .explain-box {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .explain-title {
+      font-size: 0.85rem;
+      font-weight: 900;
+      color: var(--secondary);
+    }
+    .explain-body {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--on-surface);
+      line-height: 1.7;
+    }
+
+    .diagram-box {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      overflow-x: auto;
+      font-size: 0.88rem;
+    }
+    .diagram-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+      text-align: center;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .diagram-table th {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      font-weight: 800;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.82rem;
+    }
+    .diagram-table td {
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+    }
+    .diagram-table tr:nth-child(even) td {
+      background: var(--surface-container);
+    }
+    .diagram-table tr.hi td {
+      background: var(--pink-container-soft);
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .next-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .kbd-hint {
+      font-size: 0.8rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Result View */
+    .result-shell {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .result-hero {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-xl);
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+    .rank-medallion {
+      width: 120px;
+      height: 120px;
+      border-radius: var(--rounded-full);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink-deep);
+      flex-shrink: 0;
+    }
+    .rank-medallion.rank-a { background: var(--secondary); box-shadow: var(--shadow-grape-deep); }
+    .rank-medallion.rank-b { background: var(--tertiary); box-shadow: var(--shadow-sky-deep); }
+    .rank-medallion.rank-c { background: var(--outline); box-shadow: var(--shadow-grape); }
+    .rank-medallion-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      opacity: 0.9;
+    }
+    .rank-medallion-letter {
+      font-size: 3rem;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .result-summary h2 {
+      margin: 0 0 var(--space-xs) 0;
+      font-size: var(--headline-size);
+      font-weight: 900;
+    }
+    .result-advice {
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface-variant);
+    }
+    .result-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .result-metric-pill {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .result-metric-pill span {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .result-metric-pill strong {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+    .result-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .breakdown-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-sky);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .breakdown-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .breakdown-item {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .review-list-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-grape);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .review-item {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .review-item-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .status-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+    .status-tag.ok { background: var(--positive-container); color: var(--positive); }
+    .status-tag.ng { background: var(--error-container); color: var(--error); }
+
+    .footer-note {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--on-surface-variant);
+      padding: var(--space-md) 0;
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: translateY(8px) scale(0.98); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @media (max-width: 820px) {
+      .hero-panel {
+        grid-template-columns: 1fr;
+      }
+      .mode-grid {
+        grid-template-columns: 1fr;
+      }
+      .result-hero {
+        grid-template-columns: 1fr;
+        justify-items: start;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .hero-panel, .question-card, .result-hero {
+        padding: var(--space-lg);
+      }
+      .site-header {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  
+    /* ===== Unified Chapter 3 Quiz Theme & Portal Navigation ===== */
+    :root {
+      --background: #f3f9ff;
+      --surface-container-low: #ffffff;
+      --surface-container: #e7f2fe;
+      --surface-container-high: #d9eafd;
+      --on-surface: #142238;
+      --on-surface-variant: #445875;
+      --outline: #7b93b5;
+      --outline-variant: #c4daf5;
+      --primary: #006cc7;
+      --on-primary: #ffffff;
+      --primary-container: #d2e8ff;
+      --on-primary-container: #063566;
+      --secondary: #4f46e5;
+      --on-secondary: #ffffff;
+      --secondary-container: #e4e3ff;
+      --on-secondary-container: #241d80;
+      --tertiary: #d63384;
+      --on-tertiary: #ffffff;
+      --tertiary-container: #fce2ef;
+      --on-tertiary-container: #6b1340;
+      --focus: #006cc7;
+      --uni-shadow: 0 6px 20px rgb(0 108 199 / 0.14);
+      --uni-shadow-sm: 0 3px 12px rgb(0 108 199 / 0.10);
+    }
+
+    body {
+      background-color: var(--background) !important;
+      color: var(--on-surface);
+    }
+
+    /* Disable programming font ligatures so ==, !=, <=, >= render as distinct chars */
+    code, pre, .code-block, .inline-code, svg text {
+      font-variant-ligatures: none;
+      font-feature-settings: "liga" 0, "calt" 0;
+    }
+
+    /* Unified Sticky Top Portal Bar */
+    .uni-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      background: color-mix(in srgb, var(--surface-container-low) 92%, transparent);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--outline-variant);
+      box-shadow: var(--uni-shadow-sm);
+    }
+    .uni-topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.55rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem 0.75rem;
+    }
+    .uni-topbar-left,
+    .uni-topbar-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .uni-portal-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.38rem 0.85rem;
+      border-radius: 9999px;
+      background: var(--primary);
+      color: var(--on-primary) !important;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none !important;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .uni-portal-link:hover {
+      transform: translateY(-1px);
+      opacity: 0.92;
+    }
+    .uni-chapter-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.32rem 0.78rem;
+      border-radius: 9999px;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-size: 0.8rem;
+      font-weight: 700;
+      border: 1.5px solid var(--outline-variant);
+    }
+    .uni-nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.32rem 0.7rem;
+      border-radius: 9999px;
+      background: var(--surface-container);
+      color: var(--on-surface) !important;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-decoration: none !important;
+      border: 1.5px solid var(--outline-variant);
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+    }
+    .uni-nav-btn:hover {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container) !important;
+      transform: translateY(-1px);
+    }
+    .uni-nav-btn.is-current {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary) !important;
+      pointer-events: none;
+    }
+    .uni-nav-btn.uni-slide-link {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container) !important;
+      border-color: var(--tertiary);
+    }
+    .uni-nav-btn.uni-slide-link:hover {
+      background: var(--tertiary);
+      color: var(--on-tertiary) !important;
+    }
+
+    /* Unified Footer Navigation */
+    .uni-footer {
+      max-width: 1120px;
+      margin: 2.5rem auto 2rem;
+      padding: 1.5rem 1.25rem 0;
+      border-top: 2px solid var(--outline-variant);
+    }
+    .uni-footer-nav {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    @media (max-width: 640px) {
+      .uni-footer-nav {
+        grid-template-columns: 1fr;
+      }
+    }
+    .uni-footer-card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      padding: 1rem 1.25rem;
+      border-radius: 1.25rem;
+      background: var(--surface-container-low);
+      border: 2px solid var(--outline-variant);
+      box-shadow: var(--uni-shadow-sm);
+      text-decoration: none !important;
+      color: var(--on-surface) !important;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .uni-footer-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      box-shadow: var(--uni-shadow);
+    }
+    .uni-footer-card.is-next {
+      text-align: right;
+    }
+    .uni-footer-dir {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .uni-footer-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--on-surface);
+    }
+    .uni-footer-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1rem;
+      padding: 0.85rem 0 0.5rem;
+      font-size: 0.84rem;
+      color: var(--on-surface-variant);
+    }
+    .uni-footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
+  </style>
+</head>
+<body>
+  <nav class="uni-topbar" aria-label="情報Ⅰ 学習ポータル 共通ナビゲーション">
+    <div class="uni-topbar-inner">
+      <div class="uni-topbar-left">
+        <a class="uni-portal-link" href="../index.html">← 情報Ⅰ 学習ポータル</a>
+        <span class="uni-chapter-pill">確認クイズ｜第3章 コンピュータを活用する</span>
+      </div>
+      <div class="uni-topbar-right">
+        <a class="uni-nav-btn" href="quiz-chapter1.html">1章</a><a class="uni-nav-btn" href="quiz-chapter2.html">2章</a><a class="uni-nav-btn is-current" href="quiz-chapter3.html">3章</a><a class="uni-nav-btn" href="quiz-chapter4.html">4章</a>
+        <a class="uni-nav-btn uni-slide-link" href="../slides/chapter-3/lesson-21.html">第3章スライド →</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page-grid">
+    <!-- Header -->
+    <header class="site-header">
+      <button type="button" class="brand-btn" id="brand-home-btn" onclick="goHome()">
+        <span class="brand-badge" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="4" y="4" width="16" height="16" rx="3"></rect>
+            <path d="M9 9h6v6H9z"></path>
+            <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"></path>
+          </svg>
+        </span>
+        <span>
+          <span class="brand-title">情報Ⅰ｜第3章 確認クイズハブ</span>
+          <span class="brand-sub">コンピュータとプログラミング・シミュレーション</span>
+        </span>
+      </button>
+
+      <nav class="header-nav" aria-label="モード切替ナビゲーション">
+        <button type="button" class="nav-pill active" id="nav-home" onclick="goHome()">ホーム</button>
+        <button type="button" class="nav-pill" id="nav-quick" onclick="startQuickQuiz()">クイック10問</button>
+        <button type="button" class="nav-pill" id="nav-units" onclick="jumpToUnits()">単元別集中</button>
+        <button type="button" class="nav-pill" id="nav-marathon" onclick="startMarathonQuiz()">全問マラソン</button>
+        <button type="button" class="nav-pill portal-btn" id="nav-portal-toggle" onclick="togglePortalDrawer()">ホーム・ポータル</button>
+      </nav>
+    </header>
+
+    <!-- Portal & Chapter 3 Map Drawer -->
+    <section id="portal-drawer" class="portal-drawer hidden" aria-label="第3章学習ポータル">
+      <div class="portal-head">
+        <h2>第3章 学習ポータル・単元マップ</h2>
+        <button type="button" class="btn btn-soft" onclick="togglePortalDrawer()">閉じる</button>
+      </div>
+      <p class="portal-note">
+        学習シリーズ連携：第1章クイズ（quiz-chapter1.html）・第3章の導入レッスン（lesson-21.html）に続く、第3章「コンピュータを活用する」全体の総仕上げクイズハブです。下のカードから各単元へすぐ挑戦できます。
+      </p>
+      <div class="portal-links-grid">
+        <button type="button" class="portal-unit-link" onclick="startUnitQuiz('A'); togglePortalDrawer(false);">
+          <strong>A：コンピュータの構成と動作 (21〜24)</strong>
+          <span>五大装置・CPUとメモリ・OS・ハードとソフト</span>
+        </button>
+        <button type="button" class="portal-unit-link" onclick="startUnitQuiz('B'); togglePortalDrawer(false);">
+          <strong>B：演算と論理回路 (25〜27)</strong>
+          <span>基数変換・誤差・AND/OR/NOT/XOR・半加算器</span>
+        </button>
+        <button type="button" class="portal-unit-link" onclick="startUnitQuiz('C'); togglePortalDrawer(false);">
+          <strong>C：プログラミングとアルゴリズム (28〜29)</strong>
+          <span>順次/分岐/反復・流れ図・探索と整列のトレース</span>
+        </button>
+        <button type="button" class="portal-unit-link" onclick="startUnitQuiz('D'); togglePortalDrawer(false);">
+          <strong>D：モデル化・シミュレーション・資料 (30)</strong>
+          <span>確定/確率モデル・モンテカルロ法・表計算・自動運転</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- VIEW 1: HOME / MODE SELECT -->
+    <main id="view-home">
+      <section class="hero-panel">
+        <div>
+          <span class="eyebrow-badge">情報Ⅰ 第3章 全範囲＋章末資料（全40問）</span>
+          <h1 class="display">第3章の<em>ニガテ</em>を、ワクワクに変える。</h1>
+          <p class="hero-lede">
+            五大装置・基数変換・論理回路から、探索アルゴリズム・モンテカルロ法まで。4択でテンポよく解きながら、図解と真理値表つき解説で「なるほど！」を積み上げよう。
+          </p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary" onclick="startQuickQuiz()">クイック10問をスタート</button>
+            <button type="button" class="btn btn-secondary hidden" id="home-retry-wrong-btn" onclick="startWrongReviewQuiz()">前回のミスを復習する</button>
+            <button type="button" class="btn btn-quiet" onclick="toggleCheatsheet()">よく出る公式・真理値表を見る</button>
+          </div>
+        </div>
+
+        <div class="stats-grid" aria-label="あなたの学習記録">
+          <div class="stat-tile highlight">
+            <span class="stat-label">マスター済み問題</span>
+            <span class="stat-value accent" id="stat-mastered">0 / 40</span>
+            <span class="stat-caption" id="stat-mastered-pct">達成率 0%</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-label">最高正答率</span>
+            <span class="stat-value" id="stat-best-rate">--%</span>
+            <span class="stat-caption" id="stat-best-rank">初回挑戦待ち</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-label">挑戦回数</span>
+            <span class="stat-value" id="stat-runs">0 回</span>
+            <span class="stat-caption">こつこつ継続中</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-label">要復習ストック</span>
+            <span class="stat-value" id="stat-wrong-count">0 問</span>
+            <span class="stat-caption">正解すると自動で減るよ</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Optional Quick Cheatsheet -->
+      <section id="cheatsheet-panel" class="cheatsheet-card hidden" aria-label="第3章重要ポイントメモ">
+        <div class="section-head">
+          <h2>第3章 よく出るポイント早見メモ</h2>
+          <button type="button" class="btn btn-soft" onclick="toggleCheatsheet()">閉じる</button>
+        </div>
+        <div class="cheatsheet-grid">
+          <div class="cheat-box">
+            <h4>2進数・16進数の重み</h4>
+            <p>2進数：右から <code>1, 2, 4, 8, 16, 32...</code><br>2進数4桁＝16進数1桁（<code>1010</code>=A, <code>1111</code>=F）</p>
+          </div>
+          <div class="cheat-box">
+            <h4>半加算器（Half Adder）</h4>
+            <p>和（S）＝ <strong>XOR</strong>（違うとき1）<br>桁上がり（C）＝ <strong>AND</strong>（両方1のとき1）</p>
+          </div>
+          <div class="cheat-box">
+            <h4>線形探索 vs 二分探索</h4>
+            <p>線形：整列不要・最大 <code>n</code> 回<br>二分：整列必須・毎回半分・最大約 <code>log2(n)</code> 回</p>
+          </div>
+          <div class="cheat-box">
+            <h4>確定モデル vs 確率モデル</h4>
+            <p>確定：同じ条件なら同じ結果<br>確率：乱数（<code>RAND()</code>）を使い毎回変わり得る</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3 Study Modes -->
+      <section style="margin-top: var(--space-xl);">
+        <div class="section-head">
+          <h2>3つの学習モード</h2>
+          <p>目的に合わせて出題スタイルを選べます</p>
+        </div>
+        <div class="mode-grid">
+          <article class="mode-card">
+            <div>
+              <span class="mode-pill pink">おすすめ・約3分</span>
+              <h3>クイック10問モード</h3>
+              <p>全40問のプールからランダムに10問をピックアップ！通学中や授業前のサクッと確認にぴったりです。</p>
+            </div>
+            <button type="button" class="btn btn-primary" onclick="startQuickQuiz()">10問チャレンジ</button>
+          </article>
+
+          <article class="mode-card">
+            <div>
+              <span class="mode-pill sky">ニガテ克服・各10問</span>
+              <h3>単元別集中モード</h3>
+              <p>A〜Dの4単元から1つを選んで集中的に攻略。「論理回路だけ」「アルゴリズムだけ」を徹底練習！</p>
+            </div>
+            <button type="button" class="btn btn-sky" onclick="jumpToUnits()">下の単元から選ぶ</button>
+          </article>
+
+          <article class="mode-card">
+            <div>
+              <span class="mode-pill grape">定期テスト対策・全40問</span>
+              <h3>全問マラソンモード</h3>
+              <p>第3章の全40問に一気に挑戦する総復習コース。各単元の正答バランスを総点検しよう！</p>
+            </div>
+            <button type="button" class="btn btn-secondary" onclick="startMarathonQuiz()">40問マラソンへ</button>
+          </article>
+        </div>
+      </section>
+
+      <!-- 4 Unit Cards -->
+      <section id="units-section" style="margin-top: var(--space-xl);">
+        <div class="section-head">
+          <h2>単元別集中モード（A〜D）</h2>
+          <p>各単元10問ずつ収録・クリックですぐスタート</p>
+        </div>
+        <div class="unit-grid">
+          <button type="button" class="unit-card" onclick="startUnitQuiz('A')">
+            <div class="unit-top">
+              <span class="unit-code">A</span>
+              <span class="unit-mastery" id="unit-mastery-A">0 / 10 習得</span>
+            </div>
+            <div>
+              <h3>コンピュータの構成と動作 (21〜24)</h3>
+              <p class="unit-topics">五大装置・CPUとメモリ・主記憶/補助記憶・OSとドライバ</p>
+            </div>
+            <div class="mini-progress-track">
+              <div class="mini-progress-fill" id="unit-bar-A" style="width: 0%;"></div>
+            </div>
+          </button>
+
+          <button type="button" class="unit-card" onclick="startUnitQuiz('B')">
+            <div class="unit-top">
+              <span class="unit-code">B</span>
+              <span class="unit-mastery" id="unit-mastery-B">0 / 10 習得</span>
+            </div>
+            <div>
+              <h3>コンピュータの演算と論理回路 (25〜27)</h3>
+              <p class="unit-topics">基数変換（2/10/16進）・誤差・AND/OR/NOT/XOR・半加算器</p>
+            </div>
+            <div class="mini-progress-track">
+              <div class="mini-progress-fill" id="unit-bar-B" style="width: 0%;"></div>
+            </div>
+          </button>
+
+          <button type="button" class="unit-card" onclick="startUnitQuiz('C')">
+            <div class="unit-top">
+              <span class="unit-code">C</span>
+              <span class="unit-mastery" id="unit-mastery-C">0 / 10 習得</span>
+            </div>
+            <div>
+              <h3>プログラミングとアルゴリズム (28〜29)</h3>
+              <p class="unit-topics">順次/分岐/反復・流れ図・配列・線形/二分探索・ソート</p>
+            </div>
+            <div class="mini-progress-track">
+              <div class="mini-progress-fill" id="unit-bar-C" style="width: 0%;"></div>
+            </div>
+          </button>
+
+          <button type="button" class="unit-card" onclick="startUnitQuiz('D')">
+            <div class="unit-top">
+              <span class="unit-code">D</span>
+              <span class="unit-mastery" id="unit-mastery-D">0 / 10 習得</span>
+            </div>
+            <div>
+              <h3>モデル化・シミュレーション・資料 (30 &amp; 資料)</h3>
+              <p class="unit-topics">確定/確率モデル・モンテカルロ法・表計算・自動運転</p>
+            </div>
+            <div class="mini-progress-track">
+              <div class="mini-progress-fill" id="unit-bar-D" style="width: 0%;"></div>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <!-- Recent History -->
+      <section class="history-card" style="margin-top: var(--space-xl);" aria-label="最近の学習履歴">
+        <div class="section-head" style="margin-bottom: 0;">
+          <h2>最近のチャレンジ履歴</h2>
+          <button type="button" class="btn btn-soft" id="reset-history-btn" onclick="handleResetHistory(this)">学習データをリセット</button>
+        </div>
+        <div id="history-list" class="history-list">
+          <div class="history-row">まだ記録がありません。まずは「クイック10問」に挑戦してみよう！</div>
+        </div>
+      </section>
+    </main>
+
+    <!-- VIEW 2: ACTIVE QUIZ -->
+    <section id="view-quiz" class="quiz-shell hidden" aria-label="クイズ出題エリア">
+      <div class="quiz-topbar">
+        <div class="quiz-meta-row">
+          <div class="quiz-badges">
+            <span class="tag-pill" id="quiz-mode-label">クイック10問モード</span>
+            <span class="tag-pill diff" id="quiz-diff-label">基礎</span>
+            <span class="tag-pill streak hidden" id="quiz-streak-label">2連続正解</span>
+          </div>
+          <div class="quiz-controls-row">
+            <button type="button" class="btn btn-soft" id="sound-toggle-btn" onclick="toggleSound()">効果音：ON</button>
+            <button type="button" class="btn btn-quiet" onclick="goHome()">モード選択へ戻る</button>
+          </div>
+        </div>
+        <div class="progress-header">
+          <span id="quiz-progress-text">第 1 問 / 全 10 問</span>
+          <span id="quiz-score-text">現在の正解数：0 問</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="10" id="quiz-progressbar">
+          <div class="progress-fill" id="quiz-progress-fill"></div>
+        </div>
+      </div>
+
+      <article class="question-card" aria-live="polite">
+        <div class="question-topic-line">
+          <span id="question-unit-badge">単元A</span>
+          <span id="question-topic-name">21 五大装置</span>
+        </div>
+        <h2 class="question-text" id="question-text">問題文を読み込み中…</h2>
+
+        <div id="question-visual" class="prompt-visual hidden"></div>
+
+        <div id="choices-container" class="choices-list" role="group" aria-label="選択肢"></div>
+
+        <div id="feedback-panel" class="feedback-panel hidden">
+          <div class="feedback-banner">
+            <div class="feedback-verdict" id="feedback-verdict">正解！</div>
+          </div>
+          <div class="explain-box">
+            <div class="explain-title">くわしい解説・ポイント</div>
+            <p class="explain-body" id="feedback-explain"></p>
+            <div id="feedback-diagram" class="diagram-box hidden"></div>
+          </div>
+          <div class="next-row">
+            <span class="kbd-hint">ヒント：キーボードの 1〜4 キーで選択、Enter で次へ進めます</span>
+            <button type="button" class="btn btn-primary" id="next-question-btn" onclick="goNextQuestion()">次の問題へ</button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- VIEW 3: RESULT & REVIEW -->
+    <section id="view-result" class="result-shell hidden" aria-label="クイズ結果画面">
+      <div class="result-hero">
+        <div class="rank-medallion" id="result-rank-medallion">
+          <span class="rank-medallion-label">RANK</span>
+          <span class="rank-medallion-letter" id="result-rank-letter">S</span>
+        </div>
+        <div class="result-summary">
+          <h2 id="result-title">おつかれさまでした！</h2>
+          <p class="result-advice" id="result-advice">素晴らしい理解度です！</p>
+          <div class="result-metrics">
+            <div class="result-metric-pill">
+              <span>スコア</span>
+              <strong id="result-score">0 / 10 問</strong>
+            </div>
+            <div class="result-metric-pill">
+              <span>正答率</span>
+              <strong id="result-rate">0%</strong>
+            </div>
+            <div class="result-metric-pill">
+              <span>最大連続正解</span>
+              <strong id="result-max-streak">0 連続</strong>
+            </div>
+          </div>
+          <div class="result-actions">
+            <button type="button" class="btn btn-primary hidden" id="result-retry-wrong-btn" onclick="retrySessionMistakes()">間違えた問題だけ再挑戦</button>
+            <button type="button" class="btn btn-secondary" onclick="replayCurrentMode()">もう一度チャレンジ</button>
+            <button type="button" class="btn btn-soft" onclick="goHome()">モード選択に戻る</button>
+          </div>
+        </div>
+      </div>
+
+      <section class="breakdown-card">
+        <div class="section-head" style="margin-bottom: 0;">
+          <h2>今回の単元別バランス</h2>
+          <p>どの分野が得意で、どこを復習すると良いかひと目でわかります</p>
+        </div>
+        <div class="breakdown-grid" id="result-breakdown-grid"></div>
+      </section>
+
+      <section class="review-list-card">
+        <div class="section-head" style="margin-bottom: 0;">
+          <h2>解答ふりかえり一覧</h2>
+          <p>間違えた問題を中心に解説を確認しよう</p>
+        </div>
+        <div id="result-review-list" style="display: grid; gap: var(--space-sm);"></div>
+      </section>
+    </section>
+
+      <footer class="uni-footer" aria-label="章末クイズナビゲーションと出典">
+    <nav class="uni-footer-nav" aria-label="前後の章のクイズへ移動">
+      <a class="uni-footer-card" href="quiz-chapter2.html">
+        <span class="uni-footer-dir">← 前の章のクイズ</span>
+        <span class="uni-footer-title">第2章 情報を伝える</span>
+      </a>
+      <a class="uni-footer-card is-next" href="quiz-chapter4.html">
+        <span class="uni-footer-dir">次の章のクイズ →</span>
+        <span class="uni-footer-title">第4章 データを活用する</span>
+      </a>
+    </nav>
+    <div class="uni-footer-meta">
+      <div>出典：高等学校『新編 情報Ⅰ』第3章「コンピュータを活用する」・章末重要資料（全40問）</div>
+      <div class="uni-footer-actions">
+        <a class="uni-nav-btn" href="../index.html">ポータルへ戻る</a>
+        <a class="uni-nav-btn" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑ ページ先頭へ</a>
+      </div>
+    </div>
+  </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const UNIT_META = {
+      A: { code: 'A', name: 'コンピュータの構成と動作', range: '21〜24' },
+      B: { code: 'B', name: 'コンピュータの演算と論理回路', range: '25〜27' },
+      C: { code: 'C', name: 'プログラミングとアルゴリズム', range: '28〜29' },
+      D: { code: 'D', name: 'モデル化・シミュレーション・資料', range: '30 & 章末資料' }
+    };
+
+    const QUESTIONS = [
+      // ===== UNIT A (10問) =====
+      {
+        id: 'A01',
+        unit: 'A',
+        topic: '21 五大装置',
+        difficulty: '基礎',
+        question: `コンピュータの五大装置のうち、主記憶装置から命令を取り出して解読し、他の装置に動作の指示を出す装置はどれか？`,
+        choices: [`演算装置`, `制御装置`, `記憶装置`, `出力装置`],
+        answer: 1,
+        explain: `制御装置は、主記憶装置に記憶されたプログラムの命令を順番に取り出して解読し、演算装置や入出力装置など各装置へ制御信号を送ってコンピュータ全体の司令塔として働きます。`,
+        diagramHtml: `
+          <table class="diagram-table">
+            <thead><tr><th>装置名</th><th>主な役割</th></tr></thead>
+            <tbody>
+              <tr class="hi"><td>制御装置</td><td>命令を取り出して解読し、各装置に指示を出す（司令塔）</td></tr>
+              <tr><td>演算装置</td><td>四則演算や論理演算（比較など）を実行する</td></tr>
+              <tr><td>記憶装置</td><td>プログラムやデータを記憶する（主記憶・補助記憶）</td></tr>
+              <tr><td>入力装置</td><td>外部からデータや指示を取り込む（キーボード等）</td></tr>
+              <tr><td>出力装置</td><td>処理結果を外部へ出す（ディスプレイ・プリンタ等）</td></tr>
+            </tbody>
+          </table>`
+      },
+      {
+        id: 'A02',
+        unit: 'A',
+        topic: '21 CPUの構成',
+        difficulty: '基礎',
+        question: `一般に「CPU（中央処理装置）」と呼ばれる部品は、五大装置のうちどの2つの装置をまとめたものか？`,
+        choices: [`入力装置と出力装置`, `制御装置と演算装置`, `制御装置と記憶装置`, `演算装置と記憶装置`],
+        answer: 1,
+        explain: `CPU（Central Processing Unit）は「制御装置」と「演算装置」を1つの集積回路（IC）にまとめたものです。内部には超高速な「レジスタ」も備えています。`,
+        diagramHtml: `<div><strong>CPUの内部</strong> ＝ [ <strong>制御装置</strong>（命令の解読・指示） ＋ <strong>演算装置</strong>（計算・判断） ＋ レジスタ ]</div>`
+      },
+      {
+        id: 'A03',
+        unit: 'A',
+        topic: '22 主記憶装置（RAM/ROM）',
+        difficulty: '基礎',
+        question: `主記憶装置に広く使われる「RAM（Random Access Memory）」の特徴として正しいものはどれか？`,
+        choices: [
+          `電源を切ると記憶内容が消える（揮発性）`,
+          `電源を切っても記憶内容が消えない（不揮発性）`,
+          `読み出し専用であり、プログラムの書き換えができない`,
+          `補助記憶装置より低速だが、非常に大容量である`
+        ],
+        answer: 0,
+        explain: `RAMは高速に読み書きできる主記憶装置ですが、電源を切ると内容が消える「揮発性」メモリです。一方、ROMは電源を切っても消えない「不揮発性」で、起動時の基本プログラムなどの保存に使われます。`,
+        diagramHtml: `
+          <table class="diagram-table">
+            <thead><tr><th>種類</th><th>揮発性</th><th>用途・特徴</th></tr></thead>
+            <tbody>
+              <tr class="hi"><td>RAM</td><td>揮発性（電源OFFで消える）</td><td>実行中のプログラムやデータの一時置き場</td></tr>
+              <tr><td>ROM</td><td>不揮発性（電源OFFでも残る）</td><td>読み出し中心・起動用プログラムの保存</td></tr>
+            </tbody>
+          </table>`
+      },
+      {
+        id: 'A04',
+        unit: 'A',
+        topic: '22 記憶装置の階層',
+        difficulty: '標準',
+        question: `CPUに近い側から順に、アクセス速度が「速い」記憶装置を並べたものとして正しいものはどれか？`,
+        choices: [
+          `主記憶装置 → キャッシュメモリ → レジスタ → 補助記憶装置`,
+          `レジスタ → キャッシュメモリ → 主記憶装置 → 補助記憶装置`,
+          `キャッシュメモリ → レジスタ → 補助記憶装置 → 主記憶装置`,
+          `補助記憶装置 → 主記憶装置 → キャッシュメモリ → レジスタ`
+        ],
+        answer: 1,
+        explain: `記憶装置は「速いほど小容量・高コスト」「大容量ほど低速」というトレードオフがあります。CPU内部のレジスタが最速で、次いでキャッシュメモリ、主記憶装置（RAM）、補助記憶装置（SSD/HDD）の順に速度が低下し容量が大きくなります。`,
+        diagramHtml: `<div><strong>速い・小容量</strong>：レジスタ ＞ キャッシュメモリ ＞ 主記憶装置(RAM) ＞ 補助記憶装置(SSD/HDD)：<strong>遅い・大容量</strong></div>`
+      },
+      {
+        id: 'A05',
+        unit: 'A',
+        topic: '23 CPUの処理能力',
+        difficulty: '標準',
+        question: `CPUの性能指標の1つである「クロック周波数 3.0 GHz」が意味する内容として最も適切なものはどれか？`,
+        choices: [
+          `1秒間に30億回の動作タイミング信号（クロック）を発生する`,
+          `1秒間に300万バイトのデータを通信できる`,
+          `主記憶装置の容量が30億バイトである`,
+          `CPU内部に演算用のコアが3つ搭載されている`
+        ],
+        answer: 0,
+        explain: `Hz（ヘルツ）は1秒あたりの回数、G（ギガ）は10億（10の9乗）を表します。したがって3.0 GHzは1秒間に30億回のリズム信号（クロック）刻んで動作することを意味します。`,
+        diagramHtml: `<div>1 kHz = 1,000回/秒 → 1 MHz = 100万回/秒 → <strong>1 GHz = 10億回/秒</strong> → 3.0 GHz = <strong>30億回/秒</strong></div>`
+      },
+      {
+        id: 'A06',
+        unit: 'A',
+        topic: '23 命令実行サイクル',
+        difficulty: '標準',
+        question: `CPUが1つの命令を処理する基本的な流れ（命令サイクル）の正しい順序はどれか？`,
+        choices: [
+          `命令の実行 → 命令の解読 → 命令の取り出し`,
+          `命令の解読 → 命令の取り出し → 命令の実行`,
+          `命令の取り出し（フェッチ） → 命令の解読（デコード） → 命令の実行（エグゼキュート）`,
+          `結果の出力 → 命令の取り出し → 命令の解読`
+        ],
+        answer: 2,
+        explain: `CPUは主記憶装置から命令を取り出し（フェッチ）、制御装置でその意味を解読し（デコード）、演算装置などで実行（エグゼキュート）するというサイクルを高速に繰り返します。`,
+        diagramHtml: `<div>① <strong>取り出し</strong>（主記憶からCPUへ） → ② <strong>解読</strong>（制御装置） → ③ <strong>実行</strong>（演算装置など） → 次の命令へ</div>`
+      },
+      {
+        id: 'A07',
+        unit: 'A',
+        topic: '22 補助記憶装置',
+        difficulty: '基礎',
+        question: `補助記憶装置のうち、フラッシュメモリ（半導体）を使用しており、衝撃に強く読み書きが高速で駆動音がないものはどれか？`,
+        choices: [
+          `HDD（ハードディスクドライブ）`,
+          `SSD（ソリッドステートドライブ）`,
+          `DVD-ROM`,
+          `磁気テープ`
+        ],
+        answer: 1,
+        explain: `SSDはフラッシュメモリを用いた補助記憶装置です。磁気円盤を高速回転させるHDDと違い、可動部品がないため耐衝撃性・静音性・アクセス速度に優れています。`,
+        diagramHtml: `
+          <table class="diagram-table">
+            <thead><tr><th>装置</th><th>記録方式</th><th>特徴</th></tr></thead>
+            <tbody>
+              <tr class="hi"><td>SSD</td><td>半導体（フラッシュメモリ）</td><td>高速・衝撃に強い・静音</td></tr>
+              <tr><td>HDD</td><td>磁気ディスクの回転</td><td>大容量で安価・振動にやや弱い</td></tr>
+            </tbody>
+          </table>`
+      },
+      {
+        id: 'A08',
+        unit: 'A',
+        topic: '24 ソフトウェアとOS',
+        difficulty: '基礎',
+        question: `基本ソフトウェアである「OS（オペレーティングシステム）」の役割に含まれないものはどれか？`,
+        choices: [
+          `複数アプリのCPU利用時間の割り当て（プロセス管理）`,
+          `主記憶装置の空き領域の割り当て（メモリ管理）`,
+          `ファイルやフォルダの保存・管理（ファイル管理）`,
+          `プレゼンテーション資料のレイアウトやグラフ作成`
+        ],
+        answer: 3,
+        explain: `OSはハードウェアを効率よく動かし、すべてのアプリに共通する土台（プロセス管理、メモリ管理、ファイル管理、入出力管理、UI提供）を担います。資料作成や表計算などは「応用ソフトウェア（アプリケーション）」の役割です。`,
+        diagramHtml: `<div>[ <strong>応用ソフト</strong>（ブラウザ・表計算等） ] → [ <strong>OS</strong>（管理・仲介） ] → [ <strong>ハードウェア</strong>（CPU・メモリ・周辺機器） ]</div>`
+      },
+      {
+        id: 'A09',
+        unit: 'A',
+        topic: '24 OSのメモリ管理',
+        difficulty: 'チャレンジ',
+        question: `主記憶装置（RAM）の容量が不足したときに、補助記憶装置の一部を一時的に主記憶のように見立てて利用するOSの仕組みを何というか？`,
+        choices: [`仮想記憶`, `キャッシュメモリ`, `パイプライン処理`, `マルチコア`],
+        answer: 0,
+        explain: `仮想記憶（バーチャルメモリ）は、補助記憶装置（SSD/HDD）の一部を主記憶の延長として扱う技術です。実際のRAM容量より大きなプログラムを動かせる反面、補助記憶とのやり取りが多発すると処理が遅くなります。`,
+        diagramHtml: `<div>主記憶（RAM）が満杯 → 使っていないデータを補助記憶へ一時退避（スワップ） → <strong>仮想的に広いメモリを確保</strong></div>`
+      },
+      {
+        id: 'A10',
+        unit: 'A',
+        topic: '24 デバイス管理',
+        difficulty: '標準',
+        question: `OSがプリンタやマウス、キーボードなどの周辺機器を正しく制御できるように、OSに組み込んで使う専用プログラムを何というか？`,
+        choices: [`デバイスドライバ`, `コンパイラ`, `インタプリタ`, `タスクマネージャ`],
+        answer: 0,
+        explain: `周辺機器はメーカーや機種ごとに細かな制御方法が異なります。デバイスドライバがOSと周辺機器の「通訳」として働くことで、アプリ側は機種を意識せずに印刷や入力を行えます。`,
+        diagramHtml: `<div>アプリケーション → OS → <strong>デバイスドライバ（通訳）</strong> → プリンタ・マウスなどの周辺機器</div>`
+      },
+
+      // ===== UNIT B (10問) =====
+      {
+        id: 'B01',
+        unit: 'B',
+        topic: '23 負の数の表現（2の補数）',
+        difficulty: '標準',
+        question: `4ビットの「2の補数」表現を使って、10進数の <code>-5</code> を表した2進数として正しいものはどれか？`,
+        choices: [`1010`, `1011`, `1101`, `1110`],
+        answer: 1,
+        explain: `まず +5 を4ビットの2進数で表すと「0101」です。全ビットを反転（1の補数）すると「1010」になり、それに1を足すと「1011」が得られます。検算すると 0101 + 1011 = 10000（下位4ビットが0000）となり正しいことが確認できます。`,
+        diagramHtml: `
+          <table class="diagram-table">
+            <thead><tr><th>手順</th><th>4ビット表現</th></tr></thead>
+            <tbody>
+              <tr><td>① +5 を2進数で表す</td><td><code>0101</code></td></tr>
+              <tr><td>② 0と1を反転する（1の補数）</td><td><code>1010</code></td></tr>
+              <tr class="hi"><td>③ 1を足す（2の補数 = -5）</td><td><code><strong>1011</strong></code></td></tr>
+            </tbody>
+          </table>`
+      },
+      {
+        id: 'B02',
+        unit: 'B',
+        topic: '23 補数による減算（引き算）',
+        difficulty: '標準',
+        question: `4ビットの2の補数を使って引き算 <code>6 - 3</code> を「<code>6 + (-3)</code>」として計算するとき、<code>0110 + 1101</code> の結果（桁あふれを無視した下位4ビット）はどれか？`,
+        choices: [`0010 (2)`, `0011 (3)`, `0100 (4)`, `1001 (-7)`],
+        answer: 1,
+        explain: `6 は 0110、-3 は 0011 の2の補数なので 1101 です。これらを足すと 0110 + 1101 = 10011 となり、4ビットに収まらない最上位の「1」を切り捨てると「0011」（10進数の 3）になります。コンピュータはこの仕組みで引き算を足し算回路だけで処理します。`,
+        diagramHtml: `
+          <table class="diagram-table">
+            <thead><tr><th>計算式</th><th>2進数</th><th>10進数</th></tr></thead>
+            <tbody>
+              <tr><td>被減数</td><td><code>0110</code></td><td>6</td></tr>
+              <tr><td>＋ 減数の2の補数</td><td><code>1101</code></td><td>-3</td></tr>
+              <tr class="hi"><td>合計（上位1を切り捨て）</td><td><code>(1)<strong>0011</strong></code></td><td><strong>3</strong></td></tr>
+            </tbody>
+          </table>`
+      },
+      {
+        id: 'B03',
+        unit: 'B',
+        topic: '23 小数の2進表現と誤差',
+        difficulty: '基礎',
+        question: `10進数の小数 <code>0.1</code> を2進数に変換すると <code>0.0001100110011...</code> のように無限に続くため、有限ビットで打ち切って記憶する際に生じる誤差を何というか？`,
+        choices: [`情報落ち`, `桁落ち`, `丸め誤差`, `オーバーフロー`],
+        answer: 2,
+        explain: `2進数で有限桁に表せない小数を、扱える桁数で四捨五入・切り捨てなどをして近似したときに生じる誤差を「丸め誤差」といいます。そのためコンピュータでは 0.1 + 0.2 が厳密に 0.3 にならないことがあります。`,
+        diagramHtml: `<div>10進数の <code>0.1</code> → 2進数では循環小数 <code>0.0001100110011...</code> → 有限ビットで打ち切るため <strong>丸め誤差</strong> が発生</div>`
+      },
+      {
+        id: 'B04',
+        unit: 'B',
+        topic: '25 基数変換（16進→10進）',
+        difficulty: '標準',
+        question: `16進数の <code>2F</code> を10進数に変換した値として正しいものはどれか？`,
+        choices: [`39`, `45`, `47`, `53`],
+        answer: 2,
+        explain: `16進数の重みは右から 1の位、16の位、256の位…です。F は10進数の 15 を表すため、2 × 16 ＋ 15 × 1 ＝ 32 ＋ 15 ＝ 47 となります。`,
+        diagramHtml: `<div>16進 <code>2F</code> ＝ <strong>2 × 16¹</strong> ＋ <strong>15(F) × 16⁰</strong> ＝ 32 ＋ 15 ＝ <strong>47</strong></div>`
+      },
+      {
+        id: 'B05',
+        unit: 'B',
+        topic: '25 オーバーフロー',
+        difficulty: '標準',
+        question: `符号なし4ビットで表現できる整数（0〜15）の範囲で、2進数 <code>1011</code>（11）＋ <code>0111</code>（7）を計算するとどうなるか？`,
+        choices: [
+          `1110（14）となり、4ビット内に正しく収まる`,
+          `10010（18）の5ビットとなり、4ビットではオーバーフロー（桁あふれ）が起きる`,
+          `1111（15）で自動的に切り捨てられる`,
+          `エラーとなり計算自体が停止する`
+        ],
+        answer: 1,
+        explain: `11 + 7 = 18（2進数で 10010）は5ビット必要です。4ビットの箱には最上位の「1」が入りきらず、オーバーフロー（桁あふれ）が発生して下位4ビットの 0010（2）だけが残るなどの誤動作の原因になります。`,
+        diagramHtml: `<div><code>  1011</code> (11)<br><code>+ 0111</code> (7)<br>────────<br><code>[1] 0010</code> ← 左端の <strong>[1]</strong> が4ビット枠からあふれてオーバーフロー！</div>`
+      },
+      {
+        id: 'B06',
+        unit: 'B',
+        topic: '25 コンピュータの演算と誤差',
+        difficulty: 'チャレンジ',
+        question: `絶対値が非常に大きい数と非常に小さい数を足し算したとき、小さい数の有効数字が失われて計算に反映されなくなる誤差を何というか？`,
+        choices: [`情報落ち`, `桁落ち`, `丸め誤差`, `打ち切り誤差`],
+        answer: 0,
+        explain: `浮動小数点数の加算では、大きい数に桁（指数）を合わせるため小さい数が右へシフトされ、仮数部の桁数からこぼれて消える「情報落ち」が起こります。`,
+        diagramHtml: `
+          <table class="diagram-table">
+            <thead><tr><th>誤差の名前</th><th>起こる場面</th></tr></thead>
+            <tbody>
+              <tr class="hi"><td>情報落ち</td><td>極端に大きい数と小さい数の加減算で小さい数が消える</td></tr>
+              <tr><td>桁落ち</td><td>ほぼ等しい2数の引き算で有効桁数が減る</td></tr>
+              <tr><td>丸め誤差</td><td>四捨五入・切り捨て等で端数が丸められる</td></tr>
+              <tr><td>打ち切り誤差</td><td>無限級数などの計算を途中で打ち切ることで生じる</td></tr>
+            </tbody>
+          </table>`
+      },
+      {
+        id: 'B07',
+        unit: 'B',
+        topic: '26 基本論理回路',
+        difficulty: '基礎',
+        question: `2つの入力 A, B の「どちらか一方でも 1 なら出力が 1 になり、両方とも 0 のときだけ 0 になる」論理回路はどれか？`,
+        choices: [`AND回路（論理積）`, `OR回路（論理和）`, `NOT回路（否定）`, `NAND回路`],
+        answer: 1,
+        explain: `OR回路（論理和）は「少なくとも一方が1（真）であれば出力が1」になる回路です。AND回路は「両方とも1のときだけ1」、NOT回路は「入力を反転（0↔1）」します。`,
+        promptVisual: `
+          <svg width="260" height="72" viewBox="0 0 260 72" aria-hidden="true">
+            <line x1="20" y1="22" x2="82" y2="22" stroke="var(--on-surface)" stroke-width="2.5"/>
+            <line x1="20" y1="50" x2="82" y2="50" stroke="var(--on-surface)" stroke-width="2.5"/>
+            <path d="M75 12 Q95 36 75 60 Q125 60 155 36 Q125 12 75 12 Z" fill="var(--sky-container)" stroke="var(--secondary)" stroke-width="2.5"/>
+            <line x1="155" y1="36" x2="215" y2="36" stroke="var(--on-surface)" stroke-width="2.5"/>
+            <text x="6" y="26" font-size="13" font-weight="700" fill="var(--on-surface)">A</text>
+            <text x="6" y="54" font-size="13" font-weight="700" fill="var(--on-surface)">B</text>
+            <text x="224" y="40" font-size="13" font-weight="700" fill="var(--primary)">出力</text>
+          </svg>`,
+        diagramHtml: `
+          <table class="diagram-table">
+            <thead><tr><th>入力 A</th><th>入力 B</th><th>OR (A+B)</th><th>AND (A·B)</th></tr></thead>
+            <tbody>
+              <tr><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+              <tr class="hi"><td>0</td><td>1</td><td><strong>1</strong></td><td>0</td></tr>
+              <tr class="hi"><td>1</td><td>0</td><td><strong>1</strong></td><td>0</td></tr>
+              <tr class="hi"><td>1</td><td>1</td><td><strong>1</strong></td><td>1</td></tr>
+            </tbody>
+          </table>`
+      },
+      {
+        id: 'B08',
+        unit: 'B',
+        topic: '26 論理回路（XOR）',
+        difficulty: '標準',
+        question: `排他的論理和（XOR）回路の出力が <code>1</code> になる入力 (A, B) の組み合わせはどれか？`,
+        choices: [
+          `(0, 0) と (1, 1)`,
+          `(0, 1) と (1, 0)`,
+          `(1, 1) のみ`,
+          `(0, 0) 以外のすべて`
+        ],
+        answer: 1,
+        explain: `XOR（Exclusive OR：排他的論理和）は「2つの入力が異なるときだけ 1、同じときは 0」を出力する回路です。2進数1桁の足し算の「1の位（和）」と同じ動きをします。`,
+        diagramHtml: `
+          <table class="diagram-table">
+            <thead><tr><th>A</th><th>B</th><th>XOR 出力</th><th>考え方</th></tr></thead>
+            <tbody>
+              <tr><td>0</td><td>0</td><td>0</td><td>同じなので 0</td></tr>
+              <tr class="hi"><td>0</td><td>1</td><td><strong>1</strong></td><td>違うので 1</td></tr>
+              <tr class="hi"><td>1</td><td>0</td><td><strong>1</strong></td><td>違うので 1</td></tr>
+              <tr><td>1</td><td>1</td><td>0</td><td>同じなので 0</td></tr>
+            </tbody>
+          </table>`
+      },
+      {
+        id: 'B09',
+        unit: 'B',
+        topic: '26 加算器（半加算器）',
+        difficulty: 'チャレンジ',
+        question: `2進数1桁の足し算を行う「半加算器（Half Adder）」において、入力 A, B から「和（S）」と「桁上がり（C）」を求める回路の組み合わせはどれか？`,
+        choices: [
+          `和(S)＝AND回路、桁上がり(C)＝OR回路`,
+          `和(S)＝OR回路、桁上がり(C)＝AND回路`,
+          `和(S)＝XOR回路、桁上がり(C)＝AND回路`,
+          `和(S)＝XOR回路、桁上がり(C)＝OR回路`
+        ],
+        answer: 2,
+        explain: `1 + 1 = 10（桁上がり C=1、和 S=0）に注目すると、和 S は (0,1)(1,0) のとき1になる XOR回路、桁上がり C は両方1 (1,1) のときだけ1になる AND回路で実現できます！`,
+        diagramHtml: `
+          <table class="diagram-table">
+            <thead><tr><th>A</th><th>B</th><th>A + B</th><th>桁上がり C (AND)</th><th>和 S (XOR)</th></tr></thead>
+            <tbody>
+              <tr><td>0</td><td>0</td><td>00</td><td>0</td><td>0</td></tr>
+              <tr><td>0</td><td>1</td><td>01</td><td>0</td><td>1</td></tr>
+              <tr><td>1</td><td>0</td><td>01</td><td>0</td><td>1</td></tr>
+              <tr class="hi"><td>1</td><td>1</td><td><strong>10</strong></td><td><strong>1</strong></td><td><strong>0</strong></td></tr>
+            </tbody>
+          </table>`
+      },
+      {
+        id: 'B10',
+        unit: 'B',
+        topic: '26 全加算器とn桁加算',
+        difficulty: '標準',
+        question: `下位の桁からの桁上がり（Cin）も含めて3入力を加算できる「全加算器（Full Adder）」を直列に 4個 つなぐと、何ビットの2進数同士の足し算ができるか？`,
+        choices: [`1ビット`, `2ビット`, `4ビット`, `16ビット`],
+        answer: 2,
+        explain: `全加算器1つが2進数の1桁（1ビット）分の加算と桁上がりの引き継ぎを担当します。そのため、全加算器を n 個つなげると n ビット（4個なら4ビット）の足し算回路が作れます。`,
+        diagramHtml: `<div>[全加算器1] ←桁上がり← [全加算器2] ←桁上がり← [全加算器3] ←桁上がり← [全加算器4] ＝ <strong>4ビット加算器</strong></div>`
+      },
+
+      // ===== UNIT C (10問) =====
+      {
+        id: 'C01',
+        unit: 'C',
+        topic: '28 プログラムの基本構造',
+        difficulty: '基礎',
+        question: `どんなに複雑なプログラムでも、その組み合わせで記述できるとされる「3つの基本制御構造」はどれか？`,
+        choices: [
+          `順次・分岐・反復`,
+          `入力・演算・出力`,
+          `変数・配列・関数`,
+          `探索・整列・再帰`
+        ],
+        answer: 0,
+        explain: `構造化プログラミングの基本3構造は「順次（上から順に実行）」「分岐（条件で分かれる）」「反復（条件を満たす間くり返す）」の3つです。`,
+        diagramHtml: `<div>① <strong>順次</strong>（順番に実行） ＋ ② <strong>分岐</strong>（ifで選択） ＋ ③ <strong>反復</strong>（for/whileで繰り返し）</div>`
+      },
+      {
+        id: 'C02',
+        unit: 'C',
+        topic: '28 アルゴリズムと流れ図',
+        difficulty: '基礎',
+        question: `フローチャート（流れ図）において、条件に応じて処理の流れを「Yes（真）」と「No（偽）」に分ける「判断」を表す記号の形はどれか？`,
+        choices: [`角丸の長方形（小判型）`, `長方形`, `ひし形`, `平行四辺形`],
+        answer: 2,
+        explain: `フローチャートでは「開始・終了（端子）」が角丸長方形、「処理」が長方形、「判断（条件分岐）」がひし形、「ループ端」が台形を組み合わせた形などで表されます。`,
+        diagramHtml: `
+          <svg width="320" height="70" viewBox="0 0 320 70" aria-hidden="true">
+            <rect x="8" y="18" width="76" height="32" rx="16" fill="var(--pink-container-soft)" stroke="var(--primary)" stroke-width="2"/>
+            <text x="46" y="39" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-surface)">開始/終了</text>
+            <rect x="104" y="18" width="76" height="32" rx="3" fill="var(--sky-container)" stroke="var(--tertiary)" stroke-width="2"/>
+            <text x="142" y="39" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-surface)">処理</text>
+            <polygon points="246,8 294,34 246,60 198,34" fill="var(--grape-container)" stroke="var(--secondary)" stroke-width="2.5"/>
+            <text x="246" y="38" text-anchor="middle" font-size="11" font-weight="800" fill="var(--secondary)">判断</text>
+          </svg>`
+      },
+      {
+        id: 'C03',
+        unit: 'C',
+        topic: '28 変数の代入と交換',
+        difficulty: '基礎',
+        question: `変数 <code>a = 10</code>、<code>b = 25</code> の値を入れ替えたいとき、一時変数 <code>tmp</code> を使った正しい手順はどれか？`,
+        choices: [
+          `a = b;  b = a`,
+          `tmp = a;  a = b;  b = tmp`,
+          `tmp = a;  b = a;  a = tmp`,
+          `a = tmp;  tmp = b;  b = a`
+        ],
+        answer: 1,
+        explain: `直接 a = b とすると元の a の値（10）が上書きされて消えてしまいます。先に tmp = a で 10 を退避し、a = b で a に 25 を入れ、最後に b = tmp で b に 10 を入れます。`,
+        diagramHtml: `<div>初期：a=10, b=25 → ① <code>tmp = a</code> (tmp=10) → ② <code>a = b</code> (a=25) → ③ <code>b = tmp</code> (b=10)</div>`
+      },
+      {
+        id: 'C04',
+        unit: 'C',
+        topic: '28 ループと条件分岐のトレース',
+        difficulty: '標準',
+        question: `次のプログラムを実行したとき、最後に表示される <code>s</code> の値はいくらか？`,
+        promptVisual: `<pre class="code-block">s = 0
+for i in range(1, 5):  # i は 1, 2, 3, 4 と変化
+    if i % 2 == 0:     # 2で割った余りが0（偶数）なら
+        s = s + i
+print(s)</pre>`,
+        choices: [`4`, `6`, `10`, `15`],
+        answer: 1,
+        explain: `range(1, 5) は 1, 2, 3, 4 の4回繰り返します（5は含まれません）。その中で偶数（i % 2 == 0）は 2 と 4 なので、s = 0 + 2 + 4 = 6 が出力されます。`,
+        diagramHtml: `
+          <table class="diagram-table">
+            <thead><tr><th>i の値</th><th>i % 2 == 0 ?</th><th>処理後の s</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>False（奇数）</td><td>0</td></tr>
+              <tr class="hi"><td>2</td><td>True（偶数）</td><td>0 + 2 = <strong>2</strong></td></tr>
+              <tr><td>3</td><td>False（奇数）</td><td>2</td></tr>
+              <tr class="hi"><td>4</td><td>True（偶数）</td><td>2 + 4 = <strong>6</strong></td></tr>
+            </tbody>
+          </table>`
+      },
+      {
+        id: 'C05',
+        unit: 'C',
+        topic: '28 配列と添字',
+        difficulty: '基礎',
+        question: `配列 <code>scores = [72, 85, 90, 64, 78]</code> について、0始まり（0-indexed）で <code>scores[2]</code> を参照した値はどれか？`,
+        choices: [`72`, `85`, `90`, `64`],
+        answer: 2,
+        explain: `Pythonなどの多くの言語では配列の添字（インデックス）は「0」から数えます。scores[0]=72、scores[1]=85、scores[2]=90 となります。`,
+        diagramHtml: `
+          <table class="diagram-table">
+            <thead><tr><th>添字</th><th>[0]</th><th>[1]</th><th>[2]</th><th>[3]</th><th>[4]</th></tr></thead>
+            <tbody>
+              <tr><td>値</td><td>72</td><td>85</td><td style="background:var(--pink-container-soft);font-weight:900;color:var(--primary);">90</td><td>64</td><td>78</td></tr>
+            </tbody>
+          </table>`
+      },
+      {
+        id: 'C06',
+        unit: 'C',
+        topic: '29 線形探索',
+        difficulty: '基礎',
+        question: `配列の先頭から順に目的の値を探す「線形探索（リニアサーチ）」の特徴として正しいものはどれか？`,
+        choices: [
+          `データがあらかじめ昇順に整列されている必要がある`,
+          `データが整列されていなくても探索できる`,
+          `1回の比較で探索範囲が必ず半分になる`,
+          `データ数が10倍になっても最大比較回数は変わらない`
+        ],
+        answer: 1,
+        explain: `線形探索は先頭から1つずつ順番に調べるシンプルな方法です。データがバラバラ（未整列）でも使える長所がありますが、データ数 n に比例して最大 n 回の比較が必要になります。`,
+        diagramHtml: `<div><strong>線形探索</strong>：[30]→[12]→[85]→[<strong>42!</strong>]　（整列不要・先頭からコツコツ確認）</div>`
+      },
+      {
+        id: 'C07',
+        unit: 'C',
+        topic: '29 二分探索のトレース',
+        difficulty: 'チャレンジ',
+        question: `昇順に並んだ8個の配列 <code>[5, 12, 19, 24, 33, 41, 58, 67]</code> から二分探索で <code>58</code> を探すとき、最初に比較される要素はどれか？（中央位置は <code>(左端 + 右端) // 2</code> とする）`,
+        choices: [`5`, `24`, `33`, `41`],
+        answer: 1,
+        explain: `左端の添字が 0、右端の添字が 7 なので、最初の中央位置は (0 + 7) // 2 = 3（切り捨て）です。添字3の要素は 24 なので、まず 24 と 58 を比較し、右側（添字4〜7）に絞り込みます！`,
+        diagramHtml: `
+          <table class="diagram-table">
+            <thead><tr><th>添字</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr></thead>
+            <tbody>
+              <tr><td>配列</td><td>5</td><td>12</td><td>19</td><td style="background:var(--pink-container-soft);font-weight:900;color:var(--primary);">24 (1回目)</td><td>33</td><td>41</td><td>58</td><td>67</td></tr>
+            </tbody>
+          </table>
+          <div style="margin-top: var(--space-xs);">24 &lt; 58 なので、次は右半分の添字4〜7（中央は添字5の41）へ進みます。</div>`
+      },
+      {
+        id: 'C08',
+        unit: 'C',
+        topic: '29 二分探索の計算量',
+        difficulty: '標準',
+        question: `整列済みの1,000個のデータから二分探索で目的の値を探すとき、最大でも何回程度の比較で見つかる（または存在しないとわかる）か？（参考：2⁹=512, 2¹⁰=1024）`,
+        choices: [`約10回`, `約100回`, `約500回`, `約1,000回`],
+        answer: 0,
+        explain: `二分探索は1回の比較で探索範囲を半分に減らせます。1000 → 500 → 250 → … と10回半分にすれば 2¹⁰ = 1024 を超えるため、最大でも約10回で完了します（線形探索は最大1000回！）。`,
+        diagramHtml: `<div>データ数 <strong>1,000個</strong>：線形探索＝最大 <strong>1,000回</strong> ／ 二分探索＝最大 <strong>10回</strong>（約100倍高速！）</div>`
+      },
+      {
+        id: 'C09',
+        unit: 'C',
+        topic: '29 整列アルゴリズム',
+        difficulty: '基礎',
+        question: `隣り合う要素の大小を比較し、順序が逆であれば交換する操作を繰り返して整列するアルゴリズムを何というか？`,
+        choices: [`選択ソート`, `バブルソート（単純交換法）`, `挿入ソート`, `マージソート`],
+        answer: 1,
+        explain: `バブルソートは隣り合う2つを比べて入れ替える操作を端から繰り返し、大きい（または小さい）値が泡（バブル）のように端へ浮かび上がってくることから名付けられています。`,
+        diagramHtml: `<div><code>[40, 15, 30]</code> → 40と15を交換 → <code>[15, 40, 30]</code> → 40と30を交換 → <code>[15, 30, 40]</code></div>`
+      },
+      {
+        id: 'C10',
+        unit: 'C',
+        topic: '29 選択ソートのトレース',
+        difficulty: 'チャレンジ',
+        question: `配列 <code>[40, 15, 30, 10, 25]</code> を「選択ソート（未整列範囲の最小値を選んで先頭と交換）」で昇順に並べ替えるとき、1回目の交換直後の配列はどれか？`,
+        choices: [
+          `[15, 40, 30, 10, 25]`,
+          `[10, 15, 30, 40, 25]`,
+          `[15, 30, 10, 25, 40]`,
+          `[10, 40, 15, 30, 25]`
+        ],
+        answer: 1,
+        explain: `選択ソートの1回目は、全体 [40, 15, 30, 10, 25] の中から最小値「10」（添字3）を見つけ、先頭「40」（添字0）と交換します。よって [10, 15, 30, 40, 25] になります。`,
+        diagramHtml: `<div>交換前：[<strong>40</strong>, 15, 30, <strong>10</strong>, 25] → 最小値10と先頭40を交換 → [<strong>10</strong>, 15, 30, <strong>40</strong>, 25]</div>`
+      },
+
+      // ===== UNIT D (10問) =====
+      {
+        id: 'D01',
+        unit: 'D',
+        topic: '30 モデル化とは',
+        difficulty: '基礎',
+        question: `現実の複雑な事象をコンピュータで扱うための「モデル化」の説明として最も適切なものはどれか？`,
+        choices: [
+          `現実のあらゆる要素を1つも省略せず完全に再現すること`,
+          `目的に応じて本質的な要素を抽出し、現象を単純化して表現すること`,
+          `必ず木材やプラスチックで縮小模型を作ること`,
+          `乱数だけを使って結果を当てずっぽうに決めること`
+        ],
+        answer: 1,
+        explain: `現実の現象は要素が多すぎるため、目的（例：渋滞の予測、放物運動の計算など）にとって本質的な要素を残し、影響が小さい要素を省略して数式や図などで単純化するのがモデル化です。`,
+        diagramHtml: `<div>現実の複雑な現象 → 【<strong>本質を抽出・単純化</strong>】 → モデル（数式・図・プログラム） → シミュレーション</div>`
+      },
+      {
+        id: 'D02',
+        unit: 'D',
+        topic: '30 確定モデルと確率モデル',
+        difficulty: '基礎',
+        question: `「同じ初期条件やパラメータを設定すれば、何度シミュレーションを実行しても常に同じ結果になるモデル」を何というか？`,
+        choices: [`確定モデル`, `確率モデル`, `モンテカルロモデル`, `カオスモデル`],
+        answer: 0,
+        explain: `シミュレーションモデルは、偶然の要素（乱数）を含まず結果が一意に決まる「確定モデル」と、乱数を含み実行ごとに結果が変わり得る「確率モデル」に大別されます。`,
+        diagramHtml: `
+          <table class="diagram-table">
+            <thead><tr><th>モデルの種類</th><th>乱数の使用</th><th>結果の特徴</th></tr></thead>
+            <tbody>
+              <tr class="hi"><td>確定モデル</td><td>使わない</td><td>同じ条件なら毎回まったく同じ結果</td></tr>
+              <tr><td>確率モデル</td><td>使う</td><td>試行ごとに結果が変化する（多数回試行して傾向を見る）</td></tr>
+            </tbody>
+          </table>`
+      },
+      {
+        id: 'D03',
+        unit: 'D',
+        topic: '30 確率モデルの例',
+        difficulty: '標準',
+        question: `次の現象のうち、乱数を用いた「確率モデル」でシミュレーションするのが最も適切なものはどれか？`,
+        choices: [
+          `元金10万円・年利2%の複利による10年後の預金残高`,
+          `初速と角度から求める空気抵抗なしのボールの軌道`,
+          `コンビニのレジにお客さんがランダムに来るときの平均待ち時間`,
+          `時速60kmで一定に3時間走ったときの移動距離`
+        ],
+        answer: 2,
+        explain: `お客さんの到着間隔やレジの会計時間には不規則なばらつき（ランダム現象）があるため、乱数を使った確率モデル（待ち行列シミュレーション）が適しています。他の3つは数式で一意に決まる確定モデルです。`,
+        diagramHtml: `<div>待ち行列モデル：到着時刻・処理時間に<strong>乱数</strong>を使用 → 確率モデルで「混雑率」や「平均待ち時間」を評価</div>`
+      },
+      {
+        id: 'D04',
+        unit: 'D',
+        topic: '30 モンテカルロ法',
+        difficulty: '標準',
+        question: `乱数を大量に発生させて正方形内に点を打ち、円の内側に入った割合から円周率 π や面積を近似計算する手法を何というか？`,
+        choices: [`モンテカルロ法`, `ユークリッドの互除法`, `ハフマン符号化`, `二分探索法`],
+        answer: 0,
+        explain: `モンテカルロ法は乱数を使った数値計算・確率シミュレーションの代表的な手法です。半径1の四分円（面積 π/4）と1×1の正方形（面積 1）に点を打つと、円内の点の割合が π/4 に近づくことを利用します。`,
+        promptVisual: `
+          <svg width="210" height="120" viewBox="0 0 210 120" aria-hidden="true">
+            <rect x="12" y="10" width="100" height="100" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="2"/>
+            <path d="M12 110 L112 110 A100 100 0 0 0 12 10 Z" fill="var(--sky-container)" stroke="var(--tertiary)" stroke-width="2"/>
+            <circle cx="34" cy="86" r="3" fill="var(--primary)"/>
+            <circle cx="58" cy="64" r="3" fill="var(--primary)"/>
+            <circle cx="72" cy="92" r="3" fill="var(--primary)"/>
+            <circle cx="96" cy="30" r="3" fill="var(--secondary)"/>
+            <circle cx="44" cy="40" r="3" fill="var(--primary)"/>
+            <circle cx="92" cy="88" r="3" fill="var(--primary)"/>
+            <text x="124" y="48" font-size="12" font-weight="700" fill="var(--on-surface)">円内の割合 約 π / 4</text>
+            <text x="124" y="70" font-size="12" font-weight="700" fill="var(--primary)">π 約 4 × (円内 / 全体)</text>
+          </svg>`,
+        diagramHtml: `<div>半径1の1/4円：面積比が <code>(π/4) : 1</code> なので、<strong>π 約 4 × (円内の点数 ÷ 全点数)</strong> で近似できます。</div>`
+      },
+      {
+        id: 'D05',
+        unit: 'D',
+        topic: '30 試行回数と精度',
+        difficulty: '標準',
+        question: `モンテカルロ法で円周率 π を近似するとき、試行回数（打つ点の数）を100回から10,000回へ増やすとどのような傾向になるか？`,
+        choices: [
+          `理論値（3.14159…）に近づき、誤差のばらつきが小さくなる傾向がある`,
+          `試行回数が多いほど誤差が広がる`,
+          `ちょうど10,000回で必ず完全に 3.14159 に一致する`,
+          `毎回まったく同じ数値が出力されるようになる`
+        ],
+        answer: 0,
+        explain: `大数の法則により、試行回数を増やすほど平均・割合が真の確率値に近づき、ばらつきが小さくなります。ただし乱数を使うため、毎回ぴったり一致するとは限りません。`,
+        diagramHtml: `<div>100回（ばらつき大） → 1,000回 → 10,000回（<strong>真の値 3.14159… に安定して近づく</strong>）</div>`
+      },
+      {
+        id: 'D06',
+        unit: 'D',
+        topic: '30 表計算ソフトのセル参照',
+        difficulty: '標準',
+        question: `表計算ソフトのセル <code>B2</code> に数式 <code>=A2*$B$1</code> を入力し、1つ下のセル <code>B3</code> にコピーしたとき、<code>B3</code> に入る数式はどれか？`,
+        choices: [`=A2*$B$1`, `=A3*$B$1`, `=A3*$B$2`, `=B3*$C$1`],
+        answer: 1,
+        explain: `<code>A2</code> は相対参照なので、1行下にコピーすると <code>A3</code> に自動でずれます。一方 <code>$B$1</code> は「$」がついた絶対参照なので、コピーしても固定されたまま <code>$B$1</code> になります。`,
+        diagramHtml: `<div><code>A2</code>（相対参照：コピーで1行下へ → <strong>A3</strong>） × <code>$B$1</code>（絶対参照：固定 → <strong>$B$1</strong>） ＝ <strong><code>=A3*$B$1</code></strong></div>`
+      },
+      {
+        id: 'D07',
+        unit: 'D',
+        topic: '30 表計算で乱数シミュレーション',
+        difficulty: 'チャレンジ',
+        question: `表計算ソフトで「0以上1未満の一様な乱数」を返す <code>RAND()</code> 関数を使い、コイン投げ（表・裏が確率1/2）を模擬する数式として適切なものはどれか？`,
+        choices: [
+          `=IF(RAND()<0.5, "表", "裏")`,
+          `=SUM(RAND(), 0.5)`,
+          `=AVERAGE(0, 1)`,
+          `=COUNTIF("表", "裏")`
+        ],
+        answer: 0,
+        explain: `<code>RAND()</code> は 0 以上 1 未満の小数を均等な確率で返します。0.5 未満になる確率がちょうど 50%（1/2）なので、<code>IF(RAND()<0.5, "表", "裏")</code> で公正なコイン投げを再現できます。`,
+        diagramHtml: `<div>0.0 ─── [ 0.5未満：確率50% → <strong>"表"</strong> ] ─── 0.5 ─── [ 0.5以上：確率50% → <strong>"裏"</strong> ] ─── 1.0</div>`
+      },
+      {
+        id: 'D08',
+        unit: 'D',
+        topic: '章末資料 シミュレーションの限界',
+        difficulty: '基礎',
+        question: `モデル化とシミュレーションの結果を活用する際の注意点として「誤っている」ものはどれか？`,
+        choices: [
+          `実際の観測データと照らし合わせてモデルの妥当性を検証する必要がある`,
+          `モデル化で単純化した際に省いた要素が結果に影響を与える場合がある`,
+          `コンピュータが出した結果なので現実を100%正確に予言でき、検証は不要である`,
+          `初期条件やパラメータが少し違うだけで結果が大きく変わることがある`
+        ],
+        answer: 2,
+        explain: `モデルは現実を「目的に応じて単純化した仮の姿」であり、省略した要素や誤差・仮定のズレを含みます。そのため、必ず現実データと比較して妥当性を検証・改善することが欠かせません。`,
+        diagramHtml: `<div>モデル構築 → シミュレーション → <strong>現実データと比較・妥当性検証</strong> → モデルの修正・改善</div>`
+      },
+      {
+        id: 'D09',
+        unit: 'D',
+        topic: '章末資料 完全自動運転を目指して',
+        difficulty: '基礎',
+        question: `自動車の完全自動運転を実現するために不可欠な、周囲の認識・判断・制御の連携として最も適切なものはどれか？`,
+        choices: [
+          `カメラ・LiDAR・レーダー等のセンサ、AI（機械学習）、制御システムの連携`,
+          `運転手による音声コマンドのみでの操縦`,
+          `機械式の時計とギアのみでの自動制御`,
+          `紙の地図と手動のハンドル操作のみ`
+        ],
+        answer: 0,
+        explain: `自動運転では、カメラやLiDAR（レーザー光で距離や形を測るセンサ）等で周囲をセンシングし、AI（ディープラーニング等）が歩行者や標識を認識・判断して、アクセルやブレーキを制御しています。`,
+        diagramHtml: `<div>① <strong>認知</strong>（カメラ・LiDAR・GPS） → ② <strong>判断</strong>（AI・アルゴリズム） → ③ <strong>操作</strong>（ステアリング・加減速制御）</div>`
+      },
+      {
+        id: 'D10',
+        unit: 'D',
+        topic: '章末資料 チューリングテスト',
+        difficulty: '標準',
+        question: `イギリスの数学者アラン・チューリングが提唱した、「対話を通じてコンピュータが人間と同等の知能を持つか判定するテスト」を何というか？`,
+        choices: [`チューリングテスト`, `ベンチマークテスト`, `モンテカルロテスト`, `ロードテスト`],
+        answer: 0,
+        explain: `チューリングテストは、審査員が画面越しに文字で会話をし、「相手が人間かコンピュータか見分けがつかなければ知的とみなす」という、AI研究の歴史で重要な考え方です。`,
+        diagramHtml: `<div>審査員 ⇄（文字対話）⇄ 【人間】と【コンピュータ】 → <strong>区別できなければ合格（チューリングテスト）</strong></div>`
+      }
+    ];
+
+    const LETTERS = ['A', 'B', 'C', 'D'];
+
+    // Persistent State
+    let appState = {
+      masteredIds: [],
+      wrongIds: [],
+      history: [],
+      bestRate: null,
+      bestRank: null,
+      totalRuns: 0,
+      soundEnabled: true
+    };
+
+    // Active Session State
+    let currentSession = {
+      mode: 'quick',
+      modeLabel: 'クイック10問モード',
+      unitFilter: null,
+      questions: [],
+      index: 0,
+      score: 0,
+      streak: 0,
+      maxStreak: 0,
+      answered: false,
+      records: []
+    };
+
+    let audioCtx = null;
+
+    // --- Audio Feedback (Web Audio API Pin-Pon / Boo) ---
+    function playChime(isCorrect) {
+      if (!appState.soundEnabled) return;
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const now = audioCtx.currentTime;
+        if (isCorrect) {
+          const notes = [659.25, 880.0];
+          notes.forEach(function (freq, idx) {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.11);
+            gain.gain.setValueAtTime(0.001, now + idx * 0.11);
+            gain.gain.exponentialRampToValueAtTime(0.14, now + idx * 0.11 + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.11 + 0.24);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + idx * 0.11);
+            osc.stop(now + idx * 0.11 + 0.25);
+          });
+        } else {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.linearRampToValueAtTime(175, now + 0.22);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.exponentialRampToValueAtTime(0.14, now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.27);
+        }
+      } catch (e) {
+        // Ignore audio errors in restricted environments
+      }
+    }
+
+    function toggleSound() {
+      appState.soundEnabled = !appState.soundEnabled;
+      updateSoundButton();
+      saveAppState();
+    }
+
+    function updateSoundButton() {
+      const btn = document.getElementById('sound-toggle-btn');
+      if (btn) {
+        btn.textContent = appState.soundEnabled ? '効果音：ON' : '効果音：OFF';
+      }
+    }
+
+    // --- Persistence via notebookAppApi ---
+    const QUIZ_LS_KEY = 'info_study_quiz_ch3';
+    async function loadAppState() {
+      try {
+        let saved = null;
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          saved = await window.notebookAppApi.getAppState();
+        }
+        if (!saved) {
+          const raw = localStorage.getItem(QUIZ_LS_KEY);
+          if (raw) saved = JSON.parse(raw);
+        }
+        if (true) {
+          if (saved && typeof saved === 'object') {
+            appState.masteredIds = Array.isArray(saved.masteredIds) ? saved.masteredIds : [];
+            appState.wrongIds = Array.isArray(saved.wrongIds) ? saved.wrongIds : [];
+            appState.history = Array.isArray(saved.history) ? saved.history : [];
+            appState.bestRate = typeof saved.bestRate === 'number' ? saved.bestRate : null;
+            appState.bestRank = typeof saved.bestRank === 'string' ? saved.bestRank : null;
+            appState.totalRuns = typeof saved.totalRuns === 'number' ? saved.totalRuns : 0;
+            appState.soundEnabled = typeof saved.soundEnabled === 'boolean' ? saved.soundEnabled : true;
+          }
+        }
+      } catch (e) {
+        // Fallback to default state
+      }
+    }
+
+    async function saveAppState() {
+      const payload = {
+        masteredIds: appState.masteredIds,
+        wrongIds: appState.wrongIds,
+        history: appState.history,
+        bestRate: appState.bestRate,
+        bestRank: appState.bestRank,
+        totalRuns: appState.totalRuns,
+        soundEnabled: appState.soundEnabled
+      };
+      try {
+        localStorage.setItem(QUIZ_LS_KEY, JSON.stringify(payload));
+      } catch (e) {}
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(payload);
+        }
+      } catch (e) {
+        // Ignore persistence errors
+      }
+    }
+
+    // --- Utilities ---
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = tmp;
+      }
+      return copy;
+    }
+
+    function computeRank(rate) {
+      if (rate >= 90) return { letter: 'S', cls: 'rank-s', title: 'Sランク｜情報Ⅰマスター！', advice: '素晴らしい理解度です！第3章の基礎から応用までバッチリ定着しています。' };
+      if (rate >= 75) return { letter: 'A', cls: 'rank-a', title: 'Aランク｜あと一歩で完璧！', advice: 'とてもよくできています！間違えた数問を復習すればSランク確実です。' };
+      if (rate >= 50) return { letter: 'B', cls: 'rank-b', title: 'Bランク｜着実にステップアップ！', advice: '基本はつかめています。解説の図解や真理値表を見直してもう一度挑戦しよう！' };
+      return { letter: 'C', cls: 'rank-c', title: 'Cランク｜ここから伸びしろたっぷり！', advice: 'まずは「単元別集中モード」でA→B→C→Dを1つずつ攻略していくのがおすすめです！' };
+    }
+
+    // --- Navigation & Views ---
+    function showView(viewName) {
+      const vHome = document.getElementById('view-home');
+      const vQuiz = document.getElementById('view-quiz');
+      const vResult = document.getElementById('view-result');
+      if (vHome) vHome.classList.toggle('hidden', viewName !== 'home');
+      if (vQuiz) vQuiz.classList.toggle('hidden', viewName !== 'quiz');
+      if (vResult) vResult.classList.toggle('hidden', viewName !== 'result');
+
+      const navHome = document.getElementById('nav-home');
+      const navQuick = document.getElementById('nav-quick');
+      const navUnits = document.getElementById('nav-units');
+      const navMarathon = document.getElementById('nav-marathon');
+
+      if (navHome) navHome.classList.toggle('active', viewName === 'home');
+      if (navQuick) navQuick.classList.toggle('active', viewName === 'quiz' && currentSession.mode === 'quick');
+      if (navUnits) navUnits.classList.toggle('active', viewName === 'quiz' && currentSession.mode === 'unit');
+      if (navMarathon) navMarathon.classList.toggle('active', viewName === 'quiz' && currentSession.mode === 'marathon');
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goHome() {
+      renderHomeStats();
+      showView('home');
+    }
+
+    function jumpToUnits() {
+      showView('home');
+      const sec = document.getElementById('units-section');
+      if (sec) sec.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function togglePortalDrawer(forceState) {
+      const drawer = document.getElementById('portal-drawer');
+      const btn = document.getElementById('nav-portal-toggle');
+      if (!drawer) return;
+      const shouldOpen = typeof forceState === 'boolean' ? forceState : drawer.classList.contains('hidden');
+      drawer.classList.toggle('hidden', !shouldOpen);
+      if (btn) btn.classList.toggle('open', shouldOpen);
+    }
+
+    function toggleCheatsheet() {
+      const panel = document.getElementById('cheatsheet-panel');
+      if (panel) panel.classList.toggle('hidden');
+    }
+
+    // --- Home Dashboard Rendering ---
+    function renderHomeStats() {
+      const totalQ = QUESTIONS.length;
+      const masteredCount = appState.masteredIds.length;
+      const pct = Math.round((masteredCount / totalQ) * 100);
+
+      const elMastered = document.getElementById('stat-mastered');
+      const elMasteredPct = document.getElementById('stat-mastered-pct');
+      const elBestRate = document.getElementById('stat-best-rate');
+      const elBestRank = document.getElementById('stat-best-rank');
+      const elRuns = document.getElementById('stat-runs');
+      const elWrong = document.getElementById('stat-wrong-count');
+      const retryBtn = document.getElementById('home-retry-wrong-btn');
+
+      if (elMastered) elMastered.textContent = `${masteredCount} / ${totalQ}`;
+      if (elMasteredPct) elMasteredPct.textContent = `達成率 ${pct}%`;
+      if (elBestRate) elBestRate.textContent = appState.bestRate !== null ? `${appState.bestRate}%` : '--%';
+      if (elBestRank) elBestRank.textContent = appState.bestRank ? `最高ランク：${appState.bestRank}` : '初回挑戦待ち';
+      if (elRuns) elRuns.textContent = `${appState.totalRuns} 回`;
+      if (elWrong) elWrong.textContent = `${appState.wrongIds.length} 問`;
+
+      if (retryBtn) {
+        if (appState.wrongIds.length > 0) {
+          retryBtn.classList.remove('hidden');
+          retryBtn.textContent = `前回のミスを復習する（${appState.wrongIds.length}問）`;
+        } else {
+          retryBtn.classList.add('hidden');
+        }
+      }
+
+      // Per-unit mastery
+      ['A', 'B', 'C', 'D'].forEach(function (u) {
+        const unitQs = QUESTIONS.filter(function (q) { return q.unit === u; });
+        const done = unitQs.filter(function (q) { return appState.masteredIds.indexOf(q.id) !== -1; }).length;
+        const unitLabel = document.getElementById(`unit-mastery-${u}`);
+        const unitBar = document.getElementById(`unit-bar-${u}`);
+        if (unitLabel) unitLabel.textContent = `${done} / ${unitQs.length} 習得`;
+        if (unitBar) unitBar.style.width = `${Math.round((done / unitQs.length) * 100)}%`;
+      });
+
+      // History list
+      const histList = document.getElementById('history-list');
+      if (histList) {
+        histList.innerHTML = '';
+        if (!appState.history || appState.history.length === 0) {
+          const emptyRow = document.createElement('div');
+          emptyRow.className = 'history-row';
+          emptyRow.textContent = 'まだ記録がありません。まずは「クイック10問」に挑戦してみよう！';
+          histList.appendChild(emptyRow);
+        } else {
+          appState.history.slice(0, 6).forEach(function (h) {
+            const row = document.createElement('div');
+            row.className = 'history-row';
+
+            const left = document.createElement('span');
+            left.textContent = `${h.date} ｜ ${h.modeLabel}`;
+
+            const right = document.createElement('span');
+            right.style.display = 'inline-flex';
+            right.style.alignItems = 'center';
+            right.style.gap = 'var(--space-sm)';
+
+            const scoreTxt = document.createElement('strong');
+            scoreTxt.textContent = `${h.score} / ${h.total} 問（${h.rate}%）`;
+
+            const chip = document.createElement('span');
+            chip.className = 'rank-chip';
+            if (h.rank === 'A') chip.classList.add('rank-a');
+            else if (h.rank === 'B') chip.classList.add('rank-b');
+            else if (h.rank === 'C') chip.classList.add('rank-c');
+            chip.textContent = h.rank;
+
+            right.appendChild(scoreTxt);
+            right.appendChild(chip);
+            row.appendChild(left);
+            row.appendChild(right);
+            histList.appendChild(row);
+          });
+        }
+      }
+    }
+
+    function handleResetHistory(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = 'もう一度押すとリセット';
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = '学習データをリセット';
+      appState.masteredIds = [];
+      appState.wrongIds = [];
+      appState.history = [];
+      appState.bestRate = null;
+      appState.bestRank = null;
+      appState.totalRuns = 0;
+      saveAppState();
+      renderHomeStats();
+    }
+
+    // --- Quiz Launchers ---
+
+    function shuffleQuestionChoices(q) {
+      if (!q || !Array.isArray(q.choices) || q.choices.length <= 2) return q;
+      const indexed = q.choices.map(function (text, i) { return { text: text, isCorrect: i === q.answer }; });
+      const shuffled = shuffleArray(indexed);
+      return Object.assign({}, q, {
+        choices: shuffled.map(function (item) { return item.text; }),
+        answer: shuffled.findIndex(function (item) { return item.isCorrect; })
+      });
+    }
+
+    function beginSession(mode, modeLabel, unitFilter, questionList) {
+      currentSession = {
+        mode: mode,
+        modeLabel: modeLabel,
+        unitFilter: unitFilter,
+        questions: questionList.map(shuffleQuestionChoices),
+        index: 0,
+        score: 0,
+        streak: 0,
+        maxStreak: 0,
+        answered: false,
+        records: []
+      };
+      updateSoundButton();
+      showView('quiz');
+      renderQuestion();
+    }
+
+    function startQuickQuiz() {
+      const picked = shuffleArray(QUESTIONS).slice(0, 10);
+      beginSession('quick', 'クイック10問モード', null, picked);
+    }
+
+    function startUnitQuiz(unitCode) {
+      const meta = UNIT_META[unitCode];
+      if (!meta) return;
+      const list = shuffleArray(QUESTIONS.filter(function (q) { return q.unit === unitCode; }));
+      beginSession('unit', `単元${unitCode}：${meta.name}`, unitCode, list);
+    }
+
+    function startMarathonQuiz() {
+      const all = shuffleArray(QUESTIONS);
+      beginSession('marathon', '全問マラソンモード (40問)', null, all);
+    }
+
+    function startWrongReviewQuiz() {
+      const list = QUESTIONS.filter(function (q) { return appState.wrongIds.indexOf(q.id) !== -1; });
+      if (list.length === 0) {
+        startQuickQuiz();
+        return;
+      }
+      beginSession('review', `苦手復習モード (${list.length}問)`, null, shuffleArray(list));
+    }
+
+    function replayCurrentMode() {
+      if (currentSession.mode === 'quick') startQuickQuiz();
+      else if (currentSession.mode === 'unit' && currentSession.unitFilter) startUnitQuiz(currentSession.unitFilter);
+      else if (currentSession.mode === 'marathon') startMarathonQuiz();
+      else if (currentSession.mode === 'review') startWrongReviewQuiz();
+      else startQuickQuiz();
+    }
+
+    function retrySessionMistakes() {
+      const missedIds = currentSession.records
+        .filter(function (r) { return !r.isCorrect; })
+        .map(function (r) { return r.question.id; });
+      const list = QUESTIONS.filter(function (q) { return missedIds.indexOf(q.id) !== -1; });
+      if (list.length === 0) return;
+      beginSession('retry', `ミス問題リベンジ (${list.length}問)`, null, list);
+    }
+
+    // --- Active Question Rendering ---
+    function renderQuestion() {
+      const q = currentSession.questions[currentSession.index];
+      if (!q) return;
+
+      currentSession.answered = false;
+
+      const total = currentSession.questions.length;
+      const currentNum = currentSession.index + 1;
+      const pct = Math.round((currentNum / total) * 100);
+
+      const elMode = document.getElementById('quiz-mode-label');
+      const elDiff = document.getElementById('quiz-diff-label');
+      const elStreak = document.getElementById('quiz-streak-label');
+      const elProgText = document.getElementById('quiz-progress-text');
+      const elScoreText = document.getElementById('quiz-score-text');
+      const elProgFill = document.getElementById('quiz-progress-fill');
+      const elProgBar = document.getElementById('quiz-progressbar');
+      const elUnitBadge = document.getElementById('question-unit-badge');
+      const elTopicName = document.getElementById('question-topic-name');
+      const elQText = document.getElementById('question-text');
+      const elQVisual = document.getElementById('question-visual');
+      const elChoices = document.getElementById('choices-container');
+      const elFeedback = document.getElementById('feedback-panel');
+      const elNextBtn = document.getElementById('next-question-btn');
+
+      if (elMode) elMode.textContent = currentSession.modeLabel;
+      if (elDiff) elDiff.textContent = q.difficulty;
+      if (elStreak) {
+        if (currentSession.streak >= 2) {
+          elStreak.textContent = `${currentSession.streak}連続正解！`;
+          elStreak.classList.remove('hidden');
+        } else {
+          elStreak.classList.add('hidden');
+        }
+      }
+
+      if (elProgText) elProgText.textContent = `第 ${currentNum} 問 / 全 ${total} 問`;
+      if (elScoreText) elScoreText.textContent = `現在の正解数：${currentSession.score} 問`;
+      if (elProgFill) elProgFill.style.width = `${pct}%`;
+      if (elProgBar) elProgBar.setAttribute('aria-valuenow', String(pct));
+
+      if (elUnitBadge) elUnitBadge.textContent = `単元${q.unit}`;
+      if (elTopicName) elTopicName.textContent = q.topic;
+      if (elQText) elQText.innerHTML = q.question;
+
+      if (elQVisual) {
+        if (q.promptVisual) {
+          elQVisual.innerHTML = q.promptVisual;
+          elQVisual.classList.remove('hidden');
+        } else {
+          elQVisual.innerHTML = '';
+          elQVisual.classList.add('hidden');
+        }
+      }
+
+      if (elFeedback) {
+        elFeedback.classList.add('hidden');
+        elFeedback.classList.remove('is-correct', 'is-wrong');
+      }
+
+      if (elNextBtn) {
+        elNextBtn.textContent = currentNum === total ? '結果を見る' : '次の問題へ';
+      }
+
+      if (elChoices) {
+        elChoices.innerHTML = '';
+        q.choices.forEach(function (choiceText, idx) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'choice-btn';
+          btn.dataset.choiceIndex = String(idx);
+
+          const letterSpan = document.createElement('span');
+          letterSpan.className = 'choice-letter';
+          letterSpan.textContent = LETTERS[idx];
+
+          const textSpan = document.createElement('span');
+          textSpan.className = 'choice-text';
+          textSpan.innerHTML = choiceText;
+
+          const statusSpan = document.createElement('span');
+          statusSpan.className = 'choice-status';
+
+          btn.appendChild(letterSpan);
+          btn.appendChild(textSpan);
+          btn.appendChild(statusSpan);
+
+          btn.addEventListener('click', function () {
+            handleChoiceSelect(idx);
+          });
+
+          elChoices.appendChild(btn);
+        });
+      }
+    }
+
+    function handleChoiceSelect(selectedIdx) {
+      if (currentSession.answered) return;
+      currentSession.answered = true;
+
+      const q = currentSession.questions[currentSession.index];
+      const isCorrect = selectedIdx === q.answer;
+
+      if (isCorrect) {
+        currentSession.score += 1;
+        currentSession.streak += 1;
+        if (currentSession.streak > currentSession.maxStreak) {
+          currentSession.maxStreak = currentSession.streak;
+        }
+        if (appState.masteredIds.indexOf(q.id) === -1) {
+          appState.masteredIds.push(q.id);
+        }
+        appState.wrongIds = appState.wrongIds.filter(function (id) { return id !== q.id; });
+      } else {
+        currentSession.streak = 0;
+        if (appState.wrongIds.indexOf(q.id) === -1) {
+          appState.wrongIds.push(q.id);
+        }
+      }
+
+      currentSession.records.push({
+        question: q,
+        selectedIdx: selectedIdx,
+        isCorrect: isCorrect
+      });
+
+      playChime(isCorrect);
+      saveAppState();
+
+      // Update top counters
+      const elScoreText = document.getElementById('quiz-score-text');
+      const elStreak = document.getElementById('quiz-streak-label');
+      if (elScoreText) elScoreText.textContent = `現在の正解数：${currentSession.score} 問`;
+      if (elStreak) {
+        if (currentSession.streak >= 2) {
+          elStreak.textContent = `${currentSession.streak}連続正解！`;
+          elStreak.classList.remove('hidden');
+        } else {
+          elStreak.classList.add('hidden');
+        }
+      }
+
+      // Style choice buttons
+      const elChoices = document.getElementById('choices-container');
+      if (elChoices) {
+        const buttons = elChoices.querySelectorAll('.choice-btn');
+        buttons.forEach(function (btn, idx) {
+          btn.disabled = true;
+          const statusEl = btn.querySelector('.choice-status');
+          if (idx === q.answer) {
+            btn.classList.add('correct');
+            if (statusEl) statusEl.textContent = '正解';
+          } else if (idx === selectedIdx && !isCorrect) {
+            btn.classList.add('wrong');
+            if (statusEl) statusEl.textContent = 'あなたの選択';
+          } else {
+            btn.classList.add('dimmed');
+          }
+        });
+      }
+
+      // Render feedback card
+      const elFeedback = document.getElementById('feedback-panel');
+      const elVerdict = document.getElementById('feedback-verdict');
+      const elExplain = document.getElementById('feedback-explain');
+      const elDiagram = document.getElementById('feedback-diagram');
+
+      if (elFeedback) {
+        elFeedback.classList.remove('hidden', 'is-correct', 'is-wrong');
+        elFeedback.classList.add(isCorrect ? 'is-correct' : 'is-wrong');
+      }
+      if (elVerdict) {
+        elVerdict.textContent = isCorrect
+          ? `ピンポン！正解！（${LETTERS[q.answer]}）`
+          : `惜しい！正解は「${LETTERS[q.answer]}」です`;
+      }
+      if (elExplain) {
+        elExplain.innerHTML = q.explain;
+      }
+      if (elDiagram) {
+        if (q.diagramHtml) {
+          elDiagram.innerHTML = q.diagramHtml;
+          elDiagram.classList.remove('hidden');
+        } else {
+          elDiagram.innerHTML = '';
+          elDiagram.classList.add('hidden');
+        }
+      }
+    }
+
+    function goNextQuestion() {
+      if (currentSession.index + 1 < currentSession.questions.length) {
+        currentSession.index += 1;
+        renderQuestion();
+      } else {
+        finishSession();
+      }
+    }
+
+    // --- Results & Review ---
+    function finishSession() {
+      const total = currentSession.questions.length;
+      const score = currentSession.score;
+      const rate = total > 0 ? Math.round((score / total) * 100) : 0;
+      const rank = computeRank(rate);
+
+      appState.totalRuns += 1;
+      if (appState.bestRate === null || rate > appState.bestRate) {
+        appState.bestRate = rate;
+        appState.bestRank = rank.letter;
+      }
+
+      const now = new Date();
+      const dateStr = `${now.getMonth() + 1}/${now.getDate()} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      appState.history.unshift({
+        date: dateStr,
+        modeLabel: currentSession.modeLabel,
+        score: score,
+        total: total,
+        rate: rate,
+        rank: rank.letter
+      });
+      if (appState.history.length > 15) appState.history = appState.history.slice(0, 15);
+      saveAppState();
+
+      // Populate Result View
+      const elMedallion = document.getElementById('result-rank-medallion');
+      const elRankLetter = document.getElementById('result-rank-letter');
+      const elTitle = document.getElementById('result-title');
+      const elAdvice = document.getElementById('result-advice');
+      const elScore = document.getElementById('result-score');
+      const elRate = document.getElementById('result-rate');
+      const elMaxStreak = document.getElementById('result-max-streak');
+      const elRetryWrongBtn = document.getElementById('result-retry-wrong-btn');
+
+      if (elMedallion) {
+        elMedallion.classList.remove('rank-s', 'rank-a', 'rank-b', 'rank-c');
+        elMedallion.classList.add(rank.cls);
+      }
+      if (elRankLetter) elRankLetter.textContent = rank.letter;
+      if (elTitle) elTitle.textContent = rank.title;
+      if (elAdvice) elAdvice.textContent = rank.advice;
+      if (elScore) elScore.textContent = `${score} / ${total} 問`;
+      if (elRate) elRate.textContent = `${rate}%`;
+      if (elMaxStreak) elMaxStreak.textContent = `${currentSession.maxStreak} 連続`;
+
+      const missedCount = currentSession.records.filter(function (r) { return !r.isCorrect; }).length;
+      if (elRetryWrongBtn) {
+        if (missedCount > 0) {
+          elRetryWrongBtn.classList.remove('hidden');
+          elRetryWrongBtn.textContent = `間違えた問題だけ再挑戦（${missedCount}問）`;
+        } else {
+          elRetryWrongBtn.classList.add('hidden');
+        }
+      }
+
+      // Unit Breakdown
+      const elBreakdown = document.getElementById('result-breakdown-grid');
+      if (elBreakdown) {
+        elBreakdown.innerHTML = '';
+        ['A', 'B', 'C', 'D'].forEach(function (u) {
+          const recs = currentSession.records.filter(function (r) { return r.question.unit === u; });
+          if (recs.length === 0) return;
+          const ok = recs.filter(function (r) { return r.isCorrect; }).length;
+          const uPct = Math.round((ok / recs.length) * 100);
+
+          const item = document.createElement('div');
+          item.className = 'breakdown-item';
+
+          const title = document.createElement('strong');
+          title.textContent = `単元${u}：${UNIT_META[u].name}`;
+
+          const stat = document.createElement('span');
+          stat.style.fontSize = '0.88rem';
+          stat.style.color = 'var(--on-surface-variant)';
+          stat.textContent = `${ok} / ${recs.length} 問正解（${uPct}%）`;
+
+          const track = document.createElement('div');
+          track.className = 'mini-progress-track';
+          const fill = document.createElement('div');
+          fill.className = 'mini-progress-fill';
+          fill.style.width = `${uPct}%`;
+          track.appendChild(fill);
+
+          item.appendChild(title);
+          item.appendChild(stat);
+          item.appendChild(track);
+          elBreakdown.appendChild(item);
+        });
+      }
+
+      // Review List
+      const elReview = document.getElementById('result-review-list');
+      if (elReview) {
+        elReview.innerHTML = '';
+        currentSession.records.forEach(function (rec, idx) {
+          const row = document.createElement('div');
+          row.className = 'review-item';
+
+          const head = document.createElement('div');
+          head.className = 'review-item-head';
+
+          const topicSpan = document.createElement('strong');
+          topicSpan.style.fontSize = '0.88rem';
+          topicSpan.style.color = 'var(--secondary)';
+          topicSpan.textContent = `Q${idx + 1} [${rec.question.unit}] ${rec.question.topic}`;
+
+          const status = document.createElement('span');
+          status.className = `status-tag ${rec.isCorrect ? 'ok' : 'ng'}`;
+          status.textContent = rec.isCorrect ? '正解' : '要復習';
+
+          head.appendChild(topicSpan);
+          head.appendChild(status);
+
+          const qLine = document.createElement('div');
+          qLine.style.fontWeight = '700';
+          qLine.innerHTML = rec.question.question;
+
+          const ansLine = document.createElement('div');
+          ansLine.style.fontSize = '0.86rem';
+          ansLine.style.color = 'var(--on-surface-variant)';
+          ansLine.innerHTML = `あなたの解答：<strong>${LETTERS[rec.selectedIdx]}</strong> ／ 正解：<strong>${LETTERS[rec.question.answer]}（${rec.question.choices[rec.question.answer]}）</strong>`;
+
+          const expLine = document.createElement('div');
+          expLine.style.fontSize = '0.85rem';
+          expLine.style.color = 'var(--on-surface)';
+          expLine.innerHTML = rec.question.explain;
+
+          row.appendChild(head);
+          row.appendChild(qLine);
+          row.appendChild(ansLine);
+          row.appendChild(expLine);
+          elReview.appendChild(row);
+        });
+      }
+
+      showView('result');
+    }
+
+    // Keyboard shortcuts inside active quiz
+    document.addEventListener('keydown', function (e) {
+      const vQuiz = document.getElementById('view-quiz');
+      if (!vQuiz || vQuiz.classList.contains('hidden')) return;
+
+      if (!currentSession.answered && ['1', '2', '3', '4'].indexOf(e.key) !== -1) {
+        const idx = Number(e.key) - 1;
+        const q = currentSession.questions[currentSession.index];
+        if (q && idx < q.choices.length) {
+          handleChoiceSelect(idx);
+        }
+      } else if (currentSession.answered && e.key === 'Enter') {
+        e.preventDefault();
+        goNextQuestion();
+      }
+    });
+
+    // App Initialization
+    async function initApp() {
+      await loadAppState();
+      renderHomeStats();
+      updateSoundButton();
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>

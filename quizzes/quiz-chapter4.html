@@ -1,0 +1,3764 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="sticker">
+  <title>情報Ⅰ｜第4章 確認クイズハブ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Sticker style) */
+      --background: #fef7ff;
+      --surface-container-low: #ffffff;
+      --surface-container: #f8eef8;
+      --surface-container-high: #f2e8f2;
+
+      /* Ink */
+      --on-surface: #2e1a28;
+      --on-surface-variant: #604868;
+
+      /* Rules */
+      --outline: #907898;
+      --outline-variant: #dcc8e0;
+
+      /* Accents */
+      --primary: #c2207f;
+      --on-primary: #ffffff;
+      --primary-container: #fce1f1;
+      --on-primary-container: #7a104e;
+      --secondary: #7c52aa;
+      --on-secondary: #ffffff;
+      --secondary-container: #efe6fa;
+      --on-secondary-container: #4d2d73;
+      --tertiary: #0096cc;
+      --tertiary-container: #dff4fc;
+      --on-tertiary-container: #005577;
+      --error: #c53030;
+      --on-error: #ffffff;
+      --error-container: #fdecec;
+
+      /* Semantic */
+      --positive: #15803d;
+      --on-positive: #ffffff;
+      --positive-container: #e6f7ed;
+      --warning: #b45309;
+      --warning-container: #fef3c7;
+      --focus: #c2207f;
+
+      /* Data series */
+      --data-1: #c2207f;
+      --data-2: #7c52aa;
+      --data-3: #0096cc;
+      --data-4: #d96a00;
+      --data-context: #c8b8d0;
+
+      /* Fonts (Noto Sans JP first for Japanese, DM Sans for Latin & numerals) */
+      --font-headline: 'Noto Sans JP', 'DM Sans', sans-serif;
+      --font-body: 'Noto Sans JP', 'DM Sans', sans-serif;
+      --font-label: 'Noto Sans JP', 'DM Sans', sans-serif;
+
+      /* Shape */
+      --rounded: 1rem;
+      --rounded-lg: 2rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --shadow-pink: 0 4px 16px rgb(224 64 160 / 0.18);
+      --shadow-pink-deep: 0 10px 28px rgb(224 64 160 / 0.30);
+      --shadow-grape: 0 4px 16px rgb(124 82 170 / 0.18);
+      --shadow-grape-deep: 0 10px 26px rgb(124 82 170 / 0.28);
+      --shadow-sky: 0 4px 16px rgb(0 150 204 / 0.18);
+      --shadow-sky-deep: 0 10px 26px rgb(0 150 204 / 0.26);
+      --shadow-positive: 0 4px 16px rgb(21 128 61 / 0.18);
+      --pop-scale: scale(1.03);
+      --lift: translateY(-4px);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.625rem, 1.3rem + 1.4vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.92rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* Focus ring */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Header */
+    .site-header {
+      background-color: var(--surface-container-low);
+      box-shadow: var(--shadow-pink);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background: transparent;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      color: var(--on-surface);
+      text-align: left;
+      transition: transform var(--dur-short) var(--ease-bounce);
+    }
+    .brand-logo:hover { transform: var(--pop-scale); }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--rounded);
+      background-color: var(--primary);
+      color: var(--on-primary);
+      display: grid;
+      place-items: center;
+      box-shadow: var(--shadow-pink);
+      flex-shrink: 0;
+    }
+
+    .brand-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .brand-kicker {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+      line-height: 1.2;
+    }
+    .brand-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 900;
+      color: var(--on-surface);
+      line-height: 1.2;
+      margin: 0;
+    }
+    .brand-title em {
+      font-style: normal;
+      color: var(--primary);
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .nav-pills {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      background-color: var(--surface-container);
+      padding: var(--space-xs);
+      border-radius: var(--rounded-full);
+    }
+
+    .nav-pill {
+      border: 0;
+      background-color: transparent;
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      font-weight: 700;
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      border-radius: var(--rounded-full);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .nav-pill:hover {
+      background-color: var(--surface-container-low);
+      color: var(--primary);
+      transform: var(--pop-scale);
+    }
+    .nav-pill.is-active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .nav-pill.is-active:hover {
+      color: var(--on-primary);
+    }
+
+    .portal-home-btn {
+      border: 2px solid var(--outline-variant);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 700;
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      border-radius: var(--rounded-full);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out);
+    }
+    .portal-home-btn:hover {
+      background-color: var(--surface-container);
+      border-color: var(--secondary);
+      transform: var(--pop-scale);
+    }
+
+    .sound-btn {
+      border: 2px solid var(--outline-variant);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      border-radius: var(--rounded-full);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out);
+    }
+    .sound-btn[aria-pressed="true"] {
+      background-color: var(--tertiary-container);
+      border-color: var(--tertiary);
+      color: var(--on-tertiary-container);
+    }
+    .sound-btn:hover { transform: var(--pop-scale); }
+
+    /* Views */
+    .view-section {
+      display: none;
+      animation: fadeSlideUp var(--dur-long) var(--ease-out);
+    }
+    .view-section.is-visible {
+      display: grid;
+      gap: var(--space-xl);
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.96) translateY(8px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    /* Common Stickers: Buttons, Pills, Cards */
+    .btn {
+      border: 0;
+      border-radius: var(--rounded-full);
+      padding: var(--space-sm) var(--space-lg);
+      min-height: 46px;
+      font-size: var(--body-size);
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      text-decoration: none;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) { transform: var(--pop-scale); }
+    .btn:active:not(:disabled) { transform: scale(0.97); }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .btn-primary:hover:not(:disabled) { box-shadow: var(--shadow-pink-deep); }
+
+    .btn-secondary {
+      background-color: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+    .btn-secondary:hover:not(:disabled) { box-shadow: var(--shadow-grape-deep); }
+
+    .btn-outline {
+      background-color: var(--surface-container-low);
+      color: var(--primary);
+      border: 2px solid var(--primary);
+    }
+    .btn-outline:hover:not(:disabled) {
+      background-color: var(--primary-container);
+    }
+
+    .btn-ghost {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background-color: var(--surface-container-high);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+      line-height: 1.4;
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .badge-grape {
+      background-color: var(--secondary-container);
+      color: var(--on-secondary-container);
+    }
+    .badge-sky {
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .badge-positive {
+      background-color: var(--positive-container);
+      color: var(--positive);
+    }
+    .badge-warning {
+      background-color: var(--warning-container);
+      color: var(--warning);
+    }
+    .badge-error {
+      background-color: var(--error-container);
+      color: var(--error);
+    }
+
+    /* Hero Panel */
+    .hero-panel {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+
+    .hero-copy {
+      display: grid;
+      gap: var(--space-md);
+      justify-items: start;
+    }
+
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      line-height: 1.18;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .display em {
+      font-style: normal;
+      color: var(--primary);
+    }
+
+    .hero-lede {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 58ch;
+      font-size: var(--body-size);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-xs);
+    }
+
+    /* Progress Summary Panel inside Hero */
+    .status-panel {
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .status-panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .status-panel-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 800;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .kpi-tile {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-sm);
+      text-align: center;
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .kpi-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 900;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+    .kpi-value.is-grape { color: var(--secondary); }
+    .kpi-value.is-plum { color: var(--on-surface); }
+
+    .status-note {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    .status-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .reset-link-btn {
+      background: transparent;
+      border: 0;
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      font-weight: 700;
+      cursor: pointer;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      min-height: 36px;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+    .reset-link-btn:hover {
+      background-color: var(--surface-container-high);
+      color: var(--error);
+    }
+    .reset-link-btn[data-armed="true"] {
+      background-color: var(--error-container);
+      color: var(--error);
+    }
+
+    /* Section Heading */
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 800;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .section-subtitle {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* 3 Modes Grid */
+    .modes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .mode-card {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      align-content: space-between;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .mode-card:nth-child(3n+2) { box-shadow: var(--shadow-sky); }
+    .mode-card:nth-child(3n+3) { box-shadow: var(--shadow-grape); }
+    .mode-card:hover { transform: var(--lift); }
+
+    .mode-card-top {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .mode-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .mode-card-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 800;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .mode-card-desc {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+    }
+
+    .marathon-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      background-color: var(--surface-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+    }
+    .marathon-toggle-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      padding-left: var(--space-sm);
+    }
+    .segmented {
+      display: inline-flex;
+      background-color: var(--surface-container-high);
+      padding: 2px;
+      border-radius: var(--rounded-full);
+      gap: 2px;
+    }
+    .seg-btn {
+      border: 0;
+      background-color: transparent;
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-md);
+      min-height: 36px;
+      border-radius: var(--rounded-full);
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out);
+    }
+    .seg-btn.is-active {
+      background-color: var(--secondary);
+      color: var(--on-secondary);
+    }
+
+    /* Unit Grid (A-E) */
+    .units-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .unit-card {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      align-content: space-between;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .unit-card:nth-child(3n+2) { box-shadow: var(--shadow-sky); }
+    .unit-card:nth-child(3n+3) { box-shadow: var(--shadow-grape); }
+    .unit-card:hover { transform: var(--lift); }
+
+    .unit-top {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .unit-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .unit-code {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: var(--rounded-full);
+      font-weight: 900;
+      font-size: 0.9375rem;
+      background-color: var(--primary);
+      color: var(--on-primary);
+      flex-shrink: 0;
+    }
+    .unit-card:nth-child(3n+2) .unit-code { background-color: var(--tertiary); color: var(--on-primary); }
+    .unit-card:nth-child(3n+3) .unit-code { background-color: var(--secondary); color: var(--on-secondary); }
+
+    .unit-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 800;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .unit-topics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .topic-chip {
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      background-color: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+
+    .unit-progress-wrap {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .unit-progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background-color: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .progress-fill.is-pink { background-color: var(--primary); }
+    .progress-fill.is-grape { background-color: var(--secondary); }
+    .progress-fill.is-positive { background-color: var(--positive); }
+
+    /* Quiz View */
+    .quiz-topbar {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-sky);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .quiz-topbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .quiz-stats-pills {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      font-variant-numeric: tabular-nums;
+    }
+    .quiz-progress-track {
+      height: 14px;
+    }
+
+    .quiz-card {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+      animation: popIn var(--dur-short) var(--ease-out);
+    }
+
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .q-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .q-number-label {
+      font-size: var(--label-size);
+      font-weight: 800;
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .q-prompt {
+      font-family: var(--font-headline);
+      font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
+      font-weight: 700;
+      line-height: 1.6;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    /* Visual aid container inside question or explanation */
+    .visual-aid {
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      overflow-x: auto;
+    }
+    .visual-aid-caption {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .mini-tables-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: var(--space-md);
+    }
+    .mini-table-wrap {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .mini-table-title {
+      font-size: var(--label-size);
+      font-weight: 800;
+      color: var(--secondary);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .mini-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .mini-table th {
+      text-align: left;
+      padding: var(--space-xs) var(--space-sm);
+      background-color: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-weight: 700;
+      font-size: var(--label-size);
+    }
+    .mini-table td {
+      padding: var(--space-xs) var(--space-sm);
+      color: var(--on-surface);
+    }
+    .mini-table tr:nth-child(even) td {
+      background-color: var(--surface-container);
+    }
+
+    /* Options List */
+    .options-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background-color: var(--surface-container);
+      border: 2px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      min-height: 58px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      font-weight: 600;
+      line-height: 1.5;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out);
+    }
+    .option-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      background-color: var(--surface-container-low);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .option-btn:active:not(:disabled) { transform: scale(0.99); }
+    .option-btn:disabled { cursor: default; }
+
+    .option-left {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .option-num {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--rounded-full);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 800;
+      font-size: 0.875rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      border: 1px solid var(--outline-variant);
+    }
+
+    .option-status-badge {
+      flex-shrink: 0;
+      font-size: var(--label-size);
+      font-weight: 800;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      display: none;
+    }
+
+    .option-btn.is-correct {
+      background-color: var(--positive-container);
+      border-color: var(--positive);
+      box-shadow: var(--shadow-positive);
+      animation: bounceAnswer var(--dur-short) var(--ease-bounce);
+    }
+    .option-btn.is-correct .option-num {
+      background-color: var(--positive);
+      color: var(--on-positive);
+    }
+    .option-btn.is-correct .option-status-badge {
+      display: inline-flex;
+      background-color: var(--positive);
+      color: var(--on-positive);
+    }
+
+    .option-btn.is-wrong {
+      background-color: var(--error-container);
+      border-color: var(--error);
+    }
+    .option-btn.is-wrong .option-num {
+      background-color: var(--error);
+      color: var(--on-error);
+    }
+    .option-btn.is-wrong .option-status-badge {
+      display: inline-flex;
+      background-color: var(--error);
+      color: var(--on-error);
+    }
+
+    .option-btn.is-dimmed {
+      opacity: 0.6;
+    }
+
+    @keyframes bounceAnswer {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.02); }
+      100% { transform: scale(1); }
+    }
+
+    /* Explanation Card */
+    .explanation-box {
+      display: none;
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      gap: var(--space-md);
+      animation: fadeSlideUp var(--dur-short) var(--ease-out);
+    }
+    .explanation-box.is-visible {
+      display: grid;
+    }
+    .explanation-box.is-correct {
+      background-color: var(--positive-container);
+    }
+    .explanation-box.is-wrong {
+      background-color: var(--error-container);
+    }
+
+    .exp-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .exp-verdict {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 900;
+      margin: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .explanation-box.is-correct .exp-verdict { color: var(--positive); }
+    .explanation-box.is-wrong .exp-verdict { color: var(--error); }
+
+    .exp-body {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .exp-text {
+      margin: 0;
+      color: var(--on-surface);
+      line-height: 1.7;
+    }
+    .exp-tip {
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .exp-tip-label {
+      font-size: var(--label-size);
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .exp-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .kbd-hint {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+
+    /* Result View */
+    .result-hero {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-xl);
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+
+    .rank-badge-circle {
+      width: 128px;
+      height: 128px;
+      border-radius: var(--rounded-full);
+      background-color: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink-deep);
+      display: grid;
+      place-items: center;
+      text-align: center;
+      align-content: center;
+    }
+    .rank-badge-circle.rank-s { background-color: var(--primary); box-shadow: var(--shadow-pink-deep); }
+    .rank-badge-circle.rank-a { background-color: var(--secondary); box-shadow: var(--shadow-grape-deep); }
+    .rank-badge-circle.rank-b { background-color: var(--tertiary); box-shadow: var(--shadow-sky-deep); }
+    .rank-badge-circle.rank-c { background-color: var(--on-surface-variant); box-shadow: var(--shadow-grape); }
+
+    .rank-label {
+      font-size: var(--label-size);
+      font-weight: 800;
+      line-height: 1.2;
+    }
+    .rank-letter {
+      font-family: 'DM Sans', var(--font-headline);
+      font-size: 3.25rem;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .result-summary {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .result-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 900;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .result-advice {
+      margin: 0;
+      color: var(--on-surface-variant);
+    }
+    .result-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+    }
+    .result-metric-pill {
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      min-width: 120px;
+    }
+    .result-metric-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .result-metric-val {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 900;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+    .result-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Breakdown + Review List */
+    .result-breakdown-card,
+    .review-card {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-grape);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .breakdown-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .breakdown-item {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .breakdown-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.875rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .review-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .review-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .review-item {
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .review-item-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .review-q {
+      margin: 0;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .review-answers {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      font-size: 0.875rem;
+    }
+    .review-exp {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      background-color: var(--surface-container-low);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+    }
+
+    /* Footer */
+    .site-footer {
+      text-align: center;
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      padding: var(--space-md) 0 var(--space-lg);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 820px) {
+      .hero-panel {
+        grid-template-columns: 1fr;
+      }
+      .result-hero {
+        grid-template-columns: 1fr;
+        justify-items: start;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .site-header {
+        padding: var(--space-md);
+      }
+      .hero-panel,
+      .quiz-card,
+      .result-hero {
+        padding: var(--space-lg) var(--space-md);
+      }
+      .kpi-row {
+        grid-template-columns: 1fr;
+      }
+      .nav-pills {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .nav-pill {
+        flex: 1 1 auto;
+        justify-content: center;
+        padding: var(--space-sm);
+        font-size: 0.8125rem;
+      }
+      .kbd-hint {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  
+    /* ===== Unified Chapter 4 Quiz Theme & Portal Navigation ===== */
+    :root {
+      --background: #fffaf2;
+      --surface-container-low: #ffffff;
+      --surface-container: #fdf1e0;
+      --surface-container-high: #fae5c8;
+      --on-surface: #2f1d0e;
+      --on-surface-variant: #694d34;
+      --outline: #a68262;
+      --outline-variant: #ecd1b0;
+      --primary: #c25900;
+      --on-primary: #ffffff;
+      --primary-container: #ffe3c2;
+      --on-primary-container: #5c2700;
+      --secondary: #9a3412;
+      --on-secondary: #ffffff;
+      --secondary-container: #fde2d8;
+      --on-secondary-container: #4d1706;
+      --tertiary: #0f766e;
+      --on-tertiary: #ffffff;
+      --tertiary-container: #d4f4ef;
+      --on-tertiary-container: #073b37;
+      --focus: #c25900;
+      --uni-shadow: 0 6px 20px rgb(194 89 0 / 0.14);
+      --uni-shadow-sm: 0 3px 12px rgb(194 89 0 / 0.10);
+    }
+
+    body {
+      background-color: var(--background) !important;
+      color: var(--on-surface);
+    }
+
+    /* Disable programming font ligatures so ==, !=, <=, >= render as distinct chars */
+    code, pre, .code-block, .inline-code, svg text {
+      font-variant-ligatures: none;
+      font-feature-settings: "liga" 0, "calt" 0;
+    }
+
+    /* Unified Sticky Top Portal Bar */
+    .uni-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      background: color-mix(in srgb, var(--surface-container-low) 92%, transparent);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--outline-variant);
+      box-shadow: var(--uni-shadow-sm);
+    }
+    .uni-topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.55rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem 0.75rem;
+    }
+    .uni-topbar-left,
+    .uni-topbar-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .uni-portal-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.38rem 0.85rem;
+      border-radius: 9999px;
+      background: var(--primary);
+      color: var(--on-primary) !important;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none !important;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .uni-portal-link:hover {
+      transform: translateY(-1px);
+      opacity: 0.92;
+    }
+    .uni-chapter-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.32rem 0.78rem;
+      border-radius: 9999px;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-size: 0.8rem;
+      font-weight: 700;
+      border: 1.5px solid var(--outline-variant);
+    }
+    .uni-nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.32rem 0.7rem;
+      border-radius: 9999px;
+      background: var(--surface-container);
+      color: var(--on-surface) !important;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-decoration: none !important;
+      border: 1.5px solid var(--outline-variant);
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+    }
+    .uni-nav-btn:hover {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container) !important;
+      transform: translateY(-1px);
+    }
+    .uni-nav-btn.is-current {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary) !important;
+      pointer-events: none;
+    }
+    .uni-nav-btn.uni-slide-link {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container) !important;
+      border-color: var(--tertiary);
+    }
+    .uni-nav-btn.uni-slide-link:hover {
+      background: var(--tertiary);
+      color: var(--on-tertiary) !important;
+    }
+
+    /* Unified Footer Navigation */
+    .uni-footer {
+      max-width: 1120px;
+      margin: 2.5rem auto 2rem;
+      padding: 1.5rem 1.25rem 0;
+      border-top: 2px solid var(--outline-variant);
+    }
+    .uni-footer-nav {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    @media (max-width: 640px) {
+      .uni-footer-nav {
+        grid-template-columns: 1fr;
+      }
+    }
+    .uni-footer-card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      padding: 1rem 1.25rem;
+      border-radius: 1.25rem;
+      background: var(--surface-container-low);
+      border: 2px solid var(--outline-variant);
+      box-shadow: var(--uni-shadow-sm);
+      text-decoration: none !important;
+      color: var(--on-surface) !important;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .uni-footer-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      box-shadow: var(--uni-shadow);
+    }
+    .uni-footer-card.is-next {
+      text-align: right;
+    }
+    .uni-footer-dir {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .uni-footer-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--on-surface);
+    }
+    .uni-footer-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1rem;
+      padding: 0.85rem 0 0.5rem;
+      font-size: 0.84rem;
+      color: var(--on-surface-variant);
+    }
+    .uni-footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
+  </style>
+</head>
+<body>
+  <nav class="uni-topbar" aria-label="情報Ⅰ 学習ポータル 共通ナビゲーション">
+    <div class="uni-topbar-inner">
+      <div class="uni-topbar-left">
+        <a class="uni-portal-link" href="../index.html">← 情報Ⅰ 学習ポータル</a>
+        <span class="uni-chapter-pill">確認クイズ｜第4章 データを活用する</span>
+      </div>
+      <div class="uni-topbar-right">
+        <a class="uni-nav-btn" href="quiz-chapter1.html">1章</a><a class="uni-nav-btn" href="quiz-chapter2.html">2章</a><a class="uni-nav-btn" href="quiz-chapter3.html">3章</a><a class="uni-nav-btn is-current" href="quiz-chapter4.html">4章</a>
+        
+      </div>
+    </div>
+  </nav>
+
+  <div class="page-grid">
+    <!-- Header -->
+    <header class="site-header">
+      <div class="brand-group">
+        <button type="button" class="brand-logo" onclick="goHome()" aria-label="第4章 確認クイズハブ ホームへ">
+          <span class="brand-icon" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="5" r="2.5"></circle>
+              <circle cx="5" cy="18" r="2.5"></circle>
+              <circle cx="19" cy="18" r="2.5"></circle>
+              <path d="M10.8 7.2 6.2 15.8"></path>
+              <path d="M13.2 7.2 17.8 15.8"></path>
+              <path d="M7.5 18h9"></path>
+            </svg>
+          </span>
+          <span class="brand-title-wrap">
+            <span class="brand-kicker">高等学校「情報Ⅰ」学習ポータル</span>
+            <h1 class="brand-title">情報Ⅰ｜<em>第4章</em> 確認クイズハブ</h1>
+          </span>
+        </button>
+      </div>
+
+      <nav class="header-nav" aria-label="学習モード切替">
+        <button type="button" class="portal-home-btn" onclick="goHome()">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 10.5 12 3l9 7.5"></path>
+            <path d="M5 9.5V20h14V9.5"></path>
+          </svg>
+          ポータルホーム
+        </button>
+
+        <div class="nav-pills" role="group" aria-label="モード選択">
+          <button type="button" class="nav-pill" id="nav-quick" onclick="startQuickMode()">クイック10問</button>
+          <button type="button" class="nav-pill" id="nav-unit" onclick="focusUnitsSection()">単元別集中</button>
+          <button type="button" class="nav-pill" id="nav-marathon" onclick="startMarathonMode()">全問マラソン</button>
+        </div>
+
+        <button type="button" class="sound-btn" id="sound-toggle-btn" aria-pressed="true" onclick="toggleSound()">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.5 8.5a5 5 0 0 1 0 7"></path>
+          </svg>
+          <span id="sound-label">効果音 ON</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- View 1: Hub Home -->
+    <main id="view-home" class="view-section is-visible">
+      <section class="hero-panel" aria-labelledby="hero-heading">
+        <div class="hero-copy">
+          <span class="badge">第4章 データを活用する（31〜40＋重要資料）</span>
+          <h2 class="display" id="hero-heading">ネットワークからデータ分析まで、<em>第4章</em>を一気に仕上げよう。</h2>
+          <p class="hero-lede">
+            TCP/IP・DNS・情報セキュリティ（公開鍵暗号とディジタル署名）・関係データベース・相関係数と疑似相関・重要資料まで全45問を収録。定期考査や大学入学共通テスト対策に、テンポよく実戦力をチェックできます。
+          </p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary" onclick="startQuickMode()">
+              クイック10問をはじめる
+            </button>
+            <button type="button" class="btn btn-secondary" onclick="startMarathonMode()">
+              全45問マラソンに挑戦
+            </button>
+          </div>
+        </div>
+
+        <aside class="status-panel" aria-label="あなたの学習記録">
+          <div class="status-panel-head">
+            <h3 class="status-panel-title">学習ステータス</h3>
+            <span class="badge badge-grape" id="mastered-pill">クリア 0 / 45問</span>
+          </div>
+
+          <div class="kpi-row">
+            <div class="kpi-tile">
+              <span class="kpi-label">クリア問題</span>
+              <span class="kpi-value" id="kpi-mastered">0問</span>
+            </div>
+            <div class="kpi-tile">
+              <span class="kpi-label">累計解答数</span>
+              <span class="kpi-value is-grape" id="kpi-attempts">0回</span>
+            </div>
+            <div class="kpi-tile">
+              <span class="kpi-label">最高ランク</span>
+              <span class="kpi-value is-plum" id="kpi-best-rank">—</span>
+            </div>
+          </div>
+
+          <p class="status-note" id="status-message">
+            まだ記録がありません。まずは「クイック10問」または気になる単元からスタートしてみましょう！
+          </p>
+
+          <div class="status-footer">
+            <button type="button" class="btn btn-outline" id="home-retry-missed-btn" onclick="startStoredMissedMode()" style="display: none;">
+              苦手問題を復習する（0問）
+            </button>
+            <button type="button" class="reset-link-btn" id="reset-progress-btn" onclick="handleResetProgress(this)">
+              学習記録をリセット
+            </button>
+          </div>
+        </aside>
+      </section>
+
+      <!-- 3 Modes Overview -->
+      <section aria-labelledby="modes-heading">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" id="modes-heading">3つの学習モード</h2>
+            <p class="section-subtitle">その日の目的や残り時間に合わせてチャレンジ方法を選べます</p>
+          </div>
+        </div>
+
+        <div class="modes-grid" style="margin-top: var(--space-md);">
+          <article class="mode-card">
+            <div class="mode-card-top">
+              <div class="mode-card-head">
+                <span class="badge">おすすめ・約3分</span>
+                <span class="badge badge-sky">ランダム10問</span>
+              </div>
+              <h3 class="mode-card-title">クイック10問モード</h3>
+              <p class="mode-card-desc">
+                全45問のプールからバランスよくランダムに10問を出題。通学時間やテスト前のウォーミングアップに最適です。
+              </p>
+            </div>
+            <button type="button" class="btn btn-primary" onclick="startQuickMode()">10問スタート</button>
+          </article>
+
+          <article class="mode-card">
+            <div class="mode-card-top">
+              <div class="mode-card-head">
+                <span class="badge badge-sky">弱点克服</span>
+                <span class="badge badge-grape">5カテゴリ・各9問</span>
+              </div>
+              <h3 class="mode-card-title">単元別集中モード</h3>
+              <p class="mode-card-desc">
+                「暗号と署名」「データベースの結合」「疑似相関」など、特定の単元だけを集中的に演習できます。下の単元カードから選択！
+              </p>
+            </div>
+            <button type="button" class="btn btn-outline" onclick="focusUnitsSection()">単元一覧へ移動</button>
+          </article>
+
+          <article class="mode-card">
+            <div class="mode-card-top">
+              <div class="mode-card-head">
+                <span class="badge badge-grape">総仕上げ</span>
+                <span class="badge">全45問</span>
+              </div>
+              <h3 class="mode-card-title">全問マラソンモード</h3>
+              <p class="mode-card-desc">
+                第4章の全範囲（31〜40＋重要資料）をすべて解いて実力を完全チェック。出題順の切り替えも可能です。
+              </p>
+              <div class="marathon-toggle">
+                <span class="marathon-toggle-label">出題順</span>
+                <div class="segmented" role="group" aria-label="マラソン出題順">
+                  <button type="button" class="seg-btn is-active" id="order-seq-btn" onclick="setMarathonOrder('sequential')">単元順</button>
+                  <button type="button" class="seg-btn" id="order-shuf-btn" onclick="setMarathonOrder('shuffled')">シャッフル</button>
+                </div>
+              </div>
+            </div>
+            <button type="button" class="btn btn-secondary" onclick="startMarathonMode()">全45問スタート</button>
+          </article>
+        </div>
+      </section>
+
+      <!-- Unit Focus Section (A-E) -->
+      <section id="units-section" aria-labelledby="units-heading">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" id="units-heading">単元別集中モード（全5カテゴリ）</h2>
+            <p class="section-subtitle">各単元9問ずつ収録。すべての単元をマスターしよう！</p>
+          </div>
+        </div>
+
+        <div class="units-grid" id="units-grid" style="margin-top: var(--space-md);">
+          <!-- Populated dynamically from UNIT_META -->
+        </div>
+      </section>
+    </main>
+
+    <!-- View 2: Active Quiz -->
+    <section id="view-quiz" class="view-section" aria-label="クイズ出題画面">
+      <div class="quiz-topbar">
+        <div class="quiz-topbar-row">
+          <div class="quiz-stats-pills">
+            <span class="badge" id="quiz-mode-badge">クイック10問</span>
+            <span class="badge badge-grape" id="quiz-counter-badge">第 1 問 / 全 10 問</span>
+            <span class="badge badge-positive" id="quiz-score-badge">正解 0問</span>
+            <span class="badge badge-warning" id="quiz-streak-badge" style="display: none;">0連続正解</span>
+          </div>
+          <button type="button" class="btn btn-ghost" onclick="goHome()" style="min-height: 44px; padding: var(--space-xs) var(--space-md); font-size: 0.875rem;">
+            モード選択に戻る
+          </button>
+        </div>
+        <div class="progress-track quiz-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="quiz-progressbar">
+          <div class="progress-fill is-pink" id="quiz-progress-fill"></div>
+        </div>
+      </div>
+
+      <article class="quiz-card" id="quiz-card">
+        <div class="q-meta">
+          <div class="q-tags">
+            <span class="badge badge-sky" id="q-unit-tag">単元A</span>
+            <span class="badge badge-grape" id="q-topic-tag">トピック</span>
+            <span class="badge badge-warning" id="q-exam-tag" style="display: none;">共通テスト頻出</span>
+          </div>
+          <span class="q-number-label" id="q-id-label">Q1</span>
+        </div>
+
+        <h2 class="q-prompt" id="q-prompt">ここに問題文が表示されます</h2>
+
+        <div id="q-visual-container"></div>
+
+        <div class="options-list" id="options-list" role="group" aria-label="4つの選択肢">
+          <!-- Populated dynamically -->
+        </div>
+
+        <div class="explanation-box" id="explanation-box" aria-live="polite">
+          <div class="exp-header">
+            <h3 class="exp-verdict" id="exp-verdict">正解！</h3>
+            <span class="badge badge-grape" id="exp-keyword-badge">重要キーワード</span>
+          </div>
+          <div class="exp-body">
+            <p class="exp-text" id="exp-text"></p>
+            <div class="exp-tip" id="exp-tip-box">
+              <span class="exp-tip-label" id="exp-tip-title">テストに出るポイント</span>
+              <span id="exp-tip-text"></span>
+            </div>
+            <div id="exp-visual-container"></div>
+          </div>
+          <div class="exp-actions">
+            <span class="kbd-hint">ショートカット：1〜4キーで選択 / Enterキーで次へ</span>
+            <button type="button" class="btn btn-primary" id="next-question-btn" onclick="nextQuestion()">
+              次の問題へ
+            </button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- View 3: Result & Review -->
+    <section id="view-result" class="view-section" aria-label="クイズ結果と復習">
+      <article class="result-hero">
+        <div class="rank-badge-circle rank-s" id="result-rank-circle">
+          <span class="rank-label">RANK</span>
+          <span class="rank-letter" id="result-rank-letter">S</span>
+        </div>
+
+        <div class="result-summary">
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-xs); align-items: center;">
+            <span class="badge" id="result-mode-badge">結果発表</span>
+            <span class="badge badge-positive" id="result-perfect-badge" style="display: none;">全問正解達成！</span>
+          </div>
+          <h2 class="result-title" id="result-title">おつかれさまでした！</h2>
+          <p class="result-advice" id="result-advice"></p>
+
+          <div class="result-metrics">
+            <div class="result-metric-pill">
+              <span class="result-metric-label">スコア</span>
+              <span class="result-metric-val" id="result-score-val">0 / 10</span>
+            </div>
+            <div class="result-metric-pill">
+              <span class="result-metric-label">正答率</span>
+              <span class="result-metric-val" id="result-rate-val">0%</span>
+            </div>
+            <div class="result-metric-pill">
+              <span class="result-metric-label">最大連続正解</span>
+              <span class="result-metric-val" id="result-streak-val">0問</span>
+            </div>
+          </div>
+
+          <div class="result-actions">
+            <button type="button" class="btn btn-primary" id="retry-wrong-btn" onclick="retryWrongQuestions()">
+              間違えた問題だけ再挑戦
+            </button>
+            <button type="button" class="btn btn-secondary" onclick="retrySameMode()">
+              もう一度チャレンジ
+            </button>
+            <button type="button" class="btn btn-outline" onclick="goHome()">
+              モード選択に戻る
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article class="result-breakdown-card" aria-labelledby="breakdown-heading">
+        <h3 class="section-title" id="breakdown-heading" style="font-size: var(--subhead-size);">今回のカテゴリ別正答率</h3>
+        <div class="breakdown-list" id="result-breakdown-list">
+          <!-- Populated dynamically -->
+        </div>
+      </article>
+
+      <article class="review-card" aria-labelledby="review-heading">
+        <div class="review-header">
+          <h3 class="section-title" id="review-heading" style="font-size: var(--subhead-size);">解答のふりかえり</h3>
+          <div class="segmented" role="group" aria-label="ふりかえり表示切替">
+            <button type="button" class="seg-btn is-active" id="filter-all-btn" onclick="setReviewFilter('all')">すべて</button>
+            <button type="button" class="seg-btn" id="filter-wrong-btn" onclick="setReviewFilter('wrong')">間違えた問題のみ</button>
+          </div>
+        </div>
+        <div class="review-list" id="review-list">
+          <!-- Populated dynamically -->
+        </div>
+      </article>
+    </section>
+
+      <footer class="uni-footer" aria-label="章末クイズナビゲーションと出典">
+    <nav class="uni-footer-nav" aria-label="前後の章のクイズへ移動">
+      <a class="uni-footer-card" href="quiz-chapter3.html">
+        <span class="uni-footer-dir">← 前の章のクイズ</span>
+        <span class="uni-footer-title">第3章 コンピュータを活用する</span>
+      </a>
+      <a class="uni-footer-card is-next" href="../index.html">
+        <span class="uni-footer-dir">学習ポータルへ →</span>
+        <span class="uni-footer-title">全単元マップ・解説スライドを見る</span>
+      </a>
+    </nav>
+    <div class="uni-footer-meta">
+      <div>出典：高等学校『新編 情報Ⅰ』第4章「データを活用する」・章末重要資料（全45問）</div>
+      <div class="uni-footer-actions">
+        <a class="uni-nav-btn" href="../index.html">ポータルへ戻る</a>
+        <a class="uni-nav-btn" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑ ページ先頭へ</a>
+      </div>
+    </div>
+  </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // 1. Metadata & Question Bank (45 questions across Categories A-E)
+    // =========================================================================
+    const UNIT_META = [
+      {
+        id: `A`,
+        title: `ネットワークとインターネット`,
+        range: `31〜34`,
+        topics: [`LAN/WAN`, `パケット交換`, `TCP/IP`, `DNS`, `HTTP/HTTPS`, `クラウド`],
+        accent: `pink`
+      },
+      {
+        id: `B`,
+        title: `情報セキュリティ`,
+        range: `35`,
+        topics: [`CIAの3要素`, `共通鍵/公開鍵暗号`, `ディジタル署名`, `認証局(CA)`, `マルウェア`],
+        accent: `sky`
+      },
+      {
+        id: `C`,
+        title: `データベースとデータモデル`,
+        range: `36〜37`,
+        topics: [`RDB`, `主キー/外部キー`, `正規化`, `関係演算`, `トランザクション・排他制御`],
+        accent: `grape`
+      },
+      {
+        id: `D`,
+        title: `データ分析の流れと相関関係`,
+        range: `38〜40`,
+        topics: [`CSV/JSON`, `PPDAC`, `箱ひげ図`, `相関係数`, `疑似相関と潜伏変数`],
+        accent: `pink`
+      },
+      {
+        id: `E`,
+        title: `第4章 重要資料`,
+        range: `重要資料1〜6`,
+        topics: [`IPv4/IPv6`, `ルートDNS`, `多要素認証(MFA)`, `IoT`, `フェイルセーフ/フールプルーフ`],
+        accent: `sky`
+      }
+    ];
+
+    const QUESTIONS = [
+      // ==================== Category A (9 questions) ====================
+      {
+        id: `A1`,
+        unit: `A`,
+        unitLabel: `31｜LANとWAN`,
+        topic: `ネットワークの規模`,
+        examTag: `基礎固め`,
+        prompt: `同じ学校内やオフィス内など、限られた範囲のコンピュータ同士を接続するネットワークと、離れた拠点のネットワーク同士を通信事業者の回線などで結ぶ広域ネットワークの組み合わせとして正しいものはどれか。`,
+        options: [
+          `限定された範囲が WAN、広域が LAN`,
+          `限定された範囲が LAN、広域が WAN`,
+          `限定された範囲が PAN、広域が VPN`,
+          `限定された範囲が DNS、広域が ISP`
+        ],
+        correctIndex: 1,
+        keyword: `LAN と WAN`,
+        explanation: `LAN（Local Area Network）は学校や家庭・社内など限られた範囲のネットワークを指します。一方、WAN（Wide Area Network）は離れた場所にある複数のLANを通信事業者の回線などを利用して広域に接続したネットワークです。`,
+        tipTitle: `覚え方のコツ`,
+        tipText: `Local（地域の・局所的な）＝ LAN、Wide（広い）＝ WAN と英語の意味で押さえると迷いません。インターネットは世界中のネットワークがつながった巨大なWANの一種といえます。`
+      },
+      {
+        id: `A2`,
+        unit: `A`,
+        unitLabel: `31｜ネットワーク機器`,
+        topic: `スイッチとルータ`,
+        examTag: `定期考査頻出`,
+        prompt: `同一のLAN内で機器に割り当てられたMACアドレスをもとに必要なポートへデータを中継する機器と、異なるネットワーク同士を接続しIPアドレスをもとに最適な通信経路を選択（ルーティング）する機器の組み合わせとして正しいものはどれか。`,
+        options: [
+          `同一LAN内の中継：スイッチ（スイッチングハブ）／ 異なるネットワーク間の経路選択：ルータ`,
+          `同一LAN内の中継：ルータ ／ 異なるネットワーク間の経路選択：スイッチ（スイッチングハブ）`,
+          `同一LAN内の中継：リピータ ／ 異なるネットワーク間の経路選択：アクセスポイント`,
+          `同一LAN内の中継：モデム ／ 異なるネットワーク間の経路選択：ハブ`
+        ],
+        correctIndex: 0,
+        keyword: `スイッチとルータ`,
+        explanation: `スイッチ（スイッチングハブ）は同じLAN内で通信相手のMACアドレスを識別し、関係のない端末にはデータを流さず宛先ポートだけに送信します。ルータは異なるネットワーク（例：自宅のLANとインターネット）の間でIPアドレスを見て適切な経路へデータを届けます。`,
+        tipTitle: `アドレスの違いもセットで`,
+        tipText: `スイッチ＝MACアドレス（機器固有の物理アドレス）を見る、ルータ＝IPアドレス（ネットワーク上の論理アドレス）を見る、とセットで覚えましょう。`
+      },
+      {
+        id: `A3`,
+        unit: `A`,
+        unitLabel: `31｜パケット交換方式`,
+        topic: `通信方式の特徴`,
+        examTag: `共通テスト頻出`,
+        prompt: `インターネットで採用されている「パケット交換方式」の説明として、最も適切なものはどれか。`,
+        options: [
+          `通信開始から終了まで1本の物理回線を2者間で占有してデータを連続送信するため、遅延が一切発生しない`,
+          `送信データを小さく分割し、宛先や順序番号などのヘッダを付けて送り、空いた回線を複数の通信で共有する`,
+          `データを分割せずに丸ごと送信するため、途中で通信エラーが起きても再送の必要がない`,
+          `宛先IPアドレスが不明な場合でも、必ず1回の通信で全員に同報配信する`
+        ],
+        correctIndex: 1,
+        keyword: `パケット交換方式`,
+        explanation: `パケット交換方式では、データを「パケット」という小さな塊に分割し、それぞれに宛先や送信元・順序番号などの「ヘッダ」を付けて送ります。回線を占有しないため多くの人が同時に回線を効率よく共有でき、一部の経路が混雑・故障しても別ルートへ迂回できます。`,
+        tipTitle: `回線交換方式との対比`,
+        tipText: `固定電話のような「回線交換方式」は通信中ずっと回線を占有します。インターネットは「パケット交換方式」なので、1本の回線をみんなで分け合って使えます。`
+      },
+      {
+        id: `A4`,
+        unit: `A`,
+        unitLabel: `32｜TCP/IPプロトコル群`,
+        topic: `階層モデルとTCPの役割`,
+        examTag: `共通テスト頻出`,
+        prompt: `TCP/IPの4階層モデルにおいて、パケットの欠損や順序の入れ替わりを検出し、再送制御や順序制御を行って「信頼性の高いデータ転送」を実現するプロトコルと、それが属する層の組み合わせとして正しいものはどれか。`,
+        options: [
+          `IP ／ インターネット層`,
+          `HTTP ／ アプリケーション層`,
+          `TCP ／ トランスポート層`,
+          `UDP ／ ネットワークインタフェース層`
+        ],
+        correctIndex: 2,
+        keyword: `TCP（トランスポート層）`,
+        visualId: `tcpip_layers`,
+        explanation: `TCP/IPは4つの層で役割を分担しています。トランスポート層に属するTCPは、相手に届いたか確認応答を取り、欠損があれば再送してデータの順序を正しく組み立て直す「信頼性重視」のプロトコルです。なお、同じトランスポート層のUDPは再送確認を省く代わりにリアルタイム性・高速性を重視します。`,
+        tipTitle: `TCP と UDP の使い分け`,
+        tipText: `Web閲覧やメールなど正確さが必要な通信は「TCP」、音声通話やライブ動画配信など多少の欠損より遅れないことが大切な通信は「UDP」が使われます。`
+      },
+      {
+        id: `A5`,
+        unit: `A`,
+        unitLabel: `33｜サーバとクライアント`,
+        topic: `クライアントサーバシステム`,
+        examTag: `基礎固め`,
+        prompt: `クライアントサーバシステムの特徴として、最も適切なものはどれか。`,
+        options: [
+          `すべてのコンピュータが対等な立場にあり、互いにサービスを提供し合うため専用の管理機器が不要である`,
+          `サービスを要求するクライアントと、要求に応じて処理結果やデータを返すサーバに役割分担されている`,
+          `1台のコンピュータだけで処理を行うため、ネットワーク接続がなくても他人のデータを閲覧できる`,
+          `クライアントの電源を切ると、インターネット上のサーバのデータもすべて消去される`
+        ],
+        correctIndex: 1,
+        keyword: `クライアントとサーバ`,
+        explanation: `Webブラウザやスマホアプリのようにリクエスト（要求）を送るのが「クライアント」、その要求を処理してレスポンス（応答）を返すのが「サーバ」です。情報や処理機能をサーバに集約できるため、データの一元管理やセキュリティ対策がしやすい利点があります。`,
+        tipTitle: `P2Pとの違い`,
+        tipText: `専用のサーバを置かず、対等な端末（ピア）同士が直接通信する方式は「P2P（ピア・ツー・ピア）」と呼びます。`
+      },
+      {
+        id: `A6`,
+        unit: `A`,
+        unitLabel: `32｜インターネットの仕組み`,
+        topic: `ドメイン名とDNS`,
+        examTag: `共通テスト頻出`,
+        prompt: `私たちがブラウザに「www.example.com」などのドメイン名を入力してWebサイトへアクセスするとき、対応するIPアドレスを自動的に調べて変換（名前解決）する仕組みはどれか。`,
+        options: [
+          `DHCP（Dynamic Host Configuration Protocol）`,
+          `DNS（Domain Name System）`,
+          `SMTP（Simple Mail Transfer Protocol）`,
+          `NAT（Network Address Translation）`
+        ],
+        correctIndex: 1,
+        keyword: `DNS（名前解決）`,
+        explanation: `コンピュータ同士の通信にはIPアドレスが必要ですが、数字の羅列は人間にとって覚えにくいため「ドメイン名」を使います。ドメイン名とIPアドレスの対応を管理し、問い合わせに応じて変換（名前解決）するのがDNSです。`,
+        tipTitle: `URLの構造も確認`,
+        tipText: `URL「https://www.example.com/index.html」のうち、「https」がスキーム（プロトコル）、「www.example.com」がホスト名・ドメイン名、「/index.html」がパスを表します。`
+      },
+      {
+        id: `A7`,
+        unit: `A`,
+        unitLabel: `34｜インターネット上のサービス`,
+        topic: `HTTPとHTTPS`,
+        examTag: `定期考査頻出`,
+        prompt: `Webサイトの閲覧に使われる「HTTP」と「HTTPS」の違いに関する記述として、最も適切なものはどれか。`,
+        options: [
+          `HTTPは画像や動画も送れるが、HTTPSは文字データしか送れない`,
+          `HTTPSはTLS（SSL）によって通信内容を暗号化し、盗聴・改ざん防止と通信相手の認証を行っている`,
+          `HTTPSは暗号化を行うため、IPアドレスを使わずに通信できる`,
+          `HTTPは有料サイト専用、HTTPSは無料サイト専用のプロトコルである`
+        ],
+        correctIndex: 1,
+        keyword: `HTTPS（HTTP + TLS）`,
+        explanation: `HTTPは通信内容が平文（そのままの文字）で流れるため、公衆Wi-Fiなどで盗聴・改ざんされる危険があります。HTTPSはHTTPにTLS（旧SSL）という暗号化技術とサーバ証明書による認証を組み合わせた安全な通信方式です。`,
+        tipTitle: `URLバーのチェック`,
+        tipText: `パスワードやクレジットカード番号を入力するページでは、必ずHTTPS通信になっているか確認することが重要です。`
+      },
+      {
+        id: `A8`,
+        unit: `A`,
+        unitLabel: `34｜インターネット上のサービス`,
+        topic: `メールのプロトコル`,
+        examTag: `定期考査頻出`,
+        prompt: `電子メールの送受信で使われるプロトコルの役割について、正しい組み合わせはどれか。`,
+        options: [
+          `メールの送信とサーバ間転送：POP3 ／ メールの受信：SMTP`,
+          `メールの送信とサーバ間転送：HTTP ／ メールの受信：FTP`,
+          `メールの送信とサーバ間転送：SMTP ／ メールの受信：POP3 や IMAP`,
+          `メールの送信とサーバ間転送：IMAP ／ メールの受信：DNS`
+        ],
+        correctIndex: 2,
+        keyword: `SMTP・POP3・IMAP`,
+        explanation: `電子メールを送るとき（送信端末→送信メールサーバ→受信メールサーバ）に使われるのがSMTPです。一方、受信メールサーバから自分の端末でメールを受け取る際には、端末にダウンロードして管理するPOP3や、サーバ上に置いたまま複数端末で同期閲覧できるIMAPが使われます。`,
+        tipTitle: `POP3 と IMAP の違い`,
+        tipText: `スマホとPCの両方で同じメールを同期して見たいときは「IMAP」が便利です。`
+      },
+      {
+        id: `A9`,
+        unit: `A`,
+        unitLabel: `34｜クラウドサービス`,
+        topic: `SaaS・PaaS・IaaS`,
+        examTag: `共通テスト頻出`,
+        prompt: `クラウドサービスの3つの提供形態について、Webメールやオンライン表計算ソフトのように「完成したアプリケーション（ソフトウェア）」をインターネット経由で利用する形態はどれか。`,
+        options: [
+          `IaaS（Infrastructure as a Service）`,
+          `PaaS（Platform as a Service）`,
+          `SaaS（Software as a Service）`,
+          `DaaS（Desktop as a Service）`
+        ],
+        correctIndex: 2,
+        keyword: `SaaS・PaaS・IaaS`,
+        explanation: `クラウドサービスは提供する階層によって3つに分かれます。ソフトウェアの機能まで丸ごと使えるのが「SaaS」（Software）、アプリを開発・実行するためのOSやデータベース環境などを借りるのが「PaaS」（Platform）、仮想サーバやネットワークなど土台のインフラだけを借りるのが「IaaS」（Infrastructure）です。`,
+        tipTitle: `頭文字で即判別`,
+        tipText: `S＝Software（ソフト）、P＝Platform（開発の土台）、I＝Infrastructure（サーバや回線などの基盤）と覚えると一発で見分けられます。`
+      },
+
+      // ==================== Category B (9 questions) ====================
+      {
+        id: `B1`,
+        unit: `B`,
+        unitLabel: `35｜情報セキュリティ`,
+        topic: `セキュリティの3要素（CIA）`,
+        examTag: `共通テスト頻出`,
+        prompt: `情報セキュリティの3要素である「機密性（Confidentiality）」「完全性（Integrity）」「可用性（Availability）」について、大量のアクセスを送りつけてWebサーバをダウンさせ、正規の利用者がサービスを使えなくする攻撃によって損なわれる要素はどれか。`,
+        options: [
+          `機密性（許可された人だけがアクセスできること）`,
+          `完全性（情報が改ざん・破壊されず正確であること）`,
+          `可用性（必要なときにいつでもシステムやデータを利用できること）`,
+          `真正性（通信相手が本人であると確認できること）`
+        ],
+        correctIndex: 2,
+        keyword: `情報セキュリティの3要素（CIA）`,
+        explanation: `「使いたいときに使える状態」を保つことが可用性（Availability）です。サーバ停止や停電、DoS/DDoS攻撃によってサービスが利用できなくなるのは「可用性」への侵害にあたります。なお、情報漏えいは「機密性」、データの書き換え・改ざんは「完全性」の侵害です。`,
+        tipTitle: `CIAと侵害例の対応`,
+        tipText: `情報漏えい・のぞき見 → 機密性(C) ／ データの改ざん・破損 → 完全性(I) ／ サーバ停止・回線パンク → 可用性(A)。この対応は必ず出ます！`
+      },
+      {
+        id: `B2`,
+        unit: `B`,
+        unitLabel: `35｜情報セキュリティ`,
+        topic: `共通鍵暗号方式`,
+        examTag: `基礎固め`,
+        prompt: `「共通鍵暗号方式」の特徴と課題に関する説明として、最も適切なものはどれか。`,
+        options: [
+          `暗号化と復号に異なる鍵を使うため、処理速度が遅くなる`,
+          `暗号化と復号に同じ鍵を使うため処理が高速だが、相手ごとに鍵を用意し安全に受け渡す（鍵配送問題）必要がある`,
+          `秘密鍵を世界中の誰に公開しても解読されないため、鍵の管理が不要である`,
+          `送信者の本人確認（なりすまし防止）だけを行う方式であり、データの暗号化はできない`
+        ],
+        correctIndex: 1,
+        keyword: `共通鍵暗号方式と鍵配送問題`,
+        explanation: `共通鍵暗号方式（AESなど）は暗号化と復号に同じ1つの鍵を使う方式です。計算が単純で処理が速いため大きなデータの暗号化に向いていますが、「どうやって通信相手に秘密の鍵を安全に渡すか（鍵配送問題）」や「通信相手が増えるほど管理する鍵が急増する」という課題があります。`,
+        tipTitle: `鍵の本数の計算`,
+        tipText: `n人が互いに1対1で共通鍵暗号を使う場合、必要な鍵の数は n(n−1)/2 本にもなります。`
+      },
+      {
+        id: `B3`,
+        unit: `B`,
+        unitLabel: `35｜情報セキュリティ`,
+        topic: `公開鍵暗号方式の鍵の使い分け`,
+        examTag: `共通テスト超頻出`,
+        prompt: `AさんがBさんに、第三者に盗み見られたくない機密文書を「公開鍵暗号方式」で暗号化して送りたい。このとき、Aさんが暗号化に使う鍵と、Bさんが復号に使う鍵の組み合わせとして正しいものはどれか。`,
+        options: [
+          `暗号化：Aさんの公開鍵 ／ 復号：Aさんの秘密鍵`,
+          `暗号化：Aさんの秘密鍵 ／ 復号：Aさんの公開鍵`,
+          `暗号化：Bさんの公開鍵 ／ 復号：Bさんの秘密鍵`,
+          `暗号化：Bさんの秘密鍵 ／ 復号：Bさんの公開鍵`
+        ],
+        correctIndex: 2,
+        keyword: `公開鍵暗号（受信者の鍵ペア）`,
+        visualId: `crypto_compare`,
+        explanation: `機密文書を送る（暗号化通信）ときは、必ず「受信者（Bさん）の鍵ペア」を使います。誰でも入手できる「Bさんの公開鍵」でロック（暗号化）をかけると、世界でBさん本人しか持っていない「Bさんの秘密鍵」でしか開けられません（復号できません）。これにより、秘密鍵を一度もネットワーク上に流さずに安全な通信ができます。`,
+        tipTitle: `ひっかけ注意！誰の鍵を使う？`,
+        tipText: `「秘密のメッセージを送る（暗号化）」ときは【受信者】の公開鍵で暗号化し、【受信者】の秘密鍵で復号します。送信者の鍵は使いません！`
+      },
+      {
+        id: `B4`,
+        unit: `B`,
+        unitLabel: `35｜情報セキュリティ`,
+        topic: `ディジタル署名の仕組み`,
+        examTag: `共通テスト超頻出`,
+        prompt: `AさんがBさんに送る文書に対して、本人であることの証明（なりすまし防止）と改ざん検知のために「ディジタル署名」を付けたい。Aさんが署名を作るときに使う鍵と、Bさんが署名を検証するときに使う鍵の組み合わせとして正しいものはどれか。`,
+        options: [
+          `署名作成：Aさんの秘密鍵 ／ 検証：Aさんの公開鍵`,
+          `署名作成：Aさんの公開鍵 ／ 検証：Aさんの秘密鍵`,
+          `署名作成：Bさんの公開鍵 ／ 検証：Bさんの秘密鍵`,
+          `署名作成：Bさんの秘密鍵 ／ 検証：Aさんの秘密鍵`
+        ],
+        correctIndex: 0,
+        keyword: `ディジタル署名（送信者の鍵ペア）`,
+        explanation: `ディジタル署名では「Aさん本人しか書けないサイン」を作る必要があるため、「送信者（Aさん）の鍵ペア」を使います。具体的には、メッセージのハッシュ値を「Aさんの秘密鍵」で暗号化して署名とし、受信者Bさんは「Aさんの公開鍵」で検証します。Aさんの公開鍵で正しく検証できれば、確かにAさんの秘密鍵で作られた（なりすましなし）かつ途中で書き換えられていない（改ざんなし）と確認できます。`,
+        tipTitle: `暗号化と署名の決定的な違い`,
+        tipText: `●暗号化（秘密を守る）＝【受信者】の公開鍵→【受信者】の秘密鍵
+●ディジタル署名（本人証明・改ざん検知）＝【送信者】の秘密鍵→【送信者】の公開鍵
+この対比は共通テストの大定番です！`
+      },
+      {
+        id: `B5`,
+        unit: `B`,
+        unitLabel: `35｜情報セキュリティ`,
+        topic: `ハイブリッド暗号方式`,
+        examTag: `定期考査頻出`,
+        prompt: `HTTPS通信などで利用されている「ハイブリッド暗号方式」では、共通鍵暗号方式と公開鍵暗号方式をどのように組み合わせているか。`,
+        options: [
+          `テキストデータは共通鍵暗号、画像データだけは公開鍵暗号で暗号化する`,
+          `データの暗号化には処理が速い共通鍵暗号を使い、その共通鍵の受け渡しだけを公開鍵暗号で安全に行う`,
+          `昼間は共通鍵暗号を使い、夜間は公開鍵暗号に切り替えて通信する`,
+          `同じデータを共通鍵暗号と公開鍵暗号で二重に暗号化して送信する`
+        ],
+        correctIndex: 1,
+        keyword: `ハイブリッド暗号方式`,
+        explanation: `共通鍵暗号は高速ですが鍵配送問題があり、公開鍵暗号は安全に鍵を渡せますが計算が重く大きなデータの暗号化には時間がかかります。そこで「データ本体は共通鍵暗号で高速に暗号化し、そのとき使う一時的な共通鍵（セッション鍵）だけを受信者の公開鍵で暗号化して送る」のがハイブリッド暗号方式です。`,
+        tipTitle: `両方のいいとこ取り`,
+        tipText: `速さ（共通鍵暗号）× 鍵配送の安全性（公開鍵暗号）＝ ハイブリッド暗号！`
+      },
+      {
+        id: `B6`,
+        unit: `B`,
+        unitLabel: `35｜情報セキュリティ`,
+        topic: `認証局（CA）とディジタル証明書`,
+        examTag: `共通テスト頻出`,
+        prompt: `公開鍵暗号やディジタル署名において、「その公開鍵が本当に正規の相手（Aさんや正規のWebサイト）のものであるか」を保証するために利用される仕組みはどれか。`,
+        options: [
+          `ファイアウォールが公開鍵の内容を毎回書き換える`,
+          `信頼できる第三者機関である認証局（CA）が、公開鍵の持ち主を証明するディジタル証明書を発行する`,
+          `プロバイダがすべての利用者の秘密鍵を一覧表にしてWeb上に公開する`,
+          `ブラウザがドメイン名の文字数から正規サイトかどうかを自動計算する`
+        ],
+        correctIndex: 1,
+        keyword: `認証局（CA）とサーバ証明書`,
+        explanation: `悪意ある第三者が「私は銀行です」と偽の公開鍵をばらまく（中間者攻撃）を防ぐため、信頼できる第三者機関である「認証局（CA）」が公開鍵と持ち主の対応を審査し、CA自身のディジタル署名を付けた「ディジタル証明書（公開鍵証明書・サーバ証明書）」を発行します。`,
+        tipTitle: `証明書の中身`,
+        tipText: `ディジタル証明書には「所有者の情報」「所有者の公開鍵」「有効期限」「認証局（CA）のディジタル署名」などが含まれます。`
+      },
+      {
+        id: `B7`,
+        unit: `B`,
+        unitLabel: `35｜情報セキュリティ`,
+        topic: `マルウェアの種類`,
+        examTag: `定期考査頻出`,
+        prompt: `感染したコンピュータ内のファイルを勝手に暗号化して使用不能にし、元に戻す（復号する）ことと引き換えに金銭（暗号資産など）を要求するマルウェアはどれか。`,
+        options: [
+          `アドウェア`,
+          `スパイウェア`,
+          `ランサムウェア`,
+          `キーロガー`
+        ],
+        correctIndex: 2,
+        keyword: `ランサムウェア`,
+        explanation: `Ransom（身代金）とSoftwareを組み合わせた言葉がランサムウェアです。病院や企業のシステムを暗号化して業務停止に追い込む被害が多発しています。対策としてはOS・ソフトの更新、不審なメールを開かないことに加え、「ネットワークから切り離したオフラインのバックアップ」を日頃から取っておくことが極めて有効です。`,
+        tipTitle: `他のマルウェアも確認`,
+        tipText: `●ワーム：他のファイルに寄生せず単独で自己増殖・拡散
+●トロイの木馬：便利なソフト等を装って侵入し裏で悪事を働く
+●スパイウェア：個人情報や入力履歴をこっそり外部へ送信`
+      },
+      {
+        id: `B8`,
+        unit: `B`,
+        unitLabel: `35｜情報セキュリティ`,
+        topic: `ソーシャルエンジニアリングとフィッシング`,
+        examTag: `共通テスト頻出`,
+        prompt: `ネットワーク機器の脆弱性や高度なプログラム攻撃ではなく、人間の心理的な隙や不注意（肩越しのぞき見、サポート窓口へのなりすまし電話、ゴミ箱のメモ漁りなど）を突いてパスワードや機密情報を盗み出す手口を何というか。`,
+        options: [
+          `ブルートフォース攻撃`,
+          `ソーシャルエンジニアリング`,
+          `SQLインジェクション`,
+          `ゼロデイ攻撃`
+        ],
+        correctIndex: 1,
+        keyword: `ソーシャルエンジニアリング`,
+        explanation: `技術的なセキュリティ対策をどれだけ固めても、人が「うっかり」パスワードを教えたり覗き見られたりすると情報が漏れてしまいます。このような人間のミスや心理を利用する手口を総称してソーシャルエンジニアリングと呼びます（ショルダーハッキング、トラッシング、プリテキスティングなど）。`,
+        tipTitle: `フィッシング詐欺とのつながり`,
+        tipText: `実在の宅配業者や金融機関を装ったSMS・メールから偽のログイン画面へ誘導してID・パスワードを盗む「フィッシング」も、人の心理を突く代表的な詐欺手口です。`
+      },
+      {
+        id: `B9`,
+        unit: `B`,
+        unitLabel: `35｜情報セキュリティ`,
+        topic: `DDoS攻撃とセキュリティ対策`,
+        examTag: `定期考査頻出`,
+        prompt: `マルウェアに感染させて乗っ取った多数のコンピュータ（ボットネット）を遠隔操作し、標的のWebサーバへ一斉に大量のリクエストを送りつけて処理不能に陥れる攻撃はどれか。`,
+        options: [
+          `DDoS攻撃（分散サービス拒否攻撃）`,
+          `パスワードリスト攻撃`,
+          `中間者攻撃（MITM）`,
+          `クロスサイトスクリプティング`
+        ],
+        correctIndex: 0,
+        keyword: `DDoS攻撃`,
+        explanation: `1台の端末から大量のデータを送りつけてサービスを妨害するのがDoS攻撃、多数の端末に分散させて一斉攻撃するのがDDoS（Distributed Denial of Service）攻撃です。通信元が分散しているため単なるIPアドレス遮断だけでは防ぎにくく、CDNや専用防御サービスなどの対策が必要になります。`,
+        tipTitle: `自分のPCが加害者に？`,
+        tipText: `OSのアップデートやウイルス対策を怠ると、自分のパソコンやスマート家電が「踏み台（ボット）」にされてDDoS攻撃に加担させられる恐れがあります。`
+      },
+
+      // ==================== Category C (9 questions) ====================
+      {
+        id: `C1`,
+        unit: `C`,
+        unitLabel: `36｜データベース`,
+        topic: `DBMSの役割`,
+        examTag: `基礎固め`,
+        prompt: `データベース管理システム（DBMS）が果たす役割として、誤っているものはどれか。`,
+        options: [
+          `複数の利用者が同時にデータを参照・更新しても矛盾が起きないように制御する`,
+          `利用者ごとに閲覧・編集できる範囲（アクセス権限）を管理してセキュリティを保つ`,
+          `システム障害が起きた際、ログなどをもとにデータを復旧できる仕組みを提供する`,
+          `データベース内のすべての個人情報を自動的にインターネット上へ公開する`
+        ],
+        correctIndex: 3,
+        keyword: `DBMSの役割`,
+        explanation: `DBMS（Database Management System）は、単なるデータの検索・集計だけでなく、排他制御（同時更新の矛盾防止）、アクセス制御（権限管理）、障害回復（バックアップやロールバック）などを担う重要なソフトウェアです。個人情報を勝手に公開することはありません。`,
+        tipTitle: `表計算ソフトとの違い`,
+        tipText: `表計算ソフトは1人での集計・グラフ化が得意ですが、大人数で同時に安全に大量データを読み書きする場面ではDBMSが活躍します。`
+      },
+      {
+        id: `C2`,
+        unit: `C`,
+        unitLabel: `36｜データベース`,
+        topic: `関係データベースの基本用語`,
+        examTag: `基礎固め`,
+        prompt: `現在主流である「関係データベース（RDB）」ではデータを2次元の表（テーブル）で表す。このとき、表の「行（横の1件分のまとまり）」と「列（縦の項目）」の呼び名の組み合わせとして正しいものはどれか。`,
+        options: [
+          `行：フィールド（属性）／ 列：レコード（タプル）`,
+          `行：レコード（タプル）／ 列：フィールド（属性）`,
+          `行：スキーマ ／ 列：インデックス`,
+          `行：エンティティ ／ 列：インスタンス`
+        ],
+        correctIndex: 1,
+        keyword: `レコード（行）とフィールド（列）`,
+        explanation: `関係データベースの表において、1人分や1件分のデータ（横1行）を「レコード（タプル）」、氏名や価格などのデータの項目（縦1列）を「フィールド（属性・カラム）」と呼びます。`,
+        tipTitle: `覚えるイメージ`,
+        tipText: `レコード＝記録1件分（横）、フィールド＝項目欄（縦）と覚えましょう。`
+      },
+      {
+        id: `C3`,
+        unit: `C`,
+        unitLabel: `37｜データモデル`,
+        topic: `主キー（Primary Key）の条件`,
+        examTag: `共通テスト頻出`,
+        prompt: `関係データベースの表において、各レコードをただ1つに特定（一意に識別）するために設定する「主キー」が満たすべき条件として、正しいものはどれか。`,
+        options: [
+          `同じ値が重複してよいが、空値（NULL）は禁止される`,
+          `空値（NULL）は許されるが、同じ値の重複は禁止される`,
+          `同じ値の重複が禁止され（一意性）、かつ空値（NULL）も許されない`,
+          `必ず数値型でなければならず、文字列を主キーにすることはできない`
+        ],
+        correctIndex: 2,
+        keyword: `主キー（一意性＋非NULL）`,
+        explanation: `主キーは表の中の特定の1行を確実に特定するための「出席番号」や「学籍番号」のような項目です。したがって、同じ値が2つ以上あってはならず（一意性制約）、また値が空っぽ（NULL）であってもいけません（非NULL制約）。なお、「A001」のような文字列でも重複がなければ主キーにできます。`,
+        tipTitle: `「氏名」や「生年月日」は主キーに不向き`,
+        tipText: `同姓同名や同じ誕生日の人が存在し得るため、氏名や生年月日単独では主キーにできません。`
+      },
+      {
+        id: `C4`,
+        unit: `C`,
+        unitLabel: `37｜データモデル`,
+        topic: `外部キーとテーブル結合`,
+        examTag: `共通テスト超頻出`,
+        prompt: `次の【注文表】と【商品表】を関連づけて、注文ごとの商品名や合計金額を求めたい。このとき、テーブル間の関連づけに使われる項目（外部キー）と、商品表の「P02」を注文した顧客名の組み合わせとして正しいものはどれか。`,
+        visualId: `rdb_join`,
+        options: [
+          `外部キー：注文ID ／ 顧客名：佐藤`,
+          `外部キー：注文表の「商品ID」 ／ 顧客名：鈴木`,
+          `外部キー：商品表の「単価」 ／ 顧客名：田中`,
+          `外部キー：注文表の「数量」 ／ 顧客名：鈴木`
+        ],
+        correctIndex: 1,
+        keyword: `外部キーと結合ロジック`,
+        explanation: `【商品表】では「商品ID」が主キーとして各商品を識別しています。【注文表】の「商品ID」列は、この【商品表】の主キーを参照して紐づける役割を持つため「外部キー」と呼ばれます。注文表で商品IDが「P02」の行を見ると、顧客名は「鈴木」さん（マウスを2個注文）であることがわかります。`,
+        tipTitle: `主キーと外部キーのつながり`,
+        tipText: `ある表の「主キー」を、別の表の列に持たせて関連づけたものが「外部キー」です。存在しない商品ID（例：P99）を注文表に登録できないようにする「参照整合性」も保てます。`
+      },
+      {
+        id: `C5`,
+        unit: `C`,
+        unitLabel: `37｜データモデル`,
+        topic: `正規化の目的`,
+        examTag: `共通テスト頻出`,
+        prompt: `関係データベースの設計において、1つの大きな表を複数の小さな表に分割して整理する「正規化」を行う最大の目的は何か。`,
+        options: [
+          `同じデータの重複をなくし、データの追加・修正・削除に伴う矛盾（不整合）を防ぐため`,
+          `表の列数を増やして、人間が目で見てすぐ読める1枚の大きな表にまとめるため`,
+          `すべてのデータを暗号化して、データベース管理者も見られないようにするため`,
+          `数値データをすべて文字データに変換して、計算処理を不要にするため`
+        ],
+        correctIndex: 0,
+        keyword: `正規化の目的`,
+        explanation: `たとえば注文表の中に「商品名」や「単価」「顧客住所」まで毎回重複して書かれていると、単価改定のときに一部の行だけ書き換え忘れる「更新時異常（矛盾）」や、無駄な記憶容量の消費が起きます。正規化によって情報を主題ごとの表に分け、主キーと外部キーで結ぶことで、1か所直せば全体に反映される整合性の高いデータベースになります。`,
+        tipTitle: `1事実1か所`,
+        tipText: `「1つの事実は1か所だけに記録する」のが正規化の基本原則です。`
+      },
+      {
+        id: `C6`,
+        unit: `C`,
+        unitLabel: `37｜データモデル`,
+        topic: `関係演算（選択・射影・結合）`,
+        examTag: `定期考査頻出`,
+        prompt: `関係データベースの基本的な演算である「選択」「射影」「結合」について、「表の中から条件（例：単価が1,000円以上）を満たす行だけを取り出す操作」はどれか。`,
+        options: [
+          `射影（Projection）`,
+          `選択（Selection）`,
+          `結合（Join）`,
+          `和（Union）`
+        ],
+        correctIndex: 1,
+        keyword: `選択・射影・結合`,
+        explanation: `関係演算の3大操作の区別が重要です。
+・選択：条件に合う「行（レコード）」を取り出す（横方向の絞り込み）
+・射影：必要な「列（フィールド）」だけを取り出す（縦方向の絞り込み）
+・結合：共通の列（外部キーと主キーなど）を使って2つの表を1つにつなげる`,
+        tipTitle: `行と列を取り違えないコツ`,
+        tipText: `「行を選ぶ＝選択」「列を映し出す（必要な項目だけ抜く）＝射影」とイメージすると間違えません。`
+      },
+      {
+        id: `C7`,
+        unit: `C`,
+        unitLabel: `37｜データベースの制御`,
+        topic: `トランザクションとロールバック`,
+        examTag: `共通テスト頻出`,
+        prompt: `銀行の口座振込のように、「A口座から1万円引く処理」と「B口座に1万円足す処理」を1つのまとまり（トランザクション）として実行する際、途中で通信エラーが発生した。このときデータの矛盾を防ぐためにデータベースが行う処理はどれか。`,
+        options: [
+          `A口座から引いた処理だけを確定（コミット）し、B口座の処理は次回に回す`,
+          `実行途中の処理をすべて取り消し、トランザクション開始前の状態に戻す（ロールバック）`,
+          `エラーを無視してB口座にも1万円を強制的に加算する`,
+          `A口座とB口座のテーブルを自動的に削除する`
+        ],
+        correctIndex: 1,
+        keyword: `トランザクションとロールバック`,
+        explanation: `関連する一連の処理を「すべて成功させる（コミット）」か「1つでも失敗したらすべてなかったことにする（ロールバック）」かのどちらかにする仕組みがトランザクション管理です（原子性）。出金だけ成功して入金が失敗したまま確定するとお金が消えてしまうため、エラー時はロールバックで元の状態へ戻します。`,
+        tipTitle: `コミットとロールバック`,
+        tipText: `すべて成功して確定＝コミット（Commit）、失敗して元に戻す＝ロールバック（Rollback）。`
+      },
+      {
+        id: `C8`,
+        unit: `C`,
+        unitLabel: `37｜データベースの制御`,
+        topic: `排他制御（ロック）`,
+        examTag: `共通テスト頻出`,
+        prompt: `同じ商品の在庫数（残り5個）に対して、2人の店員がほぼ同時にレジから「1個売れたので在庫を1減らす」更新処理を行った。何も対策をしないと在庫数が「3個」ではなく「4個」に上書きされてしまう恐れがある。これを防ぐデータベースの仕組みはどれか。`,
+        options: [
+          `正規化`,
+          `排他制御（ロック）`,
+          `射影演算`,
+          `ディジタル署名`
+        ],
+        correctIndex: 1,
+        keyword: `排他制御（ロック）`,
+        explanation: `複数の利用者が同時に同じデータを読み書きすると、先に書いた更新が後から書いた更新に上書きされて消える（ロストアップデート）現象が起きます。これを防ぐため、一方がデータを更新している間はロック（鍵）をかけて他方の更新を待たせる仕組みを「排他制御」といいます。`,
+        tipTitle: `実生活での活躍例`,
+        tipText: `コンサートのチケット予約やネットショッピングの在庫管理で「最後の1個を2人が同時に買ってしまう」のを防ぐのも排他制御のおかげです。`
+      },
+      {
+        id: `C9`,
+        unit: `C`,
+        unitLabel: `36｜データベース`,
+        topic: `SQLによる検索`,
+        examTag: `基礎固め`,
+        prompt: `関係データベースに対して、データの検索・登録・更新・削除などの操作を命令するために広く使われている問い合わせ言語はどれか。`,
+        options: [
+          `HTML`,
+          `CSS`,
+          `SQL`,
+          `JSON`
+        ],
+        correctIndex: 2,
+        keyword: `SQL（Structured Query Language）`,
+        explanation: `SQLは関係データベースを操作するための標準言語です。たとえば「SELECT 商品名 FROM 商品表 WHERE 単価 >= 1000;」のように、取り出したい列（射影）、元の表、条件（選択）を組み合わせて記述します。`,
+        tipTitle: `よく出るSQLキーワード`,
+        tipText: `SELECT（取り出す列）、FROM（表の指定）、WHERE（条件で絞る）、JOIN（表を結合する）の意味を押さえておくとバッチリです。`
+      },
+
+      // ==================== Category D (9 questions) ====================
+      {
+        id: `D1`,
+        unit: `D`,
+        unitLabel: `38｜データの形式`,
+        topic: `構造化・非構造化データ`,
+        examTag: `基礎固め`,
+        prompt: `データの構造による分類において、RDBの表やCSVファイルのように行と列の構造が明確に定まっている「構造化データ」に対して、画像・音声・動画・自由記述の文章などを何というか。`,
+        options: [
+          `非構造化データ`,
+          `メタデータ`,
+          `オープンデータ`,
+          `ダミーデータ`
+        ],
+        correctIndex: 0,
+        keyword: `構造化・半構造化・非構造化データ`,
+        explanation: `表形式など決まった枠組みに収まるのが「構造化データ」、JSONやXMLのようにタグやキーによってある程度の構造を示すのが「半構造化データ」、画像・動画・音声・SNSの投稿文などのように決まった表構造を持たないのが「非構造化データ」です。`,
+        tipTitle: `近年のトレンド`,
+        tipText: `近年はAIや自然言語処理の発展により、大量の「非構造化データ」からも価値ある知見を分析できるようになっています。`
+      },
+      {
+        id: `D2`,
+        unit: `D`,
+        unitLabel: `38｜データの形式`,
+        topic: `CSVとJSONの特徴`,
+        examTag: `共通テスト頻出`,
+        prompt: `データ交換フォーマットである「CSV」と「JSON」の特徴を比較した記述として、最も適切なものはどれか。`,
+        options: [
+          `CSVは階層構造（入れ子構造）を自由に表現でき、JSONは単純な2次元の表形式しか表現できない`,
+          `CSVは値をカンマで区切る軽量な表形式データであり、JSONは「キーと値」の組を用いて階層構造も柔軟に表現できる`,
+          `CSVはWeb API専用であり表計算ソフトでは開けない`,
+          `JSONはバイナリ形式（画像専用）であり、人間の目で文字として読むことはできない`
+        ],
+        correctIndex: 1,
+        keyword: `CSV と JSON`,
+        explanation: `CSV（Comma-Separated Values）は「田中,85,90」のようにカンマで区切ったシンプルなテキスト形式で、Excel等の表計算ソフトで扱いやすい一方、複雑な入れ子構造は苦手です。JSON（JavaScript Object Notation）は {"name": "田中", "scores": [85, 90]} のようにキーと値・配列で階層構造を表現でき、WebサービスやAPIのデータ連携で広く使われています。`,
+        tipTitle: `テキスト形式という共通点`,
+        tipText: `CSVもJSONもXMLも、基本的には文字データ（テキスト形式）なので、異なるOSやプログラミング言語間でもやり取りしやすいのが強みです。`
+      },
+      {
+        id: `D3`,
+        unit: `D`,
+        unitLabel: `39｜データ分析の流れ`,
+        topic: `PPDACサイクルと前処理`,
+        examTag: `共通テスト頻出`,
+        prompt: `問題解決型のデータ分析サイクルである「PPDACサイクル」において、収集したデータから入力ミス・欠損値（空白）・表記ゆれ（「東京都」と「東京」の混在など）を修正・除去して分析しやすい形に整える作業（データクレンジング）を行うのはどの段階か。`,
+        options: [
+          `P（Problem：問題の把握）`,
+          `P（Plan：計画）`,
+          `D（Data：データの収集と整理）`,
+          `C（Conclusion：結論と次の課題）`
+        ],
+        correctIndex: 2,
+        keyword: `PPDACとデータクレンジング`,
+        explanation: `PPDACは Problem（問題把握）→ Plan（計画）→ Data（データ収集・処理）→ Analysis（分析）→ Conclusion（結論）の5段階です。集めた生データには欠損値や外れ値、表記ゆれが含まれることが多いため、Analysis（分析）に入る前の D（Data）の段階で「データクレンジング（前処理）」を行います。`,
+        tipTitle: `なぜ前処理が大事？`,
+        tipText: `汚れたデータのまま分析すると誤った結論（ゴミを入れればゴミが出る＝GIGO）になるため、実務でもデータクレンジングは非常に重要です。`
+      },
+      {
+        id: `D4`,
+        unit: `D`,
+        unitLabel: `39｜データ分析の流れ`,
+        topic: `代表値の選び方`,
+        examTag: `共通テスト頻出`,
+        prompt: `ある地域の世帯年収データのように、大多数のデータは300万〜600万円付近に分布しているが、ごく一部に1億円を超える極端に大きな値（外れ値）が含まれている分布がある。この集団の「一般的な水準」を表す代表値として最も適切なものはどれか。`,
+        options: [
+          `平均値（極端な値の影響を受けにくいため）`,
+          `中央値（データを大きさ順に並べた真ん中の値で、外れ値の影響を受けにくいため）`,
+          `最大値（最も大きい世帯を基準にするのが公平なため）`,
+          `標準偏差（データの散らばりの大きさそのものが代表値になるため）`
+        ],
+        correctIndex: 1,
+        keyword: `平均値・中央値・最頻値`,
+        explanation: `平均値はすべてのデータを足して個数で割るため、一部の極端に大きい値（外れ値）があると大きく引き上げられてしまいます。このような右に裾が長い（非対称な）分布では、大きさ順に並べた中央に位置する「中央値（メディアン）」を使う方が集団の実態に近い代表値になります。`,
+        tipTitle: `平均値の落とし穴`,
+        tipText: `テストや調査で「平均値より中央値が低い」場合、少数の非常に高い数値が平均を押し上げていることが読み取れます。`
+      },
+      {
+        id: `D5`,
+        unit: `D`,
+        unitLabel: `39｜データ分析の流れ`,
+        topic: `箱ひげ図と四分位範囲`,
+        examTag: `共通テスト頻出`,
+        prompt: `データの分布を比較する「箱ひげ図」に関する説明として、正しいものはどれか。`,
+        visualId: `boxplot`,
+        options: [
+          `箱の中の横線（仕切り線）は、必ずデータの「平均値」を表している`,
+          `箱の部分（第1四分位数から第3四分位数まで）には、全データの真ん中約50%が含まれている`,
+          `ひげが長いほど、その範囲に含まれるデータの個数が多いことを表している`,
+          `箱の幅（四分位範囲）は、最大値から最小値を引いた値（範囲）と常に一致する`
+        ],
+        correctIndex: 1,
+        keyword: `箱ひげ図と四分位範囲`,
+        explanation: `箱ひげ図はデータを小さい順に4等分し、最小値・第1四分位数（下位25%）・中央値（第2四分位数：50%）・第3四分位数（上位25%の位置）・最大値を示します。したがって、箱の区間（第1〜第3四分位数＝四分位範囲）にはデータのちょうど真ん中50%が集まっており、箱の中の太線は「中央値」です（平均値ではありません）。`,
+        tipTitle: `ひげの長さとデータ数`,
+        tipText: `4等分した各区間に入るデータの「個数」はほぼ同じ（各25%）です。ひげが長いのは「人数が多い」のではなく「値が広く散らばっている」という意味です！`
+      },
+      {
+        id: `D6`,
+        unit: `D`,
+        unitLabel: `40｜2つの事柄の関係`,
+        topic: `散布図と相関係数`,
+        examTag: `共通テスト頻出`,
+        prompt: `2つの量的変数の直線的な関係の強さを表す「相関係数 r」について、正しい記述はどれか。`,
+        options: [
+          `r は 0 から 100 の値をとり、50以上なら正の相関がある`,
+          `r は −1 から 1 の値をとり、1に近いほど強い正の相関、−1に近いほど強い負の相関がある`,
+          `r が −0.90 のときは、2つの変数にほとんど関係がない（無相関である）`,
+          `r が正の値であれば、必ず原因と結果の因果関係があるといえる`
+        ],
+        correctIndex: 1,
+        keyword: `相関係数 r（−1 ≤ r ≤ 1）`,
+        explanation: `相関係数 r は必ず −1 ≤ r ≤ 1 の範囲におさまります。r が 1 に近いときは一方が増えると他方も増える「強い正の相関」、−1 に近いときは一方が増えると他方は減る「強い負の相関」を表します。r が −0.90 なら「非常に強い負の相関」であり、関係が弱い（無相関）のは r が 0 に近いときです。`,
+        tipTitle: `符号と強さを分けて読む`,
+        tipText: `「＋か−か」は傾きの向き、「0からどれだけ離れているか（絶対値）」が関係の直線的な強さを表します。`
+      },
+      {
+        id: `D7`,
+        unit: `D`,
+        unitLabel: `40｜2つの事柄の関係`,
+        topic: `相関係数の落とし穴`,
+        examTag: `共通テスト頻出`,
+        prompt: `2つの変数 x と y の関係を調べるとき、相関係数 r の値だけを見て判断せず「必ず散布図を描いて確認すべき理由」として、最も適切なものはどれか。`,
+        options: [
+          `相関係数が 0 に近くてもU字型のような曲線的関係がある場合や、たった1つの外れ値で r が大きく変わることがあるため`,
+          `散布図は質的データしかプロットできないため`,
+          `相関係数はデータの個数が100個以上ないと計算できないため`,
+          `散布図を描けば、自動的に原因と結果の因果関係が証明されるため`
+        ],
+        correctIndex: 0,
+        keyword: `散布図の必要性（非線形・外れ値）`,
+        explanation: `相関係数は「直線的な関係」だけを測る指標です。そのため、y = x² のようなきれいなU字型の曲線関係があっても相関係数は0付近になり得ます。逆に、ほぼ無相関のデータに極端な外れ値が1点だけ混ざると、相関係数が急に高くなることもあります。数値だけで判断せず散布図で形を目視することが不可欠です。`,
+        tipTitle: `アンスコムの例`,
+        tipText: `統計学では、平均・分散・相関係数がまったく同じなのに散布図の形が全然違う4つのデータセット（アンスコムの例）が有名です。`
+      },
+      {
+        id: `D8`,
+        unit: `D`,
+        unitLabel: `40｜2つの事柄の関係`,
+        topic: `疑似相関と潜伏変数`,
+        examTag: `共通テスト超頻出`,
+        prompt: `全国の月別データを分析したところ、「アイスクリームの売上額」と「水難事故の発生件数」の間に r = 0.92 という非常に強い正の相関が見られた。この結果の解釈として最も適切なものはどれか。`,
+        visualId: `spurious_corr`,
+        options: [
+          `アイスクリームを食べると泳ぐ力が落ちるため、販売を禁止すれば水難事故が減る`,
+          `水難事故のニュースを見るとアイスクリームが食べたくなるという因果関係がある`,
+          `「気温（暑さ）」という第3の変数（潜伏変数）が両方を増加させているため生じた疑似相関である`,
+          `相関係数が0.9を超えているため、数学的に直接の因果関係が証明された`
+        ],
+        correctIndex: 2,
+        keyword: `疑似相関と潜伏変数（第3の変数）`,
+        explanation: `アイスクリームの売上と水難事故には直接の因果関係はありません。「夏の気温が高い」という第3の変数（潜伏変数／交絡因子）が、「アイスがよく売れる」ことと「海や川で泳ぐ人が増えて水難事故が起きやすくなる」ことの両方を引き起こしているため、見かけ上の強い相関（疑似相関）が現れています。`,
+        tipTitle: `共通テスト「疑似相関」見抜きの鉄則`,
+        tipText: `XとYに相関があるとき、「X→Y」「Y→X」だけでなく「Z（潜伏変数）→X かつ Z→Y」という第3の要因が隠れていないか必ず疑いましょう！`
+      },
+      {
+        id: `D9`,
+        unit: `D`,
+        unitLabel: `40｜2つの事柄の関係`,
+        topic: `相関関係と因果関係の判別`,
+        examTag: `共通テスト頻出`,
+        prompt: `ある高校で調査したところ、「英単語学習アプリの利用時間」と「英語テストの得点」に正の相関が見られた。このデータから「アプリを使えば誰でも必ず英語の得点が上がる」と断定できない理由として、最も適切なものはどれか。`,
+        options: [
+          `相関係数が1.00ぴったりでない限り、正の相関とはいえないから`,
+          `「元々の英語への興味や学習意欲の高さ」という潜伏変数が、アプリ利用時間とテスト得点の両方を押し上げている可能性があるから`,
+          `英語の得点とアプリ時間はどちらも質的データであり、比較できないから`,
+          `テストの得点はアプリ開発会社が操作している可能性が高いから`
+        ],
+        correctIndex: 1,
+        keyword: `相関関係 ≠ 因果関係`,
+        explanation: `観察データで相関があっても、「アプリを使ったから点数が上がった（X→Y）」のか、「元々勉強意欲が高い生徒ほどアプリもよく使い、普段の勉強もして高得点を取った（Z→X, Z→Y）」のかは区別できません。因果関係を検証するには、生徒を無作為に2グループ（アプリを使う群・使わない群）に分けて比較する実験（ランダム化比較試験）などが必要になります。`,
+        tipTitle: `対策・施策の提案での注意点`,
+        tipText: `共通テストの考察問題では、相関だけを見て「〇〇を増やせば△△が改善する」と飛びつく誤った主張を見抜く問題が頻出です。`
+      },
+
+      // ==================== Category E (9 questions) ====================
+      {
+        id: `E1`,
+        unit: `E`,
+        unitLabel: `重要資料1｜IPアドレスの種類`,
+        topic: `IPv4とIPv6のビット数`,
+        examTag: `定期考査頻出`,
+        prompt: `IPアドレスの規格である「IPv4」と「IPv6」のビット数と、IPv6が登場した主な理由の組み合わせとして正しいものはどれか。`,
+        options: [
+          `IPv4：32ビット ／ IPv6：128ビット。機器の急増によるIPv4アドレスの枯渇問題を解消するため`,
+          `IPv4：64ビット ／ IPv6：128ビット。通信速度を半分に抑えて省電力化するため`,
+          `IPv4：32ビット ／ IPv6：64ビット。有線LANだけでなくWi-Fiでも使えるようにするため`,
+          `IPv4：16ビット ／ IPv6：32ビット。パスワードの長さを8文字から16文字に増やすため`
+        ],
+        correctIndex: 0,
+        keyword: `IPv4（32bit）とIPv6（128bit）`,
+        explanation: `IPv4は32ビット（約43億個＝2の32乗）のアドレス空間を持ちますが、スマホやIoT機器の爆発的普及により新規割り当てが枯渇しました。そこで128ビット（約3.4×10の38乗個）という事実上無尽蔵のアドレスを割り当てられるIPv6が策定され、普及が進んでいます。`,
+        tipTitle: `表記方法の違い`,
+        tipText: `IPv4は「192.168.1.1」のように8ビットずつ10進数＋ドット区切り、IPv6は「2001:0db8:...」のように16進数＋コロン区切りで表します。`
+      },
+      {
+        id: `E2`,
+        unit: `E`,
+        unitLabel: `重要資料1｜IPアドレスの種類`,
+        topic: `グローバルIPとプライベートIP・NAT`,
+        examTag: `共通テスト頻出`,
+        prompt: `家庭や学校のLAN内で自由に割り当てて使われる「プライベートIPアドレス」と、インターネット上で世界中に重複なく割り当てられる「グローバルIPアドレス」を、LANの境界にあるルータで相互変換して通信を可能にする技術はどれか。`,
+        options: [
+          `DNS（Domain Name System）`,
+          `NAT / NAPT（IPマスカレード）`,
+          `SSL / TLS`,
+          `POP3`
+        ],
+        correctIndex: 1,
+        keyword: `グローバルIP・プライベートIP・NAT`,
+        explanation: `プライベートIPアドレス（192.168.x.x など）は各LAN内で自由に再利用できるためIPv4アドレスの節約になりますが、そのままではインターネット上をルーティングできません。そこでルータがNAT（1対1変換）やNAPT（ポート番号も使って複数のLAN内端末で1つのグローバルIPを共有する技術）を用いて変換しています。`,
+        tipTitle: `NAPT（IPマスカレード）の強み`,
+        tipText: `家庭にグローバルIPアドレスが1つしか契約されていなくても、NAPTのおかげで家族のスマホやPC・ゲーム機が同時にインターネットに接続できます。`
+      },
+      {
+        id: `E3`,
+        unit: `E`,
+        unitLabel: `重要資料1｜IPアドレスの種類`,
+        topic: `ネットワーク部とホスト部`,
+        examTag: `基礎固め`,
+        prompt: `IPアドレスは「どのネットワークに属しているか」を表す部分と、「そのネットワーク内のどの機器か」を表す部分の2つで構成されている。この2つの部分の名称と、その境界を示す情報の組み合わせとして正しいものはどれか。`,
+        options: [
+          `所属ネットワーク：ホスト部 ／ 個別機器：ネットワーク部 ／ 境界：ゲートウェイ`,
+          `所属ネットワーク：ネットワーク部 ／ 個別機器：ホスト部 ／ 境界：サブネットマスク`,
+          `所属ネットワーク：ドメイン部 ／ 個別機器：パス部 ／ 境界：ポート番号`,
+          `所属ネットワーク：ヘッダ部 ／ 個別機器：ペイロード部 ／ 境界：MACアドレス`
+        ],
+        correctIndex: 1,
+        keyword: `ネットワーク部・ホスト部・サブネットマスク`,
+        explanation: `IPアドレスは郵便番号の「市町村（ネットワーク部）」と「番地（ホスト部）」に似ています。32ビットのうち先頭何ビットがネットワーク部で残りがホスト部なのかを識別するためのビット列が「サブネットマスク（例：255.255.255.0 や /24）」です。`,
+        tipTitle: `同じLAN内かどうかの判定`,
+        tipText: `IPアドレスとサブネットマスクの論理積（AND演算）をとるとネットワーク部が求まり、2台の端末が同じネットワークにいるか判定できます。`
+      },
+      {
+        id: `E4`,
+        unit: `E`,
+        unitLabel: `重要資料2｜ルートDNSサーバ`,
+        topic: `階層的な名前解決`,
+        examTag: `定期考査頻出`,
+        prompt: `ドメイン名「www.example.jp」のIPアドレスを調べる際、キャッシュに記録がない場合、DNSの問い合わせは階層構造の最上位から順番にたどっていく。この最上位に位置し、「.jp」や「.com」などのトップレベルドメイン（TLD）を管理するDNSサーバの場所を教えてくれるサーバを何というか。`,
+        options: [
+          `プロキシサーバ`,
+          `ルートDNSサーバ`,
+          `SMTPサーバ`,
+          `ファイルサーバ`
+        ],
+        correctIndex: 1,
+        keyword: `ルートDNSサーバ`,
+        explanation: `インターネット上のドメイン名は最上位の「.（ルート）」を頂点とする木構造（階層構造）になっています。世界中の名前解決の起点となるのが「ルートDNSサーバ」（論理的に13系統あり、世界各地に多数のミラーが分散配置）です。ルートDNSサーバは「.jp を管理しているサーバはここだよ」と次の問い合わせ先を案内します。`,
+        tipTitle: `世界中に分散されている理由`,
+        tipText: `もしルートDNSサーバが1台だけだとアクセス集中や災害で世界中のネットが止まってしまうため、エニーキャスト技術などで世界中に分散冗長化されています。`
+      },
+      {
+        id: `E5`,
+        unit: `E`,
+        unitLabel: `重要資料3｜多要素認証`,
+        topic: `MFAの3要素と判定`,
+        examTag: `共通テスト超頻出`,
+        prompt: `本人確認の「多要素認証（MFA）」とは、認証の3要素である「知識情報」「所持情報」「生体情報」のうち「異なる2種類以上の要素」を組み合わせる認証方式である。次のうち、多要素認証（MFA）に該当するものはどれか。`,
+        options: [
+          `ログイン時に「パスワード」を入力し、続けて「秘密の質問（母親の旧姓など）」に答える`,
+          `ログイン時に「パスワード」を入力し、さらに自分のスマートフォン宛に届いた「SMSワンタイムパスコード」を入力する`,
+          `ログイン時に「4桁の暗証番号（PIN）」を入力し、さらに「6文字以上のパスワード」を入力する`,
+          `ログイン時に「指紋認証」を行い、同じ画面で再度「別の指の指紋認証」を行う`
+        ],
+        correctIndex: 1,
+        keyword: `多要素認証（知識・所持・生体）`,
+        explanation: `「パスワード」と「秘密の質問」や「PIN」は、どちらも利用者の記憶に頼る【知識情報】どうしの組み合わせ（多段階認証ではあるが多要素認証ではない）です。同様に「指紋2回」は【生体情報】のみです。「パスワード（知識情報）」＋「手元のスマホのSMSコード（所持情報）」のように、異なる種類の要素を組み合わせたものが多要素認証です。`,
+        tipTitle: `共通テスト定番のひっかけ`,
+        tipText: `「パスワード＋秘密の質問」は同じ知識要素なのでMFAではありません！「知識（知ってる）・所持（持ってる）・生体（身体の特徴）」の別ジャンルを組み合わせるのがポイントです。`
+      },
+      {
+        id: `E6`,
+        unit: `E`,
+        unitLabel: `重要資料4｜IoTでつながる世界`,
+        topic: `IoTの基本構成`,
+        examTag: `基礎固め`,
+        prompt: `家電・自動車・工場設備・農業用機器などさまざまなモノがインターネットにつながる「IoT（Internet of Things）」の仕組みについて、周囲の温度や明るさなどの物理量を計測してデジタルデータに変換する部品と、処理結果に応じてモーターやスイッチなどを実際に動かす部品の組み合わせとして正しいものはどれか。`,
+        options: [
+          `計測：アクチュエータ ／ 動作：センサ`,
+          `計測：センサ ／ 動作：アクチュエータ`,
+          `計測：ルータ ／ 動作：DBMS`,
+          `計測：ファイアウォール ／ 動作：CPU`
+        ],
+        correctIndex: 1,
+        keyword: `センサ と アクチュエータ`,
+        explanation: `IoT機器は「センサ（感覚器）」で温度・光・振動・位置などを検知してデータ化し、ネットワーク経由でクラウド等へ送って分析・判断を行い、その結果をもとに「アクチュエータ（駆動装置）」でエアコンの風量調整や自動ブレーキなどの物理的な動作を行います。`,
+        tipTitle: `IoTのセキュリティ注意点`,
+        tipText: `スマート家電などのIoT機器は初期パスワードのまま放置されると外部から乗っ取られやすいため、ファームウェア更新やパスワード変更が不可欠です。`
+      },
+      {
+        id: `E7`,
+        unit: `E`,
+        unitLabel: `重要資料5｜フェイルセーフとフールプルーフ`,
+        topic: `フェイルセーフの具体例`,
+        examTag: `共通テスト超頻出`,
+        prompt: `システムや機械に故障・異常が発生したときでも、常に「安全な側」へ動作・停止するように設計する考え方を「フェイルセーフ」という。次のうち、フェイルセーフの設計例として最も適切なものはどれか。`,
+        options: [
+          `電子レンジの扉が開いている状態では加熱ボタンを押しても動作しないようにする`,
+          `踏切の制御装置が故障したり停電したりしたとき、遮断機が自動的に降りた状態になるようにする`,
+          `USBメモリを逆向きに差し込もうとしても物理的に入らない形状にする`,
+          `重要ファイルを削除しようとしたとき「本当に削除しますか？」と確認ダイアログを出す`
+        ],
+        correctIndex: 1,
+        keyword: `フェイルセーフ（故障時に安全側へ）`,
+        explanation: `踏切の停電・故障時に「遮断機が上がったまま」だと車や歩行者が列車と衝突して大事故になります。異常時にあえて遮断機を下げて通行を止める（安全側に倒す）設計が「フェイルセーフ」です。他の3つ（電子レンジの扉、USBの形状、削除確認）はいずれも「人間の誤操作」を防ぐ「フールプルーフ」の例です。`,
+        tipTitle: `フェイルセーフ vs フールプルーフ`,
+        tipText: `【機械やシステムの故障・異常】に備えて安全側へ逃がすのが「フェイルセーフ（Fail Safe）」です！`
+      },
+      {
+        id: `E8`,
+        unit: `E`,
+        unitLabel: `重要資料5｜フェイルセーフとフールプルーフ`,
+        topic: `フールプルーフの具体例`,
+        examTag: `共通テスト超頻出`,
+        prompt: `利用者がうっかり誤った操作や不注意な使い方をしようとしても、そもそも誤操作ができないようにしたり、危険や重大なミスにつながらないようにしたりする設計思想を何というか。`,
+        options: [
+          `フェイルセーフ（Fail Safe）`,
+          `フールプルーフ（Fool Proof）`,
+          `フォールトトレランス（Fault Tolerance）`,
+          `フェイルソフト（Fail Soft）`
+        ],
+        correctIndex: 1,
+        keyword: `フールプルーフ（誤操作防止）`,
+        explanation: `「人間の誤操作（うっかりミス）」を前提として、間違った操作をできなくしたり確認を挟んだりして安全・正確を保つ設計が「フールプルーフ」です（洗濯機の蓋を開けると回転が止まる、送信ボタン前の確認画面、コネクタの誤挿入防止形状など）。`,
+        tipTitle: `関連用語もチェック`,
+        tipText: `●フェイルソフト：一部が故障しても機能を縮小して運転を続けること（例：航空機の4基あるエンジンの1基が止まっても残りで飛行する）
+●フールプルーフ：人間のミスを防ぐ設計`
+      },
+      {
+        id: `E9`,
+        unit: `E`,
+        unitLabel: `重要資料6｜予約システム`,
+        topic: `二重予約防止の仕組み`,
+        examTag: `共通テスト頻出`,
+        prompt: `新幹線やイベントのオンライン予約システムにおいて、世界中の多数の利用者が同時に同じ座席を指定して購入操作を行っても「同じ座席が2人に売れてしまう（ダブルブッキング）」ことがないように、システム裏側のデータベースで組み合わされて使われている技術はどれか。`,
+        options: [
+          `トランザクション処理と排他制御（ロック）`,
+          `公開鍵暗号とデータクレンジング`,
+          `散布図と相関係数の自動計算`,
+          `フールプルーフとパケット交換の迂回制御`
+        ],
+        correctIndex: 0,
+        keyword: `予約システムと排他制御`,
+        explanation: `予約システムでは、「空席確認→座席確保→決済→空席数の更新」という一連の手続きを1つのトランザクションとして扱い、誰かがその座席を仮押さえ・更新している間は他者のアクセスを排他制御（ロック）することで、二重予約（ダブルブッキング）や空席数の矛盾を確実に防いでいます。`,
+        tipTitle: `単元の横断知識！`,
+        tipText: `第4章の「ネットワーク（Webリクエスト）＋セキュリティ（HTTPS決済）＋データベース（排他制御・トランザクション）」がすべて連携して予約システムが動いています。`
+      }
+    ];
+
+    // =========================================================================
+    // 2. App State & Persistence (gemini_notebook_shim_api)
+    // =========================================================================
+    const DEFAULT_STATE = {
+      soundEnabled: true,
+      marathonOrder: `sequential`, // 'sequential' | 'shuffled'
+      masteredIds: [],             // array of question IDs answered correctly at least once
+      missedIds: [],               // array of question IDs currently in need of review
+      totalAttempts: 0,
+      bestRank: ``,                // 'S' | 'A' | 'B' | 'C' | ''
+      unitBestRates: {}            // { A: 89, B: 100, ... }
+    };
+
+    let appState = cloneState(DEFAULT_STATE);
+
+    // Current quiz session runtime state
+    let currentSession = {
+      mode: `quick`,          // 'quick' | 'unit' | 'marathon' | 'retry'
+      unitId: null,
+      modeLabel: `クイック10問`,
+      questions: [],
+      currentIndex: 0,
+      answers: [],            // { questionId, unit, selectedIndex, correctIndex, isCorrect }
+      streak: 0,
+      maxStreak: 0,
+      answeredCurrent: false
+    };
+
+    let reviewFilter = `all`; // 'all' | 'wrong'
+    let audioCtx = null;
+
+    function cloneState(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    const QUIZ_LS_KEY = 'info_study_quiz_ch4';
+    async function loadAppState() {
+      try {
+        let saved = null;
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          saved = await window.notebookAppApi.getAppState();
+        }
+        if (!saved) {
+          const raw = localStorage.getItem(QUIZ_LS_KEY);
+          if (raw) saved = JSON.parse(raw);
+        }
+        if (true) {
+          if (saved && typeof saved === 'object') {
+            appState = {
+              soundEnabled: typeof saved.soundEnabled === 'boolean' ? saved.soundEnabled : true,
+              marathonOrder: saved.marathonOrder === `shuffled` ? `shuffled` : `sequential`,
+              masteredIds: Array.isArray(saved.masteredIds) ? saved.masteredIds : [],
+              missedIds: Array.isArray(saved.missedIds) ? saved.missedIds : [],
+              totalAttempts: typeof saved.totalAttempts === 'number' ? saved.totalAttempts : 0,
+              bestRank: typeof saved.bestRank === 'string' ? saved.bestRank : ``,
+              unitBestRates: saved.unitBestRates && typeof saved.unitBestRates === 'object' ? saved.unitBestRates : {}
+            };
+          }
+        }
+      } catch (err) {
+        // Fallback safely to default state
+      }
+    }
+
+    async function saveAppState() {
+      try {
+        localStorage.setItem(QUIZ_LS_KEY, JSON.stringify(appState));
+      } catch (err) {}
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        // Ignore persistence error silently in fallback preview
+      }
+    }
+
+    // =========================================================================
+    // 3. Web Audio API Chime Synthesizer (no external audio files)
+    // =========================================================================
+    function playFeedbackSound(isCorrect) {
+      if (!appState.soundEnabled) return;
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) {
+          audioCtx = new AudioContextClass();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        const now = audioCtx.currentTime;
+
+        if (isCorrect) {
+          // Bright "Pin-Pon!" chime (B5 -> G5 or E5 -> A5)
+          playTone(659.25, now, 0.11, `sine`, 0.14);
+          playTone(880.00, now + 0.10, 0.24, `sine`, 0.16);
+        } else {
+          // Gentle low tone
+          playTone(220.00, now, 0.16, `triangle`, 0.12);
+          playTone(196.00, now + 0.12, 0.22, `triangle`, 0.10);
+        }
+      } catch (err) {
+        // Audio blocked or unsupported
+      }
+    }
+
+    function playTone(freq, startTime, duration, type, volume) {
+      if (!audioCtx) return;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, startTime);
+      gain.gain.setValueAtTime(0.001, startTime);
+      gain.gain.exponentialRampToValueAtTime(volume, startTime + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(startTime);
+      osc.stop(startTime + duration + 0.02);
+    }
+
+    function toggleSound() {
+      appState.soundEnabled = !appState.soundEnabled;
+      renderSoundButton();
+      saveAppState();
+      if (appState.soundEnabled) {
+        playFeedbackSound(true);
+      }
+    }
+
+    function renderSoundButton() {
+      const btn = document.getElementById('sound-toggle-btn');
+      const label = document.getElementById('sound-label');
+      if (!btn || !label) return;
+      btn.setAttribute('aria-pressed', appState.soundEnabled ? 'true' : 'false');
+      label.textContent = appState.soundEnabled ? `効果音 ON` : `効果音 OFF`;
+    }
+
+    // =========================================================================
+    // 4. Visual Aids (Inline SVG & Structured HTML Tables using CSS tokens)
+    // =========================================================================
+    function renderVisualAid(visualId) {
+      if (!visualId) return ``;
+
+      if (visualId === `tcpip_layers`) {
+        return `
+          <div class="visual-aid">
+            <p class="visual-aid-caption">参考図：TCP/IP の4階層モデル</p>
+            <div style="display: grid; gap: var(--space-xs); max-width: 540px;">
+              <div style="background: var(--primary-container); color: var(--on-primary-container); padding: var(--space-sm) var(--space-md); border-radius: var(--rounded); display: flex; justify-content: space-between; font-weight: 700; font-size: 0.875rem;">
+                <span>④ アプリケーション層</span><span>HTTP / HTTPS / DNS / SMTP など</span>
+              </div>
+              <div style="background: var(--secondary-container); color: var(--on-secondary-container); padding: var(--space-sm) var(--space-md); border-radius: var(--rounded); display: flex; justify-content: space-between; font-weight: 700; font-size: 0.875rem;">
+                <span>③ トランスポート層</span><span>TCP / UDP（ここが問題！）</span>
+              </div>
+              <div style="background: var(--tertiary-container); color: var(--on-tertiary-container); padding: var(--space-sm) var(--space-md); border-radius: var(--rounded); display: flex; justify-content: space-between; font-weight: 700; font-size: 0.875rem;">
+                <span>② インターネット層</span><span>IP（経路選択・IPアドレス）</span>
+              </div>
+              <div style="background: var(--surface-container-low); color: var(--on-surface); padding: var(--space-sm) var(--space-md); border-radius: var(--rounded); display: flex; justify-content: space-between; font-weight: 700; font-size: 0.875rem;">
+                <span>① ネットワークインタフェース層</span><span>Ethernet / Wi-Fi など</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (visualId === `crypto_compare`) {
+        return `
+          <div class="visual-aid">
+            <p class="visual-aid-caption">図解：公開鍵暗号による暗号化通信の流れ（A → B）</p>
+            <svg viewBox="0 0 600 130" width="100%" style="max-width: 600px; height: auto; display: block;" aria-hidden="true">
+              <rect x="10" y="20" width="140" height="86" rx="14" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="2"></rect>
+              <text x="80" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">送信者 Aさん</text>
+              <text x="80" y="72" text-anchor="middle" font-size="12" fill="var(--on-surface-variant)">Bの公開鍵で</text>
+              <text x="80" y="90" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">暗号化 🔒</text>
+
+              <line x1="158" y1="63" x2="232" y2="63" stroke="var(--secondary)" stroke-width="3" stroke-linecap="round"></line>
+              <polygon points="232,57 244,63 232,69" fill="var(--secondary)"></polygon>
+
+              <rect x="248" y="28" width="110" height="70" rx="14" fill="var(--secondary-container)"></rect>
+              <text x="303" y="58" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-secondary-container)">暗号文</text>
+              <text x="303" y="78" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">盗聴されても安全</text>
+
+              <line x1="364" y1="63" x2="438" y2="63" stroke="var(--secondary)" stroke-width="3" stroke-linecap="round"></line>
+              <polygon points="438,57 450,63 438,69" fill="var(--secondary)"></polygon>
+
+              <rect x="454" y="20" width="136" height="86" rx="14" fill="var(--surface-container-low)" stroke="var(--positive)" stroke-width="2"></rect>
+              <text x="522" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">受信者 Bさん</text>
+              <text x="522" y="72" text-anchor="middle" font-size="12" fill="var(--on-surface-variant)">Bの秘密鍵で</text>
+              <text x="522" y="90" text-anchor="middle" font-size="12" font-weight="700" fill="var(--positive)">復号 🔓</text>
+            </svg>
+          </div>
+        `;
+      }
+
+      if (visualId === `rdb_join`) {
+        return `
+          <div class="visual-aid">
+            <p class="visual-aid-caption">関係データベースの表の例</p>
+            <div class="mini-tables-grid">
+              <div class="mini-table-wrap">
+                <p class="mini-table-title">【注文表】（主キー：注文ID）</p>
+                <table class="mini-table">
+                  <thead>
+                    <tr><th>注文ID</th><th>顧客名</th><th>商品ID</th><th>数量</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>1001</td><td>佐藤</td><td>P01</td><td>1</td></tr>
+                    <tr><td>1002</td><td>鈴木</td><td>P02</td><td>2</td></tr>
+                    <tr><td>1003</td><td>田中</td><td>P01</td><td>3</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="mini-table-wrap">
+                <p class="mini-table-title">【商品表】（主キー：商品ID）</p>
+                <table class="mini-table">
+                  <thead>
+                    <tr><th>商品ID</th><th>商品名</th><th>単価</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>P01</td><td>キーボード</td><td>4,500円</td></tr>
+                    <tr><td>P02</td><td>マウス</td><td>1,800円</td></tr>
+                    <tr><td>P03</td><td>USBメモリ</td><td>1,200円</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (visualId === `boxplot`) {
+        return `
+          <div class="visual-aid">
+            <p class="visual-aid-caption">図解：箱ひげ図の構造</p>
+            <svg viewBox="0 0 560 110" width="100%" style="max-width: 560px; height: auto; display: block;" aria-hidden="true">
+              <line x1="60" y1="50" x2="150" y2="50" stroke="var(--on-surface-variant)" stroke-width="2.5"></line>
+              <line x1="60" y1="36" x2="60" y2="64" stroke="var(--on-surface-variant)" stroke-width="2.5"></line>
+              <rect x="150" y="26" width="210" height="48" rx="8" fill="var(--tertiary-container)" stroke="var(--tertiary)" stroke-width="2.5"></rect>
+              <line x1="240" y1="26" x2="240" y2="74" stroke="var(--primary)" stroke-width="3.5"></line>
+              <line x1="360" y1="50" x2="490" y2="50" stroke="var(--on-surface-variant)" stroke-width="2.5"></line>
+              <line x1="490" y1="36" x2="490" y2="64" stroke="var(--on-surface-variant)" stroke-width="2.5"></line>
+              <text x="60" y="92" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-surface-variant)">最小値</text>
+              <text x="150" y="92" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-tertiary-container)">第1四分位数</text>
+              <text x="240" y="16" text-anchor="middle" font-size="11" font-weight="800" fill="var(--primary)">中央値(Q2)</text>
+              <text x="360" y="92" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-tertiary-container)">第3四分位数</text>
+              <text x="490" y="92" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-surface-variant)">最大値</text>
+            </svg>
+          </div>
+        `;
+      }
+
+      if (visualId === `spurious_corr`) {
+        return `
+          <div class="visual-aid">
+            <p class="visual-aid-caption">模式図：疑似相関（見かけ上の相関）と潜伏変数</p>
+            <svg viewBox="0 0 580 150" width="100%" style="max-width: 580px; height: auto; display: block;" aria-hidden="true">
+              <!-- Scatter Plot on Left -->
+              <rect x="12" y="12" width="180" height="126" rx="12" fill="var(--surface-container-low)"></rect>
+              <line x1="36" y1="118" x2="176" y2="118" stroke="var(--outline)" stroke-width="1.5"></line>
+              <line x1="36" y1="26" x2="36" y2="118" stroke="var(--outline)" stroke-width="1.5"></line>
+              <circle cx="52" cy="104" r="4" fill="var(--primary)"></circle>
+              <circle cx="68" cy="96" r="4" fill="var(--primary)"></circle>
+              <circle cx="84" cy="84" r="4" fill="var(--primary)"></circle>
+              <circle cx="102" cy="74" r="4" fill="var(--primary)"></circle>
+              <circle cx="116" cy="64" r="4" fill="var(--primary)"></circle>
+              <circle cx="134" cy="52" r="4" fill="var(--primary)"></circle>
+              <circle cx="152" cy="40" r="4" fill="var(--primary)"></circle>
+              <circle cx="164" cy="36" r="4" fill="var(--primary)"></circle>
+              <text x="106" y="133" text-anchor="middle" font-size="10" font-weight="700" fill="var(--on-surface-variant)">アイス売上 →</text>
+              <text x="24" y="72" text-anchor="middle" font-size="10" font-weight="700" fill="var(--on-surface-variant)" transform="rotate(-90 24 72)">水難事故</text>
+
+              <!-- Causal Structure on Right -->
+              <rect x="285" y="14" width="180" height="36" rx="18" fill="var(--warning-container)" stroke="var(--warning)" stroke-width="2"></rect>
+              <text x="375" y="36" text-anchor="middle" font-size="12" font-weight="800" fill="var(--warning)">潜伏変数：高い気温（夏）</text>
+
+              <line x1="335" y1="50" x2="290" y2="90" stroke="var(--warning)" stroke-width="2.5"></line>
+              <line x1="415" y1="50" x2="460" y2="90" stroke="var(--warning)" stroke-width="2.5"></line>
+
+              <rect x="215" y="92" width="130" height="38" rx="12" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="2"></rect>
+              <text x="280" y="115" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)">アイスの売上増</text>
+
+              <rect x="405" y="92" width="130" height="38" rx="12" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="2"></rect>
+              <text x="470" y="115" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)">水難事故の増加</text>
+
+              <line x1="348" y1="111" x2="402" y2="111" stroke="var(--outline)" stroke-width="2" stroke-dasharray="4 4"></line>
+              <text x="375" y="105" text-anchor="middle" font-size="10" font-weight="700" fill="var(--on-surface-variant)">因果なし</text>
+            </svg>
+          </div>
+        `;
+      }
+
+      return ``;
+    }
+
+    // =========================================================================
+    // 5. Navigation & View Rendering
+    // =========================================================================
+    function showView(viewId) {
+      const views = ['view-home', 'view-quiz', 'view-result'];
+      views.forEach(function (id) {
+        const el = document.getElementById(id);
+        if (el) {
+          if (id === viewId) {
+            el.classList.add('is-visible');
+          } else {
+            el.classList.remove('is-visible');
+          }
+        }
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateActiveNav(modeKey) {
+      const map = {
+        quick: 'nav-quick',
+        unit: 'nav-unit',
+        marathon: 'nav-marathon'
+      };
+      Object.keys(map).forEach(function (key) {
+        const el = document.getElementById(map[key]);
+        if (el) {
+          if (key === modeKey) {
+            el.classList.add('is-active');
+          } else {
+            el.classList.remove('is-active');
+          }
+        }
+      });
+    }
+
+    function goHome() {
+      updateActiveNav('');
+      renderHomeDashboard();
+      showView('view-home');
+    }
+
+    function focusUnitsSection() {
+      updateActiveNav('unit');
+      renderHomeDashboard();
+      showView('view-home');
+      setTimeout(function () {
+        const sec = document.getElementById('units-section');
+        if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 60);
+    }
+
+    function setMarathonOrder(order) {
+      appState.marathonOrder = order === 'shuffled' ? 'shuffled' : 'sequential';
+      renderMarathonToggle();
+      saveAppState();
+    }
+
+    function renderMarathonToggle() {
+      const seqBtn = document.getElementById('order-seq-btn');
+      const shufBtn = document.getElementById('order-shuf-btn');
+      if (!seqBtn || !shufBtn) return;
+      if (appState.marathonOrder === 'shuffled') {
+        seqBtn.classList.remove('is-active');
+        shufBtn.classList.add('is-active');
+      } else {
+        seqBtn.classList.add('is-active');
+        shufBtn.classList.remove('is-active');
+      }
+    }
+
+    function renderHomeDashboard() {
+      const masteredCount = appState.masteredIds.length;
+      const totalQuestions = QUESTIONS.length;
+
+      const masteredPill = document.getElementById('mastered-pill');
+      const kpiMastered = document.getElementById('kpi-mastered');
+      const kpiAttempts = document.getElementById('kpi-attempts');
+      const kpiBestRank = document.getElementById('kpi-best-rank');
+      const statusMsg = document.getElementById('status-message');
+      const retryMissedBtn = document.getElementById('home-retry-missed-btn');
+
+      if (masteredPill) masteredPill.textContent = `クリア ${masteredCount} / ${totalQuestions}問`;
+      if (kpiMastered) kpiMastered.textContent = `${masteredCount}問`;
+      if (kpiAttempts) kpiAttempts.textContent = `${appState.totalAttempts}回`;
+      if (kpiBestRank) kpiBestRank.textContent = appState.bestRank ? `${appState.bestRank}ランク` : `—`;
+
+      if (statusMsg) {
+        if (appState.totalAttempts === 0) {
+          statusMsg.textContent = `まだ記録がありません。まずは「クイック10問」または気になる単元からスタートしてみましょう！`;
+        } else if (masteredCount === totalQuestions) {
+          statusMsg.textContent = `全45問を1回以上クリアしました！定期考査・共通テスト本番に向けて総仕上げを続けよう！`;
+        } else {
+          const pct = Math.round((masteredCount / totalQuestions) * 100);
+          statusMsg.textContent = `第4章の達成率は ${pct}% です。残りの問題や苦手単元をつぶして全問クリアを目指そう！`;
+        }
+      }
+
+      if (retryMissedBtn) {
+        if (appState.missedIds.length > 0) {
+          retryMissedBtn.style.display = 'inline-flex';
+          retryMissedBtn.textContent = `苦手問題を復習する（${appState.missedIds.length}問）`;
+        } else {
+          retryMissedBtn.style.display = 'none';
+        }
+      }
+
+      // Render 5 unit cards
+      const unitsGrid = document.getElementById('units-grid');
+      if (unitsGrid) {
+        unitsGrid.innerHTML = UNIT_META.map(function (unit) {
+          const unitQs = QUESTIONS.filter(function (q) { return q.unit === unit.id; });
+          const unitMastered = unitQs.filter(function (q) { return appState.masteredIds.includes(q.id); }).length;
+          const pct = Math.round((unitMastered / unitQs.length) * 100);
+          const bestRate = typeof appState.unitBestRates[unit.id] === 'number' ? `${appState.unitBestRates[unit.id]}%` : `未挑戦`;
+          const fillClass = unit.accent === 'sky' ? '' : (unit.accent === 'grape' ? 'is-grape' : 'is-pink');
+          const topicsHtml = unit.topics.map(function (t) {
+            return `<span class="topic-chip">${t}</span>`;
+          }).join('');
+
+          return `
+            <article class="unit-card">
+              <div class="unit-top">
+                <div class="unit-header">
+                  <div style="display: flex; align-items: center; gap: var(--space-sm);">
+                    <span class="unit-code">${unit.id}</span>
+                    <span class="badge badge-grape">${unit.range}</span>
+                  </div>
+                  <span class="badge ${pct === 100 ? 'badge-positive' : 'badge-sky'}">最高 ${bestRate}</span>
+                </div>
+                <h3 class="unit-title">${unit.title}</h3>
+                <div class="unit-topics">${topicsHtml}</div>
+              </div>
+              <div style="display: grid; gap: var(--space-md);">
+                <div class="unit-progress-wrap">
+                  <div class="unit-progress-meta">
+                    <span>クリア状況</span>
+                    <span>${unitMastered} / ${unitQs.length}問 (${pct}%)</span>
+                  </div>
+                  <div class="progress-track">
+                    <div class="progress-fill ${pct === 100 ? 'is-positive' : fillClass}" style="width: ${pct}%;"></div>
+                  </div>
+                </div>
+                <button type="button" class="btn btn-primary" onclick="startUnitMode('${unit.id}')">
+                  単元${unit.id}を解く（${unitQs.length}問）
+                </button>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      renderMarathonToggle();
+      renderSoundButton();
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `もう一度押すと記録を初期化します`;
+        setTimeout(function () {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.textContent = `学習記録をリセット`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = `学習記録をリセット`;
+      const keepSound = appState.soundEnabled;
+      const keepOrder = appState.marathonOrder;
+      appState = cloneState(DEFAULT_STATE);
+      appState.soundEnabled = keepSound;
+      appState.marathonOrder = keepOrder;
+      saveAppState();
+      renderHomeDashboard();
+    }
+
+    // =========================================================================
+    // 6. Quiz Engine
+    // =========================================================================
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const temp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = temp;
+      }
+      return copy;
+    }
+
+    function startQuickMode() {
+      updateActiveNav('quick');
+      // Pick 2 from each of the 5 units so it is always balanced across Chapter 4!
+      let picked = [];
+      UNIT_META.forEach(function (u) {
+        const pool = shuffleArray(QUESTIONS.filter(function (q) { return q.unit === u.id; }));
+        picked = picked.concat(pool.slice(0, 2));
+      });
+      beginSession({
+        mode: `quick`,
+        unitId: null,
+        modeLabel: `クイック10問モード`,
+        questions: shuffleArray(picked)
+      });
+    }
+
+    function startUnitMode(unitId) {
+      const meta = UNIT_META.find(function (u) { return u.id === unitId; });
+      if (!meta) return;
+      updateActiveNav('unit');
+      const pool = QUESTIONS.filter(function (q) { return q.unit === unitId; });
+      beginSession({
+        mode: `unit`,
+        unitId: unitId,
+        modeLabel: `単元${meta.id}：${meta.title}`,
+        questions: pool
+      });
+    }
+
+    function startMarathonMode() {
+      updateActiveNav('marathon');
+      const pool = appState.marathonOrder === 'shuffled' ? shuffleArray(QUESTIONS) : QUESTIONS.slice();
+      beginSession({
+        mode: `marathon`,
+        unitId: null,
+        modeLabel: appState.marathonOrder === 'shuffled' ? `全問マラソン（シャッフル）` : `全問マラソン（単元順）`,
+        questions: pool
+      });
+    }
+
+    function startStoredMissedMode() {
+      const pool = QUESTIONS.filter(function (q) { return appState.missedIds.includes(q.id); });
+      if (pool.length === 0) return;
+      updateActiveNav('');
+      beginSession({
+        mode: `retry`,
+        unitId: null,
+        modeLabel: `苦手問題の復習（${pool.length}問）`,
+        questions: shuffleArray(pool)
+      });
+    }
+
+
+    function shuffleQuestionChoices(q) {
+      if (!q || !Array.isArray(q.options) || q.options.length <= 2) return q;
+      const indexed = q.options.map(function (text, i) { return { text: text, isCorrect: i === q.correctIndex }; });
+      const shuffled = shuffleArray(indexed);
+      return Object.assign({}, q, {
+        options: shuffled.map(function (item) { return item.text; }),
+        correctIndex: shuffled.findIndex(function (item) { return item.isCorrect; })
+      });
+    }
+
+    function beginSession(config) {
+      currentSession = {
+        mode: config.mode,
+        unitId: config.unitId,
+        modeLabel: config.modeLabel,
+        questions: config.questions.map(shuffleQuestionChoices),
+        currentIndex: 0,
+        answers: [],
+        streak: 0,
+        maxStreak: 0,
+        answeredCurrent: false
+      };
+      showView('view-quiz');
+      renderCurrentQuestion();
+    }
+
+    function renderCurrentQuestion() {
+      const total = currentSession.questions.length;
+      const idx = currentSession.currentIndex;
+      const q = currentSession.questions[idx];
+      if (!q) return;
+
+      currentSession.answeredCurrent = false;
+
+      // Top bar stats
+      const modeBadge = document.getElementById('quiz-mode-badge');
+      const counterBadge = document.getElementById('quiz-counter-badge');
+      const scoreBadge = document.getElementById('quiz-score-badge');
+      const streakBadge = document.getElementById('quiz-streak-badge');
+      const progressBar = document.getElementById('quiz-progressbar');
+      const progressFill = document.getElementById('quiz-progress-fill');
+
+      const correctSoFar = currentSession.answers.filter(function (a) { return a.isCorrect; }).length;
+      if (modeBadge) modeBadge.textContent = currentSession.modeLabel;
+      if (counterBadge) counterBadge.textContent = `第 ${idx + 1} 問 / 全 ${total} 問`;
+      if (scoreBadge) scoreBadge.textContent = `正解 ${correctSoFar}問`;
+
+      if (streakBadge) {
+        if (currentSession.streak >= 2) {
+          streakBadge.style.display = 'inline-flex';
+          streakBadge.textContent = `${currentSession.streak}連続正解中！`;
+        } else {
+          streakBadge.style.display = 'none';
+        }
+      }
+
+      const progressPct = Math.round((idx / total) * 100);
+      if (progressBar) progressBar.setAttribute('aria-valuenow', String(progressPct));
+      if (progressFill) progressFill.style.width = `${progressPct}%`;
+
+      // Question card details
+      const unitTag = document.getElementById('q-unit-tag');
+      const topicTag = document.getElementById('q-topic-tag');
+      const examTag = document.getElementById('q-exam-tag');
+      const idLabel = document.getElementById('q-id-label');
+      const promptEl = document.getElementById('q-prompt');
+      const visualContainer = document.getElementById('q-visual-container');
+      const expVisualContainer = document.getElementById('exp-visual-container');
+      const optionsList = document.getElementById('options-list');
+      const expBox = document.getElementById('explanation-box');
+
+      if (unitTag) unitTag.textContent = `単元${q.unit}｜${q.unitLabel}`;
+      if (topicTag) topicTag.textContent = q.topic;
+      if (examTag) {
+        if (q.examTag) {
+          examTag.style.display = 'inline-flex';
+          examTag.textContent = q.examTag;
+        } else {
+          examTag.style.display = 'none';
+        }
+      }
+      if (idLabel) idLabel.textContent = `ID: ${q.id}`;
+      if (promptEl) promptEl.textContent = q.prompt;
+
+      // Show data table / boxplot inside question for questions where visual is part of the prompt;
+      // Show crypto/spurious diagrams inside explanation so it doesn't spoil the answer!
+      const promptVisuals = [`rdb_join`, `boxplot`, `tcpip_layers`];
+      if (visualContainer) {
+        if (q.visualId && promptVisuals.includes(q.visualId)) {
+          visualContainer.innerHTML = renderVisualAid(q.visualId);
+        } else {
+          visualContainer.innerHTML = ``;
+        }
+      }
+      if (expVisualContainer) {
+        if (q.visualId && !promptVisuals.includes(q.visualId)) {
+          expVisualContainer.innerHTML = renderVisualAid(q.visualId);
+        } else {
+          expVisualContainer.innerHTML = ``;
+        }
+      }
+
+      if (expBox) {
+        expBox.classList.remove('is-visible', 'is-correct', 'is-wrong');
+      }
+
+      if (optionsList) {
+        optionsList.innerHTML = q.options.map(function (optText, optIdx) {
+          return `
+            <button type="button" class="option-btn" data-index="${optIdx}" onclick="selectOption(${optIdx})">
+              <span class="option-left">
+                <span class="option-num">${optIdx + 1}</span>
+                <span>${optText}</span>
+              </span>
+              <span class="option-status-badge"></span>
+            </button>
+          `;
+        }).join('');
+      }
+    }
+
+    function selectOption(selectedIndex) {
+      if (currentSession.answeredCurrent) return;
+      const q = currentSession.questions[currentSession.currentIndex];
+      if (!q) return;
+
+      currentSession.answeredCurrent = true;
+      const isCorrect = selectedIndex === q.correctIndex;
+
+      if (isCorrect) {
+        currentSession.streak += 1;
+        if (currentSession.streak > currentSession.maxStreak) {
+          currentSession.maxStreak = currentSession.streak;
+        }
+      } else {
+        currentSession.streak = 0;
+      }
+
+      currentSession.answers.push({
+        questionId: q.id,
+        unit: q.unit,
+        selectedIndex: selectedIndex,
+        correctIndex: q.correctIndex,
+        isCorrect: isCorrect
+      });
+
+      // Update persistent progress immediately
+      appState.totalAttempts += 1;
+      if (isCorrect) {
+        if (!appState.masteredIds.includes(q.id)) {
+          appState.masteredIds.push(q.id);
+        }
+        appState.missedIds = appState.missedIds.filter(function (id) { return id !== q.id; });
+      } else {
+        if (!appState.missedIds.includes(q.id)) {
+          appState.missedIds.push(q.id);
+        }
+      }
+      saveAppState();
+
+      // Play sound feedback
+      playFeedbackSound(isCorrect);
+
+      // Update option button states
+      const optionBtns = document.querySelectorAll('#options-list .option-btn');
+      optionBtns.forEach(function (btn, idx) {
+        btn.disabled = true;
+        const badge = btn.querySelector('.option-status-badge');
+        if (idx === q.correctIndex) {
+          btn.classList.add('is-correct');
+          if (badge) badge.textContent = isCorrect ? `正解！` : `ここが正解`;
+        } else if (idx === selectedIndex && !isCorrect) {
+          btn.classList.add('is-wrong');
+          if (badge) badge.textContent = `不正解`;
+        } else {
+          btn.classList.add('is-dimmed');
+        }
+      });
+
+      // Update top bar score & progress immediately
+      const total = currentSession.questions.length;
+      const answeredCount = currentSession.answers.length;
+      const correctSoFar = currentSession.answers.filter(function (a) { return a.isCorrect; }).length;
+      const scoreBadge = document.getElementById('quiz-score-badge');
+      const streakBadge = document.getElementById('quiz-streak-badge');
+      const progressBar = document.getElementById('quiz-progressbar');
+      const progressFill = document.getElementById('quiz-progress-fill');
+
+      if (scoreBadge) scoreBadge.textContent = `正解 ${correctSoFar}問`;
+      if (streakBadge) {
+        if (currentSession.streak >= 2) {
+          streakBadge.style.display = 'inline-flex';
+          streakBadge.textContent = `${currentSession.streak}連続正解中！`;
+        } else {
+          streakBadge.style.display = 'none';
+        }
+      }
+      const pct = Math.round((answeredCount / total) * 100);
+      if (progressBar) progressBar.setAttribute('aria-valuenow', String(pct));
+      if (progressFill) progressFill.style.width = `${pct}%`;
+
+      // Show explanation card
+      const expBox = document.getElementById('explanation-box');
+      const expVerdict = document.getElementById('exp-verdict');
+      const expKeyword = document.getElementById('exp-keyword-badge');
+      const expText = document.getElementById('exp-text');
+      const expTipTitle = document.getElementById('exp-tip-title');
+      const expTipText = document.getElementById('exp-tip-text');
+      const nextBtn = document.getElementById('next-question-btn');
+
+      if (expBox) {
+        expBox.classList.remove('is-correct', 'is-wrong');
+        expBox.classList.add('is-visible', isCorrect ? 'is-correct' : 'is-wrong');
+      }
+      if (expVerdict) {
+        expVerdict.textContent = isCorrect ? `○ 正解！よくできました！` : `× 惜しい！ここでしっかり押さえよう`;
+      }
+      if (expKeyword) expKeyword.textContent = q.keyword;
+      if (expText) expText.textContent = q.explanation;
+      if (expTipTitle) expTipTitle.textContent = q.tipTitle || `テストに出るポイント`;
+      if (expTipText) expTipText.textContent = q.tipText || ``;
+
+      const isLast = currentSession.currentIndex >= total - 1;
+      if (nextBtn) {
+        nextBtn.textContent = isLast ? `結果画面を見る` : `次の問題へ`;
+        nextBtn.focus({ preventScroll: true });
+      }
+    }
+
+    function nextQuestion() {
+      if (!currentSession.answeredCurrent) return;
+      if (currentSession.currentIndex < currentSession.questions.length - 1) {
+        currentSession.currentIndex += 1;
+        renderCurrentQuestion();
+        const card = document.getElementById('quiz-card');
+        if (card) card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      } else {
+        finishSession();
+      }
+    }
+
+    // =========================================================================
+    // 7. Results & Review
+    // =========================================================================
+    function computeRank(rate) {
+      if (rate >= 90) {
+        return {
+          letter: `S`,
+          cls: `rank-s`,
+          title: `Sランク達成！第4章マスター！`,
+          advice: `圧倒的な理解度です！この調子なら定期考査も共通テスト本番も自信を持って挑めます。`
+        };
+      }
+      if (rate >= 75) {
+        return {
+          letter: `A`,
+          cls: `rank-a`,
+          title: `Aランク！合格ライン突破！`,
+          advice: `基礎から応用までよく身についています。間違えた問題だけ再挑戦してSランクを確実なものにしよう！`
+        };
+      }
+      if (rate >= 55) {
+        return {
+          letter: `B`,
+          cls: `rank-b`,
+          title: `Bランク！あと一歩でハイスコア！`,
+          advice: `基本は理解できています。ひっかけポイントや紛らわしい用語を「間違えた問題だけ再挑戦」で確認しましょう。`
+        };
+      }
+      return {
+        letter: `C`,
+        cls: `rank-c`,
+        title: `Cランク！ここからが伸びしろ！`,
+        advice: `まずは苦手だった単元を「単元別集中モード」で1つずつ固めるのが一番の近道です！`
+      };
+    }
+
+    function rankOrderValue(letter) {
+      const order = { S: 4, A: 3, B: 2, C: 1 };
+      return order[letter] || 0;
+    }
+
+    function finishSession() {
+      const total = currentSession.questions.length;
+      const correctCount = currentSession.answers.filter(function (a) { return a.isCorrect; }).length;
+      const rate = total > 0 ? Math.round((correctCount / total) * 100) : 0;
+      const rank = computeRank(rate);
+
+      // Update best rank & unit best rate
+      if (rankOrderValue(rank.letter) > rankOrderValue(appState.bestRank)) {
+        appState.bestRank = rank.letter;
+      }
+      if (currentSession.mode === 'unit' && currentSession.unitId) {
+        const prev = appState.unitBestRates[currentSession.unitId] || 0;
+        if (rate > prev) {
+          appState.unitBestRates[currentSession.unitId] = rate;
+        }
+      }
+      saveAppState();
+
+      // Render result hero
+      const rankCircle = document.getElementById('result-rank-circle');
+      const rankLetter = document.getElementById('result-rank-letter');
+      const modeBadge = document.getElementById('result-mode-badge');
+      const perfectBadge = document.getElementById('result-perfect-badge');
+      const titleEl = document.getElementById('result-title');
+      const adviceEl = document.getElementById('result-advice');
+      const scoreVal = document.getElementById('result-score-val');
+      const rateVal = document.getElementById('result-rate-val');
+      const streakVal = document.getElementById('result-streak-val');
+      const retryWrongBtn = document.getElementById('retry-wrong-btn');
+
+      if (rankCircle) {
+        rankCircle.className = `rank-badge-circle ${rank.cls}`;
+      }
+      if (rankLetter) rankLetter.textContent = rank.letter;
+      if (modeBadge) modeBadge.textContent = currentSession.modeLabel;
+      if (perfectBadge) perfectBadge.style.display = correctCount === total ? 'inline-flex' : 'none';
+      if (titleEl) titleEl.textContent = rank.title;
+      if (adviceEl) adviceEl.textContent = rank.advice;
+      if (scoreVal) scoreVal.textContent = `${correctCount} / ${total}`;
+      if (rateVal) rateVal.textContent = `${rate}%`;
+      if (streakVal) streakVal.textContent = `${currentSession.maxStreak}問`;
+
+      const wrongCount = total - correctCount;
+      if (retryWrongBtn) {
+        if (wrongCount > 0) {
+          retryWrongBtn.style.display = 'inline-flex';
+          retryWrongBtn.textContent = `間違えた問題だけ再挑戦（${wrongCount}問）`;
+        } else {
+          retryWrongBtn.style.display = 'none';
+        }
+      }
+
+      // Render category breakdown
+      const breakdownList = document.getElementById('result-breakdown-list');
+      if (breakdownList) {
+        const breakdownHtml = UNIT_META.map(function (unit) {
+          const unitAns = currentSession.answers.filter(function (a) { return a.unit === unit.id; });
+          if (unitAns.length === 0) return ``;
+          const unitOk = unitAns.filter(function (a) { return a.isCorrect; }).length;
+          const unitPct = Math.round((unitOk / unitAns.length) * 100);
+          return `
+            <div class="breakdown-item">
+              <div class="breakdown-meta">
+                <span>単元${unit.id}：${unit.title}</span>
+                <span>${unitOk} / ${unitAns.length}問 (${unitPct}%)</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill ${unitPct >= 80 ? 'is-positive' : 'is-pink'}" style="width: ${unitPct}%;"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+        breakdownList.innerHTML = breakdownHtml;
+      }
+
+      // Default review filter: show wrong if any, else all
+      reviewFilter = wrongCount > 0 ? 'wrong' : 'all';
+      renderReviewFilterButtons();
+      renderReviewList();
+
+      showView('view-result');
+    }
+
+    function setReviewFilter(mode) {
+      reviewFilter = mode === 'wrong' ? 'wrong' : 'all';
+      renderReviewFilterButtons();
+      renderReviewList();
+    }
+
+    function renderReviewFilterButtons() {
+      const allBtn = document.getElementById('filter-all-btn');
+      const wrongBtn = document.getElementById('filter-wrong-btn');
+      if (!allBtn || !wrongBtn) return;
+      if (reviewFilter === 'wrong') {
+        allBtn.classList.remove('is-active');
+        wrongBtn.classList.add('is-active');
+      } else {
+        allBtn.classList.add('is-active');
+        wrongBtn.classList.remove('is-active');
+      }
+    }
+
+    function renderReviewList() {
+      const listEl = document.getElementById('review-list');
+      if (!listEl) return;
+
+      const items = currentSession.answers.filter(function (ans) {
+        return reviewFilter === 'wrong' ? !ans.isCorrect : true;
+      });
+
+      if (items.length === 0) {
+        listEl.innerHTML = `
+          <div class="review-item">
+            <p class="review-q" style="color: var(--positive);">間違えた問題はありません！すばらしい成績です！</p>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = items.map(function (ans, idx) {
+        const q = currentSession.questions.find(function (item) { return item.id === ans.questionId; });
+        if (!q) return ``;
+        const userChoiceText = q.options[ans.selectedIndex] || ``;
+        const correctChoiceText = q.options[ans.correctIndex] || ``;
+        return `
+          <div class="review-item">
+            <div class="review-item-head">
+              <div style="display: flex; flex-wrap: wrap; gap: var(--space-xs); align-items: center;">
+                <span class="badge ${ans.isCorrect ? 'badge-positive' : 'badge-error'}">
+                  ${ans.isCorrect ? '○ 正解' : '× 不正解'}
+                </span>
+                <span class="badge badge-sky">単元${q.unit}｜${q.topic}</span>
+              </div>
+              <span class="q-number-label">ID: ${q.id}</span>
+            </div>
+            <p class="review-q">${q.prompt}</p>
+            <div class="review-answers">
+              <span><strong>あなたの解答：</strong>${userChoiceText}</span>
+              ${!ans.isCorrect ? `<span style="color: var(--positive);"><strong>正解：</strong>${correctChoiceText}</span>` : ''}
+            </div>
+            <p class="review-exp"><strong>解説：</strong>${q.explanation}</p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function retryWrongQuestions() {
+      const wrongIds = currentSession.answers
+        .filter(function (a) { return !a.isCorrect; })
+        .map(function (a) { return a.questionId; });
+      const wrongPool = currentSession.questions.filter(function (q) {
+        return wrongIds.includes(q.id);
+      });
+      if (wrongPool.length === 0) return;
+
+      beginSession({
+        mode: `retry`,
+        unitId: currentSession.unitId,
+        modeLabel: `間違えた問題に再挑戦（${wrongPool.length}問）`,
+        questions: shuffleArray(wrongPool)
+      });
+    }
+
+    function retrySameMode() {
+      if (currentSession.mode === 'quick') {
+        startQuickMode();
+      } else if (currentSession.mode === 'unit' && currentSession.unitId) {
+        startUnitMode(currentSession.unitId);
+      } else if (currentSession.mode === 'marathon') {
+        startMarathonMode();
+      } else {
+        beginSession({
+          mode: currentSession.mode,
+          unitId: currentSession.unitId,
+          modeLabel: currentSession.modeLabel,
+          questions: shuffleArray(currentSession.questions)
+        });
+      }
+    }
+
+    // =========================================================================
+    // 8. Keyboard Shortcuts (1-4 to pick option, Enter to advance)
+    // =========================================================================
+    document.addEventListener('keydown', function (e) {
+      const quizView = document.getElementById('view-quiz');
+      if (!quizView || !quizView.classList.contains('is-visible')) return;
+
+      if (!currentSession.answeredCurrent) {
+        if (e.key === '1' || e.key === '2' || e.key === '3' || e.key === '4') {
+          const idx = Number(e.key) - 1;
+          selectOption(idx);
+        }
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        nextQuestion();
+      }
+    });
+
+    // =========================================================================
+    // 9. Initialization
+    // =========================================================================
+    async function initApp() {
+      await loadAppState();
+      renderHomeDashboard();
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
