@@ -1,0 +1,2750 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="vitals">
+  <title>情報Ⅰ｜第4章 36-37：データベースとデータの活用</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Clean white + fresh cyan-emerald washes) */
+      --background: #ffffff;
+      --surface-container-low: #f0fdfa;
+      --surface-container: #e6f7f5;
+      --surface-container-high: #ccf0eb;
+      --surface-cyan-soft: #ecfeff;
+      --surface-slate: #f8fafc;
+
+      /* Text */
+      --on-surface: #0f172a;
+      --on-surface-variant: #334155;
+      --on-surface-muted: #475569;
+
+      /* Rules */
+      --outline: #64748b;
+      --outline-variant: #cbd5e1;
+      --outline-soft: #e2e8f0;
+
+      /* Accents: Emerald & Cyan with WCAG AA text contrast */
+      --primary: #0e7490;               /* cyan-700: 5.3:1 on white */
+      --primary-bright: #06b6d4;        /* cyan-500: borders, bars, strokes */
+      --on-primary: #ffffff;
+      --primary-container: #cffafe;
+      --on-primary-container: #155e75;  /* cyan-800 */
+
+      --secondary: #065f46;             /* emerald-800 */
+      --tertiary: #047857;              /* emerald-700: 5.4:1 on white */
+      --emerald-bright: #10b981;        /* emerald-500: status bars, badges */
+      --emerald-container: #d1fae5;
+
+      --accent-amber: #b45309;          /* amber-700: 5.0:1 on white */
+      --accent-amber-bright: #f59e0b;
+      --accent-amber-bg: #fef3c7;
+
+      --error: #be123c;                 /* rose-700: 6.1:1 on white */
+      --error-bright: #f43f5e;
+      --error-bg: #ffe4e6;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #047857;
+      --warning: #b45309;
+      --focus: #0e7490;
+
+      /* Data series */
+      --data-1: #0e7490;
+      --data-2: #047857;
+      --data-3: #b45309;
+      --data-4: #4f46e5;
+      --data-context: #94a3b8;
+
+      /* Fonts */
+      --font-headline: 'Noto Sans JP', 'Figtree', sans-serif;
+      --font-body: 'Noto Sans JP', sans-serif;
+      --font-label: 'Noto Sans JP', 'JetBrains Mono', monospace;
+      --font-mono: 'JetBrains Mono', 'Noto Sans JP', monospace;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(1.85rem, 1.35rem + 2.1vw, 2.85rem);
+      --headline-size: clamp(1.4rem, 1.15rem + 1vw, 1.95rem);
+      --subhead-size: clamp(1.1rem, 1rem + 0.45vw, 1.32rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 0.875rem;
+      --rounded-xl: 1.125rem;
+      --rounded-full: 9999px;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+
+      /* Style effects */
+      --top-bar: 6px solid var(--emerald-bright);
+      --status-bar-width: 4px;
+      --card-border: 1px solid var(--outline-soft);
+      --card-lift: 0 1px 3px rgb(15 23 42 / 0.05), 0 8px 20px rgb(14 116 144 / 0.06);
+      --focus-ring: 0 0 0 3px var(--primary-container);
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-shell {
+      border-top: var(--top-bar);
+      min-height: 100vh;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Hero Header */
+    .hero-header {
+      background: linear-gradient(135deg, var(--surface-container-low) 0%, var(--surface-cyan-soft) 100%);
+      border-bottom: 1px solid var(--outline-soft);
+      padding: var(--space-xl) var(--space-lg) var(--space-lg);
+    }
+    .hero-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .hero-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .course-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background-color: var(--tertiary);
+      color: var(--on-primary);
+      letter-spacing: 0.02em;
+    }
+    .progress-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      color: var(--on-surface-variant);
+    }
+    .progress-pill strong {
+      color: var(--tertiary);
+      font-family: var(--font-mono);
+    }
+
+    .hero-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .hero-title .accent-word {
+      color: var(--primary);
+    }
+    .hero-lede {
+      font-size: clamp(1rem, 0.96rem + 0.3vw, 1.125rem);
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: var(--space-sm) 0 0;
+    }
+
+    /* Smooth Scroll Nav */
+    .section-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-soft);
+    }
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      font-size: var(--label-size);
+      font-weight: 700;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .nav-link:hover {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+      transform: translateY(-1px);
+    }
+    .nav-link.nav-lab {
+      border-color: var(--emerald-bright);
+      color: var(--secondary);
+      background-color: var(--emerald-container);
+    }
+    .nav-link.nav-lab:hover {
+      background-color: var(--tertiary);
+      color: var(--on-primary);
+    }
+
+    /* Sections */
+    .lesson-section {
+      scroll-margin-top: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .section-header {
+      display: grid;
+      gap: var(--space-xs);
+      border-bottom: 2px solid var(--surface-container-high);
+      padding-bottom: var(--space-sm);
+    }
+    .section-kicker {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 800;
+      line-height: 1.2;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .section-intro {
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: 0;
+    }
+
+    /* Grids */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Status Accent Bar Cards (Vitals signature) */
+    .status-card {
+      background-color: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary-bright);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--card-lift);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+    .status-card[data-status="ok"] { border-left-color: var(--emerald-bright); }
+    .status-card[data-status="warn"] { border-left-color: var(--accent-amber-bright); }
+    .status-card[data-status="alert"] { border-left-color: var(--error-bright); }
+
+    .card-title-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .card-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: var(--rounded);
+      background-color: var(--surface-container-low);
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+    .status-card[data-status="ok"] .card-icon {
+      background-color: var(--emerald-container);
+      color: var(--tertiary);
+    }
+    .status-card[data-status="warn"] .card-icon {
+      background-color: var(--accent-amber-bg);
+      color: var(--accent-amber);
+    }
+    .status-card[data-status="alert"] .card-icon {
+      background-color: var(--error-bg);
+      color: var(--error);
+    }
+
+    /* Chips */
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      background-color: var(--emerald-container);
+      color: var(--secondary);
+      white-space: nowrap;
+    }
+    .chip[data-status="info"] {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .chip[data-status="warn"] {
+      background-color: var(--accent-amber-bg);
+      color: var(--accent-amber);
+    }
+    .chip[data-status="alert"] {
+      background-color: var(--error-bg);
+      color: var(--error);
+    }
+
+    /* Callouts */
+    .callout {
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--surface-container-high);
+      border-left: var(--status-bar-width) solid var(--tertiary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .callout.callout-cyan {
+      background-color: var(--surface-cyan-soft);
+      border-color: var(--primary-container);
+      border-left-color: var(--primary);
+    }
+    .callout-heading {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-weight: 700;
+      color: var(--secondary);
+    }
+    .callout.callout-cyan .callout-heading {
+      color: var(--on-primary-container);
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      background-color: var(--background);
+      box-shadow: var(--card-lift);
+    }
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    table.data-table th {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 2px solid var(--surface-container-high);
+      white-space: nowrap;
+    }
+    table.data-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-soft);
+      color: var(--on-surface);
+      vertical-align: middle;
+    }
+    table.data-table tr:last-child td {
+      border-bottom: none;
+    }
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Interactive Segmented Buttons / Tabs inside sections */
+    .segment-bar {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      background-color: var(--surface-slate);
+      border: 1px solid var(--outline-soft);
+      padding: var(--space-xs);
+      border-radius: var(--rounded);
+    }
+    .seg-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: none;
+      border-radius: calc(var(--rounded) - 2px);
+      background-color: transparent;
+      color: var(--on-surface-variant);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .seg-btn:hover {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .seg-btn[aria-pressed="true"] {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--card-lift);
+    }
+
+    /* Interactive RDB Anatomy Table */
+    .rdb-anatomy-panel {
+      background-color: var(--surface-slate);
+      border: var(--card-border);
+      border-radius: var(--rounded-xl);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .rdb-term-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .term-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-variant);
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .term-btn:hover {
+      border-color: var(--primary);
+      background-color: var(--surface-cyan-soft);
+    }
+    .term-btn[aria-pressed="true"] {
+      background-color: var(--tertiary);
+      border-color: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .anatomy-table {
+      transition: box-shadow var(--dur-short) var(--ease-out);
+    }
+    .anatomy-table.hl-table {
+      box-shadow: 0 0 0 3px var(--emerald-bright);
+    }
+    .anatomy-table .hl-row td {
+      background-color: var(--emerald-container);
+      font-weight: 700;
+    }
+    .anatomy-table .hl-col {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 700;
+    }
+    .anatomy-table .hl-cell {
+      background-color: var(--accent-amber-bg);
+      color: var(--accent-amber);
+      font-weight: 800;
+      box-shadow: inset 0 0 0 2px var(--accent-amber-bright);
+    }
+
+    /* Model Diagram Container */
+    .model-showcase {
+      background-color: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-xl);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .model-svg-box {
+      background-color: var(--surface-slate);
+      border: 1px solid var(--outline-soft);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 220px;
+    }
+    .model-svg-box svg {
+      width: 100%;
+      max-width: 480px;
+      height: auto;
+    }
+
+    /* Key Badges (PK / FK) */
+    .key-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: var(--rounded-full);
+      vertical-align: middle;
+    }
+    .key-tag.pk {
+      background-color: var(--accent-amber-bg);
+      color: var(--accent-amber);
+      border: 1px solid var(--accent-amber-bright);
+    }
+    .key-tag.fk {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--primary-bright);
+    }
+
+    /* Lab Containers */
+    .lab-card {
+      background-color: var(--background);
+      border: 2px solid var(--surface-container-high);
+      border-radius: var(--rounded-xl);
+      box-shadow: var(--card-lift);
+      overflow: hidden;
+      display: grid;
+    }
+    .lab-header {
+      background: linear-gradient(90deg, var(--surface-container-low), var(--surface-cyan-soft));
+      padding: var(--space-md) var(--space-lg);
+      border-bottom: 1px solid var(--outline-soft);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .lab-title-group {
+      display: grid;
+      gap: 2px;
+    }
+    .lab-badge {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--tertiary);
+    }
+    .lab-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 800;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .lab-body {
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .lab-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Buttons */
+    .btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-lg);
+      border-radius: var(--rounded);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn:active:not(:disabled) { transform: scale(0.98); }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--on-primary-container);
+    }
+    .btn-emerald {
+      background-color: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .btn-emerald:hover:not(:disabled) {
+      background-color: var(--secondary);
+    }
+    .btn-outline {
+      background-color: var(--background);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-outline:hover:not(:disabled) {
+      background-color: var(--surface-cyan-soft);
+    }
+    .btn-ghost {
+      background-color: var(--surface-slate);
+      color: var(--on-surface-variant);
+      border-color: var(--outline-variant);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    /* Lab 01 Join Visualizer specifics */
+    .join-source-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: start;
+    }
+    .mini-db-box {
+      border: 1px solid var(--outline-soft);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+      background-color: var(--background);
+    }
+    .mini-db-head {
+      background-color: var(--surface-slate);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .join-row-active td {
+      background-color: var(--emerald-container);
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+    .join-row-dim td {
+      opacity: 0.45;
+      transition: opacity var(--dur-short) var(--ease-out);
+    }
+    .join-key-cell {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--on-primary-container);
+    }
+    .join-result-panel {
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--surface-container-high);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .join-row-enter {
+      animation: rowSlideIn var(--dur-short) var(--ease-out) both;
+    }
+    @keyframes rowSlideIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Lab 02 Concurrency Simulator specifics */
+    .sim-arena {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr 1fr;
+      gap: var(--space-md);
+      align-items: stretch;
+    }
+    .actor-panel {
+      background-color: var(--surface-slate);
+      border: 1px solid var(--outline-soft);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+    .actor-panel.actor-a { border-top: 4px solid var(--primary); }
+    .actor-panel.actor-b { border-top: 4px solid var(--accent-amber-bright); }
+    .db-core-panel {
+      background-color: var(--background);
+      border: 2px solid var(--tertiary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+      text-align: center;
+    }
+    .db-core-panel.is-locked {
+      border-color: var(--accent-amber-bright);
+      background-color: var(--surface-container-low);
+    }
+    .db-core-panel.is-bug {
+      border-color: var(--error-bright);
+      background-color: var(--error-bg);
+    }
+    .seat-counter {
+      font-family: var(--font-mono);
+      font-size: 2.5rem;
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--tertiary);
+    }
+    .db-core-panel.is-bug .seat-counter {
+      color: var(--error);
+    }
+    .step-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .step-item {
+      font-size: 0.85rem;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      background-color: var(--background);
+      border: 1px solid var(--outline-soft);
+      color: var(--on-surface-muted);
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+    .step-item.is-active {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+      font-weight: 700;
+    }
+    .step-item.is-wait {
+      background-color: var(--accent-amber-bg);
+      border-color: var(--accent-amber-bright);
+      color: var(--accent-amber);
+      font-weight: 700;
+    }
+    .step-item.is-done-ok {
+      background-color: var(--emerald-container);
+      border-color: var(--emerald-bright);
+      color: var(--secondary);
+      font-weight: 700;
+    }
+    .step-item.is-done-err {
+      background-color: var(--error-bg);
+      border-color: var(--error-bright);
+      color: var(--error);
+      font-weight: 700;
+    }
+    .sim-narration {
+      background-color: var(--surface-container-low);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-size: 0.95rem;
+    }
+    .sim-narration.is-bug {
+      background-color: var(--error-bg);
+      border-left-color: var(--error);
+      color: var(--error);
+    }
+    .sim-narration.is-ok {
+      background-color: var(--emerald-container);
+      border-left-color: var(--tertiary);
+      color: var(--secondary);
+    }
+
+    /* Quiz Section */
+    .quiz-grid {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .quiz-card {
+      background-color: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-xl);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .quiz-q-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .quiz-num {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+      background-color: var(--primary-container);
+      padding: 2px 10px;
+      border-radius: var(--rounded-full);
+    }
+    .quiz-question {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.0625rem;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .quiz-opt-btn {
+      min-height: 48px;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background-color: var(--surface-slate);
+      color: var(--on-surface);
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt-btn:hover:not(:disabled) {
+      background-color: var(--surface-cyan-soft);
+      border-color: var(--primary);
+    }
+    .quiz-opt-btn.is-correct {
+      background-color: var(--emerald-container);
+      border-color: var(--tertiary);
+      color: var(--secondary);
+      font-weight: 700;
+    }
+    .quiz-opt-btn.is-wrong {
+      background-color: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+      font-weight: 700;
+    }
+    .quiz-opt-prefix {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      width: 26px;
+      height: 26px;
+      border-radius: var(--rounded-full);
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 0.8rem;
+    }
+    .quiz-feedback {
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-size: 0.9375rem;
+      display: none;
+    }
+    .quiz-feedback.is-visible { display: grid; gap: var(--space-xs); }
+    .quiz-feedback.is-correct {
+      background-color: var(--emerald-container);
+      border-left: var(--status-bar-width) solid var(--tertiary);
+      color: var(--secondary);
+    }
+    .quiz-feedback.is-wrong {
+      background-color: var(--error-bg);
+      border-left: var(--status-bar-width) solid var(--error);
+      color: var(--error);
+    }
+    .quiz-summary-bar {
+      background: linear-gradient(135deg, var(--surface-container-low), var(--surface-cyan-soft));
+      border: 1px solid var(--surface-container-high);
+      border-radius: var(--rounded-xl);
+      padding: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Footer */
+    .page-footer {
+      border-top: 1px solid var(--outline-soft);
+      background-color: var(--surface-slate);
+      padding: var(--space-xl) var(--space-lg);
+      color: var(--on-surface-muted);
+      font-size: 0.875rem;
+    }
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 780px) {
+      .sim-arena {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-lg);
+      }
+      .hero-header {
+        padding: var(--space-lg) var(--space-md);
+      }
+      .lab-body {
+        padding: var(--space-md);
+      }
+      .section-nav {
+        gap: var(--space-xs);
+      }
+      .nav-link {
+        font-size: 0.75rem;
+        padding: var(--space-xs) var(--space-sm);
+      }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  
+    /* ===== Unified Chapter 4 Theme (Amber-Orange), Header, Footer & Quiz UI ===== */
+    :root {
+      --background: #fffaf2;
+      --surface-container-low: #ffffff;
+      --surface-container: #fdf1e0;
+      --surface-container-high: #fae5c8;
+      --on-surface: #2f1d0e;
+      --on-surface-variant: #694d34;
+      --outline: #a68262;
+      --outline-variant: #ecd1b0;
+      --primary: #c25900;
+      --on-primary: #ffffff;
+      --primary-container: #ffe3c2;
+      --on-primary-container: #5c2700;
+      --secondary: #9a3412;
+      --on-secondary: #ffffff;
+      --secondary-container: #fde2d8;
+      --on-secondary-container: #4d1706;
+      --tertiary: #0f766e;
+      --on-tertiary: #ffffff;
+      --tertiary-container: #d4f4ef;
+      --on-tertiary-container: #073b37;
+      --focus: #c25900;
+      --uni-shadow: 0 6px 20px rgb(194 89 0 / 0.14);
+      --uni-shadow-sm: 0 3px 12px rgb(194 89 0 / 0.10);
+    }
+
+    body {
+      background-color: var(--background) !important;
+      color: var(--on-surface);
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    code, pre, .code-block, .inline-code, svg text {
+      font-variant-ligatures: none;
+      font-feature-settings: "liga" 0, "calt" 0;
+    }
+
+    h1, h2, h3, .display, .section-title, .card-title, .quiz-q {
+      text-wrap: pretty;
+      overflow-wrap: anywhere;
+    }
+
+    /* Unified Sticky Top Portal Bar */
+    .uni-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      background: color-mix(in srgb, var(--surface-container-low) 92%, transparent);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--outline-variant);
+      box-shadow: var(--uni-shadow-sm);
+    }
+    .uni-topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.55rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem 0.75rem;
+    }
+    .uni-topbar-left,
+    .uni-topbar-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .uni-portal-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.38rem 0.85rem;
+      border-radius: 9999px;
+      background: var(--primary);
+      color: var(--on-primary) !important;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none !important;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .uni-portal-link:hover {
+      transform: translateY(-1px);
+      opacity: 0.92;
+    }
+    .uni-chapter-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.32rem 0.78rem;
+      border-radius: 9999px;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-size: 0.8rem;
+      font-weight: 700;
+      border: 1.5px solid var(--outline-variant);
+    }
+    .uni-nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.34rem 0.75rem;
+      border-radius: 9999px;
+      background: var(--surface-container);
+      color: var(--on-surface) !important;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-decoration: none !important;
+      border: 1.5px solid var(--outline-variant);
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+    }
+    .uni-nav-btn:hover {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container) !important;
+      transform: translateY(-1px);
+    }
+    .uni-nav-btn.uni-quiz-jump {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container) !important;
+      border-color: var(--tertiary);
+    }
+    .uni-nav-btn.uni-quiz-jump:hover {
+      background: var(--tertiary);
+      color: var(--on-tertiary) !important;
+    }
+
+    /* Unified Quiz Section Polish */
+    #sec-quiz, #sec-6, #quiz {
+      scroll-margin-top: 72px;
+    }
+    #sec-quiz .quiz-card, #sec-6 .quiz-card, #quiz .quiz-card {
+      border: 2px solid var(--outline-variant);
+      border-radius: 1.25rem;
+      background: var(--surface-container-low);
+      box-shadow: var(--uni-shadow-sm);
+    }
+    #sec-quiz .quiz-opt, #sec-6 .quiz-opt, #quiz .quiz-opt,
+    #sec-quiz .quiz-option, #sec-6 .quiz-option, #quiz .quiz-option {
+      border-radius: 0.85rem;
+      transition: transform 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
+    }
+    #sec-quiz .quiz-opt:hover:not(:disabled), #sec-6 .quiz-opt:hover:not(:disabled), #quiz .quiz-opt:hover:not(:disabled),
+    #sec-quiz .quiz-option:hover:not(:disabled), #sec-6 .quiz-option:hover:not(:disabled), #quiz .quiz-option:hover:not(:disabled) {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    /* Unified Footer Navigation */
+    .uni-footer {
+      max-width: 1120px;
+      margin: 3rem auto 2rem;
+      padding: 1.5rem 1.25rem 0;
+      border-top: 2px solid var(--outline-variant);
+    }
+    .uni-footer-nav {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    @media (max-width: 640px) {
+      .uni-footer-nav {
+        grid-template-columns: 1fr;
+      }
+    }
+    .uni-footer-card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      padding: 1rem 1.25rem;
+      border-radius: 1.25rem;
+      background: var(--surface-container-low);
+      border: 2px solid var(--outline-variant);
+      box-shadow: var(--uni-shadow-sm);
+      text-decoration: none !important;
+      color: var(--on-surface) !important;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .uni-footer-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      box-shadow: var(--uni-shadow);
+    }
+    .uni-footer-card.is-next {
+      text-align: right;
+    }
+    .uni-footer-dir {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .uni-footer-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--on-surface);
+    }
+    .uni-footer-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1rem;
+      padding: 1rem 0 0.5rem;
+      font-size: 0.84rem;
+      color: var(--on-surface-variant);
+    }
+    .uni-footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+  </style>
+</head>
+<body>
+  <nav class="uni-topbar" aria-label="情報Ⅰ 学習ポータル 共通ナビゲーション">
+    <div class="uni-topbar-inner">
+      <div class="uni-topbar-left">
+        <a class="uni-portal-link" href="../../index.html">← 情報Ⅰ 学習ポータル</a>
+        <span class="uni-chapter-pill">第4章｜単元 6〜7（通し 36〜37）</span>
+      </div>
+      <div class="uni-topbar-right">
+        <a class="uni-nav-btn" href="lesson-35.html" title="35. 情報セキュリティ">← 前の単元</a>
+        <a class="uni-nav-btn" href="lesson-38-40.html" title="38〜40. データの形式・分析の流れ・2つの事柄の関係">次の単元 →</a>
+        <a class="uni-nav-btn uni-quiz-jump" href="#sec-quiz">理解度チェック ↓</a>
+        <a class="uni-nav-btn" href="../../quizzes/quiz-chapter4.html">第4章クイズ →</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page-shell">
+    <header class="hero-header">
+      <div class="hero-inner">
+        <div class="hero-meta-row">
+          <span class="course-badge">
+            <i data-lucide="database" width="15" height="15" aria-hidden="true"></i>
+            情報Ⅰ｜第4章 36-37
+          </span>
+          <span class="progress-pill" id="header-progress">
+            学習進捗：<strong id="progress-quiz-count">0 / 4 問正解</strong>
+          </span>
+        </div>
+
+        <h1 class="hero-title">
+          <span class="accent-word">データベース</span>の仕組みとデータの活用
+        </h1>
+        <p class="hero-lede">
+          膨大なデータを「速く・安全に・矛盾なく」扱うにはどうすればよいのでしょうか。DBMSの役割、リレーショナルデータベースの構造、主キーと外部キーによるテーブル結合、そして同時アクセスを守る排他制御まで、体験ラボを通してわかりやすく学びましょう。
+        </p>
+
+        <nav class="section-nav" aria-label="単元ナビゲーション">
+          <a href="#sec-dbms" class="nav-link">1. データの活用とDBMS</a>
+          <a href="#sec-rdb" class="nav-link">2. リレーショナルデータベース</a>
+          <a href="#sec-keys" class="nav-link">3. 主キーと外部キー</a>
+          <a href="#sec-concurrency" class="nav-link">4. 排他制御と整合性</a>
+          <a href="#sec-labs" class="nav-link nav-lab">
+            <i data-lucide="flask-conical" width="15" height="15" aria-hidden="true"></i>
+            体験ラボ
+          </a>
+          <a href="#sec-quiz" class="nav-link">理解度チェック</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="page-grid">
+
+      <!-- Section 1: データの活用とDBMS -->
+      <section id="sec-dbms" class="lesson-section">
+        <div class="section-header">
+          <span class="section-kicker">UNIT 36 // DATA &amp; DBMS</span>
+          <h2 class="section-title">1. データの活用とDBMS（データベース管理システム）</h2>
+          <p class="section-intro">
+            POSレジの購買履歴、SNSの投稿、IoTセンサの計測値など、現代の情報社会ではあらゆる活動がデータとして蓄積されています（<strong>ビッグデータ</strong>）。これらを価値ある情報に変えて活用するための土台がデータベースです。
+          </p>
+        </div>
+
+        <div class="callout callout-cyan">
+          <div class="callout-heading">
+            <i data-lucide="lightbulb" width="18" height="18" aria-hidden="true"></i>
+            データベース（DB）とDBMSの違いとは？
+          </div>
+          <p style="margin:0;">
+            <strong>データベース（DB）</strong>は「検索や更新がしやすいように整理・構造化して集めたデータの集合そのもの」を指し、<strong>DBMS（Database Management System）</strong>は「そのデータベースを安全かつ効率よく管理・操作するためのソフトウェア」を指します。私たちが普段使うアプリやWebサービスは、このDBMSを通してデータを読み書きしています。
+          </p>
+        </div>
+
+        <div class="card-grid">
+          <article class="status-card">
+            <h3 class="card-title-row">
+              <span class="card-icon"><i data-lucide="zap" width="18" height="18" aria-hidden="true"></i></span>
+              高速な検索と集計
+            </h3>
+            <p style="margin:0; color: var(--on-surface-variant);">
+              インデックス（索引）などの仕組みにより、数百万件・数億件のデータの中から「特定の条件に合うデータ」をコンマ数秒で見つけ出し、並び替えや集計を行えます。
+            </p>
+          </article>
+
+          <article class="status-card" data-status="ok">
+            <h3 class="card-title-row">
+              <span class="card-icon"><i data-lucide="shield-check" width="18" height="18" aria-hidden="true"></i></span>
+              データの安全性と障害復旧
+            </h3>
+            <p style="margin:0; color: var(--on-surface-variant);">
+              ユーザーごとのアクセス権限（閲覧のみ・編集可など）を設定して情報漏洩を防ぎます。また、万が一システム障害が起きても、ログを使って正しい状態へ復旧できます。
+            </p>
+          </article>
+
+          <article class="status-card" data-status="warn">
+            <h3 class="card-title-row">
+              <span class="card-icon"><i data-lucide="users" width="18" height="18" aria-hidden="true"></i></span>
+              多人数同時アクセスの管理
+            </h3>
+            <p style="margin:0; color: var(--on-surface-variant);">
+              ネットショッピングやチケット予約のように大勢が同時にアクセスしても、データの読み書きが衝突して矛盾が起きないよう交通整理（排他制御）を行います。
+            </p>
+          </article>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table" aria-label="ファイル管理とデータベース管理の違い">
+            <thead>
+              <tr>
+                <th>比較項目</th>
+                <th>従来のファイル管理（表計算など）</th>
+                <th>データベース ＋ DBMS</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>データの共有と重複</strong></td>
+                <td>部署や担当ごとにファイルをコピーして持つため、同じデータが重複しやすく、片方だけ古いまま残る。</td>
+                <td><span class="chip">一元管理</span> データを1か所にまとめて共有するため、常に最新の正しい情報を保てる。</td>
+              </tr>
+              <tr>
+                <td><strong>同時編集・アクセス</strong></td>
+                <td>複数人で同時に開くと「読み取り専用」になったり、先にした変更が上書きで消えたりする。</td>
+                <td><span class="chip" data-status="info">排他制御</span> 何千人が同時にアクセスしても、順番やロックを制御して破綻させない。</td>
+              </tr>
+              <tr>
+                <td><strong>検索スピード・大容量</strong></td>
+                <td>件数が数十万行を超えると、ファイルを開くだけで時間がかかり、フリーズしやすい。</td>
+                <td><span class="chip">高速処理</span> 必要な部分だけ高速に抽出し、大規模データでも安定して動作する。</td>
+              </tr>
+              <tr>
+                <td><strong>セキュリティ・障害対策</strong></td>
+                <td>ファイル単位のパスワード程度しか制御できず、誤削除時の復旧も難しい。</td>
+                <td><span class="chip" data-status="info">精密制御</span> 項目ごとのアクセス権設定や、自動バックアップ・復旧機能を備える。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Section 2: さまざまなデータモデルとRDB -->
+      <section id="sec-rdb" class="lesson-section">
+        <div class="section-header">
+          <span class="section-kicker">UNIT 37 // DATA MODELS &amp; RDB</span>
+          <h2 class="section-title">2. さまざまなデータモデルとリレーショナルデータベース</h2>
+          <p class="section-intro">
+            データをどのような構造で整理・表現するかという設計図を<strong>データモデル</strong>と呼びます。代表的な3つのモデルを見比べて、現在もっとも普及している<strong>リレーショナルデータベース（RDB）</strong>の特徴をつかみましょう。
+          </p>
+        </div>
+
+        <div class="model-showcase">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--space-sm);">
+            <span style="font-weight:700; color:var(--on-surface);">データモデルを切り替えて確認しよう</span>
+            <div class="segment-bar" role="group" aria-label="データモデル選択">
+              <button type="button" class="seg-btn" id="btn-model-hier" aria-pressed="false" onclick="selectDataModel('hierarchical')">階層型モデル</button>
+              <button type="button" class="seg-btn" id="btn-model-net" aria-pressed="false" onclick="selectDataModel('network')">ネットワーク型モデル</button>
+              <button type="button" class="seg-btn" id="btn-model-rel" aria-pressed="true" onclick="selectDataModel('relational')">関係型（リレーショナル）</button>
+            </div>
+          </div>
+
+          <div class="two-col" style="align-items:center;">
+            <div class="model-svg-box" id="model-svg-container" aria-live="polite">
+              <!-- Dynamic SVG inserted by JS -->
+            </div>
+            <div id="model-detail-box" style="display:grid; gap:var(--space-sm);">
+              <!-- Dynamic description inserted by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- RDB Structure Interactive Anatomy -->
+        <div class="rdb-anatomy-panel">
+          <div style="display:grid; gap:var(--space-xs);">
+            <h3 style="margin:0; font-family:var(--font-headline); font-size:var(--subhead-size);">
+              リレーショナルデータベース（RDB）の3つの基本要素
+            </h3>
+            <p style="margin:0; color:var(--on-surface-variant); font-size:0.95rem;">
+              ボタンを押すと、下の「生徒テーブル」のどの部分が該当するかハイライトされます。
+            </p>
+          </div>
+
+          <div class="rdb-term-buttons" role="group" aria-label="RDB用語ハイライト">
+            <button type="button" class="term-btn" id="term-table" aria-pressed="true" onclick="highlightRdbTerm('table')">テーブル（表）全体</button>
+            <button type="button" class="term-btn" id="term-record" aria-pressed="false" onclick="highlightRdbTerm('record')">レコード（行）</button>
+            <button type="button" class="term-btn" id="term-field" aria-pressed="false" onclick="highlightRdbTerm('field')">フィールド / カラム（列）</button>
+            <button type="button" class="term-btn" id="term-value" aria-pressed="false" onclick="highlightRdbTerm('value')">データ値（セル）</button>
+          </div>
+
+          <div id="rdb-term-desc" class="callout callout-cyan" style="margin:0;">
+            <!-- Populated by JS -->
+          </div>
+
+          <div class="table-wrap anatomy-table hl-table" id="rdb-anatomy-table-wrap">
+            <table class="data-table" id="rdb-anatomy-table" aria-label="生徒テーブル構造の例">
+              <thead>
+                <tr>
+                  <th>生徒ID</th>
+                  <th data-col="name">氏名</th>
+                  <th>クラス</th>
+                  <th>部活動</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="mono">S001</td>
+                  <td data-col="name">佐藤 葵</td>
+                  <td>1年A組</td>
+                  <td>吹奏楽部</td>
+                </tr>
+                <tr data-row="target">
+                  <td class="mono">S002</td>
+                  <td data-col="name" data-cell="target">鈴木 蓮</td>
+                  <td>1年B組</td>
+                  <td>サッカー部</td>
+                </tr>
+                <tr>
+                  <td class="mono">S003</td>
+                  <td data-col="name">高橋 陽菜</td>
+                  <td>1年A組</td>
+                  <td>情報科学部</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: 主キーと外部キー -->
+      <section id="sec-keys" class="lesson-section">
+        <div class="section-header">
+          <span class="section-kicker">UNIT 37 // PRIMARY KEY &amp; FOREIGN KEY</span>
+          <h2 class="section-title">3. 主キーと外部キー：表をつないで重複・矛盾を防ぐ</h2>
+          <p class="section-intro">
+            RDBの真価は、複数のテーブルを「キー」によって結びつけて活用できる点にあります。データを1枚の巨大な表に詰め込まず、役割ごとに分けて管理（<strong>正規化</strong>）することで、データ容量のムダや更新ミスによる矛盾をなくします。
+          </p>
+        </div>
+
+        <div class="two-col">
+          <article class="status-card" data-status="warn">
+            <h3 class="card-title-row">
+              <span class="card-icon"><i data-lucide="key-round" width="18" height="18" aria-hidden="true"></i></span>
+              主キー（Primary Key）
+            </h3>
+            <p style="margin:0; color:var(--on-surface-variant);">
+              テーブル内の各レコード（行）を<strong>ただ1つに特定（一意に識別）する</strong>ための項目です。次の2つのルールを必ず満たさなければなりません。
+            </p>
+            <ul style="margin:var(--space-xs) 0 0; padding-left:1.25rem; color:var(--on-surface); display:grid; gap:var(--space-xs);">
+              <li><strong>重複不可（一意性）</strong>：同じ値が別の行にあってはならない。</li>
+              <li><strong>NULL（空値）不可</strong>：値が空欄のままではならない。</li>
+            </ul>
+            <div style="margin-top:var(--space-xs); font-size:0.875rem; color:var(--on-surface-muted);">
+              例：<span class="key-tag pk">PK</span> 生徒ID・学籍番号・商品コード・マイナンバーなど。<br>
+              ※「氏名」は同姓同名が起きるため主キーには不向きです。
+            </div>
+          </article>
+
+          <article class="status-card">
+            <h3 class="card-title-row">
+              <span class="card-icon"><i data-lucide="link" width="18" height="18" aria-hidden="true"></i></span>
+              外部キー（Foreign Key）
+            </h3>
+            <p style="margin:0; color:var(--on-surface-variant);">
+              別のテーブルの<strong>主キーを参照して結びつける</strong>ための項目です。外部キーがあるおかげで、分割されたテーブル同士を後から結合（リレーション）できます。
+            </p>
+            <ul style="margin:var(--space-xs) 0 0; padding-left:1.25rem; color:var(--on-surface); display:grid; gap:var(--space-xs);">
+              <li>参照先のテーブルに存在する値だけが入る（<strong>参照整合性</strong>）。</li>
+              <li>注文テーブルや貸出テーブルなどでは、同じ人のIDが複数回登場してもOK。</li>
+            </ul>
+            <div style="margin-top:var(--space-xs); font-size:0.875rem; color:var(--on-surface-muted);">
+              例：図書貸出テーブルの <span class="key-tag fk">FK</span> 生徒ID、注文テーブルの <span class="key-tag fk">FK</span> 会員番号。
+            </div>
+          </article>
+        </div>
+
+        <div class="callout">
+          <div class="callout-heading">
+            <i data-lucide="layers" width="18" height="18" aria-hidden="true"></i>
+            なぜ表を分けるのか？（正規化とテーブル結合のメリット）
+          </div>
+          <p style="margin:0; color:var(--on-surface-variant);">
+            もし「図書貸出テーブル」の中に「氏名」や「クラス」まで毎回書き込んでしまうと、同じ生徒が10冊借りたときに同じ氏名・クラスが10回重複します。さらにクラス替えがあった際、9行だけ書き換えて1行忘れると<strong>「同じ生徒なのに1年A組と2年A組が混在する」というデータの不整合</strong>が起きてしまいます。生徒情報は「生徒テーブル」の1か所にだけ持ち、貸出テーブルには「生徒ID（外部キー）」だけを記録すれば、修正も1か所で済み、矛盾が起きません。
+          </p>
+        </div>
+      </section>
+
+      <!-- Section 4: 排他制御と整合性 -->
+      <section id="sec-concurrency" class="lesson-section">
+        <div class="section-header">
+          <span class="section-kicker">UNIT 36-37 // CONCURRENCY &amp; ACID</span>
+          <h2 class="section-title">4. データの整合性と排他制御（トランザクション）</h2>
+          <p class="section-intro">
+            電車の指定席やライブチケットの予約システムのように、複数の人が同時に同じデータを操作する場面では、一瞬のタイミングのズレが深刻なミス（二重予約や残高のズレ）を引き起こします。それを防ぐのが<strong>排他制御</strong>と<strong>トランザクション</strong>です。
+          </p>
+        </div>
+
+        <div class="two-col">
+          <article class="status-card" data-status="alert">
+            <h3 class="card-title-row">
+              <span class="card-icon"><i data-lucide="alert-triangle" width="18" height="18" aria-hidden="true"></i></span>
+              同時アクセスによる不整合（二重予約）
+            </h3>
+            <p style="margin:0; color:var(--on-surface-variant);">
+              残り1席のチケットに対してAさんとBさんが同時に購入ボタンを押すと、Aさんが席数を「0」に書き換える<strong>直前</strong>に、Bさんも「残り1席」を読み込んでしまうことがあります。その結果、2人とも予約完了になってしまうのが二重予約問題です。
+            </p>
+          </article>
+
+          <article class="status-card" data-status="ok">
+            <h3 class="card-title-row">
+              <span class="card-icon"><i data-lucide="lock" width="18" height="18" aria-hidden="true"></i></span>
+              排他制御（ロック機構）の仕組み
+            </h3>
+            <p style="margin:0; color:var(--on-surface-variant);">
+              ある処理がデータを使っている間、他の処理に鍵（ロック）をかけて待たせる仕組みです。目的に応じて2つのロックを使い分けます。
+            </p>
+            <div style="display:grid; gap:var(--space-xs); margin-top:var(--space-xs); font-size:0.9rem;">
+              <div><span class="chip" data-status="info">共有ロック</span> 「読む」だけのとき。他の人も読むことはできるが、書き換えは禁止。</div>
+              <div><span class="chip" data-status="warn">占有ロック</span> 「書き換える」とき。他の人の読み込みも書き込みもすべて待機させる。</div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Transaction & ACID -->
+        <div style="display:grid; gap:var(--space-md);">
+          <div style="display:grid; gap:var(--space-xs);">
+            <h3 style="margin:0; font-family:var(--font-headline); font-size:var(--subhead-size);">
+              トランザクション処理と「ACID特性」
+            </h3>
+            <p style="margin:0; color:var(--on-surface-variant);">
+              銀行振込における「Aさんの口座から1万円引く」と「Bさんの口座に1万円足す」のように、<strong>ひとまとまりとして扱うべき一連の処理</strong>を<strong>トランザクション</strong>と呼びます。すべて成功したら確定（<strong>コミット</strong>）、途中で失敗したら最初からなかったことにして元に戻します（<strong>ロールバック</strong>）。信頼できるトランザクションが備えるべき4つの性質が<strong>ACID特性</strong>です。
+            </p>
+          </div>
+
+          <div class="card-grid">
+            <article class="status-card">
+              <div class="card-title-row">
+                <span class="chip" data-status="info">A</span>
+                原子性（Atomicity）
+              </div>
+              <p style="margin:0; font-size:0.92rem; color:var(--on-surface-variant);">
+                処理が「すべて実行される」か「まったく実行されない」かのどちらかであり、片方だけ実行された中途半端な状態を残しません。
+              </p>
+            </article>
+            <article class="status-card" data-status="ok">
+              <div class="card-title-row">
+                <span class="chip">C</span>
+                一貫性（Consistency）
+              </div>
+              <p style="margin:0; font-size:0.92rem; color:var(--on-surface-variant);">
+                処理の前後で、データのルールや整合性（残高がマイナスにならない、合計金額が変わらないなど）が常に正しく保たれます。
+              </p>
+            </article>
+            <article class="status-card" data-status="warn">
+              <div class="card-title-row">
+                <span class="chip" data-status="warn">I</span>
+                独立性（Isolation）
+              </div>
+              <p style="margin:0; font-size:0.92rem; color:var(--on-surface-variant);">
+                複数のトランザクションを同時に実行しても、ロックなどにより互いに邪魔し合わず、1つずつ順番に実行したのと同じ結果になります。
+              </p>
+            </article>
+            <article class="status-card">
+              <div class="card-title-row">
+                <span class="chip" data-status="info">D</span>
+                耐久性（Durability）
+              </div>
+              <p style="margin:0; font-size:0.92rem; color:var(--on-surface-variant);">
+                一度コミットして完了した処理の結果は、その直後に停電やシステム障害が発生しても失われず、確実に記録され続けます。
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 5: 体験ラボ -->
+      <section id="sec-labs" class="lesson-section">
+        <div class="section-header">
+          <span class="section-kicker">INTERACTIVE LABS // HANDS-ON SIMULATOR</span>
+          <h2 class="section-title">5. 体験ラボ：データベースの動きを自分の手で試そう</h2>
+          <p class="section-intro">
+            ここまでの知識を2つのシミュレーターで動かして確認しましょう。テーブル結合の仕組みと、排他制御の有無で結果がどう変わるかを体験できます。
+          </p>
+        </div>
+
+        <!-- Lab 01: RDB Table Join Visualizer -->
+        <article class="lab-card" id="lab-01">
+          <div class="lab-header">
+            <div class="lab-title-group">
+              <span class="lab-badge">LAB 01 // RELATIONAL JOIN VISUALIZER</span>
+              <h3 class="lab-title">RDBテーブル結合ビジュアライザー</h3>
+            </div>
+            <span class="chip" id="lab01-status-chip" data-status="info">待機中：結合を実行してみよう</span>
+          </div>
+
+          <div class="lab-body">
+            <p style="margin:0; color:var(--on-surface-variant);">
+              「生徒テーブル」と「図書貸出テーブル」は、どちらも<strong>生徒ID</strong>を持っています。結合ボタンを押すと、主キー（PK）と外部キー（FK）を鍵にして2つの表が結びつき、「誰がどの本を借りているか」の一覧表が生成されます。
+            </p>
+
+            <div class="lab-controls">
+              <button type="button" class="btn btn-emerald" id="btn-join-run" onclick="runTableJoin()">
+                <i data-lucide="merge" width="17" height="17" aria-hidden="true"></i>
+                生徒IDでテーブルを結合する
+              </button>
+              <button type="button" class="btn btn-outline" id="btn-join-promote" onclick="togglePromoteDemo()">
+                <i data-lucide="sparkles" width="17" height="17" aria-hidden="true"></i>
+                正規化テスト：佐藤さんを「2年A組」に変更
+              </button>
+              <button type="button" class="btn btn-ghost" onclick="resetTableJoin()">
+                <i data-lucide="rotate-ccw" width="16" height="16" aria-hidden="true"></i>
+                リセット
+              </button>
+            </div>
+
+            <div class="join-source-grid">
+              <!-- Student Table -->
+              <div class="mini-db-box">
+                <div class="mini-db-head">
+                  <span>生徒テーブル（マスタ）</span>
+                  <span class="key-tag pk">PK: 生徒ID</span>
+                </div>
+                <div class="table-wrap" style="border:none; border-radius:0; box-shadow:none;">
+                  <table class="data-table" id="lab01-students-table" aria-label="生徒テーブル">
+                    <thead>
+                      <tr>
+                        <th>生徒ID <span class="key-tag pk">PK</span></th>
+                        <th>氏名</th>
+                        <th>クラス</th>
+                      </tr>
+                    </thead>
+                    <tbody id="lab01-students-body"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- Loan Table -->
+              <div class="mini-db-box">
+                <div class="mini-db-head">
+                  <span>図書貸出テーブル（履歴）</span>
+                  <span class="key-tag fk">FK: 生徒ID</span>
+                </div>
+                <div class="table-wrap" style="border:none; border-radius:0; box-shadow:none;">
+                  <table class="data-table" id="lab01-loans-table" aria-label="図書貸出テーブル">
+                    <thead>
+                      <tr>
+                        <th>貸出ID <span class="key-tag pk">PK</span></th>
+                        <th>生徒ID <span class="key-tag fk">FK</span></th>
+                        <th>本のタイトル</th>
+                        <th>返却日</th>
+                      </tr>
+                    </thead>
+                    <tbody id="lab01-loans-body"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- Filter + Joined Result -->
+            <div class="join-result-panel" aria-live="polite">
+              <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--space-sm);">
+                <div style="font-weight:700; color:var(--secondary); display:flex; align-items:center; gap:var(--space-xs);">
+                  <i data-lucide="table-2" width="18" height="18" aria-hidden="true"></i>
+                  結合結果：貸出状況一覧（生徒テーブル × 図書貸出テーブル）
+                </div>
+                <div class="segment-bar" id="lab01-filter-bar" role="group" aria-label="生徒で絞り込み">
+                  <button type="button" class="seg-btn" data-filter="ALL" aria-pressed="true" onclick="setJoinFilter('ALL')">全員</button>
+                  <button type="button" class="seg-btn" data-filter="S001" aria-pressed="false" onclick="setJoinFilter('S001')">S001 佐藤</button>
+                  <button type="button" class="seg-btn" data-filter="S002" aria-pressed="false" onclick="setJoinFilter('S002')">S002 鈴木</button>
+                  <button type="button" class="seg-btn" data-filter="S003" aria-pressed="false" onclick="setJoinFilter('S003')">S003 高橋</button>
+                  <button type="button" class="seg-btn" data-filter="S004" aria-pressed="false" onclick="setJoinFilter('S004')">S004 田中</button>
+                </div>
+              </div>
+
+              <div id="lab01-result-area">
+                <p style="margin:0; color:var(--on-surface-muted); font-size:0.9375rem;">
+                  上の「生徒IDでテーブルを結合する」ボタンを押すと、2つの表の生徒IDが照合されて結果が表示されます。
+                </p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Lab 02: Concurrency Simulator -->
+        <article class="lab-card" id="lab-02">
+          <div class="lab-header">
+            <div class="lab-title-group">
+              <span class="lab-badge">LAB 02 // CONCURRENCY &amp; LOCK SIMULATOR</span>
+              <h3 class="lab-title">排他制御シミュレーター（人気ライブ残り1席の争奪戦）</h3>
+            </div>
+            <div class="segment-bar" role="group" aria-label="排他制御モード切替">
+              <button type="button" class="seg-btn" id="mode-nolock" aria-pressed="true" onclick="setSimMode('nolock')">排他制御なし（危険）</button>
+              <button type="button" class="seg-btn" id="mode-lock" aria-pressed="false" onclick="setSimMode('lock')">排他制御あり（安全）</button>
+            </div>
+          </div>
+
+          <div class="lab-body">
+            <div class="lab-controls">
+              <button type="button" class="btn btn-primary" id="btn-sim-next" onclick="stepConcurrencySim()">
+                <i data-lucide="step-forward" width="17" height="17" aria-hidden="true"></i>
+                次のステップへ進む（<span id="sim-step-label">0 / 4</span>）
+              </button>
+              <button type="button" class="btn btn-emerald" id="btn-sim-auto" onclick="autoPlaySim()">
+                <i data-lucide="play" width="17" height="17" aria-hidden="true"></i>
+                自動再生
+              </button>
+              <button type="button" class="btn btn-ghost" onclick="resetConcurrencySim()">
+                <i data-lucide="rotate-ccw" width="16" height="16" aria-hidden="true"></i>
+                最初からやり直す
+              </button>
+            </div>
+
+            <div class="sim-narration" id="sim-narration" aria-live="polite">
+              <strong>初期状態：</strong>ライブチケットの特別席は<strong>残り1席</strong>。ユーザーAとユーザーBが、ほぼ同時に「購入する」ボタンを押しました。「次のステップへ進む」で挙動を追いましょう。
+            </div>
+
+            <div class="sim-arena">
+              <!-- User A -->
+              <div class="actor-panel actor-a">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <strong style="color:var(--on-primary-container);">ユーザーAの端末</strong>
+                  <span class="chip" data-status="info" id="sim-badge-a">待機</span>
+                </div>
+                <ul class="step-list" id="sim-steps-a"></ul>
+              </div>
+
+              <!-- Central DB -->
+              <div class="db-core-panel" id="sim-db-panel">
+                <div style="display:flex; justify-content:center; align-items:center; gap:var(--space-xs); font-weight:700; color:var(--on-surface);">
+                  <i data-lucide="server" width="18" height="18" aria-hidden="true"></i>
+                  座席在庫データベース
+                </div>
+                <div>
+                  <div style="font-size:var(--label-size); color:var(--on-surface-muted); font-weight:700;">DB上の残り席数</div>
+                  <div class="seat-counter" id="sim-seat-count">1</div>
+                </div>
+                <div id="sim-lock-state" class="chip" data-status="info" style="justify-self:center;">ロック状態：なし</div>
+                <div style="border-top:1px solid var(--outline-soft); padding-top:var(--space-sm); text-align:left;">
+                  <div style="font-size:var(--label-size); font-weight:700; color:var(--on-surface-muted); margin-bottom:4px;">予約確定リスト</div>
+                  <div id="sim-booked-list" style="font-size:0.9rem; font-weight:700; color:var(--on-surface);">（まだ予約はありません）</div>
+                </div>
+              </div>
+
+              <!-- User B -->
+              <div class="actor-panel actor-b">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <strong style="color:var(--accent-amber);">ユーザーBの端末</strong>
+                  <span class="chip" data-status="warn" id="sim-badge-b">待機</span>
+                </div>
+                <ul class="step-list" id="sim-steps-b"></ul>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Section 6: 理解度チェック -->
+      <section id="sec-quiz" class="lesson-section">
+        <div class="section-header">
+          <span class="section-kicker">CHECKPOINT // 4-CHOICE QUIZ</span>
+          <h2 class="section-title">6. 理解度チェック（定期考査・共通テスト対策）</h2>
+          <p class="section-intro">
+            重要ポイントを4問のクイズで確認しましょう。選択肢をクリックすると即座に正誤判定と解説が表示されます。
+          </p>
+        </div>
+
+        <div class="quiz-summary-bar">
+          <div>
+            <div style="font-size:var(--label-size); font-weight:700; color:var(--on-surface-muted);">現在のスコア</div>
+            <div style="font-family:var(--font-headline); font-size:1.35rem; font-weight:800; color:var(--on-surface);">
+              <span id="quiz-score-num">0</span> / 4 問正解
+              <span id="quiz-answered-text" style="font-size:0.9rem; font-weight:500; color:var(--on-surface-variant); margin-left:var(--space-sm);">（回答済み：0問）</span>
+            </div>
+          </div>
+          <button type="button" class="btn btn-outline" id="btn-quiz-reset" onclick="resetQuiz(this)">
+            <i data-lucide="rotate-ccw" width="16" height="16" aria-hidden="true"></i>
+            クイズをリセット
+          </button>
+        </div>
+
+        <div class="quiz-grid" id="quiz-container">
+          <!-- Questions rendered by JS -->
+        </div>
+      </section>
+
+    </main>
+
+      <footer class="uni-footer" aria-label="単元ナビゲーションと出典">
+    <nav class="uni-footer-nav" aria-label="前後の単元へ移動">
+      <a class="uni-footer-card" href="lesson-35.html">
+        <span class="uni-footer-dir">← 前の単元</span>
+        <span class="uni-footer-title">35. 情報セキュリティ</span>
+      </a>
+      <a class="uni-footer-card is-next" href="lesson-38-40.html">
+        <span class="uni-footer-dir">次の単元 →</span>
+        <span class="uni-footer-title">38〜40. データの形式・分析の流れ・2つの事柄の関係</span>
+      </a>
+    </nav>
+    <div class="uni-footer-meta">
+      <div>出典：高等学校『新編 情報Ⅰ』第4章（36 データの活用とデータベース／37 さまざまなデータモデル）</div>
+      <div class="uni-footer-actions">
+        <a class="uni-nav-btn" href="../../quizzes/quiz-chapter4.html">第4章クイズ</a>
+        <a class="uni-nav-btn" href="../../index.html">ポータルへ戻る</a>
+        <a class="uni-nav-btn" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑ ページ先頭へ</a>
+      </div>
+    </div>
+  </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    /* =====================================================================
+       Data & State
+       ===================================================================== */
+    const DATA_MODELS = {
+      hierarchical: {
+        title: `階層型モデル（ツリー構造）`,
+        badge: `1対多の親子関係`,
+        summary: `データを「親」と「子」の木（ツリー）のような枝分かれ構造で管理するモデルです。パソコンのフォルダ構成と似ています。`,
+        pros: `親から子への経路が決まっているため、検索速度が非常に速い。`,
+        cons: `1つの子データが複数の親を持てない（多対多が表現できない）。構造を後から変えるのが大変。`,
+        example: `組織図、フォルダとファイルの階層管理`,
+        svg: `
+          <svg viewBox="0 0 420 200" role="img" aria-label="階層型モデルの模式図">
+            <line x1="210" y1="44" x2="110" y2="96" stroke="var(--outline)" stroke-width="2" />
+            <line x1="210" y1="44" x2="310" y2="96" stroke="var(--outline)" stroke-width="2" />
+            <line x1="110" y1="126" x2="65" y2="164" stroke="var(--outline)" stroke-width="2" />
+            <line x1="110" y1="126" x2="155" y2="164" stroke="var(--outline)" stroke-width="2" />
+            <line x1="310" y1="126" x2="310" y2="164" stroke="var(--outline)" stroke-width="2" />
+            <rect x="150" y="14" width="120" height="32" rx="8" fill="var(--primary)" />
+            <text x="210" y="35" text-anchor="middle" fill="var(--on-primary)" font-size="13" font-weight="700">学校（親）</text>
+            <rect x="55" y="96" width="110" height="30" rx="8" fill="var(--emerald-container)" stroke="var(--tertiary)" stroke-width="1.5" />
+            <text x="110" y="116" text-anchor="middle" fill="var(--secondary)" font-size="12" font-weight="700">1年A組（子）</text>
+            <rect x="255" y="96" width="110" height="30" rx="8" fill="var(--emerald-container)" stroke="var(--tertiary)" stroke-width="1.5" />
+            <text x="310" y="116" text-anchor="middle" fill="var(--secondary)" font-size="12" font-weight="700">1年B組（子）</text>
+            <rect x="25" y="162" width="80" height="26" rx="6" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1.5" />
+            <text x="65" y="179" text-anchor="middle" fill="var(--on-surface)" font-size="11">佐藤さん</text>
+            <rect x="115" y="162" width="80" height="26" rx="6" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1.5" />
+            <text x="155" y="179" text-anchor="middle" fill="var(--on-surface)" font-size="11">高橋さん</text>
+            <rect x="270" y="162" width="80" height="26" rx="6" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1.5" />
+            <text x="310" y="179" text-anchor="middle" fill="var(--on-surface)" font-size="11">鈴木さん</text>
+          </svg>
+        `
+      },
+      network: {
+        title: `ネットワーク型モデル（網目構造）`,
+        badge: `多対多の複雑な関係`,
+        summary: `親子関係の制限をなくし、1つのデータが複数の親を持てるように網目（グラフ）でつないだモデルです。`,
+        pros: `「1人の生徒が複数の部活や講座に入る」ような多対多の複雑な関係を直接表現でき、重複を減らせる。`,
+        cons: `データ同士のつながりが網目状に複雑化し、管理やプログラムの修正がとても難しくなる。`,
+        example: `路線図の乗り換え関係、複雑な部品構成管理`,
+        svg: `
+          <svg viewBox="0 0 420 200" role="img" aria-label="ネットワーク型モデルの模式図">
+            <line x1="115" y1="46" x2="90" y2="150" stroke="var(--primary)" stroke-width="2" />
+            <line x1="115" y1="46" x2="210" y2="150" stroke="var(--primary)" stroke-width="2" />
+            <line x1="305" y1="46" x2="210" y2="150" stroke="var(--accent-amber-bright)" stroke-width="2" />
+            <line x1="305" y1="46" x2="330" y2="150" stroke="var(--accent-amber-bright)" stroke-width="2" />
+            <line x1="90" y1="150" x2="210" y2="150" stroke="var(--outline-variant)" stroke-width="1.5" stroke-dasharray="4 3" />
+            <rect x="55" y="16" width="120" height="32" rx="8" fill="var(--primary)" />
+            <text x="115" y="37" text-anchor="middle" fill="var(--on-primary)" font-size="12" font-weight="700">情報科学部</text>
+            <rect x="245" y="16" width="120" height="32" rx="8" fill="var(--accent-amber)" />
+            <text x="305" y="37" text-anchor="middle" fill="var(--on-primary)" font-size="12" font-weight="700">生徒会執行部</text>
+            <rect x="45" y="148" width="90" height="30" rx="8" fill="var(--background)" stroke="var(--primary)" stroke-width="1.5" />
+            <text x="90" y="168" text-anchor="middle" fill="var(--on-surface)" font-size="12">佐藤さん</text>
+            <rect x="165" y="148" width="90" height="30" rx="8" fill="var(--emerald-container)" stroke="var(--tertiary)" stroke-width="2" />
+            <text x="210" y="168" text-anchor="middle" fill="var(--secondary)" font-size="12" font-weight="700">高橋さん</text>
+            <rect x="285" y="148" width="90" height="30" rx="8" fill="var(--background)" stroke="var(--accent-amber-bright)" stroke-width="1.5" />
+            <text x="330" y="168" text-anchor="middle" fill="var(--on-surface)" font-size="12">田中さん</text>
+            <text x="210" y="106" text-anchor="middle" fill="var(--on-surface-muted)" font-size="11" font-weight="700">多対多で網目状に接続</text>
+          </svg>
+        `
+      },
+      relational: {
+        title: `関係型（リレーショナル）モデル`,
+        badge: `現在もっとも普及`,
+        summary: `すべてのデータをシンプルな「2次元の表（テーブル）」で表し、共通の項目（キー）を使って表同士を結びつけるモデルです。`,
+        pros: `人間にとって直感的で理解しやすい。SQLという共通言語で柔軟にデータを抽出・結合でき、項目の追加や変更にも強い。`,
+        cons: `表を結合する処理が増えると、階層型より計算コストがかかることがある（現在はハードと最適化技術で高速化済み）。`,
+        example: `学校の成績・図書管理、ECサイト、銀行システムなど大多数`,
+        svg: `
+          <svg viewBox="0 0 420 200" role="img" aria-label="リレーショナルモデルの模式図">
+            <rect x="18" y="26" width="165" height="142" rx="8" fill="var(--background)" stroke="var(--tertiary)" stroke-width="2" />
+            <rect x="18" y="26" width="165" height="30" rx="8" fill="var(--tertiary)" />
+            <text x="100" y="46" text-anchor="middle" fill="var(--on-primary)" font-size="12" font-weight="700">生徒テーブル</text>
+            <line x1="18" y1="86" x2="183" y2="86" stroke="var(--outline-soft)" />
+            <line x1="18" y1="116" x2="183" y2="116" stroke="var(--outline-soft)" />
+            <line x1="18" y1="146" x2="183" y2="146" stroke="var(--outline-soft)" />
+            <text x="32" y="75" fill="var(--accent-amber)" font-size="11" font-weight="700">S001 (PK)</text>
+            <text x="110" y="75" fill="var(--on-surface)" font-size="11">佐藤 葵</text>
+            <text x="32" y="105" fill="var(--accent-amber)" font-size="11" font-weight="700">S002 (PK)</text>
+            <text x="110" y="105" fill="var(--on-surface)" font-size="11">鈴木 蓮</text>
+            <text x="32" y="135" fill="var(--accent-amber)" font-size="11" font-weight="700">S003 (PK)</text>
+            <text x="110" y="135" fill="var(--on-surface)" font-size="11">高橋 陽菜</text>
+
+            <path d="M 186 71 C 215 71, 215 71, 234 71" fill="none" stroke="var(--primary)" stroke-width="2.5" />
+            <path d="M 186 131 C 212 131, 212 101, 234 101" fill="none" stroke="var(--primary)" stroke-width="2.5" />
+            <circle cx="210" cy="48" r="14" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5" />
+            <text x="210" y="52" text-anchor="middle" fill="var(--on-primary-container)" font-size="10" font-weight="700">結合</text>
+
+            <rect x="237" y="26" width="165" height="142" rx="8" fill="var(--background)" stroke="var(--primary)" stroke-width="2" />
+            <rect x="237" y="26" width="165" height="30" rx="8" fill="var(--primary)" />
+            <text x="319" y="46" text-anchor="middle" fill="var(--on-primary)" font-size="12" font-weight="700">図書貸出テーブル</text>
+            <line x1="237" y1="86" x2="402" y2="86" stroke="var(--outline-soft)" />
+            <line x1="237" y1="116" x2="402" y2="116" stroke="var(--outline-soft)" />
+            <line x1="237" y1="146" x2="402" y2="146" stroke="var(--outline-soft)" />
+            <text x="250" y="75" fill="var(--primary)" font-size="11" font-weight="700">S001 (FK)</text>
+            <text x="318" y="75" fill="var(--on-surface)" font-size="11">情報入門</text>
+            <text x="250" y="105" fill="var(--primary)" font-size="11" font-weight="700">S003 (FK)</text>
+            <text x="318" y="105" fill="var(--on-surface)" font-size="11">AI図鑑</text>
+            <text x="250" y="135" fill="var(--primary)" font-size="11" font-weight="700">S001 (FK)</text>
+            <text x="318" y="135" fill="var(--on-surface)" font-size="11">通信基礎</text>
+          </svg>
+        `
+      }
+    };
+
+    const RDB_TERMS = {
+      table: {
+        title: `テーブル（表 / リレーション）`,
+        desc: `同じ種類のデータを縦横の「表」の形にまとめた単位全体を指します。例では「生徒テーブル」そのものが1つのテーブルです。`
+      },
+      record: {
+        title: `レコード（行 / タプル）`,
+        desc: `テーブルの横の1行分、つまり「1件分のまとまったデータ」のことです。例では「S002・鈴木 蓮・1年B組・サッカー部」という1人分のデータすべてが1レコードです。`
+      },
+      field: {
+        title: `フィールド / カラム（列 / 属性）`,
+        desc: `テーブルの縦の1列分、つまりデータの「項目」を表します。例では「氏名」という列（すべての生徒の名前が並ぶ項目）をハイライトしています。`
+      },
+      value: {
+        title: `データ値（セル）`,
+        desc: `行と列が交わるマス目（セル）に入る1つひとつの具体的な値です。例では「鈴木 蓮」という1つの値です。`
+      }
+    };
+
+    const LAB01_STUDENTS = [
+      { id: `S001`, name: `佐藤 葵`, cls: `1年A組` },
+      { id: `S002`, name: `鈴木 蓮`, cls: `1年B組` },
+      { id: `S003`, name: `高橋 陽菜`, cls: `1年A組` },
+      { id: `S004`, name: `田中 悠斗`, cls: `1年C組` }
+    ];
+
+    const LAB01_LOANS = [
+      { loanId: `L101`, studentId: `S001`, title: `情報デザイン入門`, due: `5月18日` },
+      { loanId: `L102`, studentId: `S003`, title: `アルゴリズム図鑑`, due: `5月20日` },
+      { loanId: `L103`, studentId: `S001`, title: `ネットワークの仕組み`, due: `5月25日` },
+      { loanId: `L104`, studentId: `S002`, title: `データと統計の基礎`, due: `5月22日` }
+    ];
+
+    const SIM_SCENARIOS = {
+      nolock: {
+        stepsA: [
+          `1. 在庫数を読む → 「残り1席」と取得`,
+          `2. 購入可能と判断し予約計算を実行`,
+          `3. 在庫を 1 - 1 = 0 に更新（予約完了！）`,
+          `4. Aの画面：「予約が完了しました」`
+        ],
+        stepsB: [
+          `1. 同時に在庫数を読む → 「残り1席」と取得`,
+          `2. 購入可能と判断し予約計算を実行`,
+          `3. Bも手元の「1」から 1 - 1 = 0 に更新！`,
+          `4. Bの画面：「予約が完了しました」`
+        ],
+        timeline: [
+          {
+            seat: `1`,
+            lock: `ロック状態：なし（誰でも読み書き自由）`,
+            badgeA: `待機`,
+            badgeB: `待機`,
+            booked: `（まだ予約はありません）`,
+            status: `neutral`,
+            narration: `<strong>初期状態：</strong>残り1席に対して、ユーザーAとユーザーBが同時に購入ボタンを押しました。「次のステップへ進む」を押して確認しましょう。`
+          },
+          {
+            seat: `1`,
+            lock: `ロック状態：なし（同時読み込み発生！）`,
+            badgeA: `読込: 1席`,
+            badgeB: `読込: 1席`,
+            booked: `（処理中…）`,
+            status: `neutral`,
+            narration: `<strong>ステップ1（同時読み込み）：</strong>排他制御がないため、AとBの両方がデータベースから同じ「残り1席」を読み込んでしまいました。`
+          },
+          {
+            seat: `1`,
+            lock: `ロック状態：なし（互いに購入可と判断）`,
+            badgeA: `購入可と判断`,
+            badgeB: `購入可と判断`,
+            booked: `（処理中…）`,
+            status: `neutral`,
+            narration: `<strong>ステップ2（判定）：</strong>AもBも「まだ1席ある！」と判断して、自分の端末上で予約確定処理を進めてしまいます。`
+          },
+          {
+            seat: `0`,
+            lock: `ロック状態：なし（Aが書き込み完了）`,
+            badgeA: `更新完了`,
+            badgeB: `上書き待機`,
+            booked: `ユーザーA（1席目）`,
+            status: `neutral`,
+            narration: `<strong>ステップ3（Aの更新）：</strong>先にAがデータベースの残席を「0」に更新し、ユーザーAの予約が確定しました。`
+          },
+          {
+            seat: `0`,
+            lock: `不整合発生：残り1席に2人予約！`,
+            badgeA: `予約成功`,
+            badgeB: `予約成功（バグ）`,
+            booked: `ユーザーA ／ ユーザーB（二重予約発生！）`,
+            status: `bug`,
+            narration: `<strong>ステップ4（二重予約バグ発生！）：</strong>Bもステップ1で読んだ「1席」をもとに残席を「0」に上書き更新し、予約完了になってしまいました。残り1席なのに2人が予約できてしまう重大なバグです！`
+          }
+        ]
+      },
+      lock: {
+        stepsA: [
+          `1. 占有ロックを取得し、在庫「1席」を読む`,
+          `2. 購入可能と判断し予約処理を実行中…`,
+          `3. 在庫を 1 - 1 = 0 に更新しロック解除`,
+          `4. Aの画面：「予約が完了しました」`
+        ],
+        stepsB: [
+          `1. 読もうとするが、Aがロック中のため待機`,
+          `2. 引き続き待機中（Aの処理が終わるまで待つ）`,
+          `3. ロック解除後に在庫を読む → 「残り0席」`,
+          `4. Bの画面：「申し訳ありません、売り切れです」`
+        ],
+        timeline: [
+          {
+            seat: `1`,
+            lock: `ロック状態：待機中（占有ロック有効）`,
+            badgeA: `待機`,
+            badgeB: `待機`,
+            booked: `（まだ予約はありません）`,
+            status: `neutral`,
+            narration: `<strong>初期状態（排他制御あり）：</strong>在庫の書き換え時に「占有ロック」をかける安全な方式です。ステップを進めて違いを見ましょう。`
+          },
+          {
+            seat: `1`,
+            lock: `占有ロック中：ユーザーAが専有`,
+            badgeA: `ロック取得`,
+            badgeB: `待機（ブロック）`,
+            booked: `（Aが処理中…）`,
+            status: `locked`,
+            narration: `<strong>ステップ1（ロック取得）：</strong>一瞬早くアクセスしたAが「占有ロック」を取得して在庫「1」を読み込みました。Bはロックが外れるまで待たされます。`
+          },
+          {
+            seat: `1`,
+            lock: `占有ロック中：ユーザーAが更新準備`,
+            badgeA: `更新準備中`,
+            badgeB: `待機中…`,
+            booked: `（Aが処理中…）`,
+            status: `locked`,
+            narration: `<strong>ステップ2（順番待ち）：</strong>Aが購入処理を進める間、Bは勝手に「1席」を読み込むことができません。これによりデータの衝突を防ぎます。`
+          },
+          {
+            seat: `0`,
+            lock: `ロック解除 → Bが在庫「0」を読み込み`,
+            badgeA: `確定・解除`,
+            badgeB: `読込: 0席`,
+            booked: `ユーザーA（1席目）`,
+            status: `neutral`,
+            narration: `<strong>ステップ3（確定と解除）：</strong>Aが残席を「0」に更新（コミット）してロックを解除しました。直後にBが最新の在庫を読むと「0席」になっています。`
+          },
+          {
+            seat: `0`,
+            lock: `整合性保護：二重予約を完全に防止`,
+            badgeA: `予約成功`,
+            badgeB: `売り切れ案内`,
+            booked: `ユーザーA のみ（正常！）`,
+            status: `ok`,
+            narration: `<strong>ステップ4（安全に完了！）：</strong>Bは残席0を確認したため「売り切れ」と正しく案内され、ユーザーAだけが予約確定となりました。これが排他制御の力です！`
+          }
+        ]
+      }
+    };
+
+    const QUIZ_QUESTIONS = [
+      {
+        id: `q1`,
+        question: `リレーショナルデータベース（RDB）の基本構造において、1件分のデータのまとまりを表す「横の1行」と、データの項目を表す「縦の1列」の正しい組み合わせはどれか。`,
+        options: [
+          `行：フィールド（カラム） ／ 列：レコード`,
+          `行：レコード ／ 列：フィールド（カラム）`,
+          `行：テーブル ／ 列：キー`,
+          `行：トランザクション ／ 列：インデックス`
+        ],
+        correctIndex: 1,
+        explanation: `横の1行（1件分のデータ）を「レコード（タプル）」、縦の1列（項目）を「フィールド／カラム（属性）」、表全体を「テーブル（リレーション）」と呼びます。`
+      },
+      {
+        id: `q2`,
+        question: `テーブル内の各レコードを一意（ただ1つ）に識別するために設定する「主キー（Primary Key）」が満たすべき条件として、正しいものはどれか。`,
+        options: [
+          `値が重複してはならず、かつNULL（空値）になってはならない。`,
+          `値が重複してもよいが、必ず数値データでなければならない。`,
+          `他のテーブルのフィールド名と必ず同じ名前でなければならない。`,
+          `NULL（空値）を含んでもよいが、氏名のように覚えやすい文字が望ましい。`
+        ],
+        correctIndex: 0,
+        explanation: `主キーは行を確実に1つに特定する目印なので、「一意性（重複しない）」と「非NULL性（空欄にしない）」の2つが絶対条件です。生徒IDや商品コードなどが使われます。`
+      },
+      {
+        id: `q3`,
+        question: `図書貸出システムで、貸出履歴テーブルに借りた生徒の「氏名」や「クラス」を毎回直接書き込まず、「生徒ID（外部キー）」だけを記録して生徒テーブルと分けて管理する最大のメリットは何か。`,
+        options: [
+          `同じ生徒が何冊借りても表の行数を1行に減らせるため。`,
+          `データの重複をなくし、クラス変更などの修正漏れによるデータの矛盾（不整合）を防げるため。`,
+          `主キーを設定しなくても自動的にすべての行が識別できるようになるため。`,
+          `テキストファイルとしてそのまま表計算ソフトで高速に開けるようになるため。`
+        ],
+        correctIndex: 1,
+        explanation: `重複した情報を複数の場所に書くと、変更時に一部だけ更新し忘れる「不整合」が起きます。表を分けて（正規化して）外部キーで参照すれば、修正が1か所で済み整合性を保てます。`
+      },
+      {
+        id: `q4`,
+        question: `座席予約システムなどで複数のユーザーが同時に同じデータを更新しようとした際、二重予約などの不整合を防ぐために、処理中のデータへの他者からのアクセスを一時的に制限する仕組みを何というか。`,
+        options: [
+          `正規化`,
+          `データマイニング`,
+          `排他制御（ロック機構）`,
+          `ハイパーリンク`
+        ],
+        correctIndex: 2,
+        explanation: `複数の同時アクセスによるデータの矛盾を防ぐ仕組みが「排他制御」です。特に更新処理では他の人の読み書きを待たせる「占有ロック」を用いて安全に処理します。`
+      }
+    ];
+
+    /* =====================================================================
+       Persistent App State
+       ===================================================================== */
+    let appState = {
+      selectedModel: `relational`,
+      selectedRdbTerm: `table`,
+      lab01Joined: false,
+      lab01Promoted: false,
+      lab01Filter: `ALL`,
+      simMode: `nolock`,
+      simStep: 0,
+      quizAnswers: {} // { q1: 1, ... }
+    };
+
+    let autoSimTimer = null;
+
+    async function saveState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Ignore storage error gracefully in preview environments
+        }
+      }
+    }
+
+    /* =====================================================================
+       Section 2: Data Model Switcher & RDB Anatomy
+       ===================================================================== */
+    function selectDataModel(modelKey) {
+      if (!DATA_MODELS[modelKey]) return;
+      appState.selectedModel = modelKey;
+
+      const btnMap = {
+        hierarchical: document.getElementById(`btn-model-hier`),
+        network: document.getElementById(`btn-model-net`),
+        relational: document.getElementById(`btn-model-rel`)
+      };
+      Object.keys(btnMap).forEach((k) => {
+        if (btnMap[k]) btnMap[k].setAttribute(`aria-pressed`, String(k === modelKey));
+      });
+
+      const data = DATA_MODELS[modelKey];
+      const svgBox = document.getElementById(`model-svg-container`);
+      const detailBox = document.getElementById(`model-detail-box`);
+      if (svgBox) svgBox.innerHTML = data.svg;
+      if (detailBox) {
+        detailBox.innerHTML = `
+          <div style="display:flex; align-items:center; gap:var(--space-sm); flex-wrap:wrap;">
+            <h3 style="margin:0; font-family:var(--font-headline); font-size:var(--subhead-size);">${data.title}</h3>
+            <span class="chip" data-status="${modelKey === `relational` ? `ok` : `info`}">${data.badge}</span>
+          </div>
+          <p style="margin:0; color:var(--on-surface-variant);">${data.summary}</p>
+          <div style="display:grid; gap:var(--space-xs); font-size:0.92rem; background-color:var(--surface-slate); padding:var(--space-md); border-radius:var(--rounded); border:1px solid var(--outline-soft);">
+            <div><strong style="color:var(--tertiary);">長所：</strong>${data.pros}</div>
+            <div><strong style="color:var(--error);">短所：</strong>${data.cons}</div>
+            <div><strong style="color:var(--primary);">代表例：</strong>${data.example}</div>
+          </div>
+        `;
+      }
+      saveState();
+    }
+
+    function highlightRdbTerm(termKey) {
+      if (!RDB_TERMS[termKey]) return;
+      appState.selectedRdbTerm = termKey;
+
+      const btns = {
+        table: document.getElementById(`term-table`),
+        record: document.getElementById(`term-record`),
+        field: document.getElementById(`term-field`),
+        value: document.getElementById(`term-value`)
+      };
+      Object.keys(btns).forEach((k) => {
+        if (btns[k]) btns[k].setAttribute(`aria-pressed`, String(k === termKey));
+      });
+
+      const descEl = document.getElementById(`rdb-term-desc`);
+      const info = RDB_TERMS[termKey];
+      if (descEl) {
+        descEl.innerHTML = `
+          <div class="callout-heading">${info.title}</div>
+          <p style="margin:0; color:var(--on-surface-variant);">${info.desc}</p>
+        `;
+      }
+
+      const wrap = document.getElementById(`rdb-anatomy-table-wrap`);
+      const table = document.getElementById(`rdb-anatomy-table`);
+      if (!wrap || !table) return;
+
+      wrap.classList.remove(`hl-table`);
+      table.querySelectorAll(`.hl-row`).forEach((el) => el.classList.remove(`hl-row`));
+      table.querySelectorAll(`.hl-col`).forEach((el) => el.classList.remove(`hl-col`));
+      table.querySelectorAll(`.hl-cell`).forEach((el) => el.classList.remove(`hl-cell`));
+
+      if (termKey === `table`) {
+        wrap.classList.add(`hl-table`);
+      } else if (termKey === `record`) {
+        const row = table.querySelector(`tr[data-row="target"]`);
+        if (row) row.classList.add(`hl-row`);
+      } else if (termKey === `field`) {
+        table.querySelectorAll(`[data-col="name"]`).forEach((el) => el.classList.add(`hl-col`));
+      } else if (termKey === `value`) {
+        const cell = table.querySelector(`[data-cell="target"]`);
+        if (cell) cell.classList.add(`hl-cell`);
+      }
+      saveState();
+    }
+
+    /* =====================================================================
+       Lab 01: RDB Table Join Visualizer
+       ===================================================================== */
+    function getEffectiveStudents() {
+      return LAB01_STUDENTS.map((s) => {
+        if (s.id === `S001` && appState.lab01Promoted) {
+          return { id: s.id, name: s.name, cls: `2年A組（更新済）` };
+        }
+        return s;
+      });
+    }
+
+    function renderLab01() {
+      const students = getEffectiveStudents();
+      const sBody = document.getElementById(`lab01-students-body`);
+      const lBody = document.getElementById(`lab01-loans-body`);
+      const chip = document.getElementById(`lab01-status-chip`);
+      const promoteBtn = document.getElementById(`btn-join-promote`);
+      const resultArea = document.getElementById(`lab01-result-area`);
+
+      const filter = appState.lab01Filter;
+      const filterBtns = document.querySelectorAll(`#lab01-filter-bar .seg-btn`);
+      filterBtns.forEach((btn) => {
+        btn.setAttribute(`aria-pressed`, String(btn.dataset.filter === filter));
+      });
+
+      if (promoteBtn) {
+        promoteBtn.innerHTML = appState.lab01Promoted
+          ? `<i data-lucide="rotate-ccw" width="17" height="17" aria-hidden="true"></i> 佐藤さんを「1年A組」に戻す`
+          : `<i data-lucide="sparkles" width="17" height="17" aria-hidden="true"></i> 正規化テスト：佐藤さんを「2年A組」に変更`;
+      }
+
+      if (sBody) {
+        sBody.innerHTML = students.map((s) => {
+          const isActive = appState.lab01Joined && (filter === `ALL` || filter === s.id);
+          const isDim = appState.lab01Joined && filter !== `ALL` && filter !== s.id;
+          const rowClass = isActive ? `join-row-active` : (isDim ? `join-row-dim` : ``);
+          return `
+            <tr class="${rowClass}">
+              <td class="join-key-cell">${s.id}</td>
+              <td>${s.name}</td>
+              <td>${s.cls}</td>
+            </tr>
+          `;
+        }).join(``);
+      }
+
+      if (lBody) {
+        lBody.innerHTML = LAB01_LOANS.map((l) => {
+          const isActive = appState.lab01Joined && (filter === `ALL` || filter === l.studentId);
+          const isDim = appState.lab01Joined && filter !== `ALL` && filter !== l.studentId;
+          const rowClass = isActive ? `join-row-active` : (isDim ? `join-row-dim` : ``);
+          return `
+            <tr class="${rowClass}">
+              <td class="mono">${l.loanId}</td>
+              <td class="join-key-cell">${l.studentId}</td>
+              <td>${l.title}</td>
+              <td>${l.due}</td>
+            </tr>
+          `;
+        }).join(``);
+      }
+
+      if (chip) {
+        if (appState.lab01Joined) {
+          chip.setAttribute(`data-status`, `ok`);
+          chip.textContent = `結合完了：生徒IDでリンク中`;
+        } else {
+          chip.setAttribute(`data-status`, `info`);
+          chip.textContent = `待機中：結合を実行してみよう`;
+        }
+      }
+
+      if (resultArea) {
+        if (!appState.lab01Joined) {
+          resultArea.innerHTML = `
+            <p style="margin:0; color:var(--on-surface-muted); font-size:0.9375rem;">
+              上の「生徒IDでテーブルを結合する」ボタンを押すと、2つの表の生徒IDが照合されて結果が表示されます。
+            </p>
+          `;
+        } else {
+          const studentMap = {};
+          students.forEach((s) => { studentMap[s.id] = s; });
+
+          const joinedRows = LAB01_LOANS
+            .filter((l) => filter === `ALL` || l.studentId === filter)
+            .map((l) => {
+              const st = studentMap[l.studentId];
+              return {
+                loanId: l.loanId,
+                studentId: l.studentId,
+                name: st ? st.name : `不明`,
+                cls: st ? st.cls : `不明`,
+                title: l.title,
+                due: l.due
+              };
+            });
+
+          if (joinedRows.length === 0) {
+            const target = studentMap[filter];
+            resultArea.innerHTML = `
+              <div class="callout callout-cyan" style="margin:0;">
+                <div class="callout-heading">該当する貸出記録はありません</div>
+                <p style="margin:0; color:var(--on-surface-variant);">
+                  ${target ? `${target.name}（${target.id}）` : filter} さんは現在本を借りていないため、内部結合（両方に一致する行を抽出）の結果は0件になります。
+                </p>
+              </div>
+            `;
+          } else {
+            resultArea.innerHTML = `
+              <div class="table-wrap">
+                <table class="data-table" aria-label="結合結果テーブル">
+                  <thead>
+                    <tr>
+                      <th>貸出ID</th>
+                      <th>生徒ID（キー）</th>
+                      <th>氏名（生徒テーブルより）</th>
+                      <th>クラス（生徒テーブルより）</th>
+                      <th>本のタイトル（貸出テーブルより）</th>
+                      <th>返却日</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${joinedRows.map((r, idx) => `
+                      <tr class="join-row-enter" style="animation-delay:${idx * 60}ms;">
+                        <td class="mono">${r.loanId}</td>
+                        <td class="join-key-cell">${r.studentId}</td>
+                        <td><strong>${r.name}</strong></td>
+                        <td>${r.cls}</td>
+                        <td>${r.title}</td>
+                        <td>${r.due}</td>
+                      </tr>
+                    `).join(``)}
+                  </tbody>
+                </table>
+              </div>
+              <p style="margin:var(--space-xs) 0 0; font-size:0.875rem; color:var(--secondary);">
+                ヒント：「正規化テスト」を押すと、生徒テーブルの1か所を変えただけで佐藤さんの全貸出レコード（L101とL103）に自動で新しいクラスが反映されることがわかります。
+              </p>
+            `;
+          }
+        }
+      }
+
+      if (typeof lucide !== `undefined`) lucide.createIcons();
+    }
+
+    function runTableJoin() {
+      appState.lab01Joined = true;
+      renderLab01();
+      saveState();
+    }
+
+    function togglePromoteDemo() {
+      appState.lab01Promoted = !appState.lab01Promoted;
+      if (!appState.lab01Joined) appState.lab01Joined = true;
+      renderLab01();
+      saveState();
+    }
+
+    function setJoinFilter(filterKey) {
+      appState.lab01Filter = filterKey;
+      if (!appState.lab01Joined) appState.lab01Joined = true;
+      renderLab01();
+      saveState();
+    }
+
+    function resetTableJoin() {
+      appState.lab01Joined = false;
+      appState.lab01Promoted = false;
+      appState.lab01Filter = `ALL`;
+      renderLab01();
+      saveState();
+    }
+
+    /* =====================================================================
+       Lab 02: Concurrency & Lock Simulator
+       ===================================================================== */
+    function renderConcurrencySim() {
+      const mode = appState.simMode;
+      const step = appState.simStep;
+      const scenario = SIM_SCENARIOS[mode];
+      const state = scenario.timeline[step] || scenario.timeline[0];
+
+      const btnNoLock = document.getElementById(`mode-nolock`);
+      const btnLock = document.getElementById(`mode-lock`);
+      if (btnNoLock) btnNoLock.setAttribute(`aria-pressed`, String(mode === `nolock`));
+      if (btnLock) btnLock.setAttribute(`aria-pressed`, String(mode === `lock`));
+
+      const stepLabel = document.getElementById(`sim-step-label`);
+      if (stepLabel) stepLabel.textContent = `${step} / 4`;
+
+      const nextBtn = document.getElementById(`btn-sim-next`);
+      if (nextBtn) nextBtn.disabled = step >= 4;
+
+      const seatEl = document.getElementById(`sim-seat-count`);
+      const lockEl = document.getElementById(`sim-lock-state`);
+      const bookedEl = document.getElementById(`sim-booked-list`);
+      const dbPanel = document.getElementById(`sim-db-panel`);
+      const narrationEl = document.getElementById(`sim-narration`);
+      const badgeA = document.getElementById(`sim-badge-a`);
+      const badgeB = document.getElementById(`sim-badge-b`);
+      const stepsAEl = document.getElementById(`sim-steps-a`);
+      const stepsBEl = document.getElementById(`sim-steps-b`);
+
+      if (seatEl) seatEl.textContent = state.seat;
+      if (bookedEl) bookedEl.textContent = state.booked;
+      if (badgeA) badgeA.textContent = state.badgeA;
+      if (badgeB) badgeB.textContent = state.badgeB;
+
+      if (dbPanel) {
+        dbPanel.classList.remove(`is-locked`, `is-bug`);
+        if (state.status === `locked`) dbPanel.classList.add(`is-locked`);
+        if (state.status === `bug`) dbPanel.classList.add(`is-bug`);
+      }
+
+      if (lockEl) {
+        lockEl.textContent = state.lock;
+        if (state.status === `bug`) lockEl.setAttribute(`data-status`, `alert`);
+        else if (state.status === `locked`) lockEl.setAttribute(`data-status`, `warn`);
+        else if (state.status === `ok`) lockEl.setAttribute(`data-status`, `ok`);
+        else lockEl.setAttribute(`data-status`, `info`);
+      }
+
+      if (narrationEl) {
+        narrationEl.classList.remove(`is-bug`, `is-ok`);
+        if (state.status === `bug`) narrationEl.classList.add(`is-bug`);
+        if (state.status === `ok`) narrationEl.classList.add(`is-ok`);
+        narrationEl.innerHTML = state.narration;
+      }
+
+      if (stepsAEl) {
+        stepsAEl.innerHTML = scenario.stepsA.map((txt, idx) => {
+          const sNum = idx + 1;
+          let cls = `step-item`;
+          if (step === 4 && sNum === 4) cls += ` is-done-ok`;
+          else if (sNum <= step) cls += ` is-active`;
+          return `<li class="${cls}">${txt}</li>`;
+        }).join(``);
+      }
+
+      if (stepsBEl) {
+        stepsBEl.innerHTML = scenario.stepsB.map((txt, idx) => {
+          const sNum = idx + 1;
+          let cls = `step-item`;
+          if (mode === `nolock`) {
+            if (step === 4 && sNum === 4) cls += ` is-done-err`;
+            else if (sNum <= step) cls += ` is-active`;
+          } else {
+            if (step === 4 && sNum === 4) cls += ` is-done-ok`;
+            else if (sNum <= step && (sNum === 1 || sNum === 2)) cls += ` is-wait`;
+            else if (sNum <= step) cls += ` is-active`;
+          }
+          return `<li class="${cls}">${txt}</li>`;
+        }).join(``);
+      }
+    }
+
+    function stopAutoSim() {
+      if (autoSimTimer) {
+        clearInterval(autoSimTimer);
+        autoSimTimer = null;
+      }
+      const autoBtn = document.getElementById(`btn-sim-auto`);
+      if (autoBtn) {
+        autoBtn.innerHTML = `<i data-lucide="play" width="17" height="17" aria-hidden="true"></i> 自動再生`;
+        if (typeof lucide !== `undefined`) lucide.createIcons();
+      }
+    }
+
+    function setSimMode(modeKey) {
+      stopAutoSim();
+      appState.simMode = modeKey;
+      appState.simStep = 0;
+      renderConcurrencySim();
+      saveState();
+    }
+
+    function stepConcurrencySim() {
+      if (appState.simStep < 4) {
+        appState.simStep += 1;
+        renderConcurrencySim();
+        saveState();
+      }
+      if (appState.simStep >= 4) {
+        stopAutoSim();
+      }
+    }
+
+    function autoPlaySim() {
+      if (autoSimTimer) {
+        stopAutoSim();
+        return;
+      }
+      if (appState.simStep >= 4) {
+        appState.simStep = 0;
+        renderConcurrencySim();
+      }
+      const autoBtn = document.getElementById(`btn-sim-auto`);
+      if (autoBtn) {
+        autoBtn.innerHTML = `<i data-lucide="pause" width="17" height="17" aria-hidden="true"></i> 一時停止`;
+        if (typeof lucide !== `undefined`) lucide.createIcons();
+      }
+      autoSimTimer = setInterval(() => {
+        if (appState.simStep < 4) {
+          stepConcurrencySim();
+        } else {
+          stopAutoSim();
+        }
+      }, 1300);
+    }
+
+    function resetConcurrencySim() {
+      stopAutoSim();
+      appState.simStep = 0;
+      renderConcurrencySim();
+      saveState();
+    }
+
+    /* =====================================================================
+       Section 6: Interactive 4-Choice Quiz
+       ===================================================================== */
+    function renderQuiz() {
+      const container = document.getElementById(`quiz-container`);
+      if (!container) return;
+
+      const prefixes = [`ア`, `イ`, `ウ`, `エ`];
+
+      container.innerHTML = QUIZ_QUESTIONS.map((q, qIdx) => {
+        const chosen = appState.quizAnswers[q.id];
+        const isAnswered = typeof chosen === `number`;
+        const isCorrect = isAnswered && chosen === q.correctIndex;
+
+        const statusBadge = isAnswered
+          ? (isCorrect
+              ? `<span class="chip">正解！</span>`
+              : `<span class="chip" data-status="alert">不正解</span>`)
+          : `<span class="chip" data-status="info">未回答</span>`;
+
+        const optionsHtml = q.options.map((optText, oIdx) => {
+          let btnCls = `quiz-opt-btn`;
+          if (isAnswered) {
+            if (oIdx === q.correctIndex) btnCls += ` is-correct`;
+            else if (oIdx === chosen) btnCls += ` is-wrong`;
+          }
+          return `
+            <button
+              type="button"
+              class="${btnCls}"
+              ${isAnswered ? `disabled` : ``}
+              onclick="answerQuiz('${q.id}', ${oIdx})">
+              <span class="quiz-opt-prefix">${prefixes[oIdx]}</span>
+              <span>${optText}</span>
+            </button>
+          `;
+        }).join(``);
+
+        const fbCls = isAnswered
+          ? `quiz-feedback is-visible ${isCorrect ? `is-correct` : `is-wrong`}`
+          : `quiz-feedback`;
+
+        return `
+          <article class="quiz-card" id="quiz-card-${q.id}">
+            <div class="quiz-q-head">
+              <span class="quiz-num">問題 ${qIdx + 1}</span>
+              ${statusBadge}
+            </div>
+            <h3 class="quiz-question">${q.question}</h3>
+            <div class="quiz-options">
+              ${optionsHtml}
+            </div>
+            <div class="${fbCls}" aria-live="polite">
+              <strong>${isCorrect ? `正解です！` : `惜しい！正解は「${prefixes[q.correctIndex]}」です。`}</strong>
+              <span>${q.explanation}</span>
+            </div>
+          </article>
+        `;
+      }).join(``);
+
+      updateQuizSummary();
+    }
+
+    function updateQuizSummary() {
+      let correctCount = 0;
+      let answeredCount = 0;
+      QUIZ_QUESTIONS.forEach((q) => {
+        const ans = appState.quizAnswers[q.id];
+        if (typeof ans === `number`) {
+          answeredCount += 1;
+          if (ans === q.correctIndex) correctCount += 1;
+        }
+      });
+
+      const scoreEl = document.getElementById(`quiz-score-num`);
+      const answeredEl = document.getElementById(`quiz-answered-text`);
+      const headerProgressEl = document.getElementById(`progress-quiz-count`);
+
+      if (scoreEl) scoreEl.textContent = String(correctCount);
+      if (answeredEl) {
+        if (answeredCount === QUIZ_QUESTIONS.length) {
+          answeredEl.textContent = correctCount === QUIZ_QUESTIONS.length
+            ? `（全問クリア！素晴らしい理解度です）`
+            : `（全問回答完了！解説を振り返ってみましょう）`;
+        } else {
+          answeredEl.textContent = `（回答済み：${answeredCount} / ${QUIZ_QUESTIONS.length} 問）`;
+        }
+      }
+      if (headerProgressEl) {
+        headerProgressEl.textContent = `${correctCount} / ${QUIZ_QUESTIONS.length} 問正解`;
+      }
+    }
+
+    function answerQuiz(qId, optionIndex) {
+      if (typeof appState.quizAnswers[qId] === `number`) return;
+      appState.quizAnswers[qId] = optionIndex;
+      renderQuiz();
+      saveState();
+    }
+
+    function resetQuiz(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `もう一度押すとリセット`;
+        setTimeout(() => {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.innerHTML = `<i data-lucide="rotate-ccw" width="16" height="16" aria-hidden="true"></i> クイズをリセット`;
+            if (typeof lucide !== `undefined`) lucide.createIcons();
+          }
+        }, 3000);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.innerHTML = `<i data-lucide="rotate-ccw" width="16" height="16" aria-hidden="true"></i> クイズをリセット`;
+      }
+      appState.quizAnswers = {};
+      renderQuiz();
+      if (typeof lucide !== `undefined`) lucide.createIcons();
+      saveState();
+    }
+
+    /* =====================================================================
+       Initialization
+       ===================================================================== */
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (DATA_MODELS[saved.selectedModel]) appState.selectedModel = saved.selectedModel;
+            if (RDB_TERMS[saved.selectedRdbTerm]) appState.selectedRdbTerm = saved.selectedRdbTerm;
+            if (typeof saved.lab01Joined === `boolean`) appState.lab01Joined = saved.lab01Joined;
+            if (typeof saved.lab01Promoted === `boolean`) appState.lab01Promoted = saved.lab01Promoted;
+            if (typeof saved.lab01Filter === `string`) appState.lab01Filter = saved.lab01Filter;
+            if (SIM_SCENARIOS[saved.simMode]) appState.simMode = saved.simMode;
+            if (typeof saved.simStep === `number` && saved.simStep >= 0 && saved.simStep <= 4) {
+              appState.simStep = saved.simStep;
+            }
+            if (saved.quizAnswers && typeof saved.quizAnswers === `object`) {
+              appState.quizAnswers = saved.quizAnswers;
+            }
+          }
+        } catch (err) {
+          // Proceed with default state if retrieval fails
+        }
+      }
+
+      selectDataModel(appState.selectedModel);
+      highlightRdbTerm(appState.selectedRdbTerm);
+      renderLab01();
+      renderConcurrencySim();
+      renderQuiz();
+
+      if (typeof lucide !== `undefined`) {
+        lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

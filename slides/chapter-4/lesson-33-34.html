@@ -1,0 +1,3103 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="showroom">
+  <title>情報Ⅰ｜第4章 33-34 インターネットの仕組みとサービス</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js" defer></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Showroom) */
+      --background: #fbfbfd;
+      --surface-container-low: #f5f5f7;
+      --surface-container: #e8e8ed;
+      --surface-container-high: #dcdce1;
+
+      /* Ink */
+      --on-surface: #1d1d1f;
+      --on-surface-variant: #6e6e73;
+
+      /* Rules */
+      --outline: #d2d2d7;
+      --outline-variant: #e5e5ea;
+
+      /* Accents */
+      --primary: #006bd6;
+      --primary-hover: #0055ad;
+      --on-primary: #ffffff;
+      --primary-container: #e8f1fd;
+      --on-primary-container: #0058b0;
+      --secondary: #bf4800;
+      --secondary-container: #fdf0e8;
+      --tertiary: #1d1d1f;
+      --error: #d70015;
+      --error-container: #fdebec;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #248a3d;
+      --positive-container: #e9f6ec;
+      --warning: #b25000;
+      --warning-container: #fff4e5;
+      --focus: #006bd6;
+
+      /* Data series */
+      --data-1: #006bd6;
+      --data-2: #bf4800;
+      --data-3: #248a3d;
+      --data-4: #8944ab;
+      --data-context: #aeaeb2;
+
+      /* Fonts (Non-Latin rule: Noto Sans JP first) */
+      --font-headline: 'Noto Sans JP', 'Inter Tight', sans-serif;
+      --font-body: 'Noto Sans JP', 'Inter', sans-serif;
+      --font-label: 'Noto Sans JP', 'Inter', sans-serif;
+      --font-mono: 'IBM Plex Mono', 'Noto Sans JP', monospace;
+
+      /* Shape */
+      --rounded: 9999px;
+      --rounded-md: 0.75rem;
+      --rounded-lg: 1.25rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --headline-tracking: -0.02em;
+      --figure-tracking: -0.03em;
+      --tile-shadow-hover: 0 8px 28px rgb(0 0 0 / 0.08);
+      --focus-ring: 0 0 0 3px rgb(0 107 214 / 0.28);
+      --chevron: " \203A";
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2rem, 1.35rem + 2.8vw, 3.25rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.5vw, 2.25rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding-inline: var(--space-lg);
+    }
+    .container * { min-width: 0; }
+
+    .measure {
+      max-width: 65ch;
+      margin-inline: auto;
+    }
+
+    /* Header & Top Nav */
+    .site-header {
+      background: var(--background);
+      padding-block: var(--space-xl) var(--space-lg);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .header-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+
+    .badge-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    .badge.status-pill {
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+    }
+
+    .badge.status-pill strong {
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hero-stack {
+      text-align: center;
+      padding-block: var(--space-md) var(--space-lg);
+    }
+
+    .hero-stack h1 {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: var(--headline-tracking);
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .hero-stack .lede {
+      color: var(--on-surface-variant);
+      font-size: clamp(1rem, 0.96rem + 0.35vw, 1.1875rem);
+      max-width: 52ch;
+      margin: var(--space-md) auto 0;
+      line-height: 1.65;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+
+    /* Section Nav */
+    .section-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+
+    .nav-pill:hover {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .nav-pill:active {
+      transform: scale(0.98);
+    }
+
+    /* Showroom Tonal Section Bands */
+    .band {
+      padding-block: var(--space-2xl);
+      background: var(--background);
+    }
+
+    .band.alt {
+      background: var(--surface-container-low);
+    }
+
+    .band.alt .tile {
+      background: var(--background);
+    }
+
+    .band.alt .tile.sub-tile {
+      background: var(--surface-container-low);
+    }
+
+    /* Showroom Centered Headline Stack */
+    .headline-stack {
+      text-align: center;
+      margin-bottom: var(--space-xl);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      margin-bottom: var(--space-xs);
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    .headline-stack h2 {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: var(--headline-tracking);
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .headline-stack .lede {
+      color: var(--on-surface-variant);
+      max-width: 54ch;
+      margin: var(--space-sm) auto 0;
+      line-height: 1.6;
+    }
+
+    /* Borderless Rounded Tiles */
+    .tile {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: 0;
+    }
+
+    .tile.interactive {
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+
+    .tile.interactive:hover {
+      box-shadow: var(--tile-shadow-hover);
+      transform: translateY(-2px);
+    }
+
+    .tile h3 {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      line-height: 1.3;
+      margin: 0 0 var(--space-sm);
+      color: var(--on-surface);
+    }
+
+    .tile p {
+      margin: 0;
+      color: var(--on-surface-variant);
+      line-height: 1.65;
+    }
+
+    .tile p + p {
+      margin-top: var(--space-sm);
+    }
+
+    .tile-header {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+
+    .icon-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: var(--rounded-md);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      flex-shrink: 0;
+    }
+
+    .icon-badge.orange {
+      background: var(--secondary-container);
+      color: var(--secondary);
+    }
+
+    .icon-badge.green {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+
+    /* Grids */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .grid-2-asymmetric {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+
+    /* Buttons & Segmented Controls */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      border: 0;
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+
+    .link-more {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding-inline: var(--space-sm);
+      color: var(--primary);
+      font-weight: 500;
+      text-decoration: none;
+    }
+
+    .link-more::after {
+      content: var(--chevron);
+    }
+
+    .link-more:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .segmented {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      background: var(--surface-container);
+      padding: var(--space-xs);
+      border-radius: var(--rounded-full);
+    }
+
+    .seg-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 0;
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-in-out),
+                  color var(--dur-short) var(--ease-in-out);
+    }
+
+    .seg-btn:hover {
+      color: var(--on-surface);
+    }
+
+    .seg-btn.active {
+      background: var(--background);
+      color: var(--primary);
+      box-shadow: 0 2px 6px rgb(0 0 0 / 0.06);
+    }
+
+    /* Chip tags */
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-size: var(--label-size);
+      font-weight: 500;
+    }
+
+    .chip.green {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+
+    .chip.orange {
+      background: var(--secondary-container);
+      color: var(--secondary);
+    }
+
+    .chip.red {
+      background: var(--error-container);
+      color: var(--error);
+    }
+
+    /* Tables (Showroom: no vertical lines, outline-variant hairlines) */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: var(--space-md);
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+      text-align: left;
+    }
+
+    table.data-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      white-space: nowrap;
+    }
+
+    table.data-table td {
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      color: var(--on-surface);
+      vertical-align: top;
+    }
+
+    table.data-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 0.92em;
+    }
+
+    /* Section 1 Interactive Architecture Diagram */
+    .arch-panel {
+      margin-top: var(--space-lg);
+    }
+
+    .arch-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+
+    .arch-svg-box {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      min-height: 240px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .arch-svg-box svg {
+      width: 100%;
+      max-width: 620px;
+      height: auto;
+      display: block;
+    }
+
+    .band.alt .arch-svg-box {
+      background: var(--background);
+    }
+
+    /* Section 2 FQDN Explorer */
+    .fqdn-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: var(--space-xs);
+      margin-block: var(--space-md) var(--space-lg);
+    }
+
+    .fqdn-seg {
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-md);
+      border: 2px solid transparent;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-mono);
+      font-size: clamp(1rem, 0.9rem + 0.6vw, 1.375rem);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+
+    .fqdn-seg:hover {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .fqdn-seg.active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .fqdn-dot {
+      font-family: var(--font-mono);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      padding-inline: var(--space-xs);
+    }
+
+    .fqdn-detail {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-md);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .band.alt .fqdn-detail {
+      background: var(--surface-container-low);
+    }
+
+    .dns-step-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+
+    .dns-step-card {
+      background: var(--background);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+
+    /* Section 3 Packet Peek (HTTP vs HTTPS) & Mail Comparison */
+    .packet-peek {
+      background: var(--tertiary);
+      color: var(--background);
+      border-radius: var(--rounded-md);
+      padding: var(--space-md);
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      line-height: 1.6;
+      margin-top: var(--space-md);
+      overflow-x: auto;
+    }
+
+    .packet-peek .hl-danger {
+      color: var(--warning-container);
+      font-weight: 600;
+    }
+
+    .packet-peek .hl-safe {
+      color: var(--positive-container);
+      font-weight: 600;
+    }
+
+    .mail-flow-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-md);
+      margin-block: var(--space-md);
+    }
+
+    .mail-node {
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border-radius: var(--rounded-md);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .mail-arrow {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    /* Section 4 Cloud Layer Stack */
+    .cloud-stack-wrap {
+      container-type: inline-size;
+    }
+
+    .cloud-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    @container (max-width: 680px) {
+      .cloud-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .cloud-btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .cloud-layer-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .cloud-layer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-md);
+      font-size: var(--label-size);
+      font-weight: 600;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out);
+    }
+
+    .cloud-layer.owner-user {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .cloud-layer.owner-vendor {
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+
+    /* Section 5 Interactive Lab */
+    .lab-shell {
+      container-type: inline-size;
+    }
+
+    .lab-controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+      margin-bottom: var(--space-md);
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    .input-control, .select-control {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      width: 100%;
+    }
+
+    .select-control {
+      padding-right: var(--space-xl);
+    }
+
+    .input-control:focus, .select-control:focus {
+      outline: 3px solid var(--focus);
+      outline-offset: 1px;
+      border-color: var(--primary);
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+
+    .preset-chip {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out);
+    }
+
+    .preset-chip:hover {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+
+    .preset-chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .lab-action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+
+    .lab-stage {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+
+    @container (max-width: 780px) {
+      .lab-stage {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .lab-canvas-box {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      min-height: 360px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .lab-canvas-box svg {
+      width: 100%;
+      height: auto;
+      min-height: 270px;
+      display: block;
+    }
+
+    .lab-status-bar {
+      background: var(--background);
+      border-radius: var(--rounded-md);
+      padding: var(--space-md);
+    }
+
+    .lab-status-title {
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+      font-size: 0.9375rem;
+    }
+
+    .lab-side-panel {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .mini-browser {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .mini-browser-bar {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+    }
+
+    .mini-browser-url {
+      flex: 1;
+      background: var(--background);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      color: var(--on-surface);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .mini-browser-body {
+      padding: var(--space-md);
+      background: var(--background);
+      margin: var(--space-sm);
+      border-radius: var(--rounded-md);
+      flex: 1;
+      min-height: 150px;
+    }
+
+    .log-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      max-height: 210px;
+      overflow-y: auto;
+    }
+
+    .log-item {
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-md);
+      background: var(--surface-container-low);
+      font-size: var(--label-size);
+      line-height: 1.5;
+    }
+
+    .log-item.current {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 500;
+    }
+
+    .inline-msg {
+      color: var(--error);
+      font-size: var(--label-size);
+      font-weight: 500;
+      min-height: 1.25rem;
+      margin-top: var(--space-xs);
+    }
+
+    /* Section 6 Quiz */
+    .quiz-summary {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+
+    .quiz-score-fig {
+      font-family: var(--font-headline);
+      font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      font-weight: 700;
+      letter-spacing: var(--figure-tracking);
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+
+    .quiz-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .quiz-card {
+      background: var(--background);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .quiz-q-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.0625rem;
+      margin: var(--space-xs) 0 var(--space-md);
+      color: var(--on-surface);
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .quiz-opt-btn {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-md);
+      border: 1px solid var(--outline);
+      background: var(--background);
+      color: var(--on-surface);
+      text-align: left;
+      font-size: 0.9375rem;
+      line-height: 1.45;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out);
+    }
+
+    .quiz-opt-btn:hover:not(:disabled) {
+      background: var(--primary-container);
+      border-color: var(--primary);
+    }
+
+    .quiz-opt-btn.is-correct {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--positive);
+      font-weight: 600;
+    }
+
+    .quiz-opt-btn.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--error);
+      font-weight: 600;
+    }
+
+    .quiz-opt-btn:disabled {
+      cursor: default;
+    }
+
+    .quiz-feedback {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      border-radius: var(--rounded-md);
+      background: var(--surface-container-low);
+      font-size: 0.9375rem;
+      line-height: 1.6;
+    }
+
+    .quiz-feedback.ok {
+      background: var(--positive-container);
+      color: var(--on-surface);
+    }
+
+    .quiz-feedback.ng {
+      background: var(--error-container);
+      color: var(--on-surface);
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--background);
+      border-top: 1px solid var(--outline-variant);
+      padding-block: var(--space-xl);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity var(--dur-long) var(--ease-out),
+                  transform var(--dur-long) var(--ease-out);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* SVG styling tokens */
+    .svg-node-box { fill: var(--background); stroke: var(--outline); stroke-width: 1.5; }
+    .svg-node-box.active { fill: var(--primary-container); stroke: var(--primary); stroke-width: 2.5; }
+    .svg-node-box.done { fill: var(--positive-container); stroke: var(--positive); stroke-width: 2; }
+    .svg-label { fill: var(--on-surface); font-family: var(--font-label); font-size: 12px; font-weight: 700; text-anchor: middle; }
+    .svg-sub { fill: var(--on-surface-variant); font-family: var(--font-mono); font-size: 10px; text-anchor: middle; }
+    .svg-line { stroke: var(--outline); stroke-width: 2; stroke-dasharray: 4 4; fill: none; }
+    .svg-line.active { stroke: var(--primary); stroke-width: 3; stroke-dasharray: none; }
+    .svg-packet { fill: var(--primary); }
+    .svg-packet-text { fill: var(--on-primary); font-family: var(--font-mono); font-size: 10px; font-weight: 700; text-anchor: middle; }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 820px) {
+      .grid-2-asymmetric, .grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding-inline: var(--space-md);
+      }
+      .band {
+        padding-block: var(--space-xl);
+      }
+      .tile {
+        padding: var(--space-md);
+      }
+      .section-nav {
+        justify-content: flex-start;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  
+    /* ===== Unified Chapter 4 Theme (Amber-Orange), Header, Footer & Quiz UI ===== */
+    :root {
+      --background: #fffaf2;
+      --surface-container-low: #ffffff;
+      --surface-container: #fdf1e0;
+      --surface-container-high: #fae5c8;
+      --on-surface: #2f1d0e;
+      --on-surface-variant: #694d34;
+      --outline: #a68262;
+      --outline-variant: #ecd1b0;
+      --primary: #c25900;
+      --on-primary: #ffffff;
+      --primary-container: #ffe3c2;
+      --on-primary-container: #5c2700;
+      --secondary: #9a3412;
+      --on-secondary: #ffffff;
+      --secondary-container: #fde2d8;
+      --on-secondary-container: #4d1706;
+      --tertiary: #0f766e;
+      --on-tertiary: #ffffff;
+      --tertiary-container: #d4f4ef;
+      --on-tertiary-container: #073b37;
+      --focus: #c25900;
+      --uni-shadow: 0 6px 20px rgb(194 89 0 / 0.14);
+      --uni-shadow-sm: 0 3px 12px rgb(194 89 0 / 0.10);
+    }
+
+    body {
+      background-color: var(--background) !important;
+      color: var(--on-surface);
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    code, pre, .code-block, .inline-code, svg text {
+      font-variant-ligatures: none;
+      font-feature-settings: "liga" 0, "calt" 0;
+    }
+
+    h1, h2, h3, .display, .section-title, .card-title, .quiz-q {
+      text-wrap: pretty;
+      overflow-wrap: anywhere;
+    }
+
+    /* Unified Sticky Top Portal Bar */
+    .uni-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      background: color-mix(in srgb, var(--surface-container-low) 92%, transparent);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--outline-variant);
+      box-shadow: var(--uni-shadow-sm);
+    }
+    .uni-topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.55rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem 0.75rem;
+    }
+    .uni-topbar-left,
+    .uni-topbar-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .uni-portal-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.38rem 0.85rem;
+      border-radius: 9999px;
+      background: var(--primary);
+      color: var(--on-primary) !important;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none !important;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .uni-portal-link:hover {
+      transform: translateY(-1px);
+      opacity: 0.92;
+    }
+    .uni-chapter-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.32rem 0.78rem;
+      border-radius: 9999px;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-size: 0.8rem;
+      font-weight: 700;
+      border: 1.5px solid var(--outline-variant);
+    }
+    .uni-nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.34rem 0.75rem;
+      border-radius: 9999px;
+      background: var(--surface-container);
+      color: var(--on-surface) !important;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-decoration: none !important;
+      border: 1.5px solid var(--outline-variant);
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+    }
+    .uni-nav-btn:hover {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container) !important;
+      transform: translateY(-1px);
+    }
+    .uni-nav-btn.uni-quiz-jump {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container) !important;
+      border-color: var(--tertiary);
+    }
+    .uni-nav-btn.uni-quiz-jump:hover {
+      background: var(--tertiary);
+      color: var(--on-tertiary) !important;
+    }
+
+    /* Unified Quiz Section Polish */
+    #sec-quiz, #sec-6, #quiz {
+      scroll-margin-top: 72px;
+    }
+    #sec-quiz .quiz-card, #sec-6 .quiz-card, #quiz .quiz-card {
+      border: 2px solid var(--outline-variant);
+      border-radius: 1.25rem;
+      background: var(--surface-container-low);
+      box-shadow: var(--uni-shadow-sm);
+    }
+    #sec-quiz .quiz-opt, #sec-6 .quiz-opt, #quiz .quiz-opt,
+    #sec-quiz .quiz-option, #sec-6 .quiz-option, #quiz .quiz-option {
+      border-radius: 0.85rem;
+      transition: transform 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
+    }
+    #sec-quiz .quiz-opt:hover:not(:disabled), #sec-6 .quiz-opt:hover:not(:disabled), #quiz .quiz-opt:hover:not(:disabled),
+    #sec-quiz .quiz-option:hover:not(:disabled), #sec-6 .quiz-option:hover:not(:disabled), #quiz .quiz-option:hover:not(:disabled) {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    /* Unified Footer Navigation */
+    .uni-footer {
+      max-width: 1120px;
+      margin: 3rem auto 2rem;
+      padding: 1.5rem 1.25rem 0;
+      border-top: 2px solid var(--outline-variant);
+    }
+    .uni-footer-nav {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    @media (max-width: 640px) {
+      .uni-footer-nav {
+        grid-template-columns: 1fr;
+      }
+    }
+    .uni-footer-card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      padding: 1rem 1.25rem;
+      border-radius: 1.25rem;
+      background: var(--surface-container-low);
+      border: 2px solid var(--outline-variant);
+      box-shadow: var(--uni-shadow-sm);
+      text-decoration: none !important;
+      color: var(--on-surface) !important;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .uni-footer-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      box-shadow: var(--uni-shadow);
+    }
+    .uni-footer-card.is-next {
+      text-align: right;
+    }
+    .uni-footer-dir {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .uni-footer-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--on-surface);
+    }
+    .uni-footer-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1rem;
+      padding: 1rem 0 0.5rem;
+      font-size: 0.84rem;
+      color: var(--on-surface-variant);
+    }
+    .uni-footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+  </style>
+</head>
+<body>
+  <nav class="uni-topbar" aria-label="情報Ⅰ 学習ポータル 共通ナビゲーション">
+    <div class="uni-topbar-inner">
+      <div class="uni-topbar-left">
+        <a class="uni-portal-link" href="../../index.html">← 情報Ⅰ 学習ポータル</a>
+        <span class="uni-chapter-pill">第4章｜単元 3〜4（通し 33〜34）</span>
+      </div>
+      <div class="uni-topbar-right">
+        <a class="uni-nav-btn" href="lesson-31-32.html" title="31〜32. ネットワークの基礎と通信の仕組み">← 前の単元</a>
+        <a class="uni-nav-btn" href="lesson-35.html" title="35. 情報セキュリティ">次の単元 →</a>
+        <a class="uni-nav-btn uni-quiz-jump" href="#sec-6">理解度チェック ↓</a>
+        <a class="uni-nav-btn" href="../../quizzes/quiz-chapter4.html">第4章クイズ →</a>
+      </div>
+    </div>
+  </nav>
+
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header-top-row">
+        <div class="badge-group">
+          <span class="badge">
+            <i data-lucide="globe" width="16" height="16" aria-hidden="true"></i>
+            情報Ⅰ｜第4章 33-34
+          </span>
+          <span class="badge status-pill">
+            学習進捗: <strong id="header-progress-text">0 / 6 問完了</strong>
+          </span>
+        </div>
+        <span class="badge status-pill">
+          テスト済みドメイン: <strong id="header-lab-count">0 件</strong>
+        </span>
+      </div>
+
+      <div class="hero-stack">
+        <h1>インターネットの仕組みとサービス</h1>
+        <p class="lede">
+          ブラウザにURLを入力してからWebページが表示されるまで、裏側ではクライアントとサーバの役割分担、DNSによる名前解決、暗号化通信、そしてクラウド技術が連携して動いています。
+        </p>
+        <div class="hero-actions">
+          <a href="#sec-5" class="btn btn-primary">
+            <i data-lucide="play" width="16" height="16" aria-hidden="true"></i>
+            体験ラボで通信を追跡する
+          </a>
+          <a href="#sec-6" class="link-more">理解度チェックへ進む</a>
+        </div>
+      </div>
+
+      <nav class="section-nav" aria-label="学習セクションナビゲーション">
+        <a href="#sec-1" class="nav-pill">1. クライアントとサーバ</a>
+        <a href="#sec-2" class="nav-pill">2. ドメイン名とDNS</a>
+        <a href="#sec-3" class="nav-pill">3. Webとメールの仕組み</a>
+        <a href="#sec-4" class="nav-pill">4. クラウドと多様なサービス</a>
+        <a href="#sec-5" class="nav-pill">5. 体験ラボ</a>
+        <a href="#sec-6" class="nav-pill">6. 理解度チェック</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Section 1: クライアントとサーバ -->
+    <section id="sec-1" class="band alt">
+      <div class="container">
+        <div class="headline-stack reveal">
+          <span class="eyebrow">Section 01</span>
+          <h2>1. クライアントとサーバ</h2>
+          <p class="lede">ネットワーク上のサービスは「要求する側」と「提供する側」の役割分担で成り立っています。</p>
+        </div>
+
+        <div class="card-grid reveal">
+          <article class="tile">
+            <div class="tile-header">
+              <span class="icon-badge">
+                <i data-lucide="laptop" width="20" height="20" aria-hidden="true"></i>
+              </span>
+              <h3>クライアント（Client）</h3>
+            </div>
+            <p>
+              ネットワークを通じてサーバにサービスを<strong>要求（リクエスト）</strong>するコンピュータやソフトウェアです。私たちが使うスマートフォンやPC、その上で動くWebブラウザやメールソフトがこれにあたります。
+            </p>
+          </article>
+
+          <article class="tile">
+            <div class="tile-header">
+              <span class="icon-badge orange">
+                <i data-lucide="server" width="20" height="20" aria-hidden="true"></i>
+              </span>
+              <h3>サーバ（Server）</h3>
+            </div>
+            <p>
+              クライアントからのリクエストを受け取り、処理結果やデータを<strong>応答（レスポンス）</strong>して提供するコンピュータやソフトウェアです。Webサーバ、メールサーバ、DNSサーバなど、役割ごとに専用サーバが用意されます。
+            </p>
+          </article>
+        </div>
+
+        <!-- Interactive Architecture Switcher -->
+        <div class="tile arch-panel reveal">
+          <div class="arch-controls">
+            <div>
+              <h3>通信方式の比較：クライアント・サーバ型 vs P2P</h3>
+              <p>ボタンを押して、通信のつながり方と特徴の違いを確認しましょう。</p>
+            </div>
+            <div class="segmented" role="tablist" aria-label="通信方式の切り替え">
+              <button type="button" class="seg-btn active" id="arch-btn-cs" onclick="setArchMode('cs')">クライアント・サーバ型</button>
+              <button type="button" class="seg-btn" id="arch-btn-p2p" onclick="setArchMode('p2p')">P2P（ピアツーピア）型</button>
+            </div>
+          </div>
+
+          <div class="grid-2-asymmetric">
+            <div class="arch-svg-box" id="arch-svg-container" aria-live="polite">
+              <!-- Populated by JS -->
+            </div>
+            <div class="tile sub-tile" id="arch-desc-box">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>比較項目</th>
+                  <th>クライアント・サーバシステム</th>
+                  <th>P2P（ピアツーピア）システム</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>役割分担</strong></td>
+                  <td>提供する側（サーバ）と利用する側（クライアント）が明確に分かれる</td>
+                  <td>各端末（ピア）が対等で、状況に応じて提供・利用の両方を担う</td>
+                </tr>
+                <tr>
+                  <td><strong>管理とセキュリティ</strong></td>
+                  <td>データが一元管理されるため、バックアップや権限管理がしやすい</td>
+                  <td>端末同士が直接やりとりするため、全体の管理や不正対策が難しい</td>
+                </tr>
+                <tr>
+                  <td><strong>負荷と障害</strong></td>
+                  <td>アクセスが集中するとサーバに負荷がかかり、停止すると全体に影響する</td>
+                  <td>負荷を分散しやすく、一部の端末が停止しても通信を維持しやすい</td>
+                </tr>
+                <tr>
+                  <td><strong>主な利用例</strong></td>
+                  <td>Webサイトの閲覧、メール送受信、学校の学習ポータル、ネットショッピング</td>
+                  <td>一部のファイル共有、分散型ネットワーク、直接通話・チャットの一部</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: ドメイン名とDNS -->
+    <section id="sec-2" class="band">
+      <div class="container">
+        <div class="headline-stack reveal">
+          <span class="eyebrow">Section 02</span>
+          <h2>2. ドメイン名とDNS（名前解決）</h2>
+          <p class="lede">人間が覚えやすい文字の住所「ドメイン名」と、コンピュータが通信に使う「IPアドレス」を結びつける仕組みです。</p>
+        </div>
+
+        <div class="grid-2-asymmetric reveal">
+          <article class="tile">
+            <h3>FQDN（完全修飾ドメイン名）の階層構造</h3>
+            <p>ドメイン名はピリオド（.）で区切られた階層構造になっており、右端から上位の階層を表します。下の各パーツをクリックして役割を確かめましょう。</p>
+
+            <div class="fqdn-bar" role="group" aria-label="FQDN階層セレクタ">
+              <button type="button" class="fqdn-seg active" id="fqdn-btn-host" onclick="selectFqdnPart('host')">www</button>
+              <span class="fqdn-dot">.</span>
+              <button type="button" class="fqdn-seg" id="fqdn-btn-org" onclick="selectFqdnPart('org')">school-info</button>
+              <span class="fqdn-dot">.</span>
+              <button type="button" class="fqdn-seg" id="fqdn-btn-attr" onclick="selectFqdnPart('attr')">ed</button>
+              <span class="fqdn-dot">.</span>
+              <button type="button" class="fqdn-seg" id="fqdn-btn-tld" onclick="selectFqdnPart('tld')">jp</button>
+            </div>
+
+            <div class="fqdn-detail" id="fqdn-detail-box" aria-live="polite">
+              <!-- Populated by JS -->
+            </div>
+          </article>
+
+          <article class="tile">
+            <h3>主なトップレベル・属性ドメイン</h3>
+            <p>ドメイン名の末尾を見るだけで、国や組織の種類を読み取ることができます。</p>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>ドメイン例</th>
+                    <th>分類・対象組織</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="mono">.jp / .us / .uk</td>
+                    <td>国別コードトップレベルドメイン（ccTLD）</td>
+                  </tr>
+                  <tr>
+                    <td class="mono">.com / .org / .net</td>
+                    <td>分野別トップレベルドメイン（gTLD）</td>
+                  </tr>
+                  <tr>
+                    <td class="mono">.co.jp</td>
+                    <td>日本国内の企業（株式会社など）</td>
+                  </tr>
+                  <tr>
+                    <td class="mono">.ed.jp</td>
+                    <td>小・中・高校などの教育機関</td>
+                  </tr>
+                  <tr>
+                    <td class="mono">.ac.jp</td>
+                    <td>大学・高等専門学校・研究機関</td>
+                  </tr>
+                  <tr>
+                    <td class="mono">.go.jp</td>
+                    <td>日本の政府機関・省庁</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+
+        <div class="tile reveal" style="margin-top: var(--space-lg);">
+          <h3>DNSによる「名前解決」の4ステップ</h3>
+          <p>
+            端末が <span class="mono">www.school-info.ed.jp</span> のIPアドレスを知りたいとき、<strong>DNS（Domain Name System）</strong>の階層を上から順にたどって答えを見つけます。一度調べた結果は一定時間<strong>キャッシュ</strong>として保存され、2回目以降は高速に回答できます。
+          </p>
+
+          <div class="dns-step-list">
+            <div class="dns-step-card">
+              <span class="step-num">1</span>
+              <strong>キャッシュDNSサーバへ質問</strong>
+              <p>端末はまず身近な「キャッシュDNSサーバ（リゾルバ）」にIPアドレスを問い合わせます。</p>
+            </div>
+            <div class="dns-step-card">
+              <span class="step-num">2</span>
+              <strong>ルートDNSサーバへ照会</strong>
+              <p>キャッシュにない場合、最上位の「ルートDNSサーバ」が <span class="mono">.jp</span> を管理するサーバの場所を教えます。</p>
+            </div>
+            <div class="dns-step-card">
+              <span class="step-num">3</span>
+              <strong>TLD DNSサーバへ照会</strong>
+              <p><span class="mono">.jp</span> のTLDサーバが、目的ドメインを管理する「権威DNSサーバ」の場所を教えます。</p>
+            </div>
+            <div class="dns-step-card">
+              <span class="step-num">4</span>
+              <strong>権威DNSサーバからIP取得</strong>
+              <p>権威DNSサーバが正しいIPアドレスを返し、キャッシュに記録した上で端末へ届けます。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Webとメールのプロトコル -->
+    <section id="sec-3" class="band alt">
+      <div class="container">
+        <div class="headline-stack reveal">
+          <span class="eyebrow">Section 03</span>
+          <h2>3. Webとメールの仕組み</h2>
+          <p class="lede">情報を正しくやりとりするため、Web閲覧や電子メールには目的に応じたプロトコル（通信規約）が定められています。</p>
+        </div>
+
+        <div class="grid-2-asymmetric reveal">
+          <!-- Web Protocol & HTTPS Peek -->
+          <article class="tile">
+            <div class="tile-header">
+              <span class="icon-badge">
+                <i data-lucide="shield-check" width="20" height="20" aria-hidden="true"></i>
+              </span>
+              <h3>Webの仕組み：HTTP / HTTPS と HTML</h3>
+            </div>
+            <p>
+              Webページは文字や構造・リンクを表す <strong>HTML</strong> で記述され、ブラウザとWebサーバの間で <strong>HTTP</strong> というプロトコルを使って送受信されます。
+            </p>
+            <p>
+              パスワードや個人情報を守るため、現在は通信を <strong>SSL/TLS</strong> で暗号化し、通信相手の正当性も確認する <strong>HTTPS</strong> が標準になっています。
+            </p>
+
+            <div style="margin-top: var(--space-md); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm);">
+              <span class="field-label">通信内容の比較（切り替え）</span>
+              <div class="segmented" role="tablist" aria-label="HTTPとHTTPSの比較">
+                <button type="button" class="seg-btn active" id="proto-btn-http" onclick="setProtoPeek('http')">HTTP（平文）</button>
+                <button type="button" class="seg-btn" id="proto-btn-https" onclick="setProtoPeek('https')">HTTPS（SSL/TLS暗号化）</button>
+              </div>
+            </div>
+
+            <div class="packet-peek" id="proto-peek-box" aria-live="polite">
+              <!-- Populated by JS -->
+            </div>
+          </article>
+
+          <!-- Email Protocols -->
+          <article class="tile">
+            <div class="tile-header">
+              <span class="icon-badge green">
+                <i data-lucide="mail" width="20" height="20" aria-hidden="true"></i>
+              </span>
+              <h3>メールの仕組み：SMTP と POP3 / IMAP4</h3>
+            </div>
+            <p>
+              電子メールでは「送信・転送」と「受信」で異なるプロトコルが使われます。特に受信方式の <strong>POP3</strong> と <strong>IMAP4</strong> の違いは試験でも頻出です。
+            </p>
+
+            <div class="mail-flow-strip" aria-label="メール送受信の流れ">
+              <div class="mail-node">送信端末</div>
+              <div class="mail-arrow"><span>SMTP</span><span>&rarr;</span></div>
+              <div class="mail-node">送信サーバ</div>
+              <div class="mail-arrow"><span>SMTP</span><span>&rarr;</span></div>
+              <div class="mail-node">受信サーバ</div>
+              <div class="mail-arrow"><span>POP3 / IMAP4</span><span>&rarr;</span></div>
+              <div class="mail-node">受信端末</div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>プロトコル</th>
+                    <th>役割と特徴</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>SMTP</strong></td>
+                    <td>端末からメールサーバへの<strong>送信</strong>、およびサーバ間の<strong>転送</strong>を担当。</td>
+                  </tr>
+                  <tr>
+                    <td><strong>POP3</strong></td>
+                    <td>サーバから端末へメールを<strong>ダウンロードして受信</strong>。端末に保存されるためオフラインで読めるが、複数端末での同期には不向き。</td>
+                  </tr>
+                  <tr>
+                    <td><strong>IMAP4</strong></td>
+                    <td>メールを<strong>サーバ上に残したまま</strong>閲覧・管理。既読状態やフォルダ分けをスマホとPCで同期できる。</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: クラウドと多様なサービス -->
+    <section id="sec-4" class="band">
+      <div class="container">
+        <div class="headline-stack reveal">
+          <span class="eyebrow">Section 04</span>
+          <h2>4. クラウドと多様なサービス</h2>
+          <p class="lede">コンピュータ資源を「所有する」時代から、ネットワーク越しに「利用する」クラウドコンピューティングの時代へと広がっています。</p>
+        </div>
+
+        <div class="cloud-stack-wrap reveal">
+          <div class="tile">
+            <div class="cloud-grid">
+              <div>
+                <h3>クラウドサービスモデルの比較（IaaS / PaaS / SaaS）</h3>
+                <p>
+                  クラウドでは「どこまでを事業者に任せ、どこからを自分で管理するか」によって大きく3つの形態に分かれます。モデルを選択して管理範囲の違いを確認しましょう。
+                </p>
+                <div class="cloud-btn-row" style="margin-top: var(--space-md);" role="tablist" aria-label="クラウドサービスモデルの切り替え">
+                  <button type="button" class="seg-btn active" id="cloud-btn-saas" onclick="selectCloudModel('saas')">SaaS</button>
+                  <button type="button" class="seg-btn" id="cloud-btn-paas" onclick="selectCloudModel('paas')">PaaS</button>
+                  <button type="button" class="seg-btn" id="cloud-btn-iaas" onclick="selectCloudModel('iaas')">IaaS</button>
+                  <button type="button" class="seg-btn" id="cloud-btn-onprem" onclick="selectCloudModel('onprem')">オンプレミス（参考）</button>
+                </div>
+                <div class="fqdn-detail" id="cloud-detail-box" aria-live="polite">
+                  <!-- Populated by JS -->
+                </div>
+              </div>
+
+              <div>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-sm); flex-wrap: wrap; gap: var(--space-xs);">
+                  <span class="field-label">技術レイヤー別の管理分担</span>
+                  <div style="display: flex; gap: var(--space-xs);">
+                    <span class="chip">利用者が管理</span>
+                    <span class="chip" style="background: var(--surface-container); color: var(--on-surface-variant);">事業者が提供・管理</span>
+                  </div>
+                </div>
+                <div class="cloud-layer-list" id="cloud-layer-list">
+                  <!-- Populated by JS -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-3 reveal" style="margin-top: var(--space-lg);">
+          <article class="tile">
+            <div class="tile-header">
+              <span class="icon-badge">
+                <i data-lucide="cloud" width="20" height="20" aria-hidden="true"></i>
+              </span>
+              <h3>クラウドのメリット</h3>
+            </div>
+            <p>
+              高価なサーバ機を自前で用意する初期費用を抑えられ、アクセス増減に応じて処理能力を柔軟に増減できます。インターネット環境があれば場所を問わず同じデータにアクセスできるのも強みです。
+            </p>
+          </article>
+
+          <article class="tile">
+            <div class="tile-header">
+              <span class="icon-badge orange">
+                <i data-lucide="alert-circle" width="20" height="20" aria-hidden="true"></i>
+              </span>
+              <h3>利用時の注意点</h3>
+            </div>
+            <p>
+              インターネット回線やクラウド事業者の障害が起きるとサービスが利用できなくなるリスクがあります。機密データの保管場所やアクセス権限の設定（セキュリティ対策）も重要です。
+            </p>
+          </article>
+
+          <article class="tile">
+            <div class="tile-header">
+              <span class="icon-badge green">
+                <i data-lucide="sparkles" width="20" height="20" aria-hidden="true"></i>
+              </span>
+              <h3>WWWの進化</h3>
+            </div>
+            <p>
+              初期の一方通行な情報閲覧（静的HTML）から、SNSや動画共有・オンライン共同編集など双方向に発信し合うWebへ発展し、現在はIoTやクラウドAIとも連携して生活を支えています。
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: 体験ラボ -->
+    <section id="sec-5" class="band alt">
+      <div class="container">
+        <div class="headline-stack reveal">
+          <span class="eyebrow">Interactive Lab</span>
+          <h2>5. 体験ラボ：DNS名前解決＆HTTPリクエスト追跡シミュレーター</h2>
+          <p class="lede">
+            ドメイン名と通信方式を選んで、端末からDNSサーバ群・Webサーバへパケットが往復し、Webページが表示されるまでの流れを1ステップずつ追跡しよう。
+          </p>
+        </div>
+
+        <div class="tile lab-shell reveal">
+          <div class="lab-controls-grid">
+            <div class="field-group">
+              <label for="lab-protocol" class="field-label">1. 通信プロトコル</label>
+              <select id="lab-protocol" class="select-control" onchange="onLabInputChange()">
+                <option value="https">HTTPS（SSL/TLS暗号化あり）</option>
+                <option value="http">HTTP（暗号化なし・平文）</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="lab-domain" class="field-label">2. 接続先ドメイン名（半角英数字とドット）</label>
+              <input id="lab-domain" type="text" class="input-control mono" value="www.example.com" oninput="onLabInputChange()">
+            </div>
+
+            <div class="field-group">
+              <label for="lab-cache" class="field-label">3. キャッシュDNSサーバの状態</label>
+              <select id="lab-cache" class="select-control" onchange="onLabInputChange()">
+                <option value="miss">キャッシュなし（ルートから名前解決）</option>
+                <option value="hit">キャッシュあり（即座にIPを返答）</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="preset-row" aria-label="サンプルドメイン選択">
+            <span class="field-label">サンプル選択:</span>
+            <button type="button" class="preset-chip active" id="preset-www-example-com" onclick="selectPresetDomain('www.example.com')">www.example.com</button>
+            <button type="button" class="preset-chip" id="preset-portal-school-info-ed-jp" onclick="selectPresetDomain('portal.school-info.ed.jp')">portal.school-info.ed.jp</button>
+            <button type="button" class="preset-chip" id="preset-shop-sample-mall-co-jp" onclick="selectPresetDomain('shop.sample-mall.co.jp')">shop.sample-mall.co.jp</button>
+            <button type="button" class="preset-chip" id="preset-news-city-guide-jp" onclick="selectPresetDomain('news.city-guide.jp')">news.city-guide.jp</button>
+          </div>
+
+          <div class="inline-msg" id="lab-error-msg" role="alert" aria-live="polite"></div>
+
+          <div class="lab-action-bar">
+            <button type="button" class="btn btn-primary" id="lab-btn-auto" onclick="startAutoSimulation()">
+              <i data-lucide="play" width="16" height="16" aria-hidden="true"></i>
+              通信を開始（自動再生）
+            </button>
+            <button type="button" class="btn btn-secondary" id="lab-btn-step" onclick="stepSimulation()">
+              <i data-lucide="step-forward" width="16" height="16" aria-hidden="true"></i>
+              1ステップ進む
+            </button>
+            <button type="button" class="btn btn-secondary" id="lab-btn-reset" onclick="resetSimulation()">
+              <i data-lucide="rotate-ccw" width="16" height="16" aria-hidden="true"></i>
+              リセット
+            </button>
+            <span class="chip" id="lab-step-badge">待機中（ステップ 0）</span>
+          </div>
+
+          <div class="lab-stage">
+            <!-- Network Diagram Canvas -->
+            <div class="lab-canvas-box">
+              <svg id="lab-svg" viewBox="0 0 640 310" role="img" aria-label="DNS名前解決とHTTP通信のネットワーク経路図">
+                <!-- Connection lines -->
+                <line id="line-client-cache" class="svg-line" x1="100" y1="155" x2="255" y2="155" />
+                <line id="line-cache-root" class="svg-line" x1="255" y1="155" x2="430" y2="52" />
+                <line id="line-cache-tld" class="svg-line" x1="255" y1="155" x2="430" y2="145" />
+                <line id="line-cache-auth" class="svg-line" x1="255" y1="155" x2="430" y2="238" />
+                <path id="line-client-web" class="svg-line" d="M 100 185 Q 100 285 550 285 L 550 185" />
+
+                <!-- Node: Client -->
+                <g id="node-client">
+                  <rect id="box-client" class="svg-node-box" x="28" y="122" width="144" height="66" rx="14" />
+                  <text class="svg-label" x="100" y="150">端末（ブラウザ）</text>
+                  <text class="svg-sub" x="100" y="170">Client PC</text>
+                </g>
+
+                <!-- Node: Cache DNS -->
+                <g id="node-cache">
+                  <rect id="box-cache" class="svg-node-box" x="195" y="122" width="136" height="66" rx="14" />
+                  <text class="svg-label" x="263" y="150">キャッシュDNS</text>
+                  <text class="svg-sub" x="263" y="170">リゾルバ</text>
+                </g>
+
+                <!-- Node: Root DNS -->
+                <g id="node-root">
+                  <rect id="box-root" class="svg-node-box" x="370" y="20" width="124" height="58" rx="14" />
+                  <text class="svg-label" x="432" y="45">ルートDNS</text>
+                  <text class="svg-sub" x="432" y="63">最上位（.）</text>
+                </g>
+
+                <!-- Node: TLD DNS -->
+                <g id="node-tld">
+                  <rect id="box-tld" class="svg-node-box" x="370" y="114" width="124" height="58" rx="14" />
+                  <text class="svg-label" x="432" y="139" id="svg-tld-label">TLD DNS</text>
+                  <text class="svg-sub" x="432" y="157" id="svg-tld-sub">.com</text>
+                </g>
+
+                <!-- Node: Authoritative DNS -->
+                <g id="node-auth">
+                  <rect id="box-auth" class="svg-node-box" x="370" y="208" width="124" height="58" rx="14" />
+                  <text class="svg-label" x="432" y="233">権威DNS</text>
+                  <text class="svg-sub" x="432" y="251" id="svg-auth-sub">example.com</text>
+                </g>
+
+                <!-- Node: Web Server -->
+                <g id="node-web">
+                  <rect id="box-web" class="svg-node-box" x="512" y="122" width="116" height="66" rx="14" />
+                  <text class="svg-label" x="570" y="150">Webサーバ</text>
+                  <text class="svg-sub" x="570" y="170" id="svg-web-ip">IP未解決</text>
+                </g>
+
+                <!-- Animated Packet -->
+                <g id="svg-packet-group" style="display: none;">
+                  <rect class="svg-packet" x="-36" y="-14" width="72" height="28" rx="14" />
+                  <text class="svg-packet-text" id="svg-packet-label" x="0" y="4">DNS</text>
+                </g>
+              </svg>
+
+              <div class="lab-status-bar" aria-live="polite">
+                <div class="lab-status-title" id="lab-current-title">準備完了</div>
+                <p id="lab-current-desc" style="margin: 0; font-size: 0.9375rem; color: var(--on-surface-variant);">
+                  「通信を開始」または「1ステップ進む」を押すと、URLからWebページが表示されるまでのパケットの流れを観察できます。
+                </p>
+              </div>
+            </div>
+
+            <!-- Right Panel: Mini Browser + Step Log -->
+            <div class="lab-side-panel">
+              <div class="mini-browser">
+                <div class="mini-browser-bar">
+                  <span id="browser-lock-badge" class="chip" style="padding: var(--space-xs) var(--space-sm);">HTTPS</span>
+                  <div class="mini-browser-url">
+                    <span id="browser-proto-text">https</span><span>://</span><span id="browser-host-text">www.example.com</span><span>/</span>
+                  </div>
+                </div>
+                <div class="mini-browser-body" id="mini-browser-body" aria-live="polite">
+                  <p style="color: var(--on-surface-variant); margin: 0; font-size: 0.9375rem;">
+                    まだ通信が開始されていません。左のボタンから通信を実行してください。
+                  </p>
+                </div>
+              </div>
+
+              <div class="tile sub-tile" style="padding: var(--space-md);">
+                <div class="field-label" style="margin-bottom: var(--space-xs);">パケット通信ログ</div>
+                <ul class="log-list" id="lab-log-list">
+                  <li class="log-item">通信を開始すると、やりとりの記録がここに追加されます。</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: 理解度チェック -->
+    <section id="sec-6" class="band">
+      <div class="container">
+        <div class="headline-stack reveal">
+          <span class="eyebrow">Check Quiz</span>
+          <h2>6. 理解度チェック（4択クイズ）</h2>
+          <p class="lede">全6問に挑戦して、インターネットの仕組みとサービスの基本を定着させましょう。回答は自動で保存されます。</p>
+        </div>
+
+        <div class="tile reveal">
+          <div class="quiz-summary">
+            <div>
+              <div class="field-label">現在のスコア</div>
+              <div class="quiz-score-fig" id="quiz-score-display">0 / 6 問正解</div>
+              <p id="quiz-status-caption" style="margin: var(--space-xs) 0 0; font-size: 0.9375rem;">
+                各問題の選択肢をクリックすると、すぐに採点と解説が表示されます。
+              </p>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center;">
+              <span class="chip" id="quiz-mastery-chip">未挑戦</span>
+              <button type="button" class="btn btn-secondary" id="quiz-reset-btn" onclick="resetQuizAnswers(this)">
+                <i data-lucide="rotate-ccw" width="16" height="16" aria-hidden="true"></i>
+                <span id="quiz-reset-label">クイズをやり直す</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="quiz-list" id="quiz-container">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+    <footer class="uni-footer" aria-label="単元ナビゲーションと出典">
+    <nav class="uni-footer-nav" aria-label="前後の単元へ移動">
+      <a class="uni-footer-card" href="lesson-31-32.html">
+        <span class="uni-footer-dir">← 前の単元</span>
+        <span class="uni-footer-title">31〜32. ネットワークの基礎と通信の仕組み</span>
+      </a>
+      <a class="uni-footer-card is-next" href="lesson-35.html">
+        <span class="uni-footer-dir">次の単元 →</span>
+        <span class="uni-footer-title">35. 情報セキュリティ</span>
+      </a>
+    </nav>
+    <div class="uni-footer-meta">
+      <div>出典：高等学校『新編 情報Ⅰ』第4章（33 サーバとクライアント／34 インターネット上のサービス）</div>
+      <div class="uni-footer-actions">
+        <a class="uni-nav-btn" href="../../quizzes/quiz-chapter4.html">第4章クイズ</a>
+        <a class="uni-nav-btn" href="../../index.html">ポータルへ戻る</a>
+        <a class="uni-nav-btn" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑ ページ先頭へ</a>
+      </div>
+    </div>
+  </footer>
+
+  <api-shim></api-shim>
+  <script>
+    /* ============================================================
+       Data Definitions (Template literals only for safe escaping)
+       ============================================================ */
+    const ARCH_DATA = {
+      cs: {
+        title: `クライアント・サーバシステム`,
+        badge: `Webやメールの標準方式`,
+        points: [
+          `クライアントが「要求（リクエスト）」を送り、サーバが「応答（レスポンス）」を返す明確な役割分担。`,
+          `情報や認証をサーバ側で一元管理できるため、セキュリティ対策やバックアップがしやすい。`,
+          `利用者が特定のサーバに集中すると応答が遅くなったり、サーバ故障時にサービスが停止したりする課題がある（負荷分散で対策）。`
+        ],
+        svg: `
+          <svg viewBox="0 0 560 220" role="img" aria-label="クライアント・サーバ型の図">
+            <line x1="125" y1="60" x2="380" y2="110" stroke="var(--primary)" stroke-width="2.5" />
+            <line x1="125" y1="160" x2="380" y2="110" stroke="var(--primary)" stroke-width="2.5" />
+            <rect x="24" y="34" width="120" height="52" rx="12" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5" />
+            <text x="84" y="57" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)">クライアントA</text>
+            <text x="84" y="75" text-anchor="middle" font-size="10" fill="var(--on-surface-variant)">リクエスト送信</text>
+
+            <rect x="24" y="134" width="120" height="52" rx="12" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5" />
+            <text x="84" y="157" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)">クライアントB</text>
+            <text x="84" y="175" text-anchor="middle" font-size="10" fill="var(--on-surface-variant)">リクエスト送信</text>
+
+            <rect x="372" y="74" width="160" height="72" rx="14" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2.5" />
+            <text x="452" y="104" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-primary-container)">サーバ</text>
+            <text x="452" y="126" text-anchor="middle" font-size="11" fill="var(--on-primary-container)">データ処理・レスポンス</text>
+
+            <rect x="208" y="64" width="110" height="24" rx="12" fill="var(--primary)" />
+            <text x="263" y="80" text-anchor="middle" font-size="10" font-weight="700" fill="var(--on-primary)">要求 &harr; 応答</text>
+          </svg>
+        `
+      },
+      p2p: {
+        title: `P2P（ピアツーピア）システム`,
+        badge: `対等な端末同士の直接通信`,
+        points: [
+          `すべての端末（ピア）が対等な立場で接続し、互いにデータを提供したり受け取ったりする方式。`,
+          `中央サーバに頼らないため負荷が分散され、一部の端末が停止してもネットワーク全体は動き続けやすい。`,
+          `各端末にデータが分散するため、管理者による統制や著作権・マルウェア対策が難しくなる面がある。`
+        ],
+        svg: `
+          <svg viewBox="0 0 560 220" role="img" aria-label="P2P型の図">
+            <line x1="150" y1="60" x2="410" y2="60" stroke="var(--secondary)" stroke-width="2.5" />
+            <line x1="150" y1="60" x2="150" y2="165" stroke="var(--secondary)" stroke-width="2.5" />
+            <line x1="410" y1="60" x2="410" y2="165" stroke="var(--secondary)" stroke-width="2.5" />
+            <line x1="150" y1="165" x2="410" y2="165" stroke="var(--secondary)" stroke-width="2.5" />
+            <line x1="150" y1="60" x2="410" y2="165" stroke="var(--outline)" stroke-width="1.5" stroke-dasharray="4 4" />
+            <line x1="410" y1="60" x2="150" y2="165" stroke="var(--outline)" stroke-width="1.5" stroke-dasharray="4 4" />
+
+            <rect x="86" y="34" width="128" height="50" rx="12" fill="var(--secondary-container)" stroke="var(--secondary)" stroke-width="2" />
+            <text x="150" y="57" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)">ピア端末 1</text>
+            <text x="150" y="73" text-anchor="middle" font-size="10" fill="var(--secondary)">提供 / 利用の両方</text>
+
+            <rect x="346" y="34" width="128" height="50" rx="12" fill="var(--secondary-container)" stroke="var(--secondary)" stroke-width="2" />
+            <text x="410" y="57" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)">ピア端末 2</text>
+            <text x="410" y="73" text-anchor="middle" font-size="10" fill="var(--secondary)">提供 / 利用の両方</text>
+
+            <rect x="86" y="140" width="128" height="50" rx="12" fill="var(--secondary-container)" stroke="var(--secondary)" stroke-width="2" />
+            <text x="150" y="163" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)">ピア端末 3</text>
+            <text x="150" y="179" text-anchor="middle" font-size="10" fill="var(--secondary)">提供 / 利用の両方</text>
+
+            <rect x="346" y="140" width="128" height="50" rx="12" fill="var(--secondary-container)" stroke="var(--secondary)" stroke-width="2" />
+            <text x="410" y="163" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)">ピア端末 4</text>
+            <text x="410" y="179" text-anchor="middle" font-size="10" fill="var(--secondary)">提供 / 利用の両方</text>
+          </svg>
+        `
+      }
+    };
+
+    const FQDN_DATA = {
+      host: {
+        label: `ホスト名（www）`,
+        level: `最下位（具体的なサーバや役割）`,
+        desc: `組織が持つ複数台のコンピュータのうち、どのコンピュータ（サーバ）かを識別する名前です。「www」はWebサーバによく使われます。`
+      },
+      org: {
+        label: `第3レベルドメイン（school-info）`,
+        level: `組織名・サービス名`,
+        desc: `学校や企業、Webサービスなどの固有の識別名です。同じ属性（.ed.jp）の中で他と重複しない名前を登録します。`
+      },
+      attr: {
+        label: `第2レベルドメイン（ed）`,
+        level: `属性（組織の種類）`,
+        desc: `「.jp」の直前に置かれ、日本の属性型JPドメインにおいて「ed」は小・中・高校などの教育機関（Education）を表します。`
+      },
+      tld: {
+        label: `トップレベルドメイン / TLD（jp）`,
+        level: `最上位階層（国や分野）`,
+        desc: `ドメインの右端にある最上位の階層です。「jp」は日本を表す国別コードTLD（ccTLD）です。他には「.com」「.org」などの分野別TLD（gTLD）があります。`
+      }
+    };
+
+    const PROTO_PEEK_DATA = {
+      http: `<div><strong>[ネットワーク上を流れるデータ（平文）]</strong></div>
+<div>GET /login HTTP/1.1</div>
+<div>Host: www.example.com</div>
+<div class="hl-danger">user_id=taro2026&amp;password=MySecretPass123</div>
+<div style="margin-top: var(--space-sm); color: var(--outline);">※ 暗号化されていないため、通信経路上で第三者に盗聴・改ざんされる危険があります。</div>`,
+      https: `<div><strong>[SSL/TLSで暗号化されたデータ]</strong></div>
+<div>TLSv1.3 Encrypted Application Data</div>
+<div class="hl-safe">9fA2#kL8!xQ7mZp04vR1wBc6nYt...（解読不能な暗号文）</div>
+<div style="margin-top: var(--space-sm); color: var(--outline);">※ 通信の暗号化に加え、サーバ証明書により「接続先が本物のサーバか」も検証します。</div>`
+    };
+
+    const CLOUD_MODELS = {
+      saas: {
+        name: `SaaS（Software as a Service）`,
+        summary: `完成したソフトウェア／Webアプリをインターネット経由で利用する形態です。ブラウザさえあればすぐ使い始められます。`,
+        example: `Webメール、オンライン文書作成・表計算、オンライン授業ツール、動画配信など`,
+        vendorLayers: [`アプリケーション`, `実行環境・ミドルウェア`, `OS（基本ソフトウェア）`, `仮想化・サーバ`, `ネットワーク・データセンター`]
+      },
+      paas: {
+        name: `PaaS（Platform as a Service）`,
+        summary: `プログラムを動かすOSやデータベースなどの「開発・実行プラットフォーム」までを事業者が提供する形態です。利用者はアプリ開発に集中できます。`,
+        example: `Webアプリの公開基盤、クラウドデータベース、AI開発環境など`,
+        vendorLayers: [`実行環境・ミドルウェア`, `OS（基本ソフトウェア）`, `仮想化・サーバ`, `ネットワーク・データセンター`]
+      },
+      iaas: {
+        name: `IaaS（Infrastructure as a Service）`,
+        summary: `仮想サーバやストレージ、ネットワークなどの「インフラ基盤」を提供する形態です。OSやアプリを自由に選んで構築できます。`,
+        example: `クラウド上の仮想マシン、クラウドストレージ基盤など`,
+        vendorLayers: [`仮想化・サーバ`, `ネットワーク・データセンター`]
+      },
+      onprem: {
+        name: `オンプレミス（自社・校内運用）`,
+        summary: `クラウドを使わず、自前の施設内に物理サーバを設置し、ハードウェアからアプリまですべてを自組織で管理・運用する従来の形態です。`,
+        example: `校内サーバ室に設置した成績管理サーバなど`,
+        vendorLayers: []
+      }
+    };
+
+    const ALL_CLOUD_LAYERS = [
+      `アプリケーション`,
+      `実行環境・ミドルウェア`,
+      `OS（基本ソフトウェア）`,
+      `仮想化・サーバ`,
+      `ネットワーク・データセンター`
+    ];
+
+    const PRESET_PAGES = {
+      'www.example.com': {
+        ip: `93.184.216.34`,
+        title: `Example Web Portal`,
+        body: `RFC 2606で学習・テスト用に予約されている標準ドメインのWebページです。HTMLデータを受信してブラウザが画面を描画しました。`
+      },
+      'portal.school-info.ed.jp': {
+        ip: `203.0.113.45`,
+        title: `情報Ⅰ 学習ポータル（.ed.jp）`,
+        body: `日本の教育機関ドメイン（ed.jp）のポータルサイトです。本日の課題連絡とネットワーク実習教材が表示されました。`
+      },
+      'shop.sample-mall.co.jp': {
+        ip: `198.51.100.88`,
+        title: `サンプルモール オンラインショップ（.co.jp）`,
+        body: `日本の企業ドメイン（co.jp）のECサイトです。個人情報や決済情報を扱うため、HTTPSによる暗号化通信が不可欠です。`
+      },
+      'news.city-guide.jp': {
+        ip: `192.0.2.120`,
+        title: `シティガイド 地域ニュース（.jp）`,
+        body: `汎用JPドメインのニュースサイトです。Webサーバから返されたHTMLや画像データをブラウザが組み合わせて表示しました。`
+      }
+    };
+
+    const QUIZ_QUESTIONS = [
+      {
+        id: `q1`,
+        topic: `クライアントとサーバ / P2P`,
+        question: `ネットワークの通信方式に関する説明として、最も適切なものはどれか。`,
+        options: [
+          `クライアント・サーバ型では、サービスを要求する側がサーバ、応答して提供する側がクライアントである。`,
+          `クライアント・サーバ型では情報をサーバで一元管理しやすいが、アクセスが集中するとサーバに負荷がかかりやすい。`,
+          `P2P型では必ず中央の管理サーバを経由してすべてのデータをやりとりする。`,
+          `P2P型はクライアント・サーバ型よりも全体の権限管理やセキュリティ統制が容易である。`
+        ],
+        correct: 1,
+        explanation: `要求するのがクライアント、提供するのがサーバです。クライアント・サーバ型は一元管理しやすい反面、サーバへの負荷集中や単一障害点に注意が必要です。P2P型は端末同士が直接対等に通信する方式です。`
+      },
+      {
+        id: `q2`,
+        topic: `ドメイン名の構造`,
+        question: `日本の属性型JPドメインにおいて、小学校・中学校・高等学校などの教育機関を表す第2レベルドメインはどれか。`,
+        options: [
+          `co.jp`,
+          `go.jp`,
+          `ed.jp`,
+          `ne.jp`
+        ],
+        correct: 2,
+        explanation: `ed.jp は Education（小・中・高校などの教育機関）を表します。ちなみに co.jp は企業、go.jp は政府機関、ac.jp は大学などの高等教育・研究機関、ne.jp はネットワークサービスです。`
+      },
+      {
+        id: `q3`,
+        topic: `DNSと名前解決`,
+        question: `ブラウザにURLを入力した際、ドメイン名に対応するIPアドレスを調べる「名前解決」で、キャッシュDNSサーバがキャッシュを持っていないときに最初に問い合わせる最上位のサーバはどれか。`,
+        options: [
+          `ルートDNSサーバ`,
+          `Webサーバ`,
+          `SMTPサーバ`,
+          `プロキシサーバ`
+        ],
+        correct: 0,
+        explanation: `キャッシュDNSサーバに記録がない場合、まず最上位の「ルートDNSサーバ」へ問い合わせてTLD（.jp や .com など）を管理するDNSサーバの場所を教えてもらい、階層をたどって権威DNSサーバからIPアドレスを取得します。`
+      },
+      {
+        id: `q4`,
+        topic: `Webプロトコル（HTTPS）`,
+        question: `HTTPではなくHTTPSを利用してWeb通信を行う主な目的として、正しいものはどれか。`,
+        options: [
+          `ドメイン名をIPアドレスへ自動変換する速度を10倍にするため`,
+          `SSL/TLSによって通信内容を暗号化し、盗聴・改ざん・なりすましを防ぐため`,
+          `WebページをHTMLではなく画像ファイルのみで送信するため`,
+          `メールの送信と受信を同じプロトコルに統一するため`
+        ],
+        correct: 1,
+        explanation: `HTTPSはHTTPの通信をSSL/TLSで暗号化する仕組みです。第三者による盗聴や改ざんを防ぐとともに、サーバ証明書によって接続先が本物であることも確認できます。`
+      },
+      {
+        id: `q5`,
+        topic: `メールプロトコル（POP3 / IMAP4）`,
+        question: `スマートフォンとパソコンなど複数の端末で同じメールアドレスを使う際、既読状態やフォルダ分けを同期しやすいメール受信プロトコルはどれか。`,
+        options: [
+          `SMTP`,
+          `POP3`,
+          `IMAP4`,
+          `HTML`
+        ],
+        correct: 2,
+        explanation: `IMAP4はメールをメールサーバ上に保存したまま閲覧・管理する方式のため、複数の端末からアクセスしても既読状態やフォルダ構成を同期できます。POP3は端末へダウンロードして受信する方式、SMTPは送信・転送用プロトコルです。`
+      },
+      {
+        id: `q6`,
+        topic: `クラウドサービスモデル`,
+        question: `Webブラウザを通じて完成済みの文書作成ソフトやWebメールなどをそのまま利用できるクラウドサービスの形態はどれか。`,
+        options: [
+          `IaaS（Infrastructure as a Service）`,
+          `PaaS（Platform as a Service）`,
+          `SaaS（Software as a Service）`,
+          `オンプレミス`
+        ],
+        correct: 2,
+        explanation: `Software（ソフトウェア）そのものをサービスとして提供するのが SaaS です。IaaSは仮想サーバなどのインフラ基盤、PaaSはアプリ開発・実行用のプラットフォームを提供します。`
+      }
+    ];
+
+    /* ============================================================
+       Application State (persisted via window.notebookAppApi)
+       ============================================================ */
+    const appState = {
+      quizAnswers: {},
+      exploredDomains: [],
+      archMode: `cs`,
+      fqdnPart: `host`,
+      protoPeek: `http`,
+      cloudModel: `saas`
+    };
+
+    let simState = {
+      steps: [],
+      currentIndex: -1,
+      timerId: null,
+      domain: `www.example.com`,
+      protocol: `https`,
+      cacheMode: `miss`
+    };
+
+    function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        window.notebookAppApi.setAppState({
+          quizAnswers: appState.quizAnswers,
+          exploredDomains: appState.exploredDomains,
+          archMode: appState.archMode,
+          fqdnPart: appState.fqdnPart,
+          protoPeek: appState.protoPeek,
+          cloudModel: appState.cloudModel
+        }).catch(function() {});
+      }
+    }
+
+    function updateHeaderBadges() {
+      const answeredCount = Object.keys(appState.quizAnswers).length;
+      const progressEl = document.getElementById('header-progress-text');
+      if (progressEl) {
+        progressEl.textContent = `${answeredCount} / ${QUIZ_QUESTIONS.length} 問完了`;
+      }
+      const labCountEl = document.getElementById('header-lab-count');
+      if (labCountEl) {
+        labCountEl.textContent = `${appState.exploredDomains.length} 件`;
+      }
+    }
+
+    /* ============================================================
+       Section 1: Client-Server vs P2P
+       ============================================================ */
+    function setArchMode(mode) {
+      if (!ARCH_DATA[mode]) return;
+      appState.archMode = mode;
+
+      const btnCs = document.getElementById('arch-btn-cs');
+      const btnP2p = document.getElementById('arch-btn-p2p');
+      if (btnCs) btnCs.classList.toggle('active', mode === 'cs');
+      if (btnP2p) btnP2p.classList.toggle('active', mode === 'p2p');
+
+      const data = ARCH_DATA[mode];
+      const svgBox = document.getElementById('arch-svg-container');
+      if (svgBox) svgBox.innerHTML = data.svg;
+
+      const descBox = document.getElementById('arch-desc-box');
+      if (descBox) {
+        const listItems = data.points.map(function(pt) {
+          return `<li style="margin-bottom: var(--space-xs);">${pt}</li>`;
+        }).join('');
+        descBox.innerHTML = `
+          <span class="chip" style="margin-bottom: var(--space-sm);">${data.badge}</span>
+          <h4 style="margin: 0 0 var(--space-sm); font-size: 1.0625rem;">${data.title}</h4>
+          <ul style="margin: 0; padding-left: var(--space-lg); color: var(--on-surface-variant);">${listItems}</ul>
+        `;
+      }
+      persistState();
+    }
+
+    /* ============================================================
+       Section 2: FQDN Explorer
+       ============================================================ */
+    function selectFqdnPart(part) {
+      if (!FQDN_DATA[part]) return;
+      appState.fqdnPart = part;
+
+      const parts = ['host', 'org', 'attr', 'tld'];
+      parts.forEach(function(p) {
+        const btn = document.getElementById(`fqdn-btn-${p}`);
+        if (btn) btn.classList.toggle('active', p === part);
+      });
+
+      const info = FQDN_DATA[part];
+      const detailBox = document.getElementById('fqdn-detail-box');
+      if (detailBox) {
+        detailBox.innerHTML = `
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-xs);">
+            <strong>${info.label}</strong>
+            <span class="chip">${info.level}</span>
+          </div>
+          <p style="margin: 0; color: var(--on-surface-variant);">${info.desc}</p>
+        `;
+      }
+      persistState();
+    }
+
+    /* ============================================================
+       Section 3: HTTP vs HTTPS Packet Peek
+       ============================================================ */
+    function setProtoPeek(mode) {
+      if (!PROTO_PEEK_DATA[mode]) return;
+      appState.protoPeek = mode;
+
+      const btnHttp = document.getElementById('proto-btn-http');
+      const btnHttps = document.getElementById('proto-btn-https');
+      if (btnHttp) btnHttp.classList.toggle('active', mode === 'http');
+      if (btnHttps) btnHttps.classList.toggle('active', mode === 'https');
+
+      const box = document.getElementById('proto-peek-box');
+      if (box) box.innerHTML = PROTO_PEEK_DATA[mode];
+      persistState();
+    }
+
+    /* ============================================================
+       Section 4: Cloud Layer Explorer
+       ============================================================ */
+    function selectCloudModel(model) {
+      if (!CLOUD_MODELS[model]) return;
+      appState.cloudModel = model;
+
+      ['saas', 'paas', 'iaas', 'onprem'].forEach(function(m) {
+        const btn = document.getElementById(`cloud-btn-${m}`);
+        if (btn) btn.classList.toggle('active', m === model);
+      });
+
+      const info = CLOUD_MODELS[model];
+      const detailBox = document.getElementById('cloud-detail-box');
+      if (detailBox) {
+        detailBox.innerHTML = `
+          <h4 style="margin: 0 0 var(--space-xs); font-size: 1.0625rem;">${info.name}</h4>
+          <p style="margin: 0 0 var(--space-xs); color: var(--on-surface-variant);">${info.summary}</p>
+          <p style="margin: 0; font-size: var(--label-size); color: var(--on-surface);"><strong>代表例:</strong> ${info.example}</p>
+        `;
+      }
+
+      const listEl = document.getElementById('cloud-layer-list');
+      if (listEl) {
+        listEl.innerHTML = ALL_CLOUD_LAYERS.map(function(layerName) {
+          const isVendor = info.vendorLayers.indexOf(layerName) !== -1;
+          const cls = isVendor ? 'owner-vendor' : 'owner-user';
+          const ownerLabel = isVendor ? '事業者が管理' : '利用者が管理';
+          return `<div class="cloud-layer ${cls}"><span>${layerName}</span><span>${ownerLabel}</span></div>`;
+        }).join('');
+      }
+      persistState();
+    }
+
+    /* ============================================================
+       Section 5: Interactive DNS & HTTP Trace Simulator
+       ============================================================ */
+    function computeSyntheticIp(domain) {
+      if (PRESET_PAGES[domain]) return PRESET_PAGES[domain].ip;
+      let hash = 0;
+      for (let i = 0; i < domain.length; i += 1) {
+        hash = (hash * 31 + domain.charCodeAt(i)) % 200;
+      }
+      const octet4 = 10 + (hash % 230);
+      return `203.0.113.${octet4}`;
+    }
+
+    function extractTld(domain) {
+      const parts = domain.split('.').filter(Boolean);
+      if (parts.length === 0) return `.com`;
+      return `.${parts[parts.length - 1]}`;
+    }
+
+    function extractAuthDomain(domain) {
+      const parts = domain.split('.').filter(Boolean);
+      if (parts.length <= 2) return domain;
+      if (parts.length >= 3 && parts[parts.length - 1] === 'jp' && parts[parts.length - 2].length === 2) {
+        return parts.slice(-3).join('.');
+      }
+      return parts.slice(-2).join('.');
+    }
+
+    function buildSimulationSteps(domain, protocol, cacheMode) {
+      const tld = extractTld(domain);
+      const authDomain = extractAuthDomain(domain);
+      const ip = computeSyntheticIp(domain);
+      const protoLabel = protocol === 'https' ? 'HTTPS' : 'HTTP';
+
+      const steps = [];
+
+      steps.push({
+        from: `client`,
+        to: `cache`,
+        lineId: `line-client-cache`,
+        packetLabel: `DNS照会`,
+        title: `1. キャッシュDNSサーバへ名前解決を依頼`,
+        desc: `端末はWebサーバのIPアドレスを知るため、まずキャッシュDNSサーバへ「${domain} のIPアドレスは？」と問い合わせます。`,
+        activeNodes: [`client`, `cache`],
+        doneNodes: [],
+        resolvedIp: null,
+        phase: `dns`
+      });
+
+      if (cacheMode === 'hit') {
+        steps.push({
+          from: `cache`,
+          to: `client`,
+          lineId: `line-client-cache`,
+          packetLabel: `CACHE HIT`,
+          title: `2. キャッシュから即座にIPアドレスを返答`,
+          desc: `キャッシュDNSサーバに前回の検索結果が残っていたため、ルートやTLDへ問い合わせずに ${ip} を即答しました（高速化）。`,
+          activeNodes: [`client`, `cache`],
+          doneNodes: [`cache`],
+          resolvedIp: ip,
+          phase: `dns-done`
+        });
+      } else {
+        steps.push({
+          from: `cache`,
+          to: `root`,
+          lineId: `line-cache-root`,
+          packetLabel: `ROOT照会`,
+          title: `2. ルートDNSサーバへ問い合わせ`,
+          desc: `キャッシュがないため、最上位のルートDNSサーバへ「${domain} を知るサーバは？」と尋ねます。`,
+          activeNodes: [`cache`, `root`],
+          doneNodes: [`client`],
+          resolvedIp: null,
+          phase: `dns`
+        });
+        steps.push({
+          from: `root`,
+          to: `cache`,
+          lineId: `line-cache-root`,
+          packetLabel: `${tld}紹介`,
+          title: `3. ルートDNSから「${tld}」TLDサーバの場所を受信`,
+          desc: `ルートDNSサーバは「${tld} を管理するTLD DNSサーバに聞いてください」と返答します。`,
+          activeNodes: [`cache`, `root`],
+          doneNodes: [`client`, `root`],
+          resolvedIp: null,
+          phase: `dns`
+        });
+        steps.push({
+          from: `cache`,
+          to: `tld`,
+          lineId: `line-cache-tld`,
+          packetLabel: `TLD照会`,
+          title: `4. ${tld} TLD DNSサーバへ問い合わせ`,
+          desc: `キャッシュDNSサーバは紹介された ${tld} のTLD DNSサーバへ「${authDomain} の管理サーバは？」と尋ねます。`,
+          activeNodes: [`cache`, `tld`],
+          doneNodes: [`client`, `root`],
+          resolvedIp: null,
+          phase: `dns`
+        });
+        steps.push({
+          from: `tld`,
+          to: `cache`,
+          lineId: `line-cache-tld`,
+          packetLabel: `権威紹介`,
+          title: `5. TLDから権威DNSサーバの場所を受信`,
+          desc: `TLD DNSサーバは「${authDomain} を管理する権威DNSサーバのIP」を教えます。`,
+          activeNodes: [`cache`, `tld`],
+          doneNodes: [`client`, `root`, `tld`],
+          resolvedIp: null,
+          phase: `dns`
+        });
+        steps.push({
+          from: `cache`,
+          to: `auth`,
+          lineId: `line-cache-auth`,
+          packetLabel: `権威照会`,
+          title: `6. 権威DNSサーバへ最終確認`,
+          desc: `ドメインを直接管理する権威DNSサーバへ「${domain} のIPアドレスは？」と尋ねます。`,
+          activeNodes: [`cache`, `auth`],
+          doneNodes: [`client`, `root`, `tld`],
+          resolvedIp: null,
+          phase: `dns`
+        });
+        steps.push({
+          from: `auth`,
+          to: `cache`,
+          lineId: `line-cache-auth`,
+          packetLabel: ip,
+          title: `7. 権威DNSサーバからIPアドレス（${ip}）を取得`,
+          desc: `権威DNSサーバが「${ip} です」と回答し、キャッシュDNSサーバは次回のために一定時間キャッシュ保存します。`,
+          activeNodes: [`cache`, `auth`],
+          doneNodes: [`client`, `root`, `tld`, `auth`],
+          resolvedIp: ip,
+          phase: `dns`
+        });
+        steps.push({
+          from: `cache`,
+          to: `client`,
+          lineId: `line-client-cache`,
+          packetLabel: ip,
+          title: `8. 端末へIPアドレス（${ip}）を返答（名前解決完了）`,
+          desc: `これで端末は通信相手であるWebサーバのIPアドレス「${ip}」を手に入れました。`,
+          activeNodes: [`client`, `cache`],
+          doneNodes: [`cache`, `root`, `tld`, `auth`],
+          resolvedIp: ip,
+          phase: `dns-done`
+        });
+      }
+
+      if (protocol === 'https') {
+        steps.push({
+          from: `client`,
+          to: `web`,
+          lineId: `line-client-web`,
+          packetLabel: `TLS握手`,
+          title: `${steps.length + 1}. Webサーバ（${ip}）とSSL/TLS暗号化を確立`,
+          desc: `HTTPS通信のため、Webサーバの証明書を確認して暗号化鍵を共有し、盗聴や改ざんを防ぐ安全な通信路を確立します。`,
+          activeNodes: [`client`, `web`],
+          doneNodes: [`cache`],
+          resolvedIp: ip,
+          phase: `tls`
+        });
+      }
+
+      steps.push({
+        from: `client`,
+        to: `web`,
+        lineId: `line-client-web`,
+        packetLabel: `${protoLabel} REQ`,
+        title: `${steps.length + 1}. Webサーバへ${protoLabel}リクエスト送信`,
+        desc: `端末がWebサーバ（${ip}）に対して「トップページのHTMLデータを送ってください（GET /）」とリクエストを送信します。`,
+        activeNodes: [`client`, `web`],
+        doneNodes: [`cache`],
+        resolvedIp: ip,
+        phase: `http-req`
+      });
+
+      steps.push({
+        from: `web`,
+        to: `client`,
+        lineId: `line-client-web`,
+        packetLabel: `200 HTML`,
+        title: `${steps.length + 1}. HTMLレスポンスを受信しWebページを表示！`,
+        desc: `WebサーバがHTMLデータ（200 OK）を返送し、ブラウザがそれを解釈して画面にレンダリングします。`,
+        activeNodes: [`client`, `web`],
+        doneNodes: [`client`, `web`],
+        resolvedIp: ip,
+        phase: `render`
+      });
+
+      return steps;
+    }
+
+    const NODE_COORDS = {
+      client: { x: 100, y: 155 },
+      cache: { x: 263, y: 155 },
+      root: { x: 432, y: 49 },
+      tld: { x: 432, y: 143 },
+      auth: { x: 432, y: 237 },
+      web: { x: 570, y: 155 }
+    };
+
+    function validateDomainInput(raw) {
+      const trimmed = raw.trim().toLowerCase();
+      if (!trimmed) {
+        return { ok: false, error: `ドメイン名を入力してください（例: www.example.com）。` };
+      }
+      const domainPattern = /^[a-z0-9-]+(\.[a-z0-9-]+)+$/;
+      if (!domainPattern.test(trimmed)) {
+        return { ok: false, error: `正しいドメイン形式で入力してください（半角英数字・ハイフンとドット、例: portal.school-info.ed.jp）。` };
+      }
+      return { ok: true, domain: trimmed };
+    }
+
+    function stopSimTimer() {
+      if (simState.timerId !== null) {
+        clearInterval(simState.timerId);
+        simState.timerId = null;
+      }
+    }
+
+    function syncPresetChips(domain) {
+      const map = {
+        'www.example.com': 'preset-www-example-com',
+        'portal.school-info.ed.jp': 'preset-portal-school-info-ed-jp',
+        'shop.sample-mall.co.jp': 'preset-shop-sample-mall-co-jp',
+        'news.city-guide.jp': 'preset-news-city-guide-jp'
+      };
+      Object.keys(map).forEach(function(key) {
+        const el = document.getElementById(map[key]);
+        if (el) el.classList.toggle('active', key === domain);
+      });
+    }
+
+    function selectPresetDomain(domain) {
+      const input = document.getElementById('lab-domain');
+      if (input) input.value = domain;
+      syncPresetChips(domain);
+      onLabInputChange();
+    }
+
+    function onLabInputChange() {
+      stopSimTimer();
+      const input = document.getElementById('lab-domain');
+      const protoEl = document.getElementById('lab-protocol');
+      const cacheEl = document.getElementById('lab-cache');
+      const errEl = document.getElementById('lab-error-msg');
+      if (!input || !protoEl || !cacheEl) return;
+
+      const check = validateDomainInput(input.value);
+      syncPresetChips(input.value.trim().toLowerCase());
+
+      if (!check.ok) {
+        if (errEl) errEl.textContent = check.error;
+        return;
+      }
+      if (errEl) errEl.textContent = ``;
+
+      simState.domain = check.domain;
+      simState.protocol = protoEl.value;
+      simState.cacheMode = cacheEl.value;
+      resetSimulationVisuals();
+    }
+
+    function resetSimulationVisuals() {
+      const domain = simState.domain;
+      const protocol = simState.protocol;
+
+      simState.steps = buildSimulationSteps(domain, protocol, simState.cacheMode);
+      simState.currentIndex = -1;
+
+      const tldSub = document.getElementById('svg-tld-sub');
+      if (tldSub) tldSub.textContent = extractTld(domain);
+
+      const authSub = document.getElementById('svg-auth-sub');
+      if (authSub) authSub.textContent = extractAuthDomain(domain);
+
+      const webIp = document.getElementById('svg-web-ip');
+      if (webIp) webIp.textContent = `IP未解決`;
+
+      ['client', 'cache', 'root', 'tld', 'auth', 'web'].forEach(function(n) {
+        const box = document.getElementById(`box-${n}`);
+        if (box) {
+          box.classList.remove('active', 'done');
+        }
+      });
+      ['line-client-cache', 'line-cache-root', 'line-cache-tld', 'line-cache-auth', 'line-client-web'].forEach(function(l) {
+        const line = document.getElementById(l);
+        if (line) line.classList.remove('active');
+      });
+
+      const pkt = document.getElementById('svg-packet-group');
+      if (pkt) pkt.style.display = 'none';
+
+      const stepBadge = document.getElementById('lab-step-badge');
+      if (stepBadge) stepBadge.textContent = `待機中（全 ${simState.steps.length} ステップ）`;
+
+      const titleEl = document.getElementById('lab-current-title');
+      if (titleEl) titleEl.textContent = `準備完了（${domain}）`;
+
+      const descEl = document.getElementById('lab-current-desc');
+      if (descEl) {
+        descEl.textContent = `「通信を開始」または「1ステップ進む」を押すと、通信経路のアニメーションが始まります。`;
+      }
+
+      const lockBadge = document.getElementById('browser-lock-badge');
+      if (lockBadge) {
+        if (protocol === 'https') {
+          lockBadge.textContent = `HTTPS 暗号化`;
+          lockBadge.className = `chip green`;
+        } else {
+          lockBadge.textContent = `HTTP 平文`;
+          lockBadge.className = `chip orange`;
+        }
+      }
+
+      const protoText = document.getElementById('browser-proto-text');
+      if (protoText) protoText.textContent = protocol;
+
+      const hostText = document.getElementById('browser-host-text');
+      if (hostText) hostText.textContent = domain;
+
+      const bodyEl = document.getElementById('mini-browser-body');
+      if (bodyEl) {
+        bodyEl.innerHTML = `<p style="color: var(--on-surface-variant); margin: 0; font-size: 0.9375rem;">まだ通信が開始されていません。ボタンを押して開始してください。</p>`;
+      }
+
+      const logEl = document.getElementById('lab-log-list');
+      if (logEl) {
+        logEl.innerHTML = `<li class="log-item">通信を開始すると、やりとりの記録がここに追加されます。</li>`;
+      }
+    }
+
+    function renderSimulationStep(index) {
+      const step = simState.steps[index];
+      if (!step) return;
+
+      ['client', 'cache', 'root', 'tld', 'auth', 'web'].forEach(function(n) {
+        const box = document.getElementById(`box-${n}`);
+        if (!box) return;
+        box.classList.remove('active', 'done');
+        if (step.doneNodes.indexOf(n) !== -1) box.classList.add('done');
+        if (step.activeNodes.indexOf(n) !== -1) box.classList.add('active');
+      });
+
+      ['line-client-cache', 'line-cache-root', 'line-cache-tld', 'line-cache-auth', 'line-client-web'].forEach(function(l) {
+        const line = document.getElementById(l);
+        if (line) line.classList.toggle('active', l === step.lineId);
+      });
+
+      const fromPt = NODE_COORDS[step.from];
+      const toPt = NODE_COORDS[step.to];
+      const pkt = document.getElementById('svg-packet-group');
+      const pktText = document.getElementById('svg-packet-label');
+      if (pkt && pktText && fromPt && toPt) {
+        let midX = (fromPt.x + toPt.x) / 2;
+        let midY = (fromPt.y + toPt.y) / 2;
+        if (step.lineId === 'line-client-web') {
+          midX = 335;
+          midY = 285;
+        }
+        pkt.setAttribute('transform', `translate(${midX}, ${midY})`);
+        pktText.textContent = step.packetLabel;
+        pkt.style.display = 'block';
+      }
+
+      const webIp = document.getElementById('svg-web-ip');
+      if (webIp && step.resolvedIp) {
+        webIp.textContent = step.resolvedIp;
+      }
+
+      const stepBadge = document.getElementById('lab-step-badge');
+      if (stepBadge) {
+        stepBadge.textContent = `Step ${index + 1} / ${simState.steps.length}`;
+      }
+
+      const titleEl = document.getElementById('lab-current-title');
+      if (titleEl) titleEl.textContent = step.title;
+
+      const descEl = document.getElementById('lab-current-desc');
+      if (descEl) descEl.textContent = step.desc;
+
+      const logEl = document.getElementById('lab-log-list');
+      if (logEl) {
+        const itemsHtml = simState.steps.slice(0, index + 1).map(function(s, idx) {
+          const curClass = idx === index ? 'current' : '';
+          return `<li class="log-item ${curClass}">${s.title}</li>`;
+        }).reverse().join('');
+        logEl.innerHTML = itemsHtml;
+      }
+
+      const bodyEl = document.getElementById('mini-browser-body');
+      if (bodyEl) {
+        if (step.phase === 'dns') {
+          bodyEl.innerHTML = `<p style="color: var(--primary); margin: 0; font-weight: 600;">DNS名前解決を実行中...</p><p style="margin: var(--space-xs) 0 0; font-size: var(--label-size); color: var(--on-surface-variant);">${simState.domain} のIPアドレスを問い合わせています。</p>`;
+        } else if (step.phase === 'dns-done') {
+          bodyEl.innerHTML = `<p style="color: var(--positive); margin: 0; font-weight: 600;">IPアドレス特定完了: <span class="mono">${step.resolvedIp}</span></p><p style="margin: var(--space-xs) 0 0; font-size: var(--label-size); color: var(--on-surface-variant);">次はWebサーバへ直接接続します。</p>`;
+        } else if (step.phase === 'tls') {
+          bodyEl.innerHTML = `<p style="color: var(--primary); margin: 0; font-weight: 600;">SSL/TLSハンドシェイク実行中...</p><p style="margin: var(--space-xs) 0 0; font-size: var(--label-size); color: var(--on-surface-variant);">サーバ証明書の検証と暗号化通信の確立を行っています。</p>`;
+        } else if (step.phase === 'http-req') {
+          bodyEl.innerHTML = `<p style="color: var(--primary); margin: 0; font-weight: 600;">Webページを要求中（GET /）...</p><p style="margin: var(--space-xs) 0 0; font-size: var(--label-size); color: var(--on-surface-variant);">HTMLファイルの応答を待っています。</p>`;
+        } else if (step.phase === 'render') {
+          const pageInfo = PRESET_PAGES[simState.domain] || {
+            ip: step.resolvedIp,
+            title: `${simState.domain} のWebページ`,
+            body: `Webサーバ（${step.resolvedIp}）からHTMLレスポンス（200 OK）を受信し、ブラウザがページを描画しました。`
+          };
+          const secChip = simState.protocol === 'https'
+            ? `<span class="chip green">SSL/TLS暗号化済み（安全）</span>`
+            : `<span class="chip orange">暗号化なし（平文通信）</span>`;
+
+          bodyEl.innerHTML = `
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-xs); margin-bottom: var(--space-sm);">
+              <span class="chip">HTTP 200 OK</span>
+              ${secChip}
+            </div>
+            <h4 style="margin: 0 0 var(--space-xs); font-size: 1rem;">${pageInfo.title}</h4>
+            <p style="margin: 0 0 var(--space-sm); font-size: 0.875rem; color: var(--on-surface-variant);">${pageInfo.body}</p>
+            <div style="font-size: var(--label-size); color: var(--on-surface-variant);">
+              接続先IP: <strong class="mono">${step.resolvedIp}</strong> ｜ 総ステップ数: <strong>${simState.steps.length}</strong>
+            </div>
+          `;
+
+          if (appState.exploredDomains.indexOf(simState.domain) === -1) {
+            appState.exploredDomains.push(simState.domain);
+            updateHeaderBadges();
+            persistState();
+          }
+        }
+      }
+    }
+
+    function stepSimulation() {
+      const input = document.getElementById('lab-domain');
+      const errEl = document.getElementById('lab-error-msg');
+      if (input) {
+        const check = validateDomainInput(input.value);
+        if (!check.ok) {
+          if (errEl) errEl.textContent = check.error;
+          return;
+        }
+        if (errEl) errEl.textContent = ``;
+      }
+
+      if (simState.currentIndex >= simState.steps.length - 1) {
+        resetSimulationVisuals();
+      }
+      simState.currentIndex += 1;
+      renderSimulationStep(simState.currentIndex);
+
+      if (simState.currentIndex >= simState.steps.length - 1) {
+        stopSimTimer();
+      }
+    }
+
+    function startAutoSimulation() {
+      const input = document.getElementById('lab-domain');
+      const errEl = document.getElementById('lab-error-msg');
+      if (input) {
+        const check = validateDomainInput(input.value);
+        if (!check.ok) {
+          if (errEl) errEl.textContent = check.error;
+          return;
+        }
+        if (errEl) errEl.textContent = ``;
+      }
+
+      stopSimTimer();
+      resetSimulationVisuals();
+      stepSimulation();
+
+      simState.timerId = setInterval(function() {
+        if (simState.currentIndex >= simState.steps.length - 1) {
+          stopSimTimer();
+          return;
+        }
+        stepSimulation();
+      }, 1050);
+    }
+
+    function resetSimulation() {
+      stopSimTimer();
+      onLabInputChange();
+    }
+
+    /* ============================================================
+       Section 6: Interactive Quiz
+       ============================================================ */
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      if (!container) return;
+
+      container.innerHTML = QUIZ_QUESTIONS.map(function(q, qIdx) {
+        const chosen = appState.quizAnswers[q.id];
+        const hasAnswered = typeof chosen === 'number';
+        const isCorrect = hasAnswered && chosen === q.correct;
+
+        const optionsHtml = q.options.map(function(optText, optIdx) {
+          let cls = 'quiz-opt-btn';
+          if (hasAnswered) {
+            if (optIdx === q.correct) cls += ' is-correct';
+            else if (optIdx === chosen) cls += ' is-wrong';
+          }
+          const disabledAttr = hasAnswered ? 'disabled' : '';
+          const labelPrefix = ['A', 'B', 'C', 'D'][optIdx];
+          return `
+            <button type="button" class="${cls}" ${disabledAttr} onclick="answerQuiz('${q.id}', ${optIdx})">
+              <span class="chip" style="flex-shrink: 0;">${labelPrefix}</span>
+              <span>${optText}</span>
+            </button>
+          `;
+        }).join('');
+
+        let feedbackHtml = '';
+        if (hasAnswered) {
+          const fbCls = isCorrect ? 'quiz-feedback ok' : 'quiz-feedback ng';
+          const statusTitle = isCorrect ? '正解！' : '不正解';
+          feedbackHtml = `
+            <div class="${fbCls}">
+              <strong>${statusTitle}</strong> — ${q.explanation}
+            </div>
+          `;
+        }
+
+        return `
+          <article class="quiz-card">
+            <span class="chip">${`Q${qIdx + 1}`} ｜ ${q.topic}</span>
+            <h3 class="quiz-q-title">${q.question}</h3>
+            <div class="quiz-options">${optionsHtml}</div>
+            ${feedbackHtml}
+          </article>
+        `;
+      }).join('');
+
+      updateQuizSummary();
+      updateHeaderBadges();
+    }
+
+    function updateQuizSummary() {
+      let correctCount = 0;
+      const answeredCount = Object.keys(appState.quizAnswers).length;
+      QUIZ_QUESTIONS.forEach(function(q) {
+        if (appState.quizAnswers[q.id] === q.correct) correctCount += 1;
+      });
+
+      const scoreEl = document.getElementById('quiz-score-display');
+      if (scoreEl) {
+        scoreEl.textContent = `${correctCount} / ${QUIZ_QUESTIONS.length} 問正解`;
+      }
+
+      const capEl = document.getElementById('quiz-status-caption');
+      const chipEl = document.getElementById('quiz-mastery-chip');
+      if (capEl && chipEl) {
+        if (answeredCount === 0) {
+          capEl.textContent = `各問題の選択肢をクリックすると、すぐに採点と解説が表示されます。`;
+          chipEl.textContent = `未挑戦`;
+          chipEl.className = `chip`;
+        } else if (answeredCount < QUIZ_QUESTIONS.length) {
+          capEl.textContent = `現在 ${answeredCount} / ${QUIZ_QUESTIONS.length} 問回答済みです。残りの問題にも挑戦しましょう。`;
+          chipEl.textContent = `解答中`;
+          chipEl.className = `chip`;
+        } else if (correctCount === QUIZ_QUESTIONS.length) {
+          capEl.textContent = `全問正解です！第4章 33-34「インターネットの仕組みとサービス」を完全にマスターしました。`;
+          chipEl.textContent = `全問正解マスター`;
+          chipEl.className = `chip green`;
+        } else {
+          capEl.textContent = `全問回答完了！間違えた問題の解説を見直して、もう一度挑戦してみましょう。`;
+          chipEl.textContent = `復習おすすめ`;
+          chipEl.className = `chip orange`;
+        }
+      }
+    }
+
+    function answerQuiz(qId, optIdx) {
+      if (typeof appState.quizAnswers[qId] === 'number') return;
+      appState.quizAnswers[qId] = optIdx;
+      renderQuiz();
+      persistState();
+    }
+
+    function resetQuizAnswers(btn) {
+      if (!btn) return;
+      const labelEl = document.getElementById('quiz-reset-label');
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        if (labelEl) labelEl.textContent = `もう一度押すとリセット確定`;
+        setTimeout(function() {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            if (labelEl) labelEl.textContent = `クイズをやり直す`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      if (labelEl) labelEl.textContent = `クイズをやり直す`;
+      appState.quizAnswers = {};
+      renderQuiz();
+      persistState();
+    }
+
+    /* ============================================================
+       Scroll Reveal & Initialization
+       ============================================================ */
+    function initScrollReveal() {
+      const targets = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        targets.forEach(function(el) { el.classList.add('is-visible'); });
+        return;
+      }
+      const observer = new IntersectionObserver(function(entries, obs) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+
+      targets.forEach(function(el) {
+        observer.observe(el);
+      });
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (saved.quizAnswers && typeof saved.quizAnswers === 'object') {
+              appState.quizAnswers = saved.quizAnswers;
+            }
+            if (Array.isArray(saved.exploredDomains)) {
+              appState.exploredDomains = saved.exploredDomains;
+            }
+            if (saved.archMode && ARCH_DATA[saved.archMode]) appState.archMode = saved.archMode;
+            if (saved.fqdnPart && FQDN_DATA[saved.fqdnPart]) appState.fqdnPart = saved.fqdnPart;
+            if (saved.protoPeek && PROTO_PEEK_DATA[saved.protoPeek]) appState.protoPeek = saved.protoPeek;
+            if (saved.cloudModel && CLOUD_MODELS[saved.cloudModel]) appState.cloudModel = saved.cloudModel;
+          }
+        } catch (e) {}
+      }
+
+      setArchMode(appState.archMode);
+      selectFqdnPart(appState.fqdnPart);
+      setProtoPeek(appState.protoPeek);
+      selectCloudModel(appState.cloudModel);
+      onLabInputChange();
+      renderQuiz();
+      initScrollReveal();
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

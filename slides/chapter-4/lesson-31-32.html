@@ -1,0 +1,2823 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="sticker">
+  <title>情報Ⅰ｜第4章 31-32 ネットワークの基礎と通信の仕組み</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..900;1,9..40,400..900&family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Clean White & Sky Blue) */
+      --background: #f4faff;
+      --surface-container-low: #ffffff;
+      --surface-container: #e8f4fc;
+      --surface-container-high: #d4ecfb;
+
+      /* Ink */
+      --on-surface: #0f2438;
+      --on-surface-variant: #425a70;
+
+      /* Rules */
+      --outline: #7ca3c4;
+      --outline-variant: #c8e1f4;
+
+      /* Accents (Bright Sky Blue, Cyan, Cobalt) */
+      --primary: #0277bd;
+      --primary-hover: #015f97;
+      --on-primary: #ffffff;
+      --primary-container: #dff2fe;
+      --on-primary-container: #0c4a6e;
+      --secondary: #0e7490;
+      --secondary-container: #cffafe;
+      --on-secondary-container: #155e75;
+      --tertiary: #0ea5e9;
+      --tertiary-soft: #e0f2fe;
+      --cyan-bright: #06b6d4;
+      --indigo: #2563eb;
+      --indigo-soft: #dbeafe;
+      --on-indigo-soft: #1e40af;
+
+      /* Semantic */
+      --positive: #0d9488;
+      --positive-text: #0f766e;
+      --positive-bg: #ccfbf1;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+      --warning-text: #92400e;
+      --error: #dc2626;
+      --error-bg: #fee2e2;
+      --error-text: #991b1b;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #0277bd;
+      --data-2: #0891b2;
+      --data-3: #2563eb;
+      --data-4: #d97706;
+      --data-context: #94a3b8;
+
+      /* Focus */
+      --focus: #0277bd;
+
+      /* Fonts */
+      --font-headline: 'Noto Sans JP', 'DM Sans', sans-serif;
+      --font-body: 'Noto Sans JP', 'DM Sans', sans-serif;
+      --font-label: 'Noto Sans JP', 'DM Sans', monospace;
+      --font-mono: 'JetBrains Mono', 'Noto Sans JP', monospace;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(1.75rem, 1.3rem + 2vw, 2.65rem);
+      --headline-size: clamp(1.375rem, 1.12rem + 1.1vw, 1.875rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      --body-size: clamp(1rem, 0.96rem + 0.15vw, 1.0625rem);
+      --label-size: 0.8125rem;
+
+      /* Shape (Sticker rounded pills & slabs) */
+      --rounded-sm: 0.75rem;
+      --rounded: 1.25rem;
+      --rounded-lg: 2rem;
+      --rounded-full: 9999px;
+
+      /* Style effects (Tinted colorful shadows) */
+      --shadow-sky: 0 6px 20px rgb(14 165 233 / 0.14);
+      --shadow-sky-deep: 0 12px 28px rgb(2 119 189 / 0.24);
+      --shadow-cyan: 0 6px 20px rgb(6 182 212 / 0.15);
+      --shadow-indigo: 0 6px 20px rgb(37 99 235 / 0.14);
+      --shadow-soft: 0 4px 12px rgb(15 36 56 / 0.06);
+      --pop-scale: scale(1.03);
+      --lift: translateY(-4px);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Header & Nav */
+    .site-header {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-sky);
+      padding: var(--space-lg) var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .header-title-group {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+    .course-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      box-shadow: var(--shadow-sky);
+    }
+    .site-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 900;
+      line-height: 1.15;
+      color: var(--on-surface);
+    }
+    .site-title em {
+      font-style: normal;
+      color: var(--primary);
+    }
+    .header-lede {
+      margin: 0;
+      max-width: 65ch;
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+    }
+    .progress-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      white-space: nowrap;
+    }
+
+    .nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: var(--label-size);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .nav-link:hover {
+      background: var(--primary);
+      color: var(--on-primary);
+      transform: var(--pop-scale);
+      box-shadow: var(--shadow-sky);
+    }
+    .nav-link.is-lab {
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+    }
+    .nav-link.is-lab:hover {
+      background: var(--secondary);
+      color: var(--on-primary);
+    }
+
+    /* Hero Takeaway Strip */
+    .takeaway-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .takeaway-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--shadow-sky);
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+    .takeaway-card:nth-child(3n+2) { box-shadow: var(--shadow-cyan); }
+    .takeaway-card:nth-child(3n+3) { box-shadow: var(--shadow-indigo); }
+    .icon-circle {
+      flex-shrink: 0;
+      width: 44px;
+      height: 44px;
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .icon-circle.cyan {
+      background: var(--secondary-container);
+      color: var(--secondary);
+    }
+    .icon-circle.indigo {
+      background: var(--indigo-soft);
+      color: var(--on-indigo-soft);
+    }
+    .takeaway-title {
+      margin: 0 0 var(--space-xs);
+      font-weight: 800;
+      font-size: var(--body-size);
+      color: var(--on-surface);
+    }
+    .takeaway-desc {
+      margin: 0;
+      font-size: 0.925rem;
+      color: var(--on-surface-variant);
+      line-height: 1.5;
+    }
+
+    /* Section Layout */
+    .lesson-section {
+      scroll-margin-top: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .section-header {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+    .section-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+    }
+    .section-tag.cyan {
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+    }
+    .section-tag.indigo {
+      background: var(--indigo-soft);
+      color: var(--on-indigo-soft);
+    }
+    .section-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 900;
+      line-height: 1.25;
+      color: var(--on-surface);
+    }
+    .section-title em {
+      font-style: normal;
+      color: var(--primary);
+    }
+    .section-lead {
+      margin: 0;
+      max-width: 65ch;
+      color: var(--on-surface-variant);
+    }
+
+    /* Cards & Grids */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .card-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-sky);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .card.cyan-shadow { box-shadow: var(--shadow-cyan); }
+    .card.indigo-shadow { box-shadow: var(--shadow-indigo); }
+    .card-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .card-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 800;
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .chip.cyan {
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+    }
+    .chip.indigo {
+      background: var(--indigo-soft);
+      color: var(--on-indigo-soft);
+    }
+    .chip.positive {
+      background: var(--positive-bg);
+      color: var(--positive-text);
+    }
+    .chip.warning {
+      background: var(--warning-bg);
+      color: var(--warning-text);
+    }
+
+    .feature-list {
+      margin: 0;
+      padding-left: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      color: var(--on-surface);
+    }
+    .feature-list li strong {
+      color: var(--primary);
+    }
+
+    .diagram-box {
+      background: var(--surface-container);
+      border-radius: var(--rounded-sm);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-sm);
+      overflow: hidden;
+    }
+    .diagram-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .diagram-caption {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+      text-align: center;
+    }
+
+    /* Callout Pill */
+    .callout {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+    .callout-title {
+      margin: 0 0 var(--space-xs);
+      font-weight: 800;
+      color: var(--on-primary-container);
+    }
+    .callout p {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border: 0;
+      border-radius: var(--rounded-full);
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      transform: var(--pop-scale);
+    }
+    .btn:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-sky);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      box-shadow: var(--shadow-sky-deep);
+    }
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-cyan);
+    }
+    .btn-soft {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .btn-soft:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .btn-soft.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-sky);
+    }
+
+    /* Interactive Mini Widget (Container Query) */
+    .interactive-wrapper { container-type: inline-size; }
+    .split-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    @container (min-width: 680px) {
+      .split-panel {
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      }
+    }
+
+    /* Form Controls */
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .control-label {
+      font-weight: 700;
+      font-size: 0.875rem;
+      color: var(--on-surface);
+    }
+    .input-pill, .select-pill {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-size: 0.95rem;
+      font-weight: 500;
+      width: 100%;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .select-pill {
+      padding-right: var(--space-xl);
+    }
+    .input-pill:focus, .select-pill:focus {
+      background: var(--surface-container-low);
+      box-shadow: 0 0 0 3px var(--primary-container);
+    }
+    .range-slider {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* Key Figures & Throughput Meter */
+    .metric-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .metric-tile {
+      background: var(--surface-container);
+      border-radius: var(--rounded-sm);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .metric-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .metric-value {
+      font-family: var(--font-mono);
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
+    .bar-track {
+      width: 100%;
+      height: 14px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-high);
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: var(--rounded-full);
+      background: var(--tertiary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .bar-fill.secondary {
+      background: var(--secondary);
+    }
+
+    /* Interactive Device Inspector */
+    .device-selector-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .device-detail-box {
+      background: var(--surface-container);
+      border-radius: var(--rounded-sm);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .mono-tag {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: var(--surface-container-low);
+      color: var(--on-primary-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      display: inline-block;
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    .styled-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.925rem;
+    }
+    .styled-table th {
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 800;
+    }
+    .styled-table th:first-child { border-top-left-radius: var(--rounded-sm); border-bottom-left-radius: var(--rounded-sm); }
+    .styled-table th:last-child { border-top-right-radius: var(--rounded-sm); border-bottom-right-radius: var(--rounded-sm); }
+    .styled-table td {
+      padding: var(--space-sm) var(--space-md);
+      color: var(--on-surface);
+      vertical-align: top;
+    }
+    .styled-table tbody tr:nth-child(even) td {
+      background: var(--surface-container);
+    }
+
+    /* Packet Anatomy Diagram */
+    .packet-anatomy {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: stretch;
+    }
+    .packet-part {
+      border-radius: var(--rounded-sm);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .packet-header-part {
+      flex: 1 1 280px;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .packet-payload-part {
+      flex: 1.4 1 320px;
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+    }
+    .packet-subfields {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-top: var(--space-xs);
+    }
+    .subfield-pill {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+    }
+
+    /* TCP/IP 4-Layer Stack */
+    .layer-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .layer-row {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-soft);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    @container (min-width: 620px) {
+      .layer-row {
+        grid-template-columns: 220px minmax(0, 1fr) auto;
+      }
+    }
+    .layer-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-weight: 800;
+      font-size: 0.95rem;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      width: fit-content;
+    }
+    .layer-4 { background: var(--primary-container); color: var(--on-primary-container); }
+    .layer-3 { background: var(--secondary-container); color: var(--on-secondary-container); }
+    .layer-2 { background: var(--indigo-soft); color: var(--on-indigo-soft); }
+    .layer-1 { background: var(--surface-container); color: var(--on-surface); }
+    .layer-protocols {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    /* TCP Handshake Demo */
+    .handshake-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .hs-step {
+      background: var(--surface-container);
+      border-radius: var(--rounded-sm);
+      padding: var(--space-md);
+      opacity: 0.55;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  opacity var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+    .hs-step.is-active {
+      opacity: 1;
+      background: var(--primary-container);
+      transform: translateY(-2px);
+    }
+    .hs-step-num {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .hs-step-title {
+      font-weight: 800;
+      margin: var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+    .hs-step-desc {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Lab: Packet Simulator */
+    .lab-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-sky-deep);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .lab-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .lab-presets {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .preset-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 0;
+      background: var(--surface-container);
+      color: var(--on-primary-container);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+    .preset-btn:hover {
+      background: var(--primary-container);
+      transform: var(--pop-scale);
+    }
+    .lab-error-msg {
+      margin: 0;
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--error-text);
+      min-height: 1.25rem;
+    }
+
+    .sim-status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .sim-status-text {
+      font-weight: 700;
+      color: var(--on-surface);
+      font-size: 0.95rem;
+    }
+
+    /* Network Topology Stage */
+    .network-stage {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-md);
+    }
+    @container (min-width: 720px) {
+      .network-stage {
+        grid-template-columns: 160px minmax(0, 1fr) 160px;
+        align-items: center;
+      }
+    }
+    .endpoint-node {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .endpoint-title {
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+    }
+    .routes-lanes {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .route-lane {
+      position: relative;
+      min-height: 54px;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+    .lane-label {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      z-index: 1;
+    }
+    .lane-track {
+      position: relative;
+      flex: 1;
+      height: 36px;
+      margin: 0 var(--space-sm);
+      display: flex;
+      align-items: center;
+    }
+    .lane-line {
+      width: 100%;
+      height: 3px;
+      border-radius: var(--rounded-full);
+      background: var(--outline-variant);
+    }
+    .flying-packet {
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translate(0, -50%);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      white-space: nowrap;
+      box-shadow: var(--shadow-sky);
+      transition: transform 900ms var(--ease-in-out), opacity var(--dur-short) var(--ease-out);
+      z-index: 2;
+    }
+    .flying-packet.route-b { background: var(--secondary); }
+    .flying-packet.route-c { background: var(--indigo); }
+
+    .packets-io-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .io-panel {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .io-panel-title {
+      margin: 0;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .packet-cards-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      min-height: 72px;
+      align-content: flex-start;
+    }
+    .pkt-chip {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-sm);
+      padding: var(--space-xs) var(--space-sm);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      animation: popIn var(--dur-short) var(--ease-bounce);
+    }
+    .pkt-chip-head {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .pkt-chip-body {
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+    }
+    .reconstructed-box {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-sm);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .reconstructed-text {
+      font-weight: 800;
+      font-size: 1.125rem;
+      color: var(--positive-text);
+      word-break: break-word;
+    }
+    .scrambled-text {
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      word-break: break-word;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* Quiz Section */
+    .quiz-summary-bar {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-sky);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .quiz-score-text {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: 1.15rem;
+      color: var(--on-surface);
+    }
+    .quiz-score-num {
+      font-family: var(--font-mono);
+      color: var(--primary);
+    }
+    .quiz-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-sky);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .quiz-q-title {
+      margin: 0;
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--on-surface);
+      line-height: 1.5;
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .quiz-opt-btn {
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-sm);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      text-align: left;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out);
+    }
+    .quiz-opt-btn:hover {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+    .quiz-opt-btn.is-correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--positive-text);
+    }
+    .quiz-opt-btn.is-wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error-text);
+    }
+    .quiz-opt-letter {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .quiz-feedback {
+      border-radius: var(--rounded-sm);
+      padding: var(--space-md);
+      display: none;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .quiz-feedback.is-visible {
+      display: flex;
+    }
+    .quiz-feedback.correct {
+      background: var(--positive-bg);
+      color: var(--positive-text);
+    }
+    .quiz-feedback.wrong {
+      background: var(--error-bg);
+      color: var(--error-text);
+    }
+    .quiz-feedback-head {
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+    .quiz-feedback-body {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--on-surface);
+      line-height: 1.6;
+    }
+
+    /* Footer */
+    .site-footer {
+      text-align: center;
+      padding: var(--space-lg) 0 var(--space-xl);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+    }
+    .site-footer p {
+      margin: var(--space-xs) 0;
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .site-header {
+        padding: var(--space-lg) var(--space-md);
+      }
+      .lab-card {
+        padding: var(--space-lg) var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  
+    /* ===== Unified Chapter 4 Theme (Amber-Orange), Header, Footer & Quiz UI ===== */
+    :root {
+      --background: #fffaf2;
+      --surface-container-low: #ffffff;
+      --surface-container: #fdf1e0;
+      --surface-container-high: #fae5c8;
+      --on-surface: #2f1d0e;
+      --on-surface-variant: #694d34;
+      --outline: #a68262;
+      --outline-variant: #ecd1b0;
+      --primary: #c25900;
+      --on-primary: #ffffff;
+      --primary-container: #ffe3c2;
+      --on-primary-container: #5c2700;
+      --secondary: #9a3412;
+      --on-secondary: #ffffff;
+      --secondary-container: #fde2d8;
+      --on-secondary-container: #4d1706;
+      --tertiary: #0f766e;
+      --on-tertiary: #ffffff;
+      --tertiary-container: #d4f4ef;
+      --on-tertiary-container: #073b37;
+      --focus: #c25900;
+      --uni-shadow: 0 6px 20px rgb(194 89 0 / 0.14);
+      --uni-shadow-sm: 0 3px 12px rgb(194 89 0 / 0.10);
+    }
+
+    body {
+      background-color: var(--background) !important;
+      color: var(--on-surface);
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    code, pre, .code-block, .inline-code, svg text {
+      font-variant-ligatures: none;
+      font-feature-settings: "liga" 0, "calt" 0;
+    }
+
+    h1, h2, h3, .display, .section-title, .card-title, .quiz-q {
+      text-wrap: pretty;
+      overflow-wrap: anywhere;
+    }
+
+    /* Unified Sticky Top Portal Bar */
+    .uni-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      background: color-mix(in srgb, var(--surface-container-low) 92%, transparent);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--outline-variant);
+      box-shadow: var(--uni-shadow-sm);
+    }
+    .uni-topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.55rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem 0.75rem;
+    }
+    .uni-topbar-left,
+    .uni-topbar-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .uni-portal-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.38rem 0.85rem;
+      border-radius: 9999px;
+      background: var(--primary);
+      color: var(--on-primary) !important;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none !important;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .uni-portal-link:hover {
+      transform: translateY(-1px);
+      opacity: 0.92;
+    }
+    .uni-chapter-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.32rem 0.78rem;
+      border-radius: 9999px;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-size: 0.8rem;
+      font-weight: 700;
+      border: 1.5px solid var(--outline-variant);
+    }
+    .uni-nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.34rem 0.75rem;
+      border-radius: 9999px;
+      background: var(--surface-container);
+      color: var(--on-surface) !important;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-decoration: none !important;
+      border: 1.5px solid var(--outline-variant);
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+    }
+    .uni-nav-btn:hover {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container) !important;
+      transform: translateY(-1px);
+    }
+    .uni-nav-btn.uni-quiz-jump {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container) !important;
+      border-color: var(--tertiary);
+    }
+    .uni-nav-btn.uni-quiz-jump:hover {
+      background: var(--tertiary);
+      color: var(--on-tertiary) !important;
+    }
+
+    /* Unified Quiz Section Polish */
+    #sec-quiz, #sec-6, #quiz {
+      scroll-margin-top: 72px;
+    }
+    #sec-quiz .quiz-card, #sec-6 .quiz-card, #quiz .quiz-card {
+      border: 2px solid var(--outline-variant);
+      border-radius: 1.25rem;
+      background: var(--surface-container-low);
+      box-shadow: var(--uni-shadow-sm);
+    }
+    #sec-quiz .quiz-opt, #sec-6 .quiz-opt, #quiz .quiz-opt,
+    #sec-quiz .quiz-option, #sec-6 .quiz-option, #quiz .quiz-option {
+      border-radius: 0.85rem;
+      transition: transform 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
+    }
+    #sec-quiz .quiz-opt:hover:not(:disabled), #sec-6 .quiz-opt:hover:not(:disabled), #quiz .quiz-opt:hover:not(:disabled),
+    #sec-quiz .quiz-option:hover:not(:disabled), #sec-6 .quiz-option:hover:not(:disabled), #quiz .quiz-option:hover:not(:disabled) {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    /* Unified Footer Navigation */
+    .uni-footer {
+      max-width: 1120px;
+      margin: 3rem auto 2rem;
+      padding: 1.5rem 1.25rem 0;
+      border-top: 2px solid var(--outline-variant);
+    }
+    .uni-footer-nav {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    @media (max-width: 640px) {
+      .uni-footer-nav {
+        grid-template-columns: 1fr;
+      }
+    }
+    .uni-footer-card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      padding: 1rem 1.25rem;
+      border-radius: 1.25rem;
+      background: var(--surface-container-low);
+      border: 2px solid var(--outline-variant);
+      box-shadow: var(--uni-shadow-sm);
+      text-decoration: none !important;
+      color: var(--on-surface) !important;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .uni-footer-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      box-shadow: var(--uni-shadow);
+    }
+    .uni-footer-card.is-next {
+      text-align: right;
+    }
+    .uni-footer-dir {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .uni-footer-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--on-surface);
+    }
+    .uni-footer-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1rem;
+      padding: 1rem 0 0.5rem;
+      font-size: 0.84rem;
+      color: var(--on-surface-variant);
+    }
+    .uni-footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+  </style>
+</head>
+<body>
+  <nav class="uni-topbar" aria-label="情報Ⅰ 学習ポータル 共通ナビゲーション">
+    <div class="uni-topbar-inner">
+      <div class="uni-topbar-left">
+        <a class="uni-portal-link" href="../../index.html">← 情報Ⅰ 学習ポータル</a>
+        <span class="uni-chapter-pill">第4章｜単元 1〜2（通し 31〜32）</span>
+      </div>
+      <div class="uni-topbar-right">
+        <a class="uni-nav-btn" href="../chapter-3/lesson-other3.html" title="3章 補足資料｜重要資料 1〜5">← 前の単元</a>
+        <a class="uni-nav-btn" href="lesson-33-34.html" title="33〜34. インターネットの仕組みとサービス">次の単元 →</a>
+        <a class="uni-nav-btn uni-quiz-jump" href="#sec-quiz">理解度チェック ↓</a>
+        <a class="uni-nav-btn" href="../../quizzes/quiz-chapter4.html">第4章クイズ →</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page-grid">
+
+    <!-- Header & Navigation -->
+    <header class="site-header">
+      <div class="header-top">
+        <div class="header-title-group">
+          <span class="course-badge">情報Ⅰ｜第4章 31-32</span>
+          <h1 class="site-title"><em>ネットワークの基礎</em>と通信の仕組み</h1>
+          <p class="header-lede">
+            身近な学校のLANから世界中のインターネット（WAN）まで、データはどのように相手に届くのでしょうか？ネットワーク機器の役割、パケット交換方式、そしてTCP/IPの約束事を図解とシミュレーターで楽しく学びましょう。
+          </p>
+        </div>
+        <div class="progress-pill" id="header-progress-pill">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+          </svg>
+          <span id="header-progress-text">クイズ達成：0 / 4 問</span>
+        </div>
+      </div>
+
+      <nav aria-label="ページ内ナビゲーション">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="#sec-lan-wan" onclick="smoothJump(event, 'sec-lan-wan')">1. LANとWAN</a></li>
+          <li><a class="nav-link" href="#sec-devices" onclick="smoothJump(event, 'sec-devices')">2. ネットワーク機器</a></li>
+          <li><a class="nav-link" href="#sec-packet" onclick="smoothJump(event, 'sec-packet')">3. パケット交換方式</a></li>
+          <li><a class="nav-link" href="#sec-tcpip" onclick="smoothJump(event, 'sec-tcpip')">4. TCP/IP</a></li>
+          <li><a class="nav-link is-lab" href="#sec-lab" onclick="smoothJump(event, 'sec-lab')">体験ラボ</a></li>
+          <li><a class="nav-link" href="#sec-quiz" onclick="smoothJump(event, 'sec-quiz')">理解度チェック</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- Quick Overview Takeaways -->
+    <section aria-label="この単元のポイント" class="takeaway-grid">
+      <div class="takeaway-card">
+        <div class="icon-circle">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+        </div>
+        <div>
+          <h2 class="takeaway-title">範囲で分ける：LANとWAN</h2>
+          <p class="takeaway-desc">建物内の狭い網（LAN）をルータでつなぎ、広域の網（WAN）やインターネットが広がります。</p>
+        </div>
+      </div>
+      <div class="takeaway-card">
+        <div class="icon-circle cyan">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+          </svg>
+        </div>
+        <div>
+          <h2 class="takeaway-title">小分けで効率：パケット交換</h2>
+          <p class="takeaway-desc">大きなデータを小さなパケットに分割して送ることで、1本の回線をみんなで共有できます。</p>
+        </div>
+      </div>
+      <div class="takeaway-card">
+        <div class="icon-circle indigo">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+            <polyline points="2 17 12 22 22 17"></polyline>
+            <polyline points="2 12 12 17 22 12"></polyline>
+          </svg>
+        </div>
+        <div>
+          <h2 class="takeaway-title">共通の約束：TCP/IP 4階層</h2>
+          <p class="takeaway-desc">異なるスマホやPC同士でも正しく会話できるよう、4つの階層で役割分担しています。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: LANとWAN、通信の基礎 -->
+    <section id="sec-lan-wan" class="lesson-section">
+      <div class="section-header">
+        <span class="section-tag">レッスン 31｜ネットワークの広がり</span>
+        <h2 class="section-title">1. <em>LANとWAN</em>、通信速度の基礎</h2>
+        <p class="section-lead">
+          コンピュータ同士が情報をやり取りするためのつながりを「情報通信ネットワーク」といいます。まずはカバーする範囲の違いによる2つの分類と、回線の速さの測り方を押さえましょう。
+        </p>
+      </div>
+
+      <div class="card-grid">
+        <article class="card">
+          <div class="card-title-row">
+            <h3 class="card-title">LAN（構内情報通信網）</h3>
+            <span class="chip">Local Area Network</span>
+          </div>
+          <div class="diagram-box">
+            <svg viewBox="0 0 360 130" aria-hidden="true">
+              <rect x="12" y="12" width="336" height="106" rx="16" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="2" stroke-dasharray="6 4"></rect>
+              <text x="26" y="34" font-size="12" font-weight="700" fill="var(--primary)">同じ建物・敷地内（自宅・学校・オフィス）</text>
+              <line x1="80" y1="80" x2="180" y2="80" stroke="var(--tertiary)" stroke-width="3"></line>
+              <line x1="180" y1="80" x2="280" y2="80" stroke="var(--tertiary)" stroke-width="3" stroke-dasharray="4 3"></line>
+              <rect x="40" y="56" width="54" height="44" rx="8" fill="var(--primary-container)"></rect>
+              <text x="67" y="83" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-primary-container)">PC</text>
+              <rect x="148" y="56" width="64" height="44" rx="8" fill="var(--primary)"></rect>
+              <text x="180" y="83" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-primary)">ハブ/AP</text>
+              <rect x="264" y="56" width="58" height="44" rx="8" fill="var(--secondary-container)"></rect>
+              <text x="293" y="83" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-secondary-container)">スマホ</text>
+            </svg>
+            <p class="diagram-caption">自分たちでケーブルやWi-Fiを設置して管理できる範囲</p>
+          </div>
+          <ul class="feature-list">
+            <li><strong>範囲</strong>：自宅、学校の教室・校舎、企業の建物内など限定された狭いエリア。</li>
+            <li><strong>特徴</strong>：光ケーブルやLANケーブル、Wi-Fiを使い、高速で安定した通信が可能。</li>
+            <li><strong>管理</strong>：その家庭や学校・企業が自ら機器を設置・管理します。</li>
+          </ul>
+        </article>
+
+        <article class="card cyan-shadow">
+          <div class="card-title-row">
+            <h3 class="card-title">WAN（広域情報通信網）</h3>
+            <span class="chip cyan">Wide Area Network</span>
+          </div>
+          <div class="diagram-box">
+            <svg viewBox="0 0 360 130" aria-hidden="true">
+              <ellipse cx="180" cy="65" rx="74" ry="38" fill="var(--secondary-container)" stroke="var(--secondary)" stroke-width="2"></ellipse>
+              <text x="180" y="62" text-anchor="middle" font-size="12" font-weight="800" fill="var(--on-secondary-container)">WAN / インターネット</text>
+              <text x="180" y="79" text-anchor="middle" font-size="10" font-weight="600" fill="var(--secondary)">通信事業者の回線網</text>
+              <line x1="86" y1="65" x2="106" y2="65" stroke="var(--secondary)" stroke-width="3"></line>
+              <line x1="254" y1="65" x2="274" y2="65" stroke="var(--secondary)" stroke-width="3"></line>
+              <rect x="16" y="42" width="70" height="46" rx="10" fill="var(--primary-container)"></rect>
+              <text x="51" y="63" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-primary-container)">東京の</text>
+              <text x="51" y="78" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-primary-container)">学校LAN</text>
+              <rect x="274" y="42" width="70" height="46" rx="10" fill="var(--indigo-soft)"></rect>
+              <text x="309" y="63" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-indigo-soft)">大阪の</text>
+              <text x="309" y="78" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-indigo-soft)">企業LAN</text>
+            </svg>
+            <p class="diagram-caption">離れたLAN同士を通信事業者の回線で結ぶ広域ネットワーク</p>
+          </div>
+          <ul class="feature-list">
+            <li><strong>範囲</strong>：離れた都市間や国境を越えてLANとLANを結ぶ広大なエリア。</li>
+            <li><strong>特徴</strong>：電気通信事業者（キャリア・ISP）が敷設した通信回線を借りて利用します。</li>
+            <li><strong>インターネット</strong>：世界中のLANやWANが相互に接続された、地球規模の最大のネットワーク。</li>
+          </ul>
+        </article>
+      </div>
+
+      <!-- 通信速度（bps）と帯域・スループット -->
+      <article class="card interactive-wrapper">
+        <div class="card-title-row">
+          <h3 class="card-title">通信速度（bps）と「帯域・スループット」</h3>
+          <span class="chip indigo">1 Byte = 8 bit に注意！</span>
+        </div>
+        <div class="split-panel">
+          <div>
+            <p style="margin-top: 0;">
+              通信速度は <strong>bps（bits per second）</strong> で表し、「1秒間に何ビットのデータを送れるか」を示します。たとえば <span class="mono-tag">100 Mbps</span> は1秒間に1億ビット（＝1,250万バイト＝<strong>12.5 MB</strong>）を送れる計算になります。
+            </p>
+            <ul class="feature-list">
+              <li><strong>帯域（帯域幅）</strong>：回線が理論上運べる最大の情報量。道路でいえば「車線数・道幅」です。</li>
+              <li><strong>スループット（実効速度）</strong>：実際に1秒間に送れたデータ量。回線の混雑、電波障害、ヘッダ情報の付加などにより、理論値より低くなります。</li>
+            </ul>
+            <div class="callout" style="margin-top: var(--space-md);">
+              <div>
+                <p class="callout-title">補助単位のルール</p>
+                <p><span class="mono-tag">1 kbps = 1,000 bps</span> ／ <span class="mono-tag">1 Mbps = 1,000 kbps</span> ／ <span class="mono-tag">1 Gbps = 1,000 Mbps</span></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="io-panel">
+            <h4 class="io-panel-title">体感！通信速度とダウンロード時間計算</h4>
+            <div class="control-group">
+              <label class="control-label" for="bps-file-select">送るデータの大きさ（MB）</label>
+              <select id="bps-file-select" class="select-pill" onchange="updateBpsCalculator()">
+                <option value="5">高画質の写真 1枚（5 MB）</option>
+                <option value="50" selected>授業の動画教材（50 MB）</option>
+                <option value="500">大型アプリ・ゲーム更新（500 MB）</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <label class="control-label" for="bps-speed-slider">回線の理論速度（帯域）：<span id="bps-speed-display" class="mono-tag">100 Mbps</span></label>
+              <input id="bps-speed-slider" class="range-slider" type="range" min="10" max="1000" step="10" value="100" oninput="updateBpsSlider(this.value)">
+            </div>
+            <div class="control-group">
+              <label class="control-label" for="bps-efficiency-slider">回線の快適さ（実効効率）：<span id="bps-efficiency-display" class="mono-tag">60 %</span></label>
+              <input id="bps-efficiency-slider" class="range-slider" type="range" min="10" max="100" step="5" value="60" oninput="updateBpsEfficiency(this.value)">
+            </div>
+
+            <div class="metric-row">
+              <div class="metric-tile">
+                <span class="metric-label">実効スループット</span>
+                <span class="metric-value" id="bps-actual-val">60 Mbps</span>
+              </div>
+              <div class="metric-tile">
+                <span class="metric-label">転送にかかる時間</span>
+                <span class="metric-value" id="bps-time-val">6.7 秒</span>
+              </div>
+            </div>
+
+            <div>
+              <div style="display:flex; justify-content:space-between; font-size:0.8rem; font-weight:700; margin-bottom:var(--space-xs);">
+                <span>理論値（帯域）と実効値（スループット）の比較</span>
+                <span id="bps-ratio-label">60% 発揮</span>
+              </div>
+              <div class="bar-track">
+                <div id="bps-meter-bar" class="bar-fill" style="width: 60%;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Section 2: ネットワーク機器と接続 -->
+    <section id="sec-devices" class="lesson-section">
+      <div class="section-header">
+        <span class="section-tag cyan">レッスン 31｜機器の役割と有線・無線</span>
+        <h2 class="section-title">2. <em>ネットワーク機器</em>と接続の仕組み</h2>
+        <p class="section-lead">
+          LANの中でパソコンやスマホをつないだり、外部のインターネットへデータを送り出したりするために、それぞれ専門の役割を持つ機器が働いています。
+        </p>
+      </div>
+
+      <!-- Interactive Schematic Card -->
+      <article class="card cyan-shadow">
+        <div class="card-title-row">
+          <h3 class="card-title">家庭・学校のネットワーク接続図（クリックして役割を確認）</h3>
+          <span class="chip cyan">IPアドレス vs MACアドレス</span>
+        </div>
+
+        <div class="diagram-box">
+          <svg viewBox="0 0 760 220" aria-hidden="true">
+            <!-- LAN Zone -->
+            <rect x="14" y="14" width="440" height="192" rx="18" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="2" stroke-dasharray="6 4"></rect>
+            <text x="30" y="38" font-size="13" font-weight="800" fill="var(--primary)">自宅・学校の LAN（MACアドレスで宛先を判定）</text>
+
+            <!-- Cables -->
+            <line x1="115" y1="78" x2="215" y2="112" stroke="var(--primary)" stroke-width="3"></line>
+            <line x1="115" y1="158" x2="215" y2="122" stroke="var(--primary)" stroke-width="3"></line>
+            <line x1="295" y1="115" x2="355" y2="75" stroke="var(--secondary)" stroke-width="3"></line>
+            <line x1="405" y1="75" x2="435" y2="75" stroke="var(--secondary)" stroke-width="2" stroke-dasharray="4 3"></line>
+            <line x1="295" y1="115" x2="480" y2="115" stroke="var(--primary)" stroke-width="4"></line>
+            <line x1="560" y1="115" x2="625" y2="115" stroke="var(--indigo)" stroke-width="4"></line>
+
+            <!-- PC & Printer -->
+            <rect x="30" y="54" width="88" height="44" rx="10" fill="var(--primary-container)"></rect>
+            <text x="74" y="75" text-anchor="middle" font-size="12" font-weight="800" fill="var(--on-primary-container)">ノートPC</text>
+            <text x="74" y="90" text-anchor="middle" font-size="9" font-weight="600" fill="var(--on-primary-container)">MAC: AA:11...</text>
+
+            <rect x="30" y="136" width="88" height="44" rx="10" fill="var(--primary-container)"></rect>
+            <text x="74" y="157" text-anchor="middle" font-size="12" font-weight="800" fill="var(--on-primary-container)">プリンタ</text>
+            <text x="74" y="172" text-anchor="middle" font-size="9" font-weight="600" fill="var(--on-primary-container)">MAC: BB:22...</text>
+
+            <!-- Switching Hub -->
+            <rect x="200" y="88" width="102" height="54" rx="12" fill="var(--primary)"></rect>
+            <text x="251" y="112" text-anchor="middle" font-size="12" font-weight="800" fill="var(--on-primary)">スイッチング</text>
+            <text x="251" y="128" text-anchor="middle" font-size="12" font-weight="800" fill="var(--on-primary)">ハブ</text>
+
+            <!-- Wi-Fi AP & Smartphone -->
+            <rect x="325" y="48" width="86" height="46" rx="10" fill="var(--secondary)"></rect>
+            <text x="368" y="69" text-anchor="middle" font-size="11" font-weight="800" fill="var(--on-primary)">Wi-Fi</text>
+            <text x="368" y="84" text-anchor="middle" font-size="10" font-weight="700" fill="var(--on-primary)">アクセスポイント</text>
+
+            <rect x="342" y="142" width="90" height="44" rx="10" fill="var(--secondary-container)"></rect>
+            <text x="387" y="163" text-anchor="middle" font-size="11" font-weight="800" fill="var(--on-secondary-container)">スマホ（無線）</text>
+            <text x="387" y="178" text-anchor="middle" font-size="9" font-weight="600" fill="var(--on-secondary-container)">電波で接続</text>
+            <line x1="378" y1="94" x2="386" y2="142" stroke="var(--secondary)" stroke-width="2" stroke-dasharray="4 4"></line>
+
+            <!-- Router (Gateway) -->
+            <rect x="468" y="80" width="98" height="70" rx="14" fill="var(--indigo)"></rect>
+            <text x="517" y="108" text-anchor="middle" font-size="13" font-weight="900" fill="var(--on-primary)">ルータ</text>
+            <text x="517" y="125" text-anchor="middle" font-size="10" font-weight="600" fill="var(--on-primary)">IPアドレスで</text>
+            <text x="517" y="138" text-anchor="middle" font-size="10" font-weight="600" fill="var(--on-primary)">経路選択</text>
+
+            <!-- WAN Cloud -->
+            <rect x="618" y="54" width="128" height="122" rx="22" fill="var(--indigo-soft)" stroke="var(--indigo)" stroke-width="2"></rect>
+            <text x="682" y="104" text-anchor="middle" font-size="13" font-weight="800" fill="var(--on-indigo-soft)">WAN</text>
+            <text x="682" y="122" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-indigo-soft)">インターネット</text>
+            <text x="682" y="144" text-anchor="middle" font-size="10" font-weight="600" fill="var(--on-indigo-soft)">世界中のサーバへ</text>
+          </svg>
+        </div>
+
+        <div class="device-selector-row" role="group" aria-label="機器の役割切替">
+          <button type="button" id="dev-btn-router" class="btn btn-soft is-active" onclick="selectDeviceInfo('router')">ルータ</button>
+          <button type="button" id="dev-btn-hub" class="btn btn-soft" onclick="selectDeviceInfo('hub')">スイッチングハブ</button>
+          <button type="button" id="dev-btn-ap" class="btn btn-soft" onclick="selectDeviceInfo('ap')">Wi-Fiアクセスポイント</button>
+          <button type="button" id="dev-btn-cable" class="btn btn-soft" onclick="selectDeviceInfo('cable')">UTPケーブル（有線LAN）</button>
+        </div>
+
+        <div class="device-detail-box" id="device-detail-box">
+          <div style="display:flex; align-items:center; gap:var(--space-sm); flex-wrap:wrap;">
+            <strong id="dev-detail-title" style="font-size:1.05rem; color:var(--primary);">ルータ（Router）</strong>
+            <span id="dev-detail-badge" class="mono-tag">使用する住所：IPアドレス</span>
+          </div>
+          <p id="dev-detail-desc" style="margin:0; font-size:0.95rem;">
+            自宅や学校のLANと、外部のWAN（インターネット）など異なるネットワーク同士を接続・中継する機器です。パケットの宛先IPアドレスを読み取り、最適な経路（ルート）を選んで送り出す「ルーティング」を行います。
+          </p>
+        </div>
+      </article>
+
+      <!-- 3 Equipment Summary Cards -->
+      <div class="card-grid-3">
+        <article class="card">
+          <h3 class="card-title">ルータの役割</h3>
+          <span class="chip indigo">異なるネットワークをつなぐ</span>
+          <p style="margin:0;">
+            ネットワークの「出入口」に置かれ、<strong>IPアドレス</strong>（ネットワーク上の住所）を手がかりに、複数の経路から目的地への最適な道順を選びます（<strong>ルーティング</strong>）。
+          </p>
+        </article>
+        <article class="card cyan-shadow">
+          <h3 class="card-title">スイッチングハブの役割</h3>
+          <span class="chip">LAN内の機器をつなぐ</span>
+          <p style="margin:0;">
+            同じLAN内の複数機器をつなぐ装置です。機器固有の<strong>MACアドレス</strong>（製造番号のような物理アドレス）を学習し、宛先のポートだけにデータを届けるため高速・安全です。
+          </p>
+        </article>
+        <article class="card indigo-shadow">
+          <h3 class="card-title">Wi-Fiアクセスポイント</h3>
+          <span class="chip cyan">有線と無線の橋渡し</span>
+          <p style="margin:0;">
+            電波を使ってスマホやノートPCをLANへ接続する基地局です。家庭用「Wi-Fiルータ」は、<strong>ルータ＋ハブ＋アクセスポイント</strong>の3機能を1台にまとめた機器です。
+          </p>
+        </article>
+      </div>
+
+      <!-- Wired vs Wireless Table -->
+      <article class="card">
+        <div class="card-title-row">
+          <h3 class="card-title">有線LAN と 無線LAN（Wi-Fi）の特徴比較</h3>
+          <span class="chip">用途に合わせて使い分け</span>
+        </div>
+        <div class="table-wrap">
+          <table class="styled-table">
+            <thead>
+              <tr>
+                <th>比較項目</th>
+                <th>有線LAN（UTPケーブル等）</th>
+                <th>無線LAN（Wi-Fi）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>接続方法</strong></td>
+                <td>UTPケーブル（ツイストペアケーブル）で物理的に接続</td>
+                <td>電波（2.4 GHz帯 / 5 GHz帯など）で空間を通して接続</td>
+              </tr>
+              <tr>
+                <td><strong>通信の安定性</strong></td>
+                <td>非常に安定して高速。周囲の電波や壁の影響を受けにくい</td>
+                <td>壁・距離・電子レンジなどの電波干渉で速度が落ちやすい</td>
+              </tr>
+              <tr>
+                <td><strong>利便性</strong></td>
+                <td>ケーブルが届く範囲に制限され、配線の工夫が必要</td>
+                <td>配線不要でスマホやタブレットでも移動しながら使える</td>
+              </tr>
+              <tr>
+                <td><strong>セキュリティ</strong></td>
+                <td>物理的にケーブルを挿さないと盗聴されにくい</td>
+                <td>電波が周囲に飛ぶため暗号化（WPA2/WPA3等）が必須</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <!-- Section 3: パケット交換方式の仕組み -->
+    <section id="sec-packet" class="lesson-section">
+      <div class="section-header">
+        <span class="section-tag">レッスン 32｜インターネットの運び方</span>
+        <h2 class="section-title">3. <em>パケット交換方式</em>の仕組み</h2>
+        <p class="section-lead">
+          Webページや動画などの大きなデータをそのまま送ると、1人の通信が回線をずっと塞いでしまいます。そこでインターネットではデータを小分けにして送る工夫をしています。
+        </p>
+      </div>
+
+      <div class="card-grid">
+        <article class="card">
+          <div class="card-title-row">
+            <h3 class="card-title">回線交換方式（従来の固定電話など）</h3>
+            <span class="chip warning">1本の回線を占有</span>
+          </div>
+          <div class="diagram-box">
+            <svg viewBox="0 0 360 110" aria-hidden="true">
+              <rect x="16" y="18" width="60" height="30" rx="8" fill="var(--warning-bg)"></rect>
+              <text x="46" y="37" text-anchor="middle" font-size="11" font-weight="800" fill="var(--warning-text)">Aさん</text>
+              <rect x="284" y="18" width="60" height="30" rx="8" fill="var(--warning-bg)"></rect>
+              <text x="314" y="37" text-anchor="middle" font-size="11" font-weight="800" fill="var(--warning-text)">Bさん</text>
+              <line x1="76" y1="33" x2="284" y2="33" stroke="var(--warning)" stroke-width="6"></line>
+              <text x="180" y="25" text-anchor="middle" font-size="10" font-weight="700" fill="var(--warning-text)">専用回線として占有中（他人は使えない）</text>
+              <rect x="16" y="68" width="60" height="30" rx="8" fill="var(--surface-container-low)"></rect>
+              <text x="46" y="87" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-surface-variant)">Cさん</text>
+              <line x1="76" y1="83" x2="170" y2="83" stroke="var(--data-context)" stroke-width="3" stroke-dasharray="4 4"></line>
+              <text x="230" y="87" text-anchor="middle" font-size="10" font-weight="700" fill="var(--error-text)">空き待ち…</text>
+            </svg>
+          </div>
+          <ul class="feature-list">
+            <li>相手と1本の専用ルートを確保し、通話が終わるまで<strong>回線を独占</strong>します。</li>
+            <li>遅延が少なく安定した通話ができますが、無音の間も他の人が回線を使えず効率が悪いのが弱点です。</li>
+          </ul>
+        </article>
+
+        <article class="card cyan-shadow">
+          <div class="card-title-row">
+            <h3 class="card-title">パケット交換方式（インターネット）</h3>
+            <span class="chip positive">複数人で回線を共有</span>
+          </div>
+          <div class="diagram-box">
+            <svg viewBox="0 0 360 110" aria-hidden="true">
+              <rect x="16" y="14" width="54" height="28" rx="8" fill="var(--primary-container)"></rect>
+              <text x="43" y="32" text-anchor="middle" font-size="11" font-weight="800" fill="var(--on-primary-container)">Aさん</text>
+              <rect x="16" y="68" width="54" height="28" rx="8" fill="var(--secondary-container)"></rect>
+              <text x="43" y="86" text-anchor="middle" font-size="11" font-weight="800" fill="var(--on-secondary-container)">Cさん</text>
+
+              <line x1="70" y1="28" x2="112" y2="55" stroke="var(--primary)" stroke-width="3"></line>
+              <line x1="70" y1="82" x2="112" y2="55" stroke="var(--secondary)" stroke-width="3"></line>
+              <line x1="112" y1="55" x2="262" y2="55" stroke="var(--outline)" stroke-width="12" stroke-linecap="round"></line>
+
+              <!-- Mixed Packets on shared line -->
+              <rect x="122" y="45" width="28" height="20" rx="6" fill="var(--primary)"></rect>
+              <text x="136" y="59" text-anchor="middle" font-size="9" font-weight="800" fill="var(--on-primary)">A1</text>
+              <rect x="156" y="45" width="28" height="20" rx="6" fill="var(--secondary)"></rect>
+              <text x="170" y="59" text-anchor="middle" font-size="9" font-weight="800" fill="var(--on-primary)">C1</text>
+              <rect x="190" y="45" width="28" height="20" rx="6" fill="var(--primary)"></rect>
+              <text x="204" y="59" text-anchor="middle" font-size="9" font-weight="800" fill="var(--on-primary)">A2</text>
+              <rect x="224" y="45" width="28" height="20" rx="6" fill="var(--secondary)"></rect>
+              <text x="238" y="59" text-anchor="middle" font-size="9" font-weight="800" fill="var(--on-primary)">C2</text>
+
+              <line x1="262" y1="55" x2="292" y2="28" stroke="var(--primary)" stroke-width="3"></line>
+              <line x1="262" y1="55" x2="292" y2="82" stroke="var(--secondary)" stroke-width="3"></line>
+
+              <rect x="292" y="14" width="54" height="28" rx="8" fill="var(--primary-container)"></rect>
+              <text x="319" y="32" text-anchor="middle" font-size="11" font-weight="800" fill="var(--on-primary-container)">Bさん</text>
+              <rect x="292" y="68" width="54" height="28" rx="8" fill="var(--secondary-container)"></rect>
+              <text x="319" y="86" text-anchor="middle" font-size="11" font-weight="800" fill="var(--on-secondary-container)">Dさん</text>
+            </svg>
+          </div>
+          <ul class="feature-list">
+            <li>データを<strong>パケット（小さな塊）</strong>に分割して送ることで、複数の通信が1本の回線を相乗りして共有できます。</li>
+            <li>途中の回線が混雑・故障しても、パケットごとに別のルートへ<strong>迂回</strong>して届けられます。</li>
+          </ul>
+        </article>
+      </div>
+
+      <!-- Packet Anatomy Card -->
+      <article class="card indigo-shadow">
+        <div class="card-title-row">
+          <h3 class="card-title">パケットの構造（ヘッダ ＋ ペイロード）</h3>
+          <span class="chip indigo">郵便の小包と同じ仕組み</span>
+        </div>
+        <p style="margin:0;">
+          分割されたデータのかけらだけでは「誰宛てか」「全体の何番目のパーツか」がわからなくなります。そこで各パケットは、荷物の中身にあたる<strong>ペイロード</strong>と、伝票にあたる<strong>ヘッダ</strong>の2つをセットにして送られます。
+        </p>
+        <div class="packet-anatomy">
+          <div class="packet-part packet-header-part">
+            <strong style="font-size:1.05rem;">ヘッダ（Header：制御情報）</strong>
+            <span style="font-size:0.9rem;">宅配便の「送り状・宛名ラベル」の役割</span>
+            <div class="packet-subfields">
+              <span class="subfield-pill">送信元IPアドレス</span>
+              <span class="subfield-pill">宛先IPアドレス</span>
+              <span class="subfield-pill">順序番号 (Seq)</span>
+              <span class="subfield-pill">プロトコル番号</span>
+              <span class="subfield-pill">誤り検出データ</span>
+            </div>
+          </div>
+          <div class="packet-part packet-payload-part">
+            <strong style="font-size:1.05rem;">ペイロード（Payload：データ本体）</strong>
+            <span style="font-size:0.9rem;">小包の中に入っている「実際の荷物（文章・画像・音声の一部）」</span>
+            <div class="packet-subfields">
+              <span class="subfield-pill">分割されたデータ片（例：「こんにちは！」の一部）</span>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Section 4: TCP/IPプロトコル群 -->
+    <section id="sec-tcpip" class="lesson-section interactive-wrapper">
+      <div class="section-header">
+        <span class="section-tag indigo">レッスン 32｜通信の共通ルール</span>
+        <h2 class="section-title">4. <em>TCP/IP</em>プロトコル群</h2>
+        <p class="section-lead">
+          Windows、macOS、iPhone、Androidなど、メーカーもOSも異なる機器同士が会話できるのは、全員が共通の通信ルール（<strong>プロトコル</strong>）に従っているからです。インターネットでは<strong>TCP/IP</strong>という4つの階層からなるルール群を使います。
+        </p>
+      </div>
+
+      <!-- 4-Layer Model -->
+      <article class="card">
+        <div class="card-title-row">
+          <h3 class="card-title">TCP/IP の 4階層モデル</h3>
+          <span class="chip">送信時は上から下へヘッダを追加（カプセル化）</span>
+        </div>
+        <div class="layer-stack">
+          <div class="layer-row">
+            <span class="layer-badge layer-4">4. アプリケーション層</span>
+            <span>利用者が使うアプリごとの手順を決める（Web閲覧、メール送受信、ドメイン名変換など）。</span>
+            <div class="layer-protocols">
+              <span class="mono-tag">HTTP / HTTPS</span>
+              <span class="mono-tag">SMTP / IMAP</span>
+              <span class="mono-tag">DNS</span>
+            </div>
+          </div>
+          <div class="layer-row">
+            <span class="layer-badge layer-3">3. トランスポート層</span>
+            <span>どのアプリ宛てか（ポート番号）を識別し、通信の信頼性や速度を制御する。</span>
+            <div class="layer-protocols">
+              <span class="mono-tag">TCP</span>
+              <span class="mono-tag">UDP</span>
+            </div>
+          </div>
+          <div class="layer-row">
+            <span class="layer-badge layer-2">2. インターネット層</span>
+            <span>異なるネットワークをまたいで、目的の相手までパケットを届ける（IPアドレス・ルーティング）。</span>
+            <div class="layer-protocols">
+              <span class="mono-tag">IP</span>
+            </div>
+          </div>
+          <div class="layer-row">
+            <span class="layer-badge layer-1">1. ネットワークインタフェース層</span>
+            <span>LANケーブルの電気信号やWi-Fiの電波など、物理的な伝送とLAN内の通信を担当（MACアドレス）。</span>
+            <div class="layer-protocols">
+              <span class="mono-tag">イーサネット</span>
+              <span class="mono-tag">Wi-Fi</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- TCP vs UDP Comparison + Interactive 3-Way Handshake -->
+      <div class="card-grid">
+        <article class="card">
+          <div class="card-title-row">
+            <h3 class="card-title">TCP（確実性・信頼性重視）</h3>
+            <span class="chip">コネクション型</span>
+          </div>
+          <ul class="feature-list">
+            <li><strong>3ウェイハンドシェイク</strong>：送信前に「送っていい？」「いいよ」「では送るね」と3回確認してから通信を開始します。</li>
+            <li><strong>再送制御と順序制御</strong>：届かなかったパケットを再送し、バラバラに届いたパケットを順序番号で並べ替えます。</li>
+            <li><strong>向いている用途</strong>：Webページ（HTTPS）、メール、ファイルダウンロードなど「1文字も欠けてはいけないデータ」。</li>
+          </ul>
+        </article>
+
+        <article class="card cyan-shadow">
+          <div class="card-title-row">
+            <h3 class="card-title">UDP（速度・リアルタイム性重視）</h3>
+            <span class="chip cyan">コネクションレス型</span>
+          </div>
+          <ul class="feature-list">
+            <li><strong>事前の確認なし</strong>：接続確認や再送制御を省略し、データを次々と高速に送り出します。</li>
+            <li><strong>リアルタイム性</strong>：多少の欠損があっても「遅れずに今の映像・音声を届けること」を最優先します。</li>
+            <li><strong>向いている用途</strong>：動画のライブ配信、オンラインゲーム、音声通話（VoIP）、DNSの問い合わせ。</li>
+          </ul>
+        </article>
+      </div>
+
+      <!-- Interactive 3-Way Handshake Step-Through -->
+      <article class="card indigo-shadow">
+        <div class="card-title-row">
+          <h3 class="card-title">ステップ体験：TCP の「3ウェイハンドシェイク」</h3>
+          <div style="display:flex; gap:var(--space-sm); flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary" onclick="advanceHandshake()">次のステップへ</button>
+            <button type="button" class="btn btn-soft" onclick="resetHandshake()">最初から</button>
+          </div>
+        </div>
+        <p style="margin:0; color:var(--on-surface-variant); font-size:0.95rem;">
+          TCPが通信を始める前に行う「3回のあいさつ」を順番にクリックして確認してみましょう（現在のステップ：<strong id="hs-current-label">1 / 4</strong>）。
+        </p>
+        <div class="handshake-steps">
+          <div class="hs-step is-active" id="hs-step-1">
+            <div class="hs-step-num">STEP 1｜クライアント → サーバ</div>
+            <div class="hs-step-title">SYN（接続要求）</div>
+            <p class="hs-step-desc">「これからデータを送りたいのですが、準備はいいですか？」</p>
+          </div>
+          <div class="hs-step" id="hs-step-2">
+            <div class="hs-step-num">STEP 2｜サーバ → クライアント</div>
+            <div class="hs-step-title">SYN / ACK（了解＆要求）</div>
+            <p class="hs-step-desc">「受け取れますよ！こちらのデータも受け取る準備はいいですか？」</p>
+          </div>
+          <div class="hs-step" id="hs-step-3">
+            <div class="hs-step-num">STEP 3｜クライアント → サーバ</div>
+            <div class="hs-step-title">ACK（確認応答）</div>
+            <p class="hs-step-desc">「了解しました！では通信を開始します。」</p>
+          </div>
+          <div class="hs-step" id="hs-step-4">
+            <div class="hs-step-num">STEP 4｜双方向</div>
+            <div class="hs-step-title">データ転送開始（再送制御あり）</div>
+            <p class="hs-step-desc">お互いに準備が確認できたので、順序番号と確認応答で確実に送受信します。</p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Section 5: Interactive Lab -->
+    <section id="sec-lab" class="lesson-section interactive-wrapper">
+      <div class="section-header">
+        <span class="section-tag cyan">体験ラボ｜パケットの旅を観察しよう</span>
+        <h2 class="section-title">5. <em>パケット分割・再構築シミュレーター</em></h2>
+        <p class="section-lead">
+          好きなメッセージを入力して「パケット送信！」を押してみましょう。文字がパケットに分割され、ルータを経由してバラバラの順番で届いたあと、順序番号（Seq）をもとに元の文章へ復元される様子を体験できます。
+        </p>
+      </div>
+
+      <div class="lab-card">
+        <div class="lab-presets">
+          <span style="font-weight:700; font-size:0.875rem; color:var(--on-surface-variant);">入力例：</span>
+          <button type="button" class="preset-btn" onclick="applyLabPreset('こんにちは！情報Ⅰを勉強中')">こんにちは！情報Ⅰを勉強中</button>
+          <button type="button" class="preset-btn" onclick="applyLabPreset('パケット通信の仕組みを体験！')">パケット通信の仕組みを体験！</button>
+          <button type="button" class="preset-btn" onclick="applyLabPreset('TCP/IPで世界とつながる')">TCP/IPで世界とつながる</button>
+        </div>
+
+        <div class="lab-controls">
+          <div class="control-group">
+            <label class="control-label" for="lab-msg-input">送信するメッセージ（40文字まで）</label>
+            <input id="lab-msg-input" class="input-pill" type="text" maxlength="40" value="こんにちは！情報Ⅰを勉強中" oninput="onLabInputChanged()">
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="lab-chunk-select">1パケットあたりの文字数</label>
+            <select id="lab-chunk-select" class="select-pill" onchange="onLabConfigChanged()">
+              <option value="2">2文字ずつ（パケット多め）</option>
+              <option value="3" selected>3文字ずつ（標準）</option>
+              <option value="5">5文字ずつ（パケット少なめ）</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="lab-order-select">経路と到着パターン</label>
+            <select id="lab-order-select" class="select-pill" onchange="onLabConfigChanged()">
+              <option value="shuffled" selected>複数ルートで順番が入れ替わる</option>
+              <option value="ordered">同じルートで順番通りに到着</option>
+            </select>
+          </div>
+
+          <div style="display:flex; gap:var(--space-sm); flex-wrap:wrap;">
+            <button type="button" id="lab-send-btn" class="btn btn-primary" onclick="startPacketSimulation()">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="22" y1="2" x2="11" y2="13"></line>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+              </svg>
+              <span>パケット送信！</span>
+            </button>
+            <button type="button" class="btn btn-soft" onclick="resetPacketSimulation()">リセット</button>
+          </div>
+        </div>
+
+        <p id="lab-error-msg" class="lab-error-msg" aria-live="polite"></p>
+
+        <div class="sim-status-bar">
+          <span class="sim-status-text" id="sim-status-text">準備完了：「パケット送信！」を押すとシミュレーションが始まります。</span>
+          <span class="chip" id="sim-step-badge">待機中</span>
+        </div>
+
+        <!-- Network Stage -->
+        <div class="network-stage" aria-label="パケット転送アニメーション領域">
+          <div class="endpoint-node">
+            <div class="icon-circle">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                <line x1="8" y1="21" x2="16" y2="21"></line>
+                <line x1="12" y1="17" x2="12" y2="21"></line>
+              </svg>
+            </div>
+            <div class="endpoint-title">送信側 PC</div>
+            <span class="mono-tag">192.168.1.10</span>
+          </div>
+
+          <div class="routes-lanes">
+            <div class="route-lane">
+              <span class="lane-label">経路A (ルータR1→R2)</span>
+              <div class="lane-track" id="lane-track-0"><div class="lane-line"></div></div>
+            </div>
+            <div class="route-lane">
+              <span class="lane-label">経路B (ルータR1→R3→R4)</span>
+              <div class="lane-track" id="lane-track-1"><div class="lane-line"></div></div>
+            </div>
+            <div class="route-lane">
+              <span class="lane-label">経路C (ルータR1→R5→R6)</span>
+              <div class="lane-track" id="lane-track-2"><div class="lane-line"></div></div>
+            </div>
+          </div>
+
+          <div class="endpoint-node">
+            <div class="icon-circle cyan">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect>
+                <rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect>
+                <line x1="6" y1="6" x2="6.01" y2="6"></line>
+                <line x1="6" y1="18" x2="6.01" y2="18"></line>
+              </svg>
+            </div>
+            <div class="endpoint-title">宛先サーバ</div>
+            <span class="mono-tag">203.0.113.42</span>
+          </div>
+        </div>
+
+        <!-- Packets Split & Reconstructed Display -->
+        <div class="packets-io-grid">
+          <div class="io-panel">
+            <h3 class="io-panel-title">
+              <span>1. 送信側で分割されたパケット（送信順）</span>
+              <span class="chip" id="sent-count-badge">0 個</span>
+            </h3>
+            <div class="packet-cards-list" id="sent-packets-list">
+              <span style="color:var(--on-surface-variant); font-size:0.9rem;">送信ボタンを押すと、ここに分割されたパケット（ヘッダ＋ペイロード）が表示されます。</span>
+            </div>
+          </div>
+
+          <div class="io-panel">
+            <h3 class="io-panel-title">
+              <span>2. 受信バッファ（届いた順）と復元結果</span>
+              <span class="chip cyan" id="recv-count-badge">0 個到着</span>
+            </h3>
+            <div class="packet-cards-list" id="recv-packets-list">
+              <span style="color:var(--on-surface-variant); font-size:0.9rem;">ここに宛先サーバへ到着したパケットが到着順に並びます。</span>
+            </div>
+            <div class="reconstructed-box">
+              <div style="font-size:0.82rem; font-weight:700; color:var(--on-surface-variant);">
+                到着順のまま繋げた状態（並べ替え前）：
+              </div>
+              <div class="scrambled-text" id="scrambled-preview">（まだ受信していません）</div>
+              <div style="font-size:0.82rem; font-weight:700; color:var(--primary); margin-top:var(--space-xs);">
+                順序番号 (Seq) で並べ替えて復元したメッセージ：
+              </div>
+              <div class="reconstructed-text" id="reconstructed-preview">（送信完了後に自動復元されます）</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: 理解度チェッククイズ -->
+    <section id="sec-quiz" class="lesson-section">
+      <div class="section-header">
+        <span class="section-tag">理解度チェック｜4択クイズ</span>
+        <h2 class="section-title">6. <em>理解度チェック</em>クイズ</h2>
+        <p class="section-lead">
+          ここまで学んだ内容を4問のクイズで確かめましょう。選択肢をクリックするとすぐに採点と詳しい解説が表示されます。
+        </p>
+      </div>
+
+      <div class="quiz-summary-bar">
+        <div style="display:flex; flex-direction:column; gap:var(--space-xs); flex:1 1 260px;">
+          <div class="quiz-score-text">
+            現在のスコア：<span class="quiz-score-num" id="quiz-score-display">0</span> / 4 問正解
+          </div>
+          <div class="bar-track" style="max-width:340px;">
+            <div id="quiz-progress-bar" class="bar-fill secondary" style="width: 0%;"></div>
+          </div>
+        </div>
+        <button type="button" id="quiz-reset-btn" class="btn btn-soft" onclick="resetQuiz(this)">クイズをやり直す</button>
+      </div>
+
+      <div id="quiz-container" style="display:flex; flex-direction:column; gap:var(--space-lg);"></div>
+    </section>
+
+      <footer class="uni-footer" aria-label="単元ナビゲーションと出典">
+    <nav class="uni-footer-nav" aria-label="前後の単元へ移動">
+      <a class="uni-footer-card" href="../chapter-3/lesson-other3.html">
+        <span class="uni-footer-dir">← 前の単元</span>
+        <span class="uni-footer-title">3章 補足資料｜重要資料 1〜5</span>
+      </a>
+      <a class="uni-footer-card is-next" href="lesson-33-34.html">
+        <span class="uni-footer-dir">次の単元 →</span>
+        <span class="uni-footer-title">33〜34. インターネットの仕組みとサービス</span>
+      </a>
+    </nav>
+    <div class="uni-footer-meta">
+      <div>出典：高等学校『新編 情報Ⅰ』第4章（31 ネットワークとインターネット／32 インターネットの仕組み）</div>
+      <div class="uni-footer-actions">
+        <a class="uni-nav-btn" href="../../quizzes/quiz-chapter4.html">第4章クイズ</a>
+        <a class="uni-nav-btn" href="../../index.html">ポータルへ戻る</a>
+        <a class="uni-nav-btn" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑ ページ先頭へ</a>
+      </div>
+    </div>
+  </footer>
+
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const DEVICE_INFO = {
+      router: {
+        title: `ルータ（Router）`,
+        badge: `使用する住所：IPアドレス`,
+        desc: `自宅や学校のLANと、外部のWAN（インターネット）など異なるネットワーク同士を接続・中継する機器です。パケットの宛先IPアドレスを読み取り、最適な経路（ルート）を選んで送り出す「ルーティング」を行います。`
+      },
+      hub: {
+        title: `スイッチングハブ（Switching Hub）`,
+        badge: `使用する住所：MACアドレス`,
+        desc: `同じLAN内にあるパソコンやプリンタなどの複数機器をつなぐ機器です。機器固有のMACアドレス（物理アドレス）を学習し、宛先の機器がつながっているポートだけにデータを送るため、無駄な通信がなく安全です。`
+      },
+      ap: {
+        title: `Wi-Fiアクセスポイント（AP）`,
+        badge: `有線LANと無線LANの橋渡し`,
+        desc: `有線LANのケーブルを電波に変換し、スマートフォンやノートPCを無線でLANに参加させる機器です。家庭用の「Wi-Fiルータ」は、ルータ・スイッチングハブ・アクセスポイントの3つの機能を1台にまとめたものです。`
+      },
+      cable: {
+        title: `UTPケーブル（ツイストペアケーブル）`,
+        badge: `有線LANの伝送路`,
+        desc: `ノイズに強くするため2本ずつの銅線をより合わせた有線LAN用ケーブルです。電波を使うWi-Fiと比べて外部干渉を受けにくく、安定して高速な通信ができるため、学校の情報教室やサーバ接続に広く使われます。`
+      }
+    };
+
+    const QUIZ_QUESTIONS = [
+      {
+        id: `q1`,
+        question: `問1. 学校の教室や自宅などの限られた範囲のネットワークを（ A ）、離れた場所どうしを結ぶ広域のネットワークを（ B ）という。また、通信速度 100 Mbps の回線で理論上 1 秒間に送れるデータ量は（ C ）MB（メガバイト）である。最も適切な組み合わせはどれか。`,
+        options: [
+          `A: LAN ／ B: WAN ／ C: 12.5 MB`,
+          `A: WAN ／ B: LAN ／ C: 12.5 MB`,
+          `A: LAN ／ B: WAN ／ C: 100 MB`,
+          `A: WAN ／ B: LAN ／ C: 800 MB`
+        ],
+        correctIndex: 0,
+        explanation: `限定された範囲のネットワークが LAN（Local Area Network）、通信事業者の回線などを使って広域を結ぶのが WAN（Wide Area Network）です。また bps は「1秒あたりのビット数」なので、1 Byte = 8 bit で割ると 100 Mbps ÷ 8 = 12.5 MB/秒 になります。`
+      },
+      {
+        id: `q2`,
+        question: `問2. 異なるネットワーク同士を接続し、パケットの（ A ）を参照して最適な経路を選ぶ機器を（ B ）という。一方、同じLAN内の機器を接続し、（ C ）をもとに宛先のポートだけにデータを届ける機器をスイッチングハブという。`,
+        options: [
+          `A: MACアドレス ／ B: スイッチングハブ ／ C: IPアドレス`,
+          `A: IPアドレス ／ B: ルータ ／ C: MACアドレス`,
+          `A: ポート番号 ／ B: ルータ ／ C: IPアドレス`,
+          `A: IPアドレス ／ B: アクセスポイント ／ C: ポート番号`
+        ],
+        correctIndex: 1,
+        explanation: `ネットワークとネットワークの間で経路選択（ルーティング）を行うのが「ルータ」で、宛先判定には「IPアドレス」を使います。同じLAN内で機器を振り分けるのが「スイッチングハブ」で、機器固有の「MACアドレス」を使います。`
+      },
+      {
+        id: `q3`,
+        question: `問3. インターネットで採用されている「パケット交換方式」の特徴として、最も適切なものはどれか。`,
+        options: [
+          `通信相手との間に1本の専用回線を確保し、通信が終わるまで他の人が使えないように占有する。`,
+          `データを分割せず巨大な塊のまま送るため、送信側のヘッダ情報を付ける必要がない。`,
+          `データを「ヘッダ」と「ペイロード」からなる小さな単位に分割して送るため、1本の回線を複数の通信で効率よく共有できる。`,
+          `途中で一部の回線が故障すると、通信を最初からやり直すまで別ルートへ迂回できない。`
+        ],
+        correctIndex: 2,
+        explanation: `パケット交換方式は、データを小さなパケット（宛先などを記したヘッダ＋データ本体のペイロード）に分割して送信します。これにより、複数の利用者が1本の回線を相乗りして効率よく共有でき、混雑や障害時にも別ルートへ迂回できます。`
+      },
+      {
+        id: `q4`,
+        question: `問4. 動画のライブ配信やオンラインゲームなどリアルタイム性が重視される通信で使われ、3ウェイハンドシェイクや再送制御を省略して高速にデータを送るトランスポート層のプロトコルはどれか。`,
+        options: [
+          `TCP（Transmission Control Protocol）`,
+          `UDP（User Datagram Protocol）`,
+          `HTTP（Hypertext Transfer Protocol）`,
+          `IP（Internet Protocol）`
+        ],
+        correctIndex: 1,
+        explanation: `トランスポート層には信頼性重視の「TCP」と速度重視の「UDP」があります。TCPは3ウェイハンドシェイクや再送制御を行いますが、UDPはそれらを省略して遅延を抑え高速に送信できるため、ライブ配信やオンラインゲームに適しています。`
+      }
+    ];
+
+    const appState = {
+      quizAnswers: {},
+      labMessage: `こんにちは！情報Ⅰを勉強中`,
+      labChunkSize: 3,
+      labOrderMode: `shuffled`,
+      handshakeStep: 1,
+      isSimRunning: false,
+      simTimers: []
+    };
+
+    function smoothJump(event, targetId) {
+      if (event) event.preventDefault();
+      const target = document.getElementById(targetId);
+      if (!target) return;
+      const prefersReduced = window.matchMedia && window.matchMedia(`(prefers-reduced-motion: reduce)`).matches;
+      target.scrollIntoView({ behavior: prefersReduced ? `auto` : `smooth` });
+    }
+
+    /* --- Section 1: bps & Throughput Calculator --- */
+    function updateBpsSlider(val) {
+      const display = document.getElementById(`bps-speed-display`);
+      if (display) display.textContent = `${val} Mbps`;
+      updateBpsCalculator();
+    }
+
+    function updateBpsEfficiency(val) {
+      const display = document.getElementById(`bps-efficiency-display`);
+      if (display) display.textContent = `${val} %`;
+      updateBpsCalculator();
+    }
+
+    function updateBpsCalculator() {
+      const fileSel = document.getElementById(`bps-file-select`);
+      const speedSlider = document.getElementById(`bps-speed-slider`);
+      const effSlider = document.getElementById(`bps-efficiency-slider`);
+      const actualEl = document.getElementById(`bps-actual-val`);
+      const timeEl = document.getElementById(`bps-time-val`);
+      const ratioEl = document.getElementById(`bps-ratio-label`);
+      const barEl = document.getElementById(`bps-meter-bar`);
+      if (!fileSel || !speedSlider || !effSlider) return;
+
+      const fileMB = Number(fileSel.value);
+      const speedMbps = Number(speedSlider.value);
+      const effPct = Number(effSlider.value);
+
+      const actualMbps = (speedMbps * effPct) / 100;
+      const fileMegabits = fileMB * 8;
+      const seconds = actualMbps > 0 ? fileMegabits / actualMbps : 0;
+
+      if (actualEl) actualEl.textContent = `${actualMbps.toFixed(1).replace(/\.0$/, ``)} Mbps`;
+      if (timeEl) timeEl.textContent = seconds < 1 ? `${seconds.toFixed(2)} 秒` : `${seconds.toFixed(1)} 秒`;
+      if (ratioEl) ratioEl.textContent = `${effPct}% 発揮`;
+      if (barEl) barEl.style.width = `${effPct}%`;
+    }
+
+    /* --- Section 2: Device Inspector --- */
+    function selectDeviceInfo(key) {
+      const info = DEVICE_INFO[key];
+      if (!info) return;
+
+      const keys = [`router`, `hub`, `ap`, `cable`];
+      for (let i = 0; i < keys.length; i++) {
+        const btn = document.getElementById(`dev-btn-${keys[i]}`);
+        if (btn) {
+          if (keys[i] === key) {
+            btn.classList.add(`is-active`);
+          } else {
+            btn.classList.remove(`is-active`);
+          }
+        }
+      }
+
+      const titleEl = document.getElementById(`dev-detail-title`);
+      const badgeEl = document.getElementById(`dev-detail-badge`);
+      const descEl = document.getElementById(`dev-detail-desc`);
+      if (titleEl) titleEl.textContent = info.title;
+      if (badgeEl) badgeEl.textContent = info.badge;
+      if (descEl) descEl.textContent = info.desc;
+    }
+
+    /* --- Section 4: 3-Way Handshake Stepper --- */
+    function renderHandshake() {
+      const labelEl = document.getElementById(`hs-current-label`);
+      if (labelEl) labelEl.textContent = `${appState.handshakeStep} / 4`;
+      for (let i = 1; i <= 4; i++) {
+        const stepEl = document.getElementById(`hs-step-${i}`);
+        if (stepEl) {
+          if (i <= appState.handshakeStep) {
+            stepEl.classList.add(`is-active`);
+          } else {
+            stepEl.classList.remove(`is-active`);
+          }
+        }
+      }
+    }
+
+    function advanceHandshake() {
+      appState.handshakeStep = appState.handshakeStep >= 4 ? 1 : appState.handshakeStep + 1;
+      renderHandshake();
+    }
+
+    function resetHandshake() {
+      appState.handshakeStep = 1;
+      renderHandshake();
+    }
+
+    /* --- Section 5: Packet Simulator --- */
+    function clearSimTimers() {
+      for (let i = 0; i < appState.simTimers.length; i++) {
+        clearTimeout(appState.simTimers[i]);
+      }
+      appState.simTimers = [];
+    }
+
+    function applyLabPreset(text) {
+      const input = document.getElementById(`lab-msg-input`);
+      if (input) {
+        input.value = text;
+        appState.labMessage = text;
+        persistState();
+      }
+      const errEl = document.getElementById(`lab-error-msg`);
+      if (errEl) errEl.textContent = ``;
+    }
+
+    function onLabInputChanged() {
+      const input = document.getElementById(`lab-msg-input`);
+      const errEl = document.getElementById(`lab-error-msg`);
+      if (!input) return;
+      appState.labMessage = input.value;
+      if (errEl && input.value.trim().length > 0) errEl.textContent = ``;
+      persistState();
+    }
+
+    function onLabConfigChanged() {
+      const chunkSel = document.getElementById(`lab-chunk-select`);
+      const orderSel = document.getElementById(`lab-order-select`);
+      if (chunkSel) appState.labChunkSize = Number(chunkSel.value);
+      if (orderSel) appState.labOrderMode = orderSel.value;
+      persistState();
+    }
+
+    function clearLanes() {
+      for (let i = 0; i < 3; i++) {
+        const track = document.getElementById(`lane-track-${i}`);
+        if (!track) continue;
+        const packets = track.querySelectorAll(`.flying-packet`);
+        for (let j = 0; j < packets.length; j++) {
+          packets[j].remove();
+        }
+      }
+    }
+
+    function resetPacketSimulation() {
+      clearSimTimers();
+      appState.isSimRunning = false;
+      clearLanes();
+
+      const sendBtn = document.getElementById(`lab-send-btn`);
+      if (sendBtn) sendBtn.disabled = false;
+
+      const statusText = document.getElementById(`sim-status-text`);
+      const stepBadge = document.getElementById(`sim-step-badge`);
+      if (statusText) statusText.textContent = `準備完了：「パケット送信！」を押すとシミュレーションが始まります。`;
+      if (stepBadge) {
+        stepBadge.textContent = `待機中`;
+        stepBadge.className = `chip`;
+      }
+
+      const sentList = document.getElementById(`sent-packets-list`);
+      const recvList = document.getElementById(`recv-packets-list`);
+      const sentCount = document.getElementById(`sent-count-badge`);
+      const recvCount = document.getElementById(`recv-count-badge`);
+      const scrambled = document.getElementById(`scrambled-preview`);
+      const reconstructed = document.getElementById(`reconstructed-preview`);
+
+      if (sentList) sentList.innerHTML = `<span style="color:var(--on-surface-variant); font-size:0.9rem;">送信ボタンを押すと、ここに分割されたパケット（ヘッダ＋ペイロード）が表示されます。</span>`;
+      if (recvList) recvList.innerHTML = `<span style="color:var(--on-surface-variant); font-size:0.9rem;">ここに宛先サーバへ到着したパケットが到着順に並びます。</span>`;
+      if (sentCount) sentCount.textContent = `0 個`;
+      if (recvCount) recvCount.textContent = `0 個到着`;
+      if (scrambled) scrambled.textContent = `（まだ受信していません）`;
+      if (reconstructed) reconstructed.textContent = `（送信完了後に自動復元されます）`;
+    }
+
+    function createPacketElement(pkt, isReceived) {
+      const card = document.createElement(`div`);
+      card.className = `pkt-chip`;
+      const head = document.createElement(`div`);
+      head.className = `pkt-chip-head`;
+      head.textContent = isReceived
+        ? `Seq ${pkt.seq}/${pkt.total} | 経路${pkt.routeName}`
+        : `Dst:203.0.113.42 | Seq ${pkt.seq}/${pkt.total}`;
+      const body = document.createElement(`div`);
+      body.className = `pkt-chip-body`;
+      body.textContent = pkt.payload;
+      card.appendChild(head);
+      card.appendChild(body);
+      return card;
+    }
+
+    function shuffleWithSeededOrder(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = tmp;
+      }
+      if (copy.length >= 2) {
+        let same = true;
+        for (let k = 0; k < copy.length; k++) {
+          if (copy[k].seq !== arr[k].seq) {
+            same = false;
+            break;
+          }
+        }
+        if (same) {
+          const first = copy[0];
+          copy[0] = copy[1];
+          copy[1] = first;
+        }
+      }
+      return copy;
+    }
+
+    function startPacketSimulation() {
+      const input = document.getElementById(`lab-msg-input`);
+      const chunkSel = document.getElementById(`lab-chunk-select`);
+      const orderSel = document.getElementById(`lab-order-select`);
+      const errEl = document.getElementById(`lab-error-msg`);
+      if (!input || !chunkSel || !orderSel) return;
+
+      const rawText = input.value.trim();
+      if (rawText.length === 0) {
+        if (errEl) errEl.textContent = `送信するメッセージを1文字以上入力してください（例：「こんにちは！」）。`;
+        return;
+      }
+      if (errEl) errEl.textContent = ``;
+
+      resetPacketSimulation();
+      appState.isSimRunning = true;
+
+      const sendBtn = document.getElementById(`lab-send-btn`);
+      if (sendBtn) sendBtn.disabled = true;
+
+      const chunkSize = Number(chunkSel.value);
+      const orderMode = orderSel.value;
+      appState.labMessage = rawText;
+      appState.labChunkSize = chunkSize;
+      appState.labOrderMode = orderMode;
+      persistState();
+
+      const chars = Array.from(rawText);
+      const packets = [];
+      const routeNames = [`A`, `B`, `C`];
+      for (let i = 0; i < chars.length; i += chunkSize) {
+        const seqNum = packets.length + 1;
+        const routeIdx = orderMode === `ordered` ? 0 : (packets.length % 3);
+        packets.push({
+          seq: seqNum,
+          total: 0,
+          payload: chars.slice(i, i + chunkSize).join(``),
+          routeIdx: routeIdx,
+          routeName: routeNames[routeIdx]
+        });
+      }
+      for (let i = 0; i < packets.length; i++) {
+        packets[i].total = packets.length;
+      }
+
+      const sentList = document.getElementById(`sent-packets-list`);
+      const recvList = document.getElementById(`recv-packets-list`);
+      const sentCount = document.getElementById(`sent-count-badge`);
+      const recvCount = document.getElementById(`recv-count-badge`);
+      const statusText = document.getElementById(`sim-status-text`);
+      const stepBadge = document.getElementById(`sim-step-badge`);
+      const scrambled = document.getElementById(`scrambled-preview`);
+      const reconstructed = document.getElementById(`reconstructed-preview`);
+
+      if (sentList) sentList.innerHTML = ``;
+      if (recvList) recvList.innerHTML = ``;
+      if (sentCount) sentCount.textContent = `${packets.length} 個`;
+      if (recvCount) recvCount.textContent = `0 個到着`;
+      if (scrambled) scrambled.textContent = `受信中…`;
+      if (reconstructed) reconstructed.textContent = `（すべてのパケットの到着を待っています…）`;
+
+      if (statusText) statusText.textContent = `ステップ1：メッセージを ${packets.length} 個のパケットに分割し、ヘッダを付けて送信開始！`;
+      if (stepBadge) {
+        stepBadge.textContent = `送信中`;
+        stepBadge.className = `chip`;
+      }
+
+      for (let i = 0; i < packets.length; i++) {
+        if (sentList) sentList.appendChild(createPacketElement(packets[i], false));
+      }
+
+      const arrivalOrder = orderMode === `shuffled`
+        ? shuffleWithSeededOrder(packets)
+        : packets.slice();
+
+      const prefersReduced = window.matchMedia && window.matchMedia(`(prefers-reduced-motion: reduce)`).matches;
+      const receivedBuffer = [];
+
+      if (prefersReduced) {
+        for (let i = 0; i < arrivalOrder.length; i++) {
+          receivedBuffer.push(arrivalOrder[i]);
+          if (recvList) recvList.appendChild(createPacketElement(arrivalOrder[i], true));
+        }
+        finalizeReconstruction(receivedBuffer, packets.length);
+        return;
+      }
+
+      for (let i = 0; i < arrivalOrder.length; i++) {
+        (function(idx, pkt) {
+          const launchDelay = idx * 240;
+          const travelTime = 880;
+          const t1 = setTimeout(function() {
+            const track = document.getElementById(`lane-track-${pkt.routeIdx}`);
+            if (track) {
+              const pill = document.createElement(`div`);
+              pill.className = `flying-packet` + (pkt.routeIdx === 1 ? ` route-b` : pkt.routeIdx === 2 ? ` route-c` : ``);
+              pill.textContent = `#${pkt.seq}「${pkt.payload}」`;
+              track.appendChild(pill);
+              // Trigger layout then animate using GPU-safe transform
+              void pill.offsetWidth;
+              const travelPx = Math.max(track.clientWidth - pill.offsetWidth, 40);
+              pill.style.transform = `translate(${travelPx}px, -50%)`;
+              const tFade = setTimeout(function() {
+                pill.style.opacity = `0`;
+              }, travelTime - 120);
+              appState.simTimers.push(tFade);
+            }
+          }, launchDelay);
+          appState.simTimers.push(t1);
+
+          const t2 = setTimeout(function() {
+            receivedBuffer.push(pkt);
+            if (recvList) recvList.appendChild(createPacketElement(pkt, true));
+            if (recvCount) recvCount.textContent = `${receivedBuffer.length} / ${packets.length} 個到着`;
+            if (scrambled) {
+              const partial = [];
+              for (let k = 0; k < receivedBuffer.length; k++) {
+                partial.push(receivedBuffer[k].payload);
+              }
+              scrambled.textContent = partial.join(` ｜ `);
+            }
+            if (receivedBuffer.length === packets.length) {
+              if (statusText) statusText.textContent = `ステップ2：順不同で全パケットが到着！順序番号（Seq）で並べ替え中…`;
+              const t3 = setTimeout(function() {
+                finalizeReconstruction(receivedBuffer, packets.length);
+              }, 650);
+              appState.simTimers.push(t3);
+            }
+          }, launchDelay + travelTime);
+          appState.simTimers.push(t2);
+        })(i, arrivalOrder[i]);
+      }
+    }
+
+    function finalizeReconstruction(receivedBuffer, totalCount) {
+      const sorted = receivedBuffer.slice().sort(function(a, b) {
+        return a.seq - b.seq;
+      });
+      const rebuilt = [];
+      const rawArrived = [];
+      for (let i = 0; i < sorted.length; i++) {
+        rebuilt.push(sorted[i].payload);
+      }
+      for (let i = 0; i < receivedBuffer.length; i++) {
+        rawArrived.push(receivedBuffer[i].payload);
+      }
+
+      const scrambled = document.getElementById(`scrambled-preview`);
+      const reconstructed = document.getElementById(`reconstructed-preview`);
+      const statusText = document.getElementById(`sim-status-text`);
+      const stepBadge = document.getElementById(`sim-step-badge`);
+      const recvCount = document.getElementById(`recv-count-badge`);
+      const sendBtn = document.getElementById(`lab-send-btn`);
+
+      if (scrambled) scrambled.textContent = rawArrived.join(``);
+      if (reconstructed) reconstructed.textContent = rebuilt.join(``);
+      if (recvCount) recvCount.textContent = `${totalCount} 個到着`;
+      if (statusText) statusText.textContent = `ステップ3：順序番号（1〜${totalCount}）をもとに並べ替え、元のメッセージが正確に復元されました！`;
+      if (stepBadge) {
+        stepBadge.textContent = `復元完了`;
+        stepBadge.className = `chip positive`;
+      }
+      if (sendBtn) sendBtn.disabled = false;
+      appState.isSimRunning = false;
+    }
+
+    /* --- Section 6: Quiz --- */
+    function renderQuiz() {
+      const container = document.getElementById(`quiz-container`);
+      if (!container) return;
+      container.innerHTML = ``;
+
+      const letters = [`A`, `B`, `C`, `D`];
+      let correctCount = 0;
+
+      for (let qIdx = 0; qIdx < QUIZ_QUESTIONS.length; qIdx++) {
+        const q = QUIZ_QUESTIONS[qIdx];
+        const chosen = appState.quizAnswers[q.id];
+        const hasAnswered = typeof chosen === `number`;
+        const isCorrect = hasAnswered && chosen === q.correctIndex;
+        if (isCorrect) correctCount++;
+
+        const card = document.createElement(`article`);
+        card.className = `quiz-card`;
+
+        const title = document.createElement(`h3`);
+        title.className = `quiz-q-title`;
+        title.textContent = q.question;
+        card.appendChild(title);
+
+        const optsGrid = document.createElement(`div`);
+        optsGrid.className = `quiz-options`;
+
+        for (let oIdx = 0; oIdx < q.options.length; oIdx++) {
+          const btn = document.createElement(`button`);
+          btn.type = `button`;
+          btn.className = `quiz-opt-btn`;
+          if (hasAnswered) {
+            if (oIdx === q.correctIndex) {
+              btn.classList.add(`is-correct`);
+            } else if (oIdx === chosen) {
+              btn.classList.add(`is-wrong`);
+            }
+          }
+          btn.onclick = (function(qid, idx) {
+            return function() { answerQuiz(qid, idx); };
+          })(q.id, oIdx);
+
+          const letterSpan = document.createElement(`span`);
+          letterSpan.className = `quiz-opt-letter`;
+          letterSpan.textContent = letters[oIdx];
+
+          const textSpan = document.createElement(`span`);
+          textSpan.textContent = q.options[oIdx];
+
+          btn.appendChild(letterSpan);
+          btn.appendChild(textSpan);
+          optsGrid.appendChild(btn);
+        }
+        card.appendChild(optsGrid);
+
+        const fb = document.createElement(`div`);
+        fb.className = `quiz-feedback` + (hasAnswered ? ` is-visible ` + (isCorrect ? `correct` : `wrong`) : ``);
+
+        const fbHead = document.createElement(`div`);
+        fbHead.className = `quiz-feedback-head`;
+        fbHead.textContent = isCorrect ? `正解！素晴らしい！` : `おしい！もう一度ポイントを確認しよう`;
+
+        const fbBody = document.createElement(`p`);
+        fbBody.className = `quiz-feedback-body`;
+        fbBody.textContent = q.explanation;
+
+        fb.appendChild(fbHead);
+        fb.appendChild(fbBody);
+        card.appendChild(fb);
+
+        container.appendChild(card);
+      }
+
+      const scoreEl = document.getElementById(`quiz-score-display`);
+      const progBar = document.getElementById(`quiz-progress-bar`);
+      const headerProg = document.getElementById(`header-progress-text`);
+      if (scoreEl) scoreEl.textContent = String(correctCount);
+      if (progBar) progBar.style.width = `${(correctCount / QUIZ_QUESTIONS.length) * 100}%`;
+      if (headerProg) headerProg.textContent = `クイズ達成：${correctCount} / ${QUIZ_QUESTIONS.length} 問`;
+    }
+
+    function answerQuiz(questionId, optionIndex) {
+      appState.quizAnswers[questionId] = optionIndex;
+      const resetBtn = document.getElementById(`quiz-reset-btn`);
+      if (resetBtn) {
+        resetBtn.dataset.armed = `false`;
+        resetBtn.textContent = `クイズをやり直す`;
+      }
+      renderQuiz();
+      persistState();
+    }
+
+    function resetQuiz(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `もう一度押してリセット`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `クイズをやり直す`;
+      }
+      appState.quizAnswers = {};
+      renderQuiz();
+      persistState();
+    }
+
+    /* --- State Persistence via Gemini Notebook Shim API --- */
+    function restoreAppState(saved) {
+      if (!saved || typeof saved !== `object`) return;
+      if (saved.quizAnswers && typeof saved.quizAnswers === `object`) {
+        appState.quizAnswers = saved.quizAnswers;
+      }
+      if (typeof saved.labMessage === `string` && saved.labMessage.length > 0) {
+        appState.labMessage = saved.labMessage;
+        const input = document.getElementById(`lab-msg-input`);
+        if (input) input.value = saved.labMessage;
+      }
+      if (typeof saved.labChunkSize === `number`) {
+        appState.labChunkSize = saved.labChunkSize;
+        const chunkSel = document.getElementById(`lab-chunk-select`);
+        if (chunkSel) chunkSel.value = String(saved.labChunkSize);
+      }
+      if (typeof saved.labOrderMode === `string`) {
+        appState.labOrderMode = saved.labOrderMode;
+        const orderSel = document.getElementById(`lab-order-select`);
+        if (orderSel) orderSel.value = saved.labOrderMode;
+      }
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState({
+            quizAnswers: appState.quizAnswers,
+            labMessage: appState.labMessage,
+            labChunkSize: appState.labChunkSize,
+            labOrderMode: appState.labOrderMode
+          });
+        } catch (err) {
+          // Ignore storage errors inside standalone preview
+        }
+      }
+    }
+
+    async function initApp() {
+      updateBpsCalculator();
+      selectDeviceInfo(`router`);
+      renderHandshake();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved) restoreAppState(saved);
+        } catch (err) {
+          // Ignore state load errors
+        }
+      }
+
+      renderQuiz();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

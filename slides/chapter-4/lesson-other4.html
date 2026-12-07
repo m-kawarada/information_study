@@ -1,0 +1,2533 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="sticker">
+  <title>情報Ⅰ｜第4章 重要資料 1〜6 まとめ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..900;1,9..40,400..900&family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js" defer></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Sticker style tokens */
+      --background: #fef7ff;
+      --surface-container-low: #ffffff;
+      --surface-container: #f8eef8;
+      --surface-container-high: #f2e8f2;
+
+      --on-surface: #2e1a28;
+      --on-surface-variant: #604868;
+
+      --outline: #907898;
+      --outline-variant: #dcc8e0;
+
+      --primary: #c2207f;
+      --on-primary: #ffffff;
+      --primary-container: #f080c0;
+      --on-primary-container: #2e1a28;
+      --secondary: #7c52aa;
+      --on-secondary: #ffffff;
+      --tertiary: #0096cc;
+      --error: #c53030;
+      --on-error: #ffffff;
+
+      /* Soft semantic containers for readable badges and diagrams */
+      --pink-container: #fce4f2;
+      --grape-container: #f0e8fa;
+      --sky-container: #dff3fc;
+      --positive-container: #dcf7ea;
+      --warning-container: #fff0db;
+      --error-container: #fde8e8;
+
+      /* Data series */
+      --data-1: #c2207f;
+      --data-2: #7c52aa;
+      --data-3: #0096cc;
+      --data-4: #d96a00;
+      --data-context: #c8b8d0;
+
+      /* Fonts (Japanese first + DM Sans + monospace) */
+      --font-headline: 'Noto Sans JP', 'DM Sans', sans-serif;
+      --font-body: 'Noto Sans JP', 'DM Sans', sans-serif;
+      --font-label: 'Noto Sans JP', 'JetBrains Mono', monospace;
+      --font-mono: 'JetBrains Mono', 'Noto Sans JP', monospace;
+
+      /* Shape */
+      --rounded: 1rem;
+      --rounded-lg: 2rem;
+      --rounded-full: 9999px;
+
+      /* Sticker style effects */
+      --shadow-pink: 0 4px 16px rgb(224 64 160 / 0.2);
+      --shadow-pink-deep: 0 10px 28px rgb(224 64 160 / 0.32);
+      --shadow-grape: 0 4px 16px rgb(124 82 170 / 0.2);
+      --shadow-grape-deep: 0 10px 26px rgb(124 82 170 / 0.3);
+      --shadow-sky: 0 4px 16px rgb(0 150 204 / 0.2);
+      --shadow-sky-deep: 0 10px 26px rgb(0 150 204 / 0.28);
+      --pop-scale: scale(1.03);
+      --lift: translateY(-4px);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+      /* 3. Shared tokens */
+      --positive: #137a4b;
+      --on-positive: #ffffff;
+      --warning: #b35900;
+      --on-warning: #ffffff;
+      --focus: var(--primary);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.125rem, 1.4rem + 3vw, 3.25rem);
+      --headline-size: clamp(1.625rem, 1.25rem + 1.5vw, 2.25rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.7;
+      letter-spacing: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+      letter-spacing: 0;
+    }
+    .display {
+      font-weight: 900;
+      font-size: var(--display-size);
+      line-height: 1.15;
+    }
+    .display em,
+    .section-title em {
+      font-style: normal;
+      color: var(--primary);
+    }
+    .section-title {
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      margin-top: var(--space-xs);
+    }
+    .subhead {
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.35;
+    }
+    .lede {
+      color: var(--on-surface-variant);
+      max-width: 64ch;
+      margin: var(--space-md) 0 0;
+    }
+    p {
+      margin: 0;
+      max-width: 65ch;
+    }
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .kicker.is-grape {
+      background: var(--grape-container);
+      color: var(--secondary);
+    }
+    .kicker.is-sky {
+      background: var(--sky-container);
+      color: var(--on-surface);
+    }
+
+    /* Cards & Sticker Surfaces */
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .card.shadow-sky { box-shadow: var(--shadow-sky); }
+    .card.shadow-grape { box-shadow: var(--shadow-grape); }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .card-grid > .card:nth-child(3n+2) { box-shadow: var(--shadow-sky); }
+    .card-grid > .card:nth-child(3n+3) { box-shadow: var(--shadow-grape); }
+
+    .card-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .card-grid-4 > .card:nth-child(3n+2) { box-shadow: var(--shadow-sky); }
+    .card-grid-4 > .card:nth-child(3n+3) { box-shadow: var(--shadow-grape); }
+
+    /* Hero Header */
+    .hero-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .hero-top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .course-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      font-weight: 700;
+      font-size: var(--label-size);
+      box-shadow: var(--shadow-pink);
+    }
+    .progress-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .progress-dot-strip {
+      display: inline-flex;
+      gap: var(--space-xs);
+    }
+    .progress-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: var(--rounded-full);
+      background: var(--outline-variant);
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+    .progress-dot.is-done {
+      background: var(--positive);
+    }
+
+    /* Pill Navigation */
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+    }
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: var(--label-size);
+      font-weight: 700;
+      transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+    .nav-pill:hover {
+      background: var(--pink-container);
+      color: var(--primary);
+      transform: var(--pop-scale);
+    }
+    .nav-pill.is-lab {
+      background: var(--grape-container);
+      color: var(--secondary);
+    }
+    .nav-pill.is-lab:hover {
+      background: var(--secondary);
+      color: var(--on-secondary);
+    }
+    .nav-pill.is-quiz {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .nav-pill.is-quiz:hover {
+      box-shadow: var(--shadow-pink-deep);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: 0;
+      font-weight: 700;
+      font-size: var(--body-size);
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) { transform: var(--pop-scale); }
+    .btn:active:not(:disabled) { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .btn-primary:hover:not(:disabled) { box-shadow: var(--shadow-pink-deep); }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+    .btn-secondary:hover:not(:disabled) { box-shadow: var(--shadow-grape-deep); }
+
+    .btn-soft {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .btn-soft:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Sections */
+    .lesson-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .section-header {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-xs);
+    }
+
+    /* Segmented toggle */
+    .segmented {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      background: var(--surface-container-high);
+      padding: var(--space-xs);
+      border-radius: var(--rounded-full);
+      width: fit-content;
+      max-width: 100%;
+    }
+    .seg-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 0;
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-weight: 700;
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+    .seg-btn:hover { color: var(--on-surface); }
+    .seg-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+
+    /* Badges & Tags */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+      width: fit-content;
+    }
+    .tag-pink { background: var(--pink-container); color: var(--primary); }
+    .tag-grape { background: var(--grape-container); color: var(--secondary); }
+    .tag-sky { background: var(--sky-container); color: var(--on-surface); }
+    .tag-positive { background: var(--positive-container); color: var(--positive); }
+    .tag-warning { background: var(--warning-container); color: var(--warning); }
+    .tag-error { background: var(--error-container); color: var(--error); }
+
+    /* Inset callouts */
+    .callout {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      gap: var(--space-md);
+      align-items: flex-start;
+    }
+    .callout.is-pink { background: var(--pink-container); }
+    .callout.is-sky { background: var(--sky-container); }
+    .callout.is-grape { background: var(--grape-container); }
+    .callout-icon {
+      flex-shrink: 0;
+      width: 36px;
+      height: 36px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Diagrams & Container Queries */
+    .card-wrapper { container-type: inline-size; }
+    .split-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+    @container (min-width: 640px) {
+      .split-panel {
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      }
+    }
+
+    .diagram-box {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .diagram-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Bit bar comparison (IPv4 vs IPv6) */
+    .bit-meter {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .bit-track {
+      height: 16px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      overflow: hidden;
+    }
+    .bit-fill {
+      height: 100%;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+    }
+    .bit-fill.is-v4 { width: 25%; background: var(--secondary); }
+    .bit-fill.is-v6 { width: 100%; background: var(--tertiary); }
+
+    /* DNS Interactive Stepper */
+    .dns-step-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .dns-step-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .dns-step-btn:hover { transform: var(--lift); box-shadow: var(--shadow-sky); }
+    .dns-step-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .dns-nodes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .dns-node {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      opacity: 0.65;
+      transition: transform var(--dur-short) var(--ease-bounce), opacity var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .dns-node.is-highlighted {
+      opacity: 1;
+      transform: var(--lift);
+      box-shadow: var(--shadow-pink);
+      outline: 3px solid var(--primary);
+    }
+
+    /* Lab Panels */
+    .lab-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--shadow-grape);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .lab-card.is-sky { box-shadow: var(--shadow-sky); }
+
+    /* MFA Simulator */
+    .mfa-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+    @container (min-width: 700px) {
+      .mfa-layout {
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      }
+    }
+    .factor-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .factor-chip-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .factor-chip {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: var(--label-size);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .factor-chip:hover { transform: var(--pop-scale); }
+    .factor-chip.is-selected {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .factor-chip[data-cat="possession"].is-selected {
+      background: var(--secondary);
+      border-color: var(--secondary);
+      box-shadow: var(--shadow-grape);
+    }
+    .factor-chip[data-cat="biometric"].is-selected {
+      background: var(--positive);
+      border-color: var(--positive);
+      box-shadow: var(--shadow-sky);
+    }
+
+    .mfa-meter-well {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .progress-track {
+      height: 18px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-high);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      border-radius: var(--rounded-full);
+      background: var(--tertiary);
+      transition: width var(--dur-long) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .progress-fill.is-danger { background: var(--error); }
+    .progress-fill.is-warn { background: var(--warning); }
+    .progress-fill.is-good { background: var(--tertiary); }
+    .progress-fill.is-strong { background: var(--positive); }
+
+    .threat-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .threat-item {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Safety Lab */
+    .safety-stage {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .safety-choice-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .safety-choice-btn {
+      min-height: 64px;
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .safety-choice-btn:hover:not(:disabled) {
+      transform: var(--lift);
+      box-shadow: var(--shadow-pink);
+    }
+    .safety-choice-btn.is-correct {
+      background: var(--positive-container);
+      border-color: var(--positive);
+    }
+    .safety-choice-btn.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+    }
+    .safety-history-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .safety-mini-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      font-size: var(--label-size);
+    }
+
+    /* Reservation Timeline Table */
+    .clean-table-wrap {
+      overflow-x: auto;
+      border-radius: var(--rounded);
+    }
+    .clean-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: var(--body-size);
+    }
+    .clean-table th {
+      background: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .clean-table td {
+      padding: var(--space-sm) var(--space-md);
+      vertical-align: top;
+    }
+    .clean-table tbody tr:nth-child(even) {
+      background: var(--surface-container);
+    }
+
+    /* Quiz */
+    .quiz-options {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-sm);
+    }
+    .quiz-option-btn {
+      min-height: 52px;
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: var(--body-size);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .quiz-option-btn:hover:not(:disabled) {
+      transform: var(--pop-scale);
+      box-shadow: var(--shadow-pink);
+    }
+    .quiz-option-btn.is-correct {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--on-surface);
+    }
+    .quiz-option-btn.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+    .option-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .quiz-dot-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .quiz-q-dot {
+      min-width: 34px;
+      height: 34px;
+      border-radius: var(--rounded-full);
+      border: 0;
+      background: var(--surface-container-high);
+      color: var(--on-surface-variant);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: var(--label-size);
+      cursor: pointer;
+    }
+    .quiz-q-dot.is-current {
+      outline: 3px solid var(--primary);
+      outline-offset: 1px;
+    }
+    .quiz-q-dot.is-right {
+      background: var(--positive);
+      color: var(--on-positive);
+    }
+    .quiz-q-dot.is-miss {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    /* Feedback banner */
+    .feedback-box {
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .feedback-box.is-positive { background: var(--positive-container); }
+    .feedback-box.is-error { background: var(--error-container); }
+    .feedback-box.is-info { background: var(--sky-container); }
+
+    /* Footer */
+    .page-footer {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-sky);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+    }
+
+    /* Scroll reveal */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .hero-panel,
+      .lab-card {
+        padding: var(--space-lg);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  
+    /* ===== Unified Chapter 4 Theme (Amber-Orange), Header, Footer & Quiz UI ===== */
+    :root {
+      --background: #fffaf2;
+      --surface-container-low: #ffffff;
+      --surface-container: #fdf1e0;
+      --surface-container-high: #fae5c8;
+      --on-surface: #2f1d0e;
+      --on-surface-variant: #694d34;
+      --outline: #a68262;
+      --outline-variant: #ecd1b0;
+      --primary: #c25900;
+      --on-primary: #ffffff;
+      --primary-container: #ffe3c2;
+      --on-primary-container: #5c2700;
+      --secondary: #9a3412;
+      --on-secondary: #ffffff;
+      --secondary-container: #fde2d8;
+      --on-secondary-container: #4d1706;
+      --tertiary: #0f766e;
+      --on-tertiary: #ffffff;
+      --tertiary-container: #d4f4ef;
+      --on-tertiary-container: #073b37;
+      --focus: #c25900;
+      --uni-shadow: 0 6px 20px rgb(194 89 0 / 0.14);
+      --uni-shadow-sm: 0 3px 12px rgb(194 89 0 / 0.10);
+    }
+
+    body {
+      background-color: var(--background) !important;
+      color: var(--on-surface);
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    code, pre, .code-block, .inline-code, svg text {
+      font-variant-ligatures: none;
+      font-feature-settings: "liga" 0, "calt" 0;
+    }
+
+    h1, h2, h3, .display, .section-title, .card-title, .quiz-q {
+      text-wrap: pretty;
+      overflow-wrap: anywhere;
+    }
+
+    /* Unified Sticky Top Portal Bar */
+    .uni-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      background: color-mix(in srgb, var(--surface-container-low) 92%, transparent);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--outline-variant);
+      box-shadow: var(--uni-shadow-sm);
+    }
+    .uni-topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.55rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem 0.75rem;
+    }
+    .uni-topbar-left,
+    .uni-topbar-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .uni-portal-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.38rem 0.85rem;
+      border-radius: 9999px;
+      background: var(--primary);
+      color: var(--on-primary) !important;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none !important;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .uni-portal-link:hover {
+      transform: translateY(-1px);
+      opacity: 0.92;
+    }
+    .uni-chapter-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.32rem 0.78rem;
+      border-radius: 9999px;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-size: 0.8rem;
+      font-weight: 700;
+      border: 1.5px solid var(--outline-variant);
+    }
+    .uni-nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.34rem 0.75rem;
+      border-radius: 9999px;
+      background: var(--surface-container);
+      color: var(--on-surface) !important;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-decoration: none !important;
+      border: 1.5px solid var(--outline-variant);
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+    }
+    .uni-nav-btn:hover {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container) !important;
+      transform: translateY(-1px);
+    }
+    .uni-nav-btn.uni-quiz-jump {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container) !important;
+      border-color: var(--tertiary);
+    }
+    .uni-nav-btn.uni-quiz-jump:hover {
+      background: var(--tertiary);
+      color: var(--on-tertiary) !important;
+    }
+
+    /* Unified Quiz Section Polish */
+    #sec-quiz, #sec-6, #quiz {
+      scroll-margin-top: 72px;
+    }
+    #sec-quiz .quiz-card, #sec-6 .quiz-card, #quiz .quiz-card {
+      border: 2px solid var(--outline-variant);
+      border-radius: 1.25rem;
+      background: var(--surface-container-low);
+      box-shadow: var(--uni-shadow-sm);
+    }
+    #sec-quiz .quiz-opt, #sec-6 .quiz-opt, #quiz .quiz-opt,
+    #sec-quiz .quiz-option, #sec-6 .quiz-option, #quiz .quiz-option {
+      border-radius: 0.85rem;
+      transition: transform 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
+    }
+    #sec-quiz .quiz-opt:hover:not(:disabled), #sec-6 .quiz-opt:hover:not(:disabled), #quiz .quiz-opt:hover:not(:disabled),
+    #sec-quiz .quiz-option:hover:not(:disabled), #sec-6 .quiz-option:hover:not(:disabled), #quiz .quiz-option:hover:not(:disabled) {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    /* Unified Footer Navigation */
+    .uni-footer {
+      max-width: 1120px;
+      margin: 3rem auto 2rem;
+      padding: 1.5rem 1.25rem 0;
+      border-top: 2px solid var(--outline-variant);
+    }
+    .uni-footer-nav {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    @media (max-width: 640px) {
+      .uni-footer-nav {
+        grid-template-columns: 1fr;
+      }
+    }
+    .uni-footer-card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      padding: 1rem 1.25rem;
+      border-radius: 1.25rem;
+      background: var(--surface-container-low);
+      border: 2px solid var(--outline-variant);
+      box-shadow: var(--uni-shadow-sm);
+      text-decoration: none !important;
+      color: var(--on-surface) !important;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .uni-footer-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      box-shadow: var(--uni-shadow);
+    }
+    .uni-footer-card.is-next {
+      text-align: right;
+    }
+    .uni-footer-dir {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .uni-footer-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--on-surface);
+    }
+    .uni-footer-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1rem;
+      padding: 1rem 0 0.5rem;
+      font-size: 0.84rem;
+      color: var(--on-surface-variant);
+    }
+    .uni-footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+  </style>
+</head>
+<body>
+  <nav class="uni-topbar" aria-label="情報Ⅰ 学習ポータル 共通ナビゲーション">
+    <div class="uni-topbar-inner">
+      <div class="uni-topbar-left">
+        <a class="uni-portal-link" href="../../index.html">← 情報Ⅰ 学習ポータル</a>
+        <span class="uni-chapter-pill">第4章｜補足資料（重要資料 1〜6）</span>
+      </div>
+      <div class="uni-topbar-right">
+        <a class="uni-nav-btn" href="lesson-38-40.html" title="38〜40. データの形式・分析の流れ・2つの事柄の関係">← 前の単元</a>
+        <a class="uni-nav-btn" href="../../quizzes/quiz-chapter4.html" title="第4章 確認クイズハブ（全45問）に挑戦！">次の単元 →</a>
+        <a class="uni-nav-btn uni-quiz-jump" href="#quiz">理解度チェック ↓</a>
+        <a class="uni-nav-btn" href="../../quizzes/quiz-chapter4.html">第4章クイズ →</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page-grid">
+    <!-- Hero Header -->
+    <header class="hero-panel">
+      <div class="hero-top-bar">
+        <span class="course-badge">
+          <i data-lucide="sparkles" aria-hidden="true" style="width:16px;height:16px;"></i>
+          情報Ⅰ｜第4章 重要資料
+        </span>
+        <div class="progress-pill" id="overall-progress-pill" aria-live="polite">
+          <span>学習進捗:</span>
+          <span class="progress-dot-strip">
+            <span class="progress-dot" id="prog-dot-lab1" title="安全設計ラボ"></span>
+            <span class="progress-dot" id="prog-dot-lab2" title="MFAシミュレーター"></span>
+            <span class="progress-dot" id="prog-dot-quiz" title="理解度チェック"></span>
+          </span>
+          <span id="overall-progress-text" class="mono">0 / 3 体験済み</span>
+        </div>
+      </div>
+
+      <div>
+        <h1 class="display">ネットワークと安全の仕組みを<em>まるごと</em>攻略</h1>
+        <p class="lede">
+          高校「情報Ⅰ」第4章の章末重要資料（1〜6）を1ページに凝縮しました。IPアドレスやルートDNSから、多要素認証・IoT・安全設計・予約システムの排他制御まで、図解と体験ラボでスッキリ理解しよう！
+        </p>
+      </div>
+
+      <nav class="nav-pills" aria-label="章末資料と体験ツールのナビゲーション">
+        <a class="nav-pill" href="#doc-1">01 IPアドレス</a>
+        <a class="nav-pill" href="#doc-2">02 ルートDNS</a>
+        <a class="nav-pill" href="#doc-3">03 多要素認証</a>
+        <a class="nav-pill" href="#doc-4">04 IoTの世界</a>
+        <a class="nav-pill" href="#doc-5">05 安全設計</a>
+        <a class="nav-pill" href="#doc-6">06 予約システム</a>
+        <a class="nav-pill is-lab" href="#lab-mfa">体験ラボ：多要素認証</a>
+        <a class="nav-pill is-lab" href="#lab-safety">体験ラボ：安全判定</a>
+        <a class="nav-pill is-quiz" href="#quiz">理解度チェック</a>
+      </nav>
+    </header>
+
+    <!-- 資料1: IPアドレスの種類 -->
+    <section id="doc-1" class="lesson-section reveal-item">
+      <div class="section-header">
+        <span class="kicker">資料 01｜ネットワークの住所</span>
+        <h2 class="section-title">ネットの「住所」不足を救う<em>IPv6</em>と<em>NAPT</em></h2>
+        <p class="lede">
+          インターネット上でデータを正しく届けるには、機器ごとに「IPアドレス」という住所が必要です。増え続けるスマホやIoT機器に対応するための工夫を見てみましょう。
+        </p>
+      </div>
+
+      <div class="card-grid">
+        <article class="card">
+          <span class="tag tag-grape">規格の進化</span>
+          <h3 class="subhead">IPv4（32ビット）と IPv6（128ビット）</h3>
+          <p>
+            従来使われてきた<strong>IPv4</strong>は約43億個しか作れず、世界中で枯渇する問題が起きました。そこで登場した<strong>IPv6</strong>は、ほぼ無限といえる約340澗（10の38乗）個のアドレスを作れます。
+          </p>
+          <div class="bit-meter">
+            <div style="display:flex;justify-content:space-between;font-size:var(--label-size);font-weight:700;">
+              <span>IPv4（32bit・10進数）</span>
+              <span class="mono">192.168.1.10</span>
+            </div>
+            <div class="bit-track"><div class="bit-fill is-v4"></div></div>
+          </div>
+          <div class="bit-meter">
+            <div style="display:flex;justify-content:space-between;font-size:var(--label-size);font-weight:700;">
+              <span>IPv6（128bit・16進数）</span>
+              <span class="mono">2001:0db8::1</span>
+            </div>
+            <div class="bit-track"><div class="bit-fill is-v6"></div></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <span class="tag tag-sky">使える範囲の違い</span>
+          <h3 class="subhead">グローバルIP と プライベートIP</h3>
+          <p>
+            <strong>グローバルIPアドレス</strong>はインターネット上で世界に1つだけの公式住所。一方、<strong>プライベートIPアドレス</strong>は家庭や学校のLANの中だけで使えるローカル住所（<span class="mono">192.168.x.x</span> など）です。
+          </p>
+          <div class="callout is-sky">
+            <div class="callout-icon" aria-hidden="true">
+              <i data-lucide="building-2" style="width:18px;height:18px;"></i>
+            </div>
+            <div>
+              <strong>マンションの例え：</strong>「○○市△△町1-2-3」がグローバルIP、「301号室」がプライベートIP。別のマンションなら同じ301号室があっても困りません！
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="card card-wrapper shadow-sky">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--space-md);">
+          <div>
+            <span class="tag tag-pink">アドレス変換の仕組み</span>
+            <h3 class="subhead" style="margin-top:var(--space-xs);">家のWi-Fiルータはどうやって全員をネットにつなぐ？</h3>
+          </div>
+          <div class="segmented" role="tablist" aria-label="NATとNAPTの切り替え">
+            <button type="button" class="seg-btn" id="btn-nat-mode" onclick="setIpTransMode('nat')">NAT（1対1変換）</button>
+            <button type="button" class="seg-btn is-active" id="btn-napt-mode" onclick="setIpTransMode('napt')">NAPT（複数同時共有）</button>
+          </div>
+        </div>
+
+        <div class="split-panel">
+          <div class="diagram-box">
+            <svg class="diagram-svg" viewBox="0 0 460 210" aria-hidden="true">
+              <!-- LAN Side -->
+              <rect x="10" y="15" width="160" height="180" rx="18" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="2" />
+              <text x="90" y="38" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface-variant)">家庭内LAN（プライベートIP）</text>
+              <rect x="24" y="52" width="132" height="36" rx="10" fill="var(--grape-container)" />
+              <text x="90" y="74" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-surface)">スマホ 192.168.1.2</text>
+
+              <rect x="24" y="98" width="132" height="36" rx="10" fill="var(--sky-container)" />
+              <text x="90" y="120" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-surface)">PC 192.168.1.3</text>
+
+              <rect x="24" y="144" width="132" height="36" rx="10" fill="var(--pink-container)" />
+              <text x="90" y="166" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-surface)">ゲーム 192.168.1.4</text>
+
+              <!-- Lines -->
+              <line x1="156" y1="70" x2="205" y2="105" stroke="var(--secondary)" stroke-width="3" stroke-linecap="round" />
+              <line id="svg-napt-line2" x1="156" y1="116" x2="205" y2="105" stroke="var(--tertiary)" stroke-width="3" stroke-linecap="round" />
+              <line id="svg-napt-line3" x1="156" y1="162" x2="205" y2="105" stroke="var(--primary)" stroke-width="3" stroke-linecap="round" />
+
+              <!-- Router -->
+              <rect x="200" y="65" width="84" height="80" rx="16" fill="var(--primary)" />
+              <text id="svg-router-label" x="242" y="101" text-anchor="middle" font-size="13" font-weight="900" fill="var(--on-primary)">NAPT</text>
+              <text id="svg-router-sub" x="242" y="121" text-anchor="middle" font-size="10" font-weight="700" fill="var(--on-primary)">IP+ポート変換</text>
+
+              <!-- WAN Line -->
+              <line x1="284" y1="105" x2="328" y2="105" stroke="var(--primary)" stroke-width="4" stroke-linecap="round" />
+
+              <!-- Internet Side -->
+              <rect x="328" y="45" width="122" height="120" rx="18" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="2" />
+              <text x="389" y="72" text-anchor="middle" font-size="11" font-weight="700" fill="var(--primary)">グローバルIP</text>
+              <text x="389" y="92" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)">203.0.113.5</text>
+              <text id="svg-wan-ports" x="389" y="118" text-anchor="middle" font-size="10" font-weight="700" fill="var(--on-surface-variant)">:50001 スマホ</text>
+              <text id="svg-wan-ports2" x="389" y="134" text-anchor="middle" font-size="10" font-weight="700" fill="var(--on-surface-variant)">:50002 PC</text>
+              <text id="svg-wan-ports3" x="389" y="150" text-anchor="middle" font-size="10" font-weight="700" fill="var(--on-surface-variant)">:50003 ゲーム</text>
+            </svg>
+          </div>
+          <div id="ip-trans-explain" style="display:flex;flex-direction:column;gap:var(--space-sm);">
+            <span class="tag tag-positive">現在の家庭の主流</span>
+            <h4 class="subhead">NAPT（IPマスカレード）：ポート番号で全員を同時案内</h4>
+            <p>
+              IPアドレスだけでなく<strong>ポート番号（アプリの窓口番号）</strong>も一緒に変換・記録します。そのため、グローバルIPアドレスが1つしかなくても、家族のスマホ・PC・ゲーム機が<strong>同時にインターネットへ接続</strong>できます。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 資料2: ルートDNSサーバ -->
+    <section id="doc-2" class="lesson-section reveal-item">
+      <div class="section-header">
+        <span class="kicker is-grape">資料 02｜インターネットの案内人</span>
+        <h2 class="section-title">世界に<em>13系統</em>ある名前解決の頂点、ルートDNSサーバ</h2>
+        <p class="lede">
+          私たちが「<span class="mono">example.jp</span>」のように文字のドメイン名でWebサイトを開けるのは、DNSが裏側でIPアドレスを調べてくれるからです。ステップを押して名前解決の旅を見てみましょう。
+        </p>
+      </div>
+
+      <div class="card shadow-grape">
+        <div class="dns-step-list" role="tablist" aria-label="DNS名前解決ステップ">
+          <button type="button" class="dns-step-btn is-active" id="dns-btn-1" onclick="setDnsStep(1)">
+            <span class="mono">01</span> リゾルバへ質問
+          </button>
+          <button type="button" class="dns-step-btn" id="dns-btn-2" onclick="setDnsStep(2)">
+            <span class="mono">02</span> ルートDNSに聞く
+          </button>
+          <button type="button" class="dns-step-btn" id="dns-btn-3" onclick="setDnsStep(3)">
+            <span class="mono">03</span> .jp (TLD) サーバへ
+          </button>
+          <button type="button" class="dns-step-btn" id="dns-btn-4" onclick="setDnsStep(4)">
+            <span class="mono">04</span> 権威DNSでIP確定！
+          </button>
+        </div>
+
+        <div class="dns-nodes-grid">
+          <div class="dns-node is-highlighted" id="dns-node-1">
+            <span class="tag tag-pink">出発点</span>
+            <strong>スマホ・PC &amp; リゾルバ</strong>
+            <span style="font-size:var(--label-size);color:var(--on-surface-variant);">「<span class="mono">www.example.jp</span> のIPは？」とキャッシュDNSサーバ（リゾルバ）が代行検索を開始。</span>
+          </div>
+          <div class="dns-node" id="dns-node-2">
+            <span class="tag tag-grape">頂点（A〜Mの13系統）</span>
+            <strong>ルートDNSサーバ</strong>
+            <span style="font-size:var(--label-size);color:var(--on-surface-variant);">「直接の答えは知らないけど、<span class="mono">.jp</span> を管理するTLDサーバの住所を教えるよ！」</span>
+          </div>
+          <div class="dns-node" id="dns-node-3">
+            <span class="tag tag-sky">国・分野別管理</span>
+            <strong>TLD DNSサーバ (.jp)</strong>
+            <span style="font-size:var(--label-size);color:var(--on-surface-variant);">「<span class="mono">example.jp</span> 担当の権威DNSサーバはこちらだよ！」</span>
+          </div>
+          <div class="dns-node" id="dns-node-4">
+            <span class="tag tag-positive">ゴール</span>
+            <strong>権威DNSサーバ</strong>
+            <span style="font-size:var(--label-size);color:var(--on-surface-variant);">「<span class="mono">www.example.jp</span> は <span class="mono">93.184.216.34</span> です！」と回答。</span>
+          </div>
+        </div>
+
+        <div class="feedback-box is-info" id="dns-step-caption" aria-live="polite">
+          <strong>Step 1：ブラウザが名前解決をリクエスト</strong>
+          <span>人間が覚えやすい「ドメイン名」を通信に必要な「IPアドレス」へ変換する仕組みをDNSと呼びます。まずは最寄りのリゾルバ（キャッシュDNSサーバ）に問い合わせ、キャッシュがなければ頂点へ向かいます。</span>
+        </div>
+
+        <div class="callout is-grape">
+          <div class="callout-icon" aria-hidden="true">
+            <i data-lucide="globe" style="width:18px;height:18px;"></i>
+          </div>
+          <div>
+            <strong>なぜ「13系統」なのに世界中に1,000台以上あるの？</strong>
+            <p style="margin-top:var(--space-xs);">
+              ルートDNSサーバの名前は <span class="mono">a.root-servers.net</span>〜<span class="mono">m.root-servers.net</span> の<strong>13系統</strong>（通信規格のパケット容量上限に由来）ですが、実体は13台ではありません。<strong>エニーキャスト（Anycast）</strong>技術によって同じIPアドレスを持つサーバが日本を含む世界各地に<strong>1,000拠点以上分散配置</strong>されており、常に一番近いサーバが高速かつ安全に応答します。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 資料3: 多要素認証 + 体験ツール② -->
+    <section id="doc-3" class="lesson-section reveal-item">
+      <div class="section-header">
+        <span class="kicker">資料 03｜本人確認の鉄壁ルール</span>
+        <h2 class="section-title">異なる要素を重ねて守る<em>多要素認証</em>（MFA）</h2>
+        <p class="lede">
+          パスワードだけのログインは、リスト攻撃やフィッシングで破られる危険があります。性質の異なる要素を組み合わせる「多要素認証（MFA）」の考え方を整理しましょう。
+        </p>
+      </div>
+
+      <div class="card-grid">
+        <article class="card">
+          <span class="tag tag-pink">要素① 知識情報</span>
+          <h3 class="subhead">本人が「知っている」こと</h3>
+          <p>パスワード、暗証番号（PIN）、秘密の質問など。覚えやすい反面、他サービスでの使い回しや推測、覗き見で漏れるリスクがあります。</p>
+        </article>
+        <article class="card">
+          <span class="tag tag-grape">要素② 所持情報</span>
+          <h3 class="subhead">本人が「持っている」モノ</h3>
+          <p>スマートフォンの認証アプリ、SMS受信、ICカード、ハードウェアトークンなど。物理的に奪われない限り遠隔の攻撃者からは破られにくくなります。</p>
+        </article>
+        <article class="card">
+          <span class="tag tag-positive">要素③ 生体情報</span>
+          <h3 class="subhead">本人「そのもの」の特徴</h3>
+          <p>指紋、顔、静脈、虹彩など。忘れたり紛失したりせずなりすましに強い一方、精度調整や万一漏洩した際に変更できない点に配慮が必要です。</p>
+        </article>
+      </div>
+
+      <div class="callout is-pink">
+        <div class="callout-icon" aria-hidden="true">
+          <i data-lucide="shield-alert" style="width:18px;height:18px;"></i>
+        </div>
+        <div>
+          <strong>注意！「2段階認証」と「多要素認証」は別モノ？</strong>
+          <p style="margin-top:var(--space-xs);">
+            「パスワード」＋「秘密の質問」のように2回入力しても、どちらも<strong>同じ知識情報</strong>なら要素数は「1」のままです。<strong>異なるカテゴリの要素（例：知識＋所持）を2つ以上</strong>組み合わせるのが<strong>多要素認証（MFA）</strong>です！
+          </p>
+        </div>
+      </div>
+
+      <!-- 体験ツール②：多要素認証シミュレーター -->
+      <div id="lab-mfa" class="lab-card card-wrapper">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:var(--space-md);">
+          <div>
+            <span class="kicker is-grape">体験ツール②｜セキュリティ強度診断</span>
+            <h3 class="section-title" style="font-size:var(--subhead-size);margin-top:var(--space-xs);">多要素認証シミュレーター</h3>
+            <p style="color:var(--on-surface-variant);font-size:var(--label-size);margin-top:var(--space-xs);">
+              認証手段を自由にON/OFFして、要素数のカウントと攻撃への耐性がどう変化するか試してみよう！
+            </p>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-soft" onclick="applyMfaPreset('pw')">パスワードのみ</button>
+            <button type="button" class="btn btn-soft" onclick="applyMfaPreset('two_step_same')">知識×2（2段階）</button>
+            <button type="button" class="btn btn-soft" onclick="applyMfaPreset('mfa_standard')">標準MFA（知識+所持）</button>
+            <button type="button" class="btn btn-primary" onclick="applyMfaPreset('mfa_max')">3要素フル装備</button>
+          </div>
+        </div>
+
+        <div class="mfa-layout">
+          <div style="display:flex;flex-direction:column;gap:var(--space-md);">
+            <div class="factor-group">
+              <span class="tag tag-pink">知識情報（Something you know）</span>
+              <div class="factor-chip-grid">
+                <button type="button" class="factor-chip" data-mfa-id="pw" data-cat="knowledge" onclick="toggleMfaFactor('pw')">パスワード</button>
+                <button type="button" class="factor-chip" data-mfa-id="pin" data-cat="knowledge" onclick="toggleMfaFactor('pin')">4桁PINコード</button>
+                <button type="button" class="factor-chip" data-mfa-id="secret" data-cat="knowledge" onclick="toggleMfaFactor('secret')">秘密の質問</button>
+              </div>
+            </div>
+
+            <div class="factor-group">
+              <span class="tag tag-grape">所持情報（Something you have）</span>
+              <div class="factor-chip-grid">
+                <button type="button" class="factor-chip" data-mfa-id="app" data-cat="possession" onclick="toggleMfaFactor('app')">スマホ認証アプリ(TOTP)</button>
+                <button type="button" class="factor-chip" data-mfa-id="sms" data-cat="possession" onclick="toggleMfaFactor('sms')">SMSワンタイムコード</button>
+                <button type="button" class="factor-chip" data-mfa-id="ic" data-cat="possession" onclick="toggleMfaFactor('ic')">ICカード・セキュリティキー</button>
+              </div>
+            </div>
+
+            <div class="factor-group">
+              <span class="tag tag-positive">生体情報（Something you are）</span>
+              <div class="factor-chip-grid">
+                <button type="button" class="factor-chip" data-mfa-id="finger" data-cat="biometric" onclick="toggleMfaFactor('finger')">指紋認証</button>
+                <button type="button" class="factor-chip" data-mfa-id="face" data-cat="biometric" onclick="toggleMfaFactor('face')">顔認証</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="mfa-meter-well" aria-live="polite">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--space-sm);">
+              <span style="font-weight:700;">セキュリティ強度スコア</span>
+              <span id="mfa-score-label" class="mono" style="font-weight:900;font-size:var(--subhead-size);">0 / 100</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="mfa-progress-fill" style="width:0%;"></div>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:var(--space-xs);align-items:center;">
+              <span id="mfa-rank-badge" class="tag tag-error">未設定</span>
+              <span id="mfa-element-count" class="tag tag-sky">使用要素：0要素</span>
+            </div>
+            <p id="mfa-diagnosis" style="font-size:var(--label-size);color:var(--on-surface);"></p>
+
+            <div class="threat-list" id="mfa-threat-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 資料4: IoTでつながる世界 -->
+    <section id="doc-4" class="lesson-section reveal-item">
+      <div class="section-header">
+        <span class="kicker is-sky">資料 04｜モノとネットの融合</span>
+        <h2 class="section-title">現実とデジタルを結ぶ<em>IoT</em>の3ステップ</h2>
+        <p class="lede">
+          パソコンやスマホだけでなく、家電・車・農機具など身の回りの「モノ」がインターネットにつながる仕組みがIoT（Internet of Things）です。
+        </p>
+      </div>
+
+      <div class="card shadow-sky">
+        <div class="diagram-box" style="background:var(--surface-container-low);padding:0;">
+          <svg class="diagram-svg" viewBox="0 0 720 150" aria-hidden="true">
+            <rect x="10" y="20" width="190" height="110" rx="20" fill="var(--pink-container)" />
+            <text x="105" y="55" text-anchor="middle" font-size="14" font-weight="900" fill="var(--primary)">1. センサ（入力）</text>
+            <text x="105" y="80" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)">温度・光・位置・心拍</text>
+            <text x="105" y="102" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">現実の変化をデータ化</text>
+
+            <path d="M210 75 L252 75" stroke="var(--primary)" stroke-width="4" stroke-linecap="round" />
+            <polygon points="248,67 262,75 248,83" fill="var(--primary)" />
+
+            <rect x="265" y="20" width="190" height="110" rx="20" fill="var(--grape-container)" />
+            <text x="360" y="55" text-anchor="middle" font-size="14" font-weight="900" fill="var(--secondary)">2. ネットワーク＆AI</text>
+            <text x="360" y="80" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)">Wi-Fi / 5G / LPWA</text>
+            <text x="360" y="102" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">クラウドへ送り分析・判断</text>
+
+            <path d="M465 75 L507 75" stroke="var(--secondary)" stroke-width="4" stroke-linecap="round" />
+            <polygon points="503,67 517,75 503,83" fill="var(--secondary)" />
+
+            <rect x="520" y="20" width="190" height="110" rx="20" fill="var(--sky-container)" />
+            <text x="615" y="55" text-anchor="middle" font-size="14" font-weight="900" fill="var(--on-surface)">3. アクチュエータ（出力）</text>
+            <text x="615" y="80" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)">モーター・スイッチ・通知</text>
+            <text x="615" y="102" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">現実世界で物理的に動作</text>
+          </svg>
+        </div>
+
+        <div class="card-grid-4">
+          <div class="diagram-box">
+            <span class="tag tag-pink">スマートホーム</span>
+            <strong>快適＆省エネ管理</strong>
+            <p style="font-size:var(--label-size);color:var(--on-surface-variant);">人感センサで照明を自動消灯し、帰宅前にスマホからエアコンをON。</p>
+          </div>
+          <div class="diagram-box">
+            <span class="tag tag-positive">スマート農業</span>
+            <strong>データで自動散水</strong>
+            <p style="font-size:var(--label-size);color:var(--on-surface-variant);">土壌の水分量や日照をセンサが測定し、必要なときだけ自動で水やり。</p>
+          </div>
+          <div class="diagram-box">
+            <span class="tag tag-grape">医療・見守り</span>
+            <strong>体調変化を即時検知</strong>
+            <p style="font-size:var(--label-size);color:var(--on-surface-variant);">スマートウォッチが心拍や転倒を検知し、家族や医療機関へ自動通報。</p>
+          </div>
+          <div class="diagram-box">
+            <span class="tag tag-sky">交通・物流</span>
+            <strong>混雑緩和と安全運転</strong>
+            <p style="font-size:var(--label-size);color:var(--on-surface-variant);">バスの現在地配信やETC、車間距離センサによる自動ブレーキ支援。</p>
+          </div>
+        </div>
+
+        <div class="callout is-pink">
+          <div class="callout-icon" aria-hidden="true">
+            <i data-lucide="lock" style="width:18px;height:18px;"></i>
+          </div>
+          <div>
+            <strong>IoT時代の大切な注意点：</strong>ネットワークカメラや家電が乗っ取られてサイバー攻撃に悪用される事件も増えています。<strong>初期パスワードの変更</strong>と<strong>ソフトウェア（ファームウェア）の更新</strong>が欠かせません。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 資料5: フェイルセーフとフールプルーフ + 体験ツール① -->
+    <section id="doc-5" class="lesson-section reveal-item">
+      <div class="section-header">
+        <span class="kicker">資料 05｜事故を防ぐ2つの設計思想</span>
+        <h2 class="section-title">「壊れても安全」<em>フェイルセーフ</em>と「間違えない」<em>フールプルーフ</em></h2>
+        <p class="lede">
+          世の中の便利な機械には、事故を防ぐ2種類の安全設計が組み込まれています。違いの決め手は「機械が壊れたとき」か「人がうっかり間違えたとき」かです！
+        </p>
+      </div>
+
+      <div class="card-grid">
+        <article class="card">
+          <span class="tag tag-pink">機械の故障・異常に備える</span>
+          <h3 class="subhead">フェイルセーフ（Fail-safe）</h3>
+          <p>
+            装置が<strong>故障・停電・異常</strong>を起こしたときでも、被害が最小になる<strong>安全な状態へ動作・停止させる</strong>設計です。
+          </p>
+          <p style="font-size:var(--label-size);color:var(--on-surface-variant);">
+            例：停電しても重りで遮断桿が降りて車を止める踏切、地震の揺れを感知すると自動消火する石油ストーブ。
+          </p>
+        </article>
+        <article class="card">
+          <span class="tag tag-grape">人間のミス・誤操作を防ぐ</span>
+          <h3 class="subhead">フールプルーフ（Fool-proof）</h3>
+          <p>
+            使う人が<strong>うっかり操作ミス</strong>をしても、危険や故障が起きないように<strong>あらかじめ構造や確認画面で防ぐ</strong>設計です。
+          </p>
+          <p style="font-size:var(--label-size);color:var(--on-surface-variant);">
+            例：ブレーキを踏まないとPから動かせない車のシフトレバー、逆向きに刺さらないプラグ形状、削除前の確認ダイアログ。
+          </p>
+        </article>
+      </div>
+
+      <!-- 体験ツール①：フェイルセーフ vs フールプルーフ 判定ラボ -->
+      <div id="lab-safety" class="lab-card is-sky">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:var(--space-md);">
+          <div>
+            <span class="kicker is-sky">体験ツール①｜安全設計仕分けチャレンジ</span>
+            <h3 class="section-title" style="font-size:var(--subhead-size);margin-top:var(--space-xs);">フェイルセーフ vs フールプルーフ 判定ラボ</h3>
+            <p style="color:var(--on-surface-variant);font-size:var(--label-size);margin-top:var(--space-xs);">
+              身近な安全装置（全8事例）を見て、どちらの設計思想が中心になっているか判定しよう！
+            </p>
+          </div>
+          <div style="display:flex;align-items:center;gap:var(--space-sm);">
+            <span id="safety-score-badge" class="tag tag-grape">スコア：0 / 8</span>
+            <button type="button" class="btn btn-soft" id="safety-reset-btn" onclick="resetSafetyLab(this)">リセット</button>
+          </div>
+        </div>
+
+        <div class="safety-stage" id="safety-stage">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:var(--space-sm);">
+            <span id="safety-case-num" class="tag tag-pink">Case 1 / 8</span>
+            <span id="safety-case-category" style="font-size:var(--label-size);color:var(--on-surface-variant);font-weight:700;"></span>
+          </div>
+          <h4 id="safety-case-title" class="subhead"></h4>
+          <p id="safety-case-desc"></p>
+
+          <div class="safety-choice-grid">
+            <button type="button" class="safety-choice-btn" id="safety-btn-fail" onclick="answerSafetyCase('failsafe')">
+              <span style="color:var(--primary);font-size:var(--subhead-size);">フェイルセーフ</span>
+              <span style="font-size:var(--label-size);color:var(--on-surface-variant);">機械の故障・停電・異常が起きても安全側に止める</span>
+            </button>
+            <button type="button" class="safety-choice-btn" id="safety-btn-fool" onclick="answerSafetyCase('foolproof')">
+              <span style="color:var(--secondary);font-size:var(--subhead-size);">フールプルーフ</span>
+              <span style="font-size:var(--label-size);color:var(--on-surface-variant);">人のうっかりミス・誤操作を構造や警告で防ぐ</span>
+            </button>
+          </div>
+
+          <div id="safety-feedback" class="feedback-box is-info" style="display:none;" aria-live="polite"></div>
+
+          <div class="btn-row" style="justify-content:space-between;">
+            <button type="button" class="btn btn-soft" id="safety-prev-btn" onclick="moveSafetyCase(-1)">前の事例へ</button>
+            <button type="button" class="btn btn-primary" id="safety-next-btn" onclick="moveSafetyCase(1)">次の事例へ</button>
+          </div>
+        </div>
+
+        <div>
+          <p style="font-size:var(--label-size);font-weight:700;color:var(--on-surface-variant);margin-bottom:var(--space-sm);">判定ステータス一覧（クリックで各事例へ移動）</p>
+          <div class="safety-history-grid" id="safety-history-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 資料6: 予約システム -->
+    <section id="doc-6" class="lesson-section reveal-item">
+      <div class="section-header">
+        <span class="kicker is-grape">資料 06｜同時アクセスを守る仕組み</span>
+        <h2 class="section-title">二重予約を防ぐ<em>排他制御</em>と<em>ACID特性</em></h2>
+        <p class="lede">
+          ライブチケットや新幹線の予約で「残り1席」に同時に2人が申し込んだらどうなるでしょう？データベースの整合性を守る仕組みを学びます。
+        </p>
+      </div>
+
+      <div class="card shadow-grape">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--space-md);">
+          <div>
+            <span class="tag tag-pink">同時アクセスの攻防</span>
+            <h3 class="subhead" style="margin-top:var(--space-xs);">残り1席にAさんとBさんが同時にクリックしたら？</h3>
+          </div>
+          <div class="segmented" role="tablist" aria-label="排他制御の有無の比較">
+            <button type="button" class="seg-btn" id="btn-lock-off" onclick="setLockMode('off')">排他制御なし（失敗例）</button>
+            <button type="button" class="seg-btn is-active" id="btn-lock-on" onclick="setLockMode('on')">排他制御あり（ロック）</button>
+          </div>
+        </div>
+
+        <div class="clean-table-wrap">
+          <table class="clean-table" aria-label="予約処理のタイムライン比較">
+            <thead>
+              <tr>
+                <th>時刻</th>
+                <th>Aさんの処理</th>
+                <th>Bさんの処理</th>
+                <th>残席データ</th>
+              </tr>
+            </thead>
+            <tbody id="lock-table-body"></tbody>
+          </table>
+        </div>
+
+        <div id="lock-summary-box" class="feedback-box is-positive" aria-live="polite"></div>
+      </div>
+
+      <div class="section-header" style="margin-top:var(--space-sm);">
+        <h3 class="subhead">トランザクションを支える4つの約束：ACID特性</h3>
+        <p style="color:var(--on-surface-variant);">
+          「残席確認 → 残席を減らす → 予約を確定」のように、ひとまとまりで扱う一連の処理を<strong>トランザクション</strong>といい、次の4つの性質を満たす必要があります。
+        </p>
+      </div>
+
+      <div class="card-grid-4">
+        <article class="card">
+          <span class="tag tag-pink mono">A｜Atomicity</span>
+          <h4 class="subhead">原子性</h4>
+          <p style="font-size:var(--label-size);">処理は「すべて成功（コミット）」か「すべて取り消し（ロールバック）」のどちらか。中途半端に終わりません。</p>
+        </article>
+        <article class="card">
+          <span class="tag tag-sky mono">C｜Consistency</span>
+          <h4 class="subhead">一貫性</h4>
+          <p style="font-size:var(--label-size);">処理の前後でデータのルールが矛盾しないこと（例：残席数がマイナスになったり合計がズレたりしない）。</p>
+        </article>
+        <article class="card">
+          <span class="tag tag-grape mono">I｜Isolation</span>
+          <h4 class="subhead">独立性（隔離性）</h4>
+          <p style="font-size:var(--label-size);">複数の処理が同時に動いても互いに影響せず、1つずつ順番に実行したのと同じ結果になる（排他制御で実現）。</p>
+        </article>
+        <article class="card">
+          <span class="tag tag-positive mono">D｜Durability</span>
+          <h4 class="subhead">耐久性（永続性）</h4>
+          <p style="font-size:var(--label-size);">一度完了した処理の結果は、その後に停電やシステム障害が起きても消えずに保存され続けます。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 理解度チェック: 4択クイズ -->
+    <section id="quiz" class="lesson-section reveal-item">
+      <div class="section-header">
+        <span class="kicker">理解度チェック｜総復習チャレンジ</span>
+        <h2 class="section-title">第4章 重要資料<em>4択クイズ</em>（全8問）</h2>
+        <p class="lede">
+          資料1〜6の重要ポイントを8問の4択問題で総点検！1問ごとに詳しい解説が表示されます。全問正解を目指してチャレンジしよう。
+        </p>
+      </div>
+
+      <div class="lab-card">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--space-md);">
+          <div class="quiz-dot-row" id="quiz-dot-row" aria-label="クイズ問題番号"></div>
+          <div style="display:flex;align-items:center;gap:var(--space-sm);">
+            <span id="quiz-score-pill" class="tag tag-positive">正解数：0 / 8</span>
+            <button type="button" class="btn btn-soft" id="quiz-reset-btn" onclick="resetQuiz(this)">クイズをやり直す</button>
+          </div>
+        </div>
+
+        <div id="quiz-question-panel" style="display:flex;flex-direction:column;gap:var(--space-md);">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:var(--space-sm);">
+            <span id="quiz-topic-tag" class="tag tag-grape">資料01</span>
+            <span id="quiz-progress-text" class="mono" style="font-size:var(--label-size);font-weight:700;color:var(--on-surface-variant);">Q1 / 8</span>
+          </div>
+          <h3 id="quiz-question-text" class="subhead"></h3>
+          <div class="quiz-options" id="quiz-options"></div>
+          <div id="quiz-feedback" class="feedback-box is-info" style="display:none;" aria-live="polite"></div>
+          <div class="btn-row" style="justify-content:space-between;">
+            <button type="button" class="btn btn-soft" id="quiz-prev-btn" onclick="moveQuiz(-1)">前の問題</button>
+            <button type="button" class="btn btn-primary" id="quiz-next-btn" onclick="moveQuiz(1)">次の問題</button>
+          </div>
+        </div>
+
+        <div id="quiz-summary-panel" class="callout is-grape" style="display:none;" aria-live="polite">
+          <div class="callout-icon" aria-hidden="true">
+            <i data-lucide="award" style="width:20px;height:20px;"></i>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:var(--space-xs);">
+            <strong id="quiz-summary-title" style="font-size:var(--subhead-size);"></strong>
+            <p id="quiz-summary-desc"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+      <footer class="uni-footer" aria-label="単元ナビゲーションと出典">
+    <nav class="uni-footer-nav" aria-label="前後の単元へ移動">
+      <a class="uni-footer-card" href="lesson-38-40.html">
+        <span class="uni-footer-dir">← 前の単元</span>
+        <span class="uni-footer-title">38〜40. データの形式・分析の流れ・2つの事柄の関係</span>
+      </a>
+      <a class="uni-footer-card is-next" href="../../quizzes/quiz-chapter4.html">
+        <span class="uni-footer-dir">章末確認クイズへ →</span>
+        <span class="uni-footer-title">第4章 確認クイズハブ（全45問）に挑戦！</span>
+      </a>
+    </nav>
+    <div class="uni-footer-meta">
+      <div>出典：高等学校『新編 情報Ⅰ』第4章（重要資料 1〜6：IPアドレス・ルートDNSサーバ・多要素認証・IoT・フェイルセーフとフールプルーフ・予約システム）</div>
+      <div class="uni-footer-actions">
+        <a class="uni-nav-btn" href="../../quizzes/quiz-chapter4.html">第4章クイズ</a>
+        <a class="uni-nav-btn" href="../../index.html">ポータルへ戻る</a>
+        <a class="uni-nav-btn" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑ ページ先頭へ</a>
+      </div>
+    </div>
+  </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    /* ===========================
+       Data Definitions (Backticks)
+       =========================== */
+    const SAFETY_CASES = [
+      {
+        id: `rail`,
+        category: `交通インフラ`,
+        title: `踏切の遮断機`,
+        desc: `停電や制御装置の故障が起きたときでも、遮断桿（しゃだんかん）が重みで自動的に降りて車や歩行者の進入を防ぐ仕組み。`,
+        answer: `failsafe`,
+        hint: `「停電や故障」という機械側の異常が発生した際、列車との衝突を避ける安全な側（閉じた状態）に働くのでフェイルセーフです。`
+      },
+      {
+        id: `shift`,
+        category: `自動車`,
+        title: `オートマ車のシフトレバー`,
+        desc: `運転手がブレーキペダルをしっかり踏んでいないと、シフトレバーを「P（パーキング）」から動かせない仕組み。`,
+        answer: `foolproof`,
+        hint: `運転手の「うっかりブレーキを踏まずに発進操作をしてしまう」という人為的ミスを構造上防ぐのでフールプルーフです。`
+      },
+      {
+        id: `microwave`,
+        category: `キッチン家電`,
+        title: `電子レンジのドア連動ストップ`,
+        desc: `利用者がドアを完全に閉めないと加熱がスタートせず、加熱中にうっかりドアを開けても即座にマイクロ波の発生が止まる仕組み。`,
+        answer: `foolproof`,
+        hint: `利用者が「開けたまま動かそうとする・途中で開けてしまう」誤操作による事故を防ぐ設計なのでフールプルーフです（なお、異常過熱時に温度ヒューズが切れて止まる仕組みはフェイルセーフです）。`
+      },
+      {
+        id: `iron`,
+        category: `生活家電`,
+        title: `アイロンの消し忘れ自動電源オフ`,
+        desc: `電源を入れたまま一定時間動かさずに放置すると、消し忘れによる火災を防ぐため自動で通電が切れる仕組み。`,
+        answer: `foolproof`,
+        hint: `「電源を切り忘れる」という人間のうっかりミスをカバーして事故を防ぐ機能なのでフールプルーフです（サーモスタット異常による過熱時にヒューズが切れて安全停止する構造はフェイルセーフです）。`
+      },
+      {
+        id: `stove`,
+        category: `暖房機器`,
+        title: `石油ストーブの対震自動消火装置`,
+        desc: `強い地震の揺れや衝撃が加わった異常時に、自動的に燃料や芯を遮断して火を消す仕組み。`,
+        answer: `failsafe`,
+        hint: `地震や転倒という異常事態が起きた際に、安全側（消火）に作動して被害拡大を防ぐのでフェイルセーフです。`
+      },
+      {
+        id: `plug`,
+        category: `情報機器・電源`,
+        title: `USBや電源プラグのコネクタ形状`,
+        desc: `対応していない差し込み口には物理的に入らない形にしたり、USB Type-Cのように裏表を間違えても壊れない形にする仕組み。`,
+        answer: `foolproof`,
+        hint: `「向きを間違える・別の穴に刺す」という人間の誤操作を物理形状でそもそも起きなくしているためフールプルーフです。`
+      },
+      {
+        id: `atm`,
+        category: `金融・端末`,
+        title: `ATMのカード取り忘れ防止`,
+        desc: `キャッシュカードを抜き取らないとお金が出てこない（または先にカードを取り出してから現金を受け取る）手順になっている仕組み。`,
+        answer: `foolproof`,
+        hint: `現金に気を取られてカードを置き忘れるという利用者のうっかりミスを防ぐ設計なのでフールプルーフです。`
+      },
+      {
+        id: `dialog`,
+        category: `ソフトウェアUI`,
+        title: `ファイル削除前の確認ダイアログ`,
+        desc: `重要なファイルを削除しようとしたとき、「本当に完全に削除しますか？」と警告を出してワンクリックでの誤削除を防ぐ仕組み。`,
+        answer: `foolproof`,
+        hint: `利用者の誤クリック（操作ミス）によるデータ消失を防ぐUI上の工夫なのでフールプルーフです。`
+      }
+    ];
+
+    const MFA_FACTORS = {
+      pw: { name: `パスワード`, cat: `knowledge`, catLabel: `知識`, score: 20 },
+      pin: { name: `4桁PINコード`, cat: `knowledge`, catLabel: `知識`, score: 12 },
+      secret: { name: `秘密の質問`, cat: `knowledge`, catLabel: `知識`, score: 10 },
+      app: { name: `スマホ認証アプリ(TOTP)`, cat: `possession`, catLabel: `所持`, score: 38 },
+      sms: { name: `SMSワンタイムコード`, cat: `possession`, catLabel: `所持`, score: 30 },
+      ic: { name: `ICカード・セキュリティキー`, cat: `possession`, catLabel: `所持`, score: 42 },
+      finger: { name: `指紋認証`, cat: `biometric`, catLabel: `生体`, score: 38 },
+      face: { name: `顔認証`, cat: `biometric`, catLabel: `生体`, score: 38 }
+    };
+
+    const QUIZ_QUESTIONS = [
+      {
+        topic: `資料 01｜IPアドレス`,
+        q: `家庭のWi-Fiルータで、1つのグローバルIPアドレスを複数のスマホやPCで同時に共有するために使われる技術はどれですか？`,
+        options: [
+          `NAPT（IPマスカレード）`,
+          `IPv4アドレスの16進数表記`,
+          `エニーキャストによる分散配置`,
+          `トランザクションのロールバック`
+        ],
+        answer: 0,
+        explain: `NAPT（IPマスカレード）は、IPアドレスに加えてポート番号も変換することで、1つのグローバルIPを複数の端末で同時共有できる仕組みです。`
+      },
+      {
+        topic: `資料 01｜IPアドレス`,
+        q: `IPv4のアドレス枯渇問題を解決するために登場した「IPv6」に関する説明として正しいものはどれですか？`,
+        options: [
+          `32ビットで表され、約43億個のアドレスを作れる`,
+          `128ビットで表され、ほぼ無限のアドレスを割り当てられる`,
+          `家庭内LANの内部だけで使うプライベート専用アドレスである`,
+          `ドメイン名をIPアドレスに変換する専用の仕組みである`
+        ],
+        answer: 1,
+        explain: `IPv4は32ビット（約43億個）ですが、IPv6は128ビット（約340澗個）で表現され、すべてのIoT機器にも一意のアドレスを割り当てられます。`
+      },
+      {
+        topic: `資料 02｜ルートDNSサーバ`,
+        q: `ルートDNSサーバが世界に「13系統」ありながら、日本を含む世界各地に1,000台以上のサーバが分散配置されているのは何という技術によるものですか？`,
+        options: [
+          `フールプルーフ`,
+          `エニーキャスト（Anycast）`,
+          `排他制御（ロック）`,
+          `アクチュエータ`
+        ],
+        answer: 1,
+        explain: `エニーキャスト技術により、同じIPアドレスを持つ複数のルートDNSサーバを世界各地に配置し、利用者に最も近いサーバが高速かつ安全に応答します。`
+      },
+      {
+        topic: `資料 03｜多要素認証`,
+        q: `次のうち、「多要素認証（MFA）」が成立している組み合わせはどれですか？`,
+        options: [
+          `パスワード ＋ 秘密の質問`,
+          `4桁PINコード ＋ パスワード`,
+          `パスワード ＋ スマホ認証アプリのワンタイムコード`,
+          `指紋認証のみ（1回でログイン）`
+        ],
+        answer: 2,
+        explain: `「パスワード（知識情報）」＋「スマホ認証アプリ（所持情報）」のように、異なる2つ以上の要素を組み合わせるのが多要素認証です。知識×知識は単一要素のままです。`
+      },
+      {
+        topic: `資料 04｜IoTの世界`,
+        q: `IoTシステムにおいて、クラウドやAIの判断結果を受け取り、モーターを回したり電源を切り替えたりして現実世界に働きかける装置を何と呼びますか？`,
+        options: [
+          `フルサービスリゾルバ`,
+          `セキュリティトークン`,
+          `アクチュエータ`,
+          `トランザクション`
+        ],
+        answer: 2,
+        explain: `IoTは「センサ（現実をデータ化）」→「ネットワーク・分析」→「アクチュエータ（現実世界で物理的に動作）」の3ステップで働きます。`
+      },
+      {
+        topic: `資料 05｜安全設計`,
+        q: `「装置に故障や停電が起きたとき、安全側に動作・停止させる設計（例：停電時に自動で降りる踏切の遮断機）」を何と呼びますか？`,
+        options: [
+          `フールプルーフ`,
+          `フェイルセーフ`,
+          `エニーキャスト`,
+          `ロールバック`
+        ],
+        answer: 1,
+        explain: `機械側の故障・異常時に被害を最小限に抑える安全側に働く設計が「フェイルセーフ」です。人の誤操作を構造で防ぐのが「フールプルーフ」です。`
+      },
+      {
+        topic: `資料 05｜安全設計`,
+        q: `「ブレーキを踏まないと車のシフトレバーをPから動かせない」や「削除前に確認ダイアログが出る」といった工夫はどちらの設計思想ですか？`,
+        options: [
+          `フールプルーフ`,
+          `フェイルセーフ`,
+          `排他制御`,
+          `耐久性（Durability）`
+        ],
+        answer: 0,
+        explain: `利用者の「うっかりミス・誤操作」をそもそも起きない構造にして事故を防ぐ設計が「フールプルーフ」です。`
+      },
+      {
+        topic: `資料 06｜予約システム`,
+        q: `トランザクションのACID特性のうち、「一連の処理はすべて成功するか、すべて取り消されるかのどちらかで中途半端に残らない」という性質はどれですか？`,
+        options: [
+          `原子性（Atomicity）`,
+          `一貫性（Consistency）`,
+          `独立性（Isolation）`,
+          `耐久性（Durability）`
+        ],
+        answer: 0,
+        explain: `Atomicity（原子性）は「All or Nothing（すべて実行か、すべて取り消し）」を保証する性質です。途中で失敗した場合はロールバックで元に戻します。`
+      }
+    ];
+
+    /* ===========================
+       App State
+       =========================== */
+    let appState = {
+      ipMode: `napt`,
+      dnsStep: 1,
+      lockMode: `on`,
+      mfaSelected: [`pw`, `app`],
+      mfaInteracted: false,
+      safetyIndex: 0,
+      safetyAnswers: {}, // { caseId: 'failsafe' | 'foolproof' }
+      quizIndex: 0,
+      quizAnswers: {}    // { qIndex: optionIndex }
+    };
+
+    async function saveState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        // Safe fallback when running outside host
+      }
+      updateOverallProgress();
+    }
+
+    function updateOverallProgress() {
+      const safetyDone = Object.keys(appState.safetyAnswers).length >= SAFETY_CASES.length;
+      const mfaDone = appState.mfaInteracted || (appState.mfaSelected.length > 0 && appState.mfaSelected.join(`,`) !== `pw,app`);
+      const quizDone = Object.keys(appState.quizAnswers).length >= QUIZ_QUESTIONS.length;
+
+      const dot1 = document.getElementById(`prog-dot-lab1`);
+      const dot2 = document.getElementById(`prog-dot-lab2`);
+      const dot3 = document.getElementById(`prog-dot-quiz`);
+      const txt = document.getElementById(`overall-progress-text`);
+
+      if (dot1) dot1.classList.toggle(`is-done`, safetyDone);
+      if (dot2) dot2.classList.toggle(`is-done`, mfaDone);
+      if (dot3) dot3.classList.toggle(`is-done`, quizDone);
+
+      const count = (safetyDone ? 1 : 0) + (mfaDone ? 1 : 0) + (quizDone ? 1 : 0);
+      if (txt) txt.textContent = `${count} / 3 体験完了`;
+    }
+
+    /* ===========================
+       Section 1: NAT vs NAPT
+       =========================== */
+    function setIpTransMode(mode) {
+      appState.ipMode = mode === `nat` ? `nat` : `napt`;
+      renderIpTransMode();
+      saveState();
+    }
+
+    function renderIpTransMode() {
+      const isNapt = appState.ipMode === `napt`;
+      const btnNat = document.getElementById(`btn-nat-mode`);
+      const btnNapt = document.getElementById(`btn-napt-mode`);
+      const line2 = document.getElementById(`svg-napt-line2`);
+      const line3 = document.getElementById(`svg-napt-line3`);
+      const rLabel = document.getElementById(`svg-router-label`);
+      const rSub = document.getElementById(`svg-router-sub`);
+      const p1 = document.getElementById(`svg-wan-ports`);
+      const p2 = document.getElementById(`svg-wan-ports2`);
+      const p3 = document.getElementById(`svg-wan-ports3`);
+      const explain = document.getElementById(`ip-trans-explain`);
+
+      if (btnNat) btnNat.classList.toggle(`is-active`, !isNapt);
+      if (btnNapt) btnNapt.classList.toggle(`is-active`, isNapt);
+      if (line2) line2.style.opacity = isNapt ? `1` : `0.18`;
+      if (line3) line3.style.opacity = isNapt ? `1` : `0.18`;
+      if (rLabel) rLabel.textContent = isNapt ? `NAPT` : `NAT`;
+      if (rSub) rSub.textContent = isNapt ? `IP+ポート変換` : `IPのみ1対1変換`;
+      if (p1) p1.textContent = isNapt ? `:50001 スマホ` : `スマホ専用(1台のみ)`;
+      if (p2) p2.textContent = isNapt ? `:50002 PC` : `PCは順番待ち`;
+      if (p3) p3.textContent = isNapt ? `:50003 ゲーム` : `ゲームも接続不可`;
+
+      if (explain) {
+        explain.innerHTML = isNapt
+          ? `<span class="tag tag-positive">現在の家庭の主流</span>
+             <h4 class="subhead">NAPT（IPマスカレード）：ポート番号で全員を同時案内</h4>
+             <p>IPアドレスだけでなく<strong>ポート番号（アプリの窓口番号）</strong>も一緒に変換・記録します。そのため、グローバルIPアドレスが1つしかなくても、家族のスマホ・PC・ゲーム機が<strong>同時にインターネットへ接続</strong>できます。</p>`
+          : `<span class="tag tag-warning">1対1の変換</span>
+             <h4 class="subhead">NAT：1つのグローバルIPに1台しかつながれない</h4>
+             <p>プライベートIPとグローバルIPを<strong>1対1</strong>で変換する初期の仕組みです。グローバルIPが1つしかない場合、同時にインターネットへ出られる端末は<strong>1台だけ</strong>になってしまいます。</p>`;
+      }
+    }
+
+    /* ===========================
+       Section 2: DNS Stepper
+       =========================== */
+    function setDnsStep(step) {
+      appState.dnsStep = Math.min(4, Math.max(1, Number(step) || 1));
+      renderDnsStep();
+      saveState();
+    }
+
+    function renderDnsStep() {
+      const s = appState.dnsStep;
+      const captions = {
+        1: `<strong>Step 1：ブラウザが名前解決をリクエスト</strong><span>人間が覚えやすい「ドメイン名（www.example.jp）」を「IPアドレス」へ変換する仕組みがDNSです。まず最寄りのリゾルバ（キャッシュDNSサーバ）に尋ね、キャッシュがなければ頂点へ向かいます。</span>`,
+        2: `<strong>Step 2：頂点の「ルートDNSサーバ」が道案内</strong><span>世界に13系統（実体はエニーキャストで1,000拠点以上）あるルートDNSサーバは、すべてのドメインのIPを知っているわけではなく、「.jp なら TLDサーバに聞いて」と次の案内役を教えます。</span>`,
+        3: `<strong>Step 3：「.jp」担当のTLDサーバが権威DNSを紹介</strong><span>トップレベルドメイン（.jp や .com）を管理するTLDサーバは、「example.jp の正確なIPアドレスを持っているのはこの権威DNSサーバだよ」と回答します。</span>`,
+        4: `<strong>Step 4：権威DNSサーバからIPアドレスを取得して接続！</strong><span>ついに目的のIPアドレス（例：93.184.216.34）が判明！リゾルバは結果を一定時間キャッシュに覚えつつ、PC・スマホへ返してWebページが表示されます。</span>`
+      };
+
+      for (let i = 1; i <= 4; i++) {
+        const btn = document.getElementById(`dns-btn-${i}`);
+        const node = document.getElementById(`dns-node-${i}`);
+        if (btn) btn.classList.toggle(`is-active`, i === s);
+        if (node) node.classList.toggle(`is-highlighted`, i === s);
+      }
+
+      const capEl = document.getElementById(`dns-step-caption`);
+      if (capEl) capEl.innerHTML = captions[s] || captions[1];
+    }
+
+    /* ===========================
+       Section 3: MFA Simulator
+       =========================== */
+    function toggleMfaFactor(id) {
+      if (!MFA_FACTORS[id]) return;
+      appState.mfaInteracted = true;
+      const idx = appState.mfaSelected.indexOf(id);
+      if (idx >= 0) {
+        appState.mfaSelected.splice(idx, 1);
+      } else {
+        appState.mfaSelected.push(id);
+      }
+      renderMfaSimulator();
+      saveState();
+    }
+
+    function applyMfaPreset(preset) {
+      appState.mfaInteracted = true;
+      if (preset === `pw`) appState.mfaSelected = [`pw`];
+      else if (preset === `two_step_same`) appState.mfaSelected = [`pw`, `secret`];
+      else if (preset === `mfa_standard`) appState.mfaSelected = [`pw`, `app`];
+      else if (preset === `mfa_max`) appState.mfaSelected = [`pw`, `app`, `finger`];
+      renderMfaSimulator();
+      saveState();
+    }
+
+    function renderMfaSimulator() {
+      const selected = appState.mfaSelected.filter((id) => Boolean(MFA_FACTORS[id]));
+      document.querySelectorAll(`.factor-chip`).forEach((chip) => {
+        const id = chip.getAttribute(`data-mfa-id`);
+        chip.classList.toggle(`is-selected`, selected.includes(id));
+      });
+
+      const cats = new Set(selected.map((id) => MFA_FACTORS[id].cat));
+      const catCount = cats.size;
+
+      // Calculate score (0..100)
+      let baseScore = 0;
+      const bestPerCat = { knowledge: 0, possession: 0, biometric: 0 };
+      selected.forEach((id) => {
+        const f = MFA_FACTORS[id];
+        if (f.score > bestPerCat[f.cat]) bestPerCat[f.cat] = f.score;
+      });
+      baseScore = bestPerCat.knowledge + bestPerCat.possession + bestPerCat.biometric;
+      // Bonus for true MFA diversity
+      if (catCount === 2) baseScore += 18;
+      if (catCount === 3) baseScore += 28;
+      // Small bonus if extra factor within same category
+      if (selected.length > catCount) baseScore += Math.min(8, (selected.length - catCount) * 4);
+      const score = Math.min(100, baseScore);
+
+      const scoreLabel = document.getElementById(`mfa-score-label`);
+      const fill = document.getElementById(`mfa-progress-fill`);
+      const rankBadge = document.getElementById(`mfa-rank-badge`);
+      const elemBadge = document.getElementById(`mfa-element-count`);
+      const diag = document.getElementById(`mfa-diagnosis`);
+      const threatList = document.getElementById(`mfa-threat-list`);
+
+      if (scoreLabel) scoreLabel.textContent = `${score} / 100`;
+      if (fill) {
+        fill.style.width = `${score}%`;
+        fill.className = `progress-fill ${
+          catCount === 0 ? `is-danger` : catCount === 1 ? `is-warn` : catCount === 2 ? `is-good` : `is-strong`
+        }`;
+      }
+
+      if (elemBadge) elemBadge.textContent = `使用要素：${catCount}要素（選択${selected.length}件）`;
+
+      if (rankBadge && diag) {
+        if (selected.length === 0) {
+          rankBadge.className = `tag tag-error`;
+          rankBadge.textContent = `認証なし（危険）`;
+          diag.textContent = `左のボタンから認証方法を1つ以上選んでください。`;
+        } else if (catCount === 1 && selected.length === 1) {
+          rankBadge.className = `tag tag-warning`;
+          rankBadge.textContent = `単要素認証`;
+          diag.textContent = `要素が1つだけのため、その要素が漏洩・突破されると即不正ログインされてしまいます。異なる要素を追加しましょう！`;
+        } else if (catCount === 1 && selected.length >= 2) {
+          rankBadge.className = `tag tag-warning`;
+          rankBadge.textContent = `注意：2段階だが単一要素`;
+          diag.textContent = `複数回チェックしていますが、すべて同じ種類の要素です。「所持情報」や「生体情報」など異なる要素を混ぜると真のMFAになります。`;
+        } else if (catCount === 2) {
+          rankBadge.className = `tag tag-positive`;
+          rankBadge.textContent = `多要素認証（MFA）成立！`;
+          diag.textContent = `性質の異なる2要素を組み合わせた鉄壁の防御！たとえパスワードが漏れても、攻撃者はもう1つの要素を用意できません。`;
+        } else {
+          rankBadge.className = `tag tag-positive`;
+          rankBadge.textContent = `最強レベル 3要素MFA`;
+          diag.textContent = `「知識・所持・生体」のすべてを組み合わせた最高水準の多要素認証です。重要システムの管理画面などに採用されます。`;
+        }
+      }
+
+      if (threatList) {
+        const hasKnowledge = cats.has(`knowledge`);
+        const hasPossession = cats.has(`possession`);
+        const hasBiometric = cats.has(`biometric`);
+        const hasStrongKey = selected.includes(`ic`) || selected.includes(`app`);
+
+        const threats = [
+          {
+            name: `パスワードリスト攻撃`,
+            blocked: catCount >= 2 || (hasPossession || hasBiometric),
+            msg: (catCount >= 2 || hasPossession || hasBiometric) ? `ブロック！追加要素が必要` : `突破リスク高`
+          },
+          {
+            name: `フィッシング詐欺`,
+            blocked: selected.includes(`ic`) || (hasBiometric && hasPossession),
+            msg: selected.includes(`ic`) ? `ブロック！キーが偽サイトを拒否` : (catCount >= 2 ? `一部軽減（要ドメイン確認）` : `突破されやすい`)
+          },
+          {
+            name: `スマホ盗難・覗き見`,
+            blocked: catCount >= 2 && (hasKnowledge || hasBiometric),
+            msg: (catCount >= 2 && (hasKnowledge || hasBiometric)) ? `ブロック！ロックで保護` : `端末単体だと危険`
+          },
+          {
+            name: `総当たり（ブルートフォース）`,
+            blocked: catCount >= 2 || hasStrongKey || hasBiometric,
+            msg: (catCount >= 2 || hasStrongKey || hasBiometric) ? `ブロック！物理・生体が必要` : (hasKnowledge ? `時間次第で突破リスク` : `無防備`)
+          }
+        ];
+
+        threatList.innerHTML = threats.map((t) => `
+          <div class="threat-item">
+            <strong style="font-size:var(--label-size);">${t.name}</strong>
+            <span class="tag ${t.blocked ? `tag-positive` : `tag-error`}">${t.msg}</span>
+          </div>
+        `).join(``);
+      }
+    }
+
+    /* ===========================
+       Section 5: Safety Lab
+       =========================== */
+    function answerSafetyCase(choice) {
+      const c = SAFETY_CASES[appState.safetyIndex];
+      if (!c) return;
+      appState.safetyAnswers[c.id] = choice;
+      renderSafetyLab();
+      saveState();
+    }
+
+    function moveSafetyCase(delta) {
+      const next = appState.safetyIndex + delta;
+      if (next < 0 || next >= SAFETY_CASES.length) return;
+      appState.safetyIndex = next;
+      renderSafetyLab();
+      saveState();
+    }
+
+    function jumpSafetyCase(idx) {
+      if (idx < 0 || idx >= SAFETY_CASES.length) return;
+      appState.safetyIndex = idx;
+      renderSafetyLab();
+      saveState();
+    }
+
+    function resetSafetyLab(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `もう一度押してリセット`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `リセット`;
+      }
+      appState.safetyAnswers = {};
+      appState.safetyIndex = 0;
+      renderSafetyLab();
+      saveState();
+    }
+
+    function renderSafetyLab() {
+      const idx = appState.safetyIndex;
+      const c = SAFETY_CASES[idx];
+      if (!c) return;
+
+      const userChoice = appState.safetyAnswers[c.id];
+      const numEl = document.getElementById(`safety-case-num`);
+      const catEl = document.getElementById(`safety-case-category`);
+      const titleEl = document.getElementById(`safety-case-title`);
+      const descEl = document.getElementById(`safety-case-desc`);
+      const btnFail = document.getElementById(`safety-btn-fail`);
+      const btnFool = document.getElementById(`safety-btn-fool`);
+      const fb = document.getElementById(`safety-feedback`);
+      const prevBtn = document.getElementById(`safety-prev-btn`);
+      const nextBtn = document.getElementById(`safety-next-btn`);
+      const scoreBadge = document.getElementById(`safety-score-badge`);
+      const historyGrid = document.getElementById(`safety-history-grid`);
+
+      if (numEl) numEl.textContent = `Case ${idx + 1} / ${SAFETY_CASES.length}`;
+      if (catEl) catEl.textContent = c.category;
+      if (titleEl) titleEl.textContent = c.title;
+      if (descEl) descEl.textContent = c.desc;
+
+      if (btnFail) {
+        btnFail.classList.remove(`is-correct`, `is-wrong`);
+        if (userChoice === `failsafe`) {
+          btnFail.classList.add(c.answer === `failsafe` ? `is-correct` : `is-wrong`);
+        } else if (userChoice && c.answer === `failsafe`) {
+          btnFail.classList.add(`is-correct`);
+        }
+      }
+      if (btnFool) {
+        btnFool.classList.remove(`is-correct`, `is-wrong`);
+        if (userChoice === `foolproof`) {
+          btnFool.classList.add(c.answer === `foolproof` ? `is-correct` : `is-wrong`);
+        } else if (userChoice && c.answer === `foolproof`) {
+          btnFool.classList.add(`is-correct`);
+        }
+      }
+
+      if (fb) {
+        if (!userChoice) {
+          fb.style.display = `none`;
+        } else {
+          const isOk = userChoice === c.answer;
+          const label = c.answer === `failsafe` ? `フェイルセーフ` : `フールプルーフ`;
+          fb.style.display = `flex`;
+          fb.className = `feedback-box ${isOk ? `is-positive` : `is-error`}`;
+          fb.innerHTML = `<strong>${isOk ? `正解！` : `おしい！正解は「${label}」です`}</strong><span>${c.hint}</span>`;
+        }
+      }
+
+      if (prevBtn) prevBtn.disabled = idx === 0;
+      if (nextBtn) {
+        nextBtn.disabled = idx === SAFETY_CASES.length - 1;
+        nextBtn.textContent = idx === SAFETY_CASES.length - 1 ? `最後の事例です` : `次の事例へ`;
+      }
+
+      let rightCount = 0;
+      SAFETY_CASES.forEach((item) => {
+        if (appState.safetyAnswers[item.id] === item.answer) rightCount++;
+      });
+      if (scoreBadge) scoreBadge.textContent = `正解：${rightCount} / ${SAFETY_CASES.length}`;
+
+      if (historyGrid) {
+        historyGrid.innerHTML = SAFETY_CASES.map((item, i) => {
+          const ans = appState.safetyAnswers[item.id];
+          const statusClass = !ans ? `tag-sky` : ans === item.answer ? `tag-positive` : `tag-error`;
+          const statusTxt = !ans ? `未挑戦` : ans === item.answer ? `正解` : `復習`;
+          return `
+            <button type="button" onclick="jumpSafetyCase(${i})" class="safety-mini-card" style="border:${i === idx ? `2px solid var(--primary)` : `2px solid transparent`};cursor:pointer;text-align:left;">
+              <div style="display:flex;justify-content:space-between;align-items:center;width:100%;gap:var(--space-xs);">
+                <strong>${i + 1}. ${item.title}</strong>
+                <span class="tag ${statusClass}">${statusTxt}</span>
+              </div>
+            </button>
+          `;
+        }).join(``);
+      }
+    }
+
+    /* ===========================
+       Section 6: Reservation Lock
+       =========================== */
+    function setLockMode(mode) {
+      appState.lockMode = mode === `off` ? `off` : `on`;
+      renderLockMode();
+      saveState();
+    }
+
+    function renderLockMode() {
+      const isOn = appState.lockMode === `on`;
+      const btnOff = document.getElementById(`btn-lock-off`);
+      const btnOn = document.getElementById(`btn-lock-on`);
+      const tbody = document.getElementById(`lock-table-body`);
+      const sumBox = document.getElementById(`lock-summary-box`);
+
+      if (btnOff) btnOff.classList.toggle(`is-active`, !isOn);
+      if (btnOn) btnOn.classList.toggle(`is-active`, isOn);
+
+      if (tbody) {
+        tbody.innerHTML = isOn
+          ? `
+            <tr><td class="mono">0.00s</td><td>残席データに<strong>ロック（鍵）</strong>を取得して確認</td><td>アクセスを試みるが<strong>ロック解除待ち</strong></td><td class="mono">残 1席（保護中）</td></tr>
+            <tr><td class="mono">0.05s</td><td>残席を 1→0 に更新し予約確定（コミット）</td><td>引き続き待機中…</td><td class="mono">残 0席（保護中）</td></tr>
+            <tr><td class="mono">0.06s</td><td>ロックを解除</td><td>ロックを取得し残席確認 → <strong>「残 0席」</strong></td><td class="mono">残 0席</td></tr>
+            <tr><td class="mono">0.07s</td><td>「予約完了！」画面を表示</td><td>「満席です」画面を表示</td><td><span class="tag tag-positive">二重予約なし！</span></td></tr>
+          `
+          : `
+            <tr><td class="mono">0.00s</td><td>残席を確認 → 「残り1席あり」と読む</td><td>ほぼ同時に残席を確認 → 「残り1席あり」と読む</td><td class="mono">残 1席</td></tr>
+            <tr><td class="mono">0.05s</td><td>予約確定を実行（残席 1 - 1 = 0）</td><td>自分の読んだ「1」をもとに予約確定を実行</td><td class="mono">残 0席（矛盾）</td></tr>
+            <tr><td class="mono">0.06s</td><td>「予約完了！」画面を表示</td><td>「予約完了！」画面を表示</td><td><span class="tag tag-error">二重予約が発生！</span></td></tr>
+          `;
+      }
+
+      if (sumBox) {
+        sumBox.className = `feedback-box ${isOn ? `is-positive` : `is-error`}`;
+        sumBox.innerHTML = isOn
+          ? `<strong>排他制御あり：データの矛盾を完全に防止</strong><span>Aさんが更新を終えてロックを解除するまでBさんの読み書きを待たせることで、常に正しい残席数で判定できます。</span>`
+          : `<strong>排他制御なし：ダブルブッキング発生！</strong><span>お互いが更新前の「残り1席」を読み込んでしまうため、1席しかないのに2人とも予約完了となってしまいます。</span>`;
+      }
+    }
+
+    /* ===========================
+       Section 7: 4-Choice Quiz
+       =========================== */
+    function answerQuiz(optIndex) {
+      const idx = appState.quizIndex;
+      appState.quizAnswers[idx] = optIndex;
+      renderQuiz();
+      saveState();
+    }
+
+    function moveQuiz(delta) {
+      const next = appState.quizIndex + delta;
+      if (next < 0 || next >= QUIZ_QUESTIONS.length) return;
+      appState.quizIndex = next;
+      renderQuiz();
+      saveState();
+    }
+
+    function jumpQuiz(idx) {
+      if (idx < 0 || idx >= QUIZ_QUESTIONS.length) return;
+      appState.quizIndex = idx;
+      renderQuiz();
+      saveState();
+    }
+
+    function resetQuiz(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `もう一度押してやり直す`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `クイズをやり直す`;
+      }
+      appState.quizAnswers = {};
+      appState.quizIndex = 0;
+      renderQuiz();
+      saveState();
+    }
+
+    function renderQuiz() {
+      const idx = appState.quizIndex;
+      const q = QUIZ_QUESTIONS[idx];
+      if (!q) return;
+
+      const userAns = appState.quizAnswers[idx];
+      const dotRow = document.getElementById(`quiz-dot-row`);
+      const scorePill = document.getElementById(`quiz-score-pill`);
+      const topicTag = document.getElementById(`quiz-topic-tag`);
+      const progTxt = document.getElementById(`quiz-progress-text`);
+      const qTxt = document.getElementById(`quiz-question-text`);
+      const optsEl = document.getElementById(`quiz-options`);
+      const fb = document.getElementById(`quiz-feedback`);
+      const prevBtn = document.getElementById(`quiz-prev-btn`);
+      const nextBtn = document.getElementById(`quiz-next-btn`);
+      const sumPanel = document.getElementById(`quiz-summary-panel`);
+      const sumTitle = document.getElementById(`quiz-summary-title`);
+      const sumDesc = document.getElementById(`quiz-summary-desc`);
+
+      let correctCount = 0;
+      let answeredCount = 0;
+      QUIZ_QUESTIONS.forEach((item, i) => {
+        const a = appState.quizAnswers[i];
+        if (a !== undefined) {
+          answeredCount++;
+          if (a === item.answer) correctCount++;
+        }
+      });
+
+      if (scorePill) scorePill.textContent = `正解数：${correctCount} / ${QUIZ_QUESTIONS.length}`;
+      if (topicTag) topicTag.textContent = q.topic;
+      if (progTxt) progTxt.textContent = `Q${idx + 1} / ${QUIZ_QUESTIONS.length}`;
+      if (qTxt) qTxt.textContent = q.q;
+
+      if (dotRow) {
+        dotRow.innerHTML = QUIZ_QUESTIONS.map((item, i) => {
+          const a = appState.quizAnswers[i];
+          const cls = [
+            `quiz-q-dot`,
+            i === idx ? `is-current` : ``,
+            a === undefined ? `` : a === item.answer ? `is-right` : `is-miss`
+          ].filter(Boolean).join(` `);
+          return `<button type="button" class="${cls}" onclick="jumpQuiz(${i})" aria-label="問題${i + 1}">${i + 1}</button>`;
+        }).join(``);
+      }
+
+      const labels = [`A`, `B`, `C`, `D`];
+      if (optsEl) {
+        optsEl.innerHTML = q.options.map((opt, oIdx) => {
+          let cls = `quiz-option-btn`;
+          if (userAns !== undefined) {
+            if (oIdx === q.answer) cls += ` is-correct`;
+            else if (oIdx === userAns) cls += ` is-wrong`;
+          }
+          return `
+            <button type="button" class="${cls}" onclick="answerQuiz(${oIdx})">
+              <span class="option-badge">${labels[oIdx]}</span>
+              <span>${opt}</span>
+            </button>
+          `;
+        }).join(``);
+      }
+
+      if (fb) {
+        if (userAns === undefined) {
+          fb.style.display = `none`;
+        } else {
+          const isOk = userAns === q.answer;
+          fb.style.display = `flex`;
+          fb.className = `feedback-box ${isOk ? `is-positive` : `is-error`}`;
+          fb.innerHTML = `<strong>${isOk ? `正解！素晴らしい！` : `おしい！正解は ${labels[q.answer]}（${q.options[q.answer]}）`}</strong><span>${q.explain}</span>`;
+        }
+      }
+
+      if (prevBtn) prevBtn.disabled = idx === 0;
+      if (nextBtn) {
+        nextBtn.disabled = idx === QUIZ_QUESTIONS.length - 1;
+        nextBtn.textContent = idx === QUIZ_QUESTIONS.length - 1 ? `最終問題です` : `次の問題`;
+      }
+
+      if (sumPanel && sumTitle && sumDesc) {
+        if (answeredCount === QUIZ_QUESTIONS.length) {
+          sumPanel.style.display = `flex`;
+          const ratio = Math.round((correctCount / QUIZ_QUESTIONS.length) * 100);
+          sumTitle.textContent = `全8問完了！スコア：${correctCount} / ${QUIZ_QUESTIONS.length}（${ratio}%）`;
+          sumDesc.textContent = correctCount === QUIZ_QUESTIONS.length
+            ? `パーフェクト！第4章の重要資料1〜6の内容をバッチリ習得できました。`
+            : correctCount >= 6
+              ? `高得点です！赤色の問題番号をクリックして解説をもう一度確認すると完璧になります。`
+              : `ナイスチャレンジ！間違えた問題の各セクションや体験ラボに戻って復習してみましょう。`;
+        } else {
+          sumPanel.style.display = `none`;
+        }
+      }
+    }
+
+    /* ===========================
+       Scroll Reveal & Init
+       =========================== */
+    function initScrollReveal() {
+      const items = document.querySelectorAll(`.reveal-item`);
+      if (!(`IntersectionObserver` in window)) {
+        items.forEach((el) => el.classList.add(`is-visible`));
+        return;
+      }
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`is-visible`);
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      items.forEach((el) => observer.observe(el));
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.ipMode) appState.ipMode = saved.ipMode;
+            if (saved.dnsStep) appState.dnsStep = saved.dnsStep;
+            if (saved.lockMode) appState.lockMode = saved.lockMode;
+            if (Array.isArray(saved.mfaSelected)) appState.mfaSelected = saved.mfaSelected;
+            if (typeof saved.mfaInteracted === `boolean`) appState.mfaInteracted = saved.mfaInteracted;
+            if (typeof saved.safetyIndex === `number`) appState.safetyIndex = saved.safetyIndex;
+            if (saved.safetyAnswers && typeof saved.safetyAnswers === `object`) appState.safetyAnswers = saved.safetyAnswers;
+            if (typeof saved.quizIndex === `number`) appState.quizIndex = saved.quizIndex;
+            if (saved.quizAnswers && typeof saved.quizAnswers === `object`) appState.quizAnswers = saved.quizAnswers;
+          }
+        }
+      } catch (e) {
+        // Ignore storage load errors outside host
+      }
+
+      renderIpTransMode();
+      renderDnsStep();
+      renderMfaSimulator();
+      renderSafetyLab();
+      renderLockMode();
+      renderQuiz();
+      updateOverallProgress();
+      initScrollReveal();
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    window.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

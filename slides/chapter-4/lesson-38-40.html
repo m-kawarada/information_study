@@ -1,0 +1,2623 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="sticker">
+  <title>情報Ⅰ｜第4章 38-40 データの形式・分析の流れ・2つの事柄の関係</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Sticker style tokens */
+      --background: #fef7ff;
+      --surface-container-low: #ffffff;
+      --surface-container: #f8eef8;
+      --surface-container-high: #f2e8f2;
+
+      --on-surface: #2e1a28;
+      --on-surface-variant: #604868;
+
+      --outline: #907898;
+      --outline-variant: #dcc8e0;
+
+      --primary: #c2207f;
+      --on-primary: #ffffff;
+      --primary-container: #f080c0;
+      --on-primary-container: #2e1a28;
+      --secondary: #7c52aa;
+      --on-secondary: #ffffff;
+      --secondary-container: #efe7f7;
+      --tertiary: #0096cc;
+      --tertiary-container: #dff4fc;
+      --error: #c53030;
+      --on-error: #ffffff;
+      --error-container: #fdeaea;
+
+      --data-1: #c2207f;
+      --data-2: #7c52aa;
+      --data-3: #0096cc;
+      --data-4: #d96a00;
+      --data-context: #c8b8d0;
+
+      /* 2. Japanese font priority + monospace for code snippets */
+      --font-headline: 'Noto Sans JP', 'DM Sans', sans-serif;
+      --font-body: 'Noto Sans JP', 'DM Sans', sans-serif;
+      --font-label: 'Noto Sans JP', 'DM Sans', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      /* Shape */
+      --rounded: 1rem;
+      --rounded-lg: 2rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --shadow-pink: 0 4px 16px rgb(224 64 160 / 0.2);
+      --shadow-pink-deep: 0 10px 28px rgb(224 64 160 / 0.32);
+      --shadow-grape: 0 4px 16px rgb(124 82 170 / 0.2);
+      --shadow-grape-deep: 0 10px 28px rgb(124 82 170 / 0.32);
+      --shadow-sky: 0 4px 16px rgb(0 150 204 / 0.2);
+      --pop-scale: scale(1.03);
+      --press-scale: scale(0.97);
+      --lift: translateY(-4px);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+      /* 3. Shared semantic & system tokens */
+      --positive: #157f4b;
+      --positive-container: #e3f7ec;
+      --warning: #a65100;
+      --warning-container: #fff2e0;
+      --focus: var(--primary);
+      --code-bg: #2e1a28;
+      --code-fg: #fef7ff;
+      --code-key: #f080c0;
+      --code-val: #8be0ff;
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2rem, 1.35rem + 2.8vw, 3.35rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.15rem);
+      --subhead-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+      --kpi-size: clamp(1.75rem, 1.35rem + 1.4vw, 2.35rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+
+      /* Borders & Rings */
+      --border-control: 2px solid var(--outline);
+      --border-focus: 3px solid var(--focus);
+      --border-dashed: 2px dashed var(--outline-variant);
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: var(--border-focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .display {
+      font-weight: 900;
+      font-size: var(--display-size);
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+    }
+    .display em, .section-title em {
+      font-style: normal;
+      color: var(--primary);
+    }
+    .section-title {
+      font-weight: 800;
+      font-size: var(--headline-size);
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+    .subhead {
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      letter-spacing: -0.015em;
+      line-height: 1.35;
+    }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--secondary);
+      margin-bottom: var(--space-sm);
+    }
+    .lede {
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: var(--space-md) 0 0;
+    }
+    p {
+      margin: 0;
+      max-width: 65ch;
+    }
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    /* Pills & Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      width: fit-content;
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--secondary);
+      color: var(--secondary);
+      background-color: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .tag-sky {
+      border-color: var(--tertiary);
+      background-color: var(--tertiary-container);
+      color: var(--on-surface);
+    }
+    .tag-positive {
+      border-color: var(--positive);
+      background-color: var(--positive-container);
+      color: var(--positive);
+    }
+    .tag-error {
+      border-color: var(--error);
+      background-color: var(--error-container);
+      color: var(--error);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: 0;
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover { transform: var(--pop-scale); }
+    .btn:active { transform: var(--press-scale); }
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .btn-primary:hover { box-shadow: var(--shadow-pink-deep); }
+    .btn-secondary {
+      background-color: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+    .btn-secondary:hover { box-shadow: var(--shadow-grape-deep); }
+    .btn-soft {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      border: 2px solid var(--outline-variant);
+    }
+    .btn-soft:hover {
+      background-color: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+
+    /* Cards */
+    .hero-panel {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .card {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .card.shadow-sky { box-shadow: var(--shadow-sky); }
+    .card.shadow-grape { box-shadow: var(--shadow-grape); }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .card-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .card-grid-asymmetric {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Container query inside card wrappers */
+    .card-wrapper { container-type: inline-size; }
+    .split-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: center;
+    }
+    @container (min-width: 480px) {
+      .split-inner {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      }
+    }
+
+    /* Navigation Pills */
+    .nav-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+    .nav-pill:hover {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      transform: var(--pop-scale);
+    }
+
+    /* Hero KPI Strip */
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-card {
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .kpi-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-size: var(--kpi-size);
+      font-weight: 900;
+      line-height: 1.1;
+      color: var(--on-surface);
+    }
+    .kpi-value.accent { color: var(--primary); }
+    .kpi-caption {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Section wrapper */
+    .lesson-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      scroll-margin-top: var(--space-lg);
+    }
+    .section-header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Tables */
+    .table-scroll {
+      overflow-x: auto;
+      border-radius: var(--rounded);
+    }
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: var(--body-size);
+    }
+    .data-table th {
+      background-color: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-sm) var(--space-md);
+      white-space: nowrap;
+    }
+    .data-table th:first-child { border-radius: var(--rounded) 0 0 var(--rounded); }
+    .data-table th:last-child { border-radius: 0 var(--rounded) var(--rounded) 0; }
+    .data-table td {
+      padding: var(--space-sm) var(--space-md);
+      vertical-align: top;
+    }
+    .data-table tbody tr:nth-child(even) {
+      background-color: var(--surface-container);
+    }
+
+    /* Segmented control */
+    .segmented {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      padding: var(--space-xs);
+      border-radius: var(--rounded-full);
+      background-color: var(--surface-container-high);
+      width: fit-content;
+    }
+    .seg-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 0;
+      background-color: transparent;
+      color: var(--on-surface-variant);
+      font-weight: 700;
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out),
+                  transform var(--dur-short) var(--ease-bounce);
+    }
+    .seg-btn:hover { color: var(--on-surface); }
+    .seg-btn[aria-selected="true"] {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+
+    /* Code box */
+    .code-box {
+      background-color: var(--code-bg);
+      color: var(--code-fg);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      line-height: 1.6;
+      overflow-x: auto;
+      margin: 0;
+    }
+    .code-key { color: var(--code-key); }
+    .code-val { color: var(--code-val); }
+
+    /* Lists */
+    .check-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .check-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+    .dot-bullet {
+      flex-shrink: 0;
+      width: 10px;
+      height: 10px;
+      margin-top: 0.5rem;
+      border-radius: var(--rounded-full);
+      background-color: var(--primary);
+    }
+    .dot-bullet.sky { background-color: var(--tertiary); }
+    .dot-bullet.grape { background-color: var(--secondary); }
+    .dot-bullet.pos { background-color: var(--positive); }
+
+    /* Step Flow */
+    .flow-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .step-card {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .step-card:nth-child(3n+2) { box-shadow: var(--shadow-sky); }
+    .step-card:nth-child(3n+3) { box-shadow: var(--shadow-grape); }
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      background-color: var(--primary);
+      color: var(--on-primary);
+      font-size: var(--label-size);
+      font-weight: 800;
+      width: fit-content;
+    }
+    .step-card:nth-child(3n+2) .step-num { background-color: var(--tertiary); }
+    .step-card:nth-child(3n+3) .step-num { background-color: var(--secondary); }
+
+    /* Callout well */
+    .well {
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .well.highlight-pink {
+      background-color: color-mix(in srgb, var(--primary-container) 28%, var(--surface-container-low));
+    }
+    .well.highlight-sky {
+      background-color: var(--tertiary-container);
+    }
+
+    /* SVG chart helpers */
+    .mini-chart-box {
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 120px;
+    }
+    .scatter-gallery-svg {
+      width: 100%;
+      height: auto;
+      min-height: 150px;
+      display: block;
+    }
+    .lab-svg-wrap {
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-height: 330px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lab-svg {
+      width: 100%;
+      max-width: 460px;
+      height: auto;
+      min-height: 300px;
+      display: block;
+    }
+
+    /* Correlation Meter */
+    .r-scale-track {
+      position: relative;
+      height: 16px;
+      border-radius: var(--rounded-full);
+      background: linear-gradient(90deg, var(--data-2) 0%, var(--surface-container-high) 50%, var(--data-1) 100%);
+      margin: var(--space-sm) 0;
+    }
+    .r-scale-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    /* Range & Input Controls */
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .control-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .slider-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 96px;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 12px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-high);
+      margin: var(--space-md) 0;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 28px;
+      height: 28px;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      box-shadow: var(--shadow-pink);
+      border: 3px solid var(--surface-container-low);
+      transition: transform var(--dur-micro) var(--ease-bounce);
+    }
+    input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.12); }
+    input[type="range"]::-moz-range-thumb {
+      width: 28px;
+      height: 28px;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      box-shadow: var(--shadow-pink);
+      border: 3px solid var(--surface-container-low);
+    }
+    .num-input {
+      min-height: 44px;
+      width: 100%;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background-color: var(--surface-container);
+      border: var(--border-control);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: var(--body-size);
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+    .num-input:focus {
+      border-color: var(--primary);
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .chip-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+    .chip-btn:hover {
+      transform: var(--pop-scale);
+      border-color: var(--primary);
+    }
+    .chip-btn.active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-pink);
+    }
+
+    /* Progress Bar */
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      border-radius: var(--rounded-full);
+      background-color: var(--surface-container-high);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: var(--rounded-full);
+      background-color: var(--tertiary);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .progress-fill.pink { background-color: var(--primary); }
+
+    /* Spurious Checker & Quiz Options */
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .choice-btn {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      width: 100%;
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline-variant);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      text-align: left;
+      font-size: var(--body-size);
+      font-weight: 500;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  border-color var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .choice-btn:hover:not(:disabled) {
+      transform: var(--pop-scale);
+      border-color: var(--primary);
+      background-color: var(--surface-container);
+    }
+    .choice-btn:disabled { cursor: default; }
+    .choice-btn.correct {
+      border-color: var(--positive);
+      background-color: var(--positive-container);
+      color: var(--positive);
+      font-weight: 700;
+    }
+    .choice-btn.wrong {
+      border-color: var(--error);
+      background-color: var(--error-container);
+      color: var(--error);
+      font-weight: 700;
+    }
+    .choice-key {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: var(--rounded-full);
+      background-color: var(--surface-container-high);
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      font-weight: 800;
+    }
+    .choice-btn.correct .choice-key {
+      background-color: var(--positive);
+      color: var(--on-primary);
+    }
+    .choice-btn.wrong .choice-key {
+      background-color: var(--error);
+      color: var(--on-error);
+    }
+
+    .feedback-box {
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: none;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .feedback-box.visible { display: flex; }
+    .feedback-box.ok {
+      background-color: var(--positive-container);
+      color: var(--on-surface);
+    }
+    .feedback-box.ng {
+      background-color: var(--error-container);
+      color: var(--on-surface);
+    }
+    .feedback-title {
+      font-weight: 800;
+      font-size: var(--body-size);
+    }
+    .feedback-box.ok .feedback-title { color: var(--positive); }
+    .feedback-box.ng .feedback-title { color: var(--error); }
+
+    /* Quiz summary bar */
+    .quiz-hud {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .quiz-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-lg);
+      align-items: center;
+    }
+
+    /* Footer */
+    .page-footer {
+      padding: var(--space-xl) 0 var(--space-2xl);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out),
+                  transform var(--dur-long) var(--ease-out);
+    }
+
+    @media (max-width: 780px) {
+      .card-grid-asymmetric {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .hero-panel {
+        padding: var(--space-lg);
+      }
+      .slider-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  
+    /* ===== Unified Chapter 4 Theme (Amber-Orange), Header, Footer & Quiz UI ===== */
+    :root {
+      --background: #fffaf2;
+      --surface-container-low: #ffffff;
+      --surface-container: #fdf1e0;
+      --surface-container-high: #fae5c8;
+      --on-surface: #2f1d0e;
+      --on-surface-variant: #694d34;
+      --outline: #a68262;
+      --outline-variant: #ecd1b0;
+      --primary: #c25900;
+      --on-primary: #ffffff;
+      --primary-container: #ffe3c2;
+      --on-primary-container: #5c2700;
+      --secondary: #9a3412;
+      --on-secondary: #ffffff;
+      --secondary-container: #fde2d8;
+      --on-secondary-container: #4d1706;
+      --tertiary: #0f766e;
+      --on-tertiary: #ffffff;
+      --tertiary-container: #d4f4ef;
+      --on-tertiary-container: #073b37;
+      --focus: #c25900;
+      --uni-shadow: 0 6px 20px rgb(194 89 0 / 0.14);
+      --uni-shadow-sm: 0 3px 12px rgb(194 89 0 / 0.10);
+    }
+
+    body {
+      background-color: var(--background) !important;
+      color: var(--on-surface);
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    code, pre, .code-block, .inline-code, svg text {
+      font-variant-ligatures: none;
+      font-feature-settings: "liga" 0, "calt" 0;
+    }
+
+    h1, h2, h3, .display, .section-title, .card-title, .quiz-q {
+      text-wrap: pretty;
+      overflow-wrap: anywhere;
+    }
+
+    /* Unified Sticky Top Portal Bar */
+    .uni-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      background: color-mix(in srgb, var(--surface-container-low) 92%, transparent);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--outline-variant);
+      box-shadow: var(--uni-shadow-sm);
+    }
+    .uni-topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.55rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem 0.75rem;
+    }
+    .uni-topbar-left,
+    .uni-topbar-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .uni-portal-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.38rem 0.85rem;
+      border-radius: 9999px;
+      background: var(--primary);
+      color: var(--on-primary) !important;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none !important;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .uni-portal-link:hover {
+      transform: translateY(-1px);
+      opacity: 0.92;
+    }
+    .uni-chapter-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.32rem 0.78rem;
+      border-radius: 9999px;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-size: 0.8rem;
+      font-weight: 700;
+      border: 1.5px solid var(--outline-variant);
+    }
+    .uni-nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.34rem 0.75rem;
+      border-radius: 9999px;
+      background: var(--surface-container);
+      color: var(--on-surface) !important;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-decoration: none !important;
+      border: 1.5px solid var(--outline-variant);
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+    }
+    .uni-nav-btn:hover {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container) !important;
+      transform: translateY(-1px);
+    }
+    .uni-nav-btn.uni-quiz-jump {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container) !important;
+      border-color: var(--tertiary);
+    }
+    .uni-nav-btn.uni-quiz-jump:hover {
+      background: var(--tertiary);
+      color: var(--on-tertiary) !important;
+    }
+
+    /* Unified Quiz Section Polish */
+    #sec-quiz, #sec-6, #quiz {
+      scroll-margin-top: 72px;
+    }
+    #sec-quiz .quiz-card, #sec-6 .quiz-card, #quiz .quiz-card {
+      border: 2px solid var(--outline-variant);
+      border-radius: 1.25rem;
+      background: var(--surface-container-low);
+      box-shadow: var(--uni-shadow-sm);
+    }
+    #sec-quiz .quiz-opt, #sec-6 .quiz-opt, #quiz .quiz-opt,
+    #sec-quiz .quiz-option, #sec-6 .quiz-option, #quiz .quiz-option {
+      border-radius: 0.85rem;
+      transition: transform 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
+    }
+    #sec-quiz .quiz-opt:hover:not(:disabled), #sec-6 .quiz-opt:hover:not(:disabled), #quiz .quiz-opt:hover:not(:disabled),
+    #sec-quiz .quiz-option:hover:not(:disabled), #sec-6 .quiz-option:hover:not(:disabled), #quiz .quiz-option:hover:not(:disabled) {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    /* Unified Footer Navigation */
+    .uni-footer {
+      max-width: 1120px;
+      margin: 3rem auto 2rem;
+      padding: 1.5rem 1.25rem 0;
+      border-top: 2px solid var(--outline-variant);
+    }
+    .uni-footer-nav {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    @media (max-width: 640px) {
+      .uni-footer-nav {
+        grid-template-columns: 1fr;
+      }
+    }
+    .uni-footer-card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      padding: 1rem 1.25rem;
+      border-radius: 1.25rem;
+      background: var(--surface-container-low);
+      border: 2px solid var(--outline-variant);
+      box-shadow: var(--uni-shadow-sm);
+      text-decoration: none !important;
+      color: var(--on-surface) !important;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .uni-footer-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      box-shadow: var(--uni-shadow);
+    }
+    .uni-footer-card.is-next {
+      text-align: right;
+    }
+    .uni-footer-dir {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .uni-footer-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--on-surface);
+    }
+    .uni-footer-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1rem;
+      padding: 1rem 0 0.5rem;
+      font-size: 0.84rem;
+      color: var(--on-surface-variant);
+    }
+    .uni-footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+  </style>
+</head>
+<body>
+  <nav class="uni-topbar" aria-label="情報Ⅰ 学習ポータル 共通ナビゲーション">
+    <div class="uni-topbar-inner">
+      <div class="uni-topbar-left">
+        <a class="uni-portal-link" href="../../index.html">← 情報Ⅰ 学習ポータル</a>
+        <span class="uni-chapter-pill">第4章｜単元 8〜10（通し 38〜40）</span>
+      </div>
+      <div class="uni-topbar-right">
+        <a class="uni-nav-btn" href="lesson-36-37.html" title="36〜37. データベースとデータの活用">← 前の単元</a>
+        <a class="uni-nav-btn" href="lesson-other4.html" title="4章 補足資料｜重要資料 1〜6">次の単元 →</a>
+        <a class="uni-nav-btn uni-quiz-jump" href="#sec-quiz">理解度チェック ↓</a>
+        <a class="uni-nav-btn" href="../../quizzes/quiz-chapter4.html">第4章クイズ →</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page-grid">
+
+    <!-- Header & Hero -->
+    <header class="hero-panel">
+      <div class="badge">情報Ⅰ｜第4章 38-40</div>
+
+      <div>
+        <h1 class="display">データの形式から<em>関係性</em>を読み解く</h1>
+        <p class="lede">
+          高校「情報Ⅰ」第4章「データを活用する」の重要単元（38 データの形式・39 データ分析の流れ・40 2つの事柄の関係）を、図解とインタラクティブな体験ラボでマスターしよう。
+        </p>
+      </div>
+
+      <nav class="nav-strip" aria-label="学習セクションへの移動">
+        <a class="nav-pill" href="#sec-format">1. データの形式</a>
+        <a class="nav-pill" href="#sec-flow">2. データ分析の流れ</a>
+        <a class="nav-pill" href="#sec-scatter">3. 散布図と相関</a>
+        <a class="nav-pill" href="#sec-spurious">4. 疑似相関と因果関係</a>
+        <a class="nav-pill" href="#sec-lab">5. 体験ラボ</a>
+        <a class="nav-pill" href="#sec-quiz">6. 理解度チェック</a>
+      </nav>
+
+      <div class="kpi-row">
+        <div class="kpi-card">
+          <span class="kpi-label">対象単元</span>
+          <span class="kpi-value tabular">38–40</span>
+          <span class="kpi-caption">データ形式・前処理・相関分析</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">疑似相関チェッカー</span>
+          <span class="kpi-value accent tabular" id="hero-checker-score">0 / 5</span>
+          <span class="kpi-caption">第3の要因（潜伏変数）を見抜く</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">理解度チェック</span>
+          <span class="kpi-value tabular" id="hero-quiz-score">0 / 8</span>
+          <span class="kpi-caption">共通テスト・定期考査対策クイズ</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Section 1: 38 データの形式 -->
+    <section id="sec-format" class="lesson-section" aria-labelledby="heading-format">
+      <div class="section-header">
+        <span class="kicker">単元 38｜データの形式</span>
+        <h2 id="heading-format" class="section-title">コンピュータが扱いやすい<em>構造化</em>とデータ形式</h2>
+        <p class="lede">
+          社会にあふれるデータは、整理のされ方によって大きく3つに分かれます。分析やアプリ開発に活用するには、機械が自動で読み取り・集計しやすい形式を選ぶことが重要です。
+        </p>
+      </div>
+
+      <!-- 構造化 vs 半構造化 vs 非構造化 -->
+      <div class="card">
+        <h3 class="subhead">構造化データ・半構造化データ・非構造化データの違い</h3>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">データの種類</th>
+                <th scope="col">特徴・構造</th>
+                <th scope="col">機械での処理・集計</th>
+                <th scope="col">代表例・形式</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>構造化データ</strong></td>
+                <td>行と列からなる表形式など、決まった型（スキーマ）に沿って整理されている。</td>
+                <td><span class="tag tag-positive">そのまま検索・集計しやすい</span></td>
+                <td>CSV、TSV、リレーショナルデータベース（名簿・売上データ）</td>
+              </tr>
+              <tr>
+                <td><strong>半構造化データ</strong></td>
+                <td>厳密な表形式ではないが、タグやキー名などで階層や意味が示されている。</td>
+                <td><span class="tag tag-sky">プログラムで解析・変換しやすい</span></td>
+                <td>JSON、XML、HTML</td>
+              </tr>
+              <tr>
+                <td><strong>非構造化データ</strong></td>
+                <td>決まった枠組みや形式を持たず、人間向けの自由な表現になっている。</td>
+                <td><span class="tag">そのままでは集計困難（AIや前処理が必要）</span></td>
+                <td>テキスト文書、SNS投稿、画像、音声、動画、PDF資料</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- CSV vs JSON インタラクティブ比較 -->
+      <div class="card-grid-asymmetric">
+        <div class="card shadow-sky">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+            <h3 class="subhead">CSV形式とJSON形式を見比べる</h3>
+            <div class="segmented" role="tablist" aria-label="データ形式の切替">
+              <button class="seg-btn" type="button" role="tab" id="tab-csv" aria-selected="true" onclick="switchFormatTab('csv')">CSV形式</button>
+              <button class="seg-btn" type="button" role="tab" id="tab-json" aria-selected="false" onclick="switchFormatTab('json')">JSON形式</button>
+              <button class="seg-btn" type="button" role="tab" id="tab-table" aria-selected="false" onclick="switchFormatTab('table')">表イメージ</button>
+            </div>
+          </div>
+
+          <div id="format-panel-csv">
+            <pre class="code-box"><code>id,name,club,score
+101,佐藤,陸上部,84
+102,鈴木,吹奏楽部,92
+103,高橋,放送部,78</code></pre>
+            <p style="margin-top:var(--space-sm); color:var(--on-surface-variant);">
+              <strong>CSV（Comma-Separated Values）</strong>：各項目をカンマ <code>,</code> で、1件のデータを改行で区切るシンプルなテキスト形式。表計算ソフトで開くのに最適ですが、複雑な階層構造の表現は苦手です。文字コード（UTF-8 / Shift_JIS）の違いによる文字化けにも注意が必要です。
+            </p>
+          </div>
+
+          <div id="format-panel-json" hidden>
+            <pre class="code-box"><code>[
+  { <span class="code-key">"id"</span>: <span class="code-val">101</span>, <span class="code-key">"name"</span>: <span class="code-val">"佐藤"</span>, <span class="code-key">"clubs"</span>: [<span class="code-val">"陸上部"</span>], <span class="code-key">"score"</span>: <span class="code-val">84</span> },
+  { <span class="code-key">"id"</span>: <span class="code-val">102</span>, <span class="code-key">"name"</span>: <span class="code-val">"鈴木"</span>, <span class="code-key">"clubs"</span>: [<span class="code-val">"吹奏楽部"</span>, <span class="code-val">"生徒会"</span>], <span class="code-key">"score"</span>: <span class="code-val">92</span> }
+]</code></pre>
+            <p style="margin-top:var(--space-sm); color:var(--on-surface-variant);">
+              <strong>JSON（JavaScript Object Notation）</strong>：<code>"キー": 値</code> のペアと配列 <code>[ ]</code> を組み合わせ、入れ子（階層構造）を柔軟に表現できる形式。Web APIでのデータ通信やアプリの設定ファイルで標準的に使われます。
+            </p>
+          </div>
+
+          <div id="format-panel-table" hidden>
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col">id</th>
+                    <th scope="col">name</th>
+                    <th scope="col">club</th>
+                    <th scope="col">score</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td class="tabular">101</td><td>佐藤</td><td>陸上部</td><td class="tabular">84</td></tr>
+                  <tr><td class="tabular">102</td><td>鈴木</td><td>吹奏楽部</td><td class="tabular">92</td></tr>
+                  <tr><td class="tabular">103</td><td>高橋</td><td>放送部</td><td class="tabular">78</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p style="margin-top:var(--space-sm); color:var(--on-surface-variant);">
+              1行目が「項目名（ヘッダ）」、2行目以降が「1件ごとのデータ（レコード）」に対応しています。
+            </p>
+          </div>
+        </div>
+
+        <!-- オープンデータ -->
+        <div class="card shadow-grape">
+          <span class="tag">重要キーワード</span>
+          <h3 class="subhead">オープンデータの活用と意義</h3>
+          <p>
+            国や自治体・企業などが保有するデータを、誰もが利用しやすいように公開したものが<strong>オープンデータ</strong>です。
+          </p>
+          <ul class="check-list">
+            <li>
+              <span class="dot-bullet"></span>
+              <span><strong>二次利用可能なルール</strong>：営利・非営利を問わず自由に加工・再配布できるライセンス（CC BYなど）を明記。</span>
+            </li>
+            <li>
+              <span class="dot-bullet sky"></span>
+              <span><strong>機械判読に適した形式</strong>：PDFの画像ではなく、<strong>CSV・JSON・XML</strong>などプログラムで自動処理できる形式で提供。</span>
+            </li>
+            <li>
+              <span class="dot-bullet grape"></span>
+              <span><strong>活用の意義</strong>：行政の透明性向上、防災マップや乗換案内アプリなど官民協働による社会課題解決と新ビジネス創出。</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: 39 データ分析の流れ -->
+    <section id="sec-flow" class="lesson-section" aria-labelledby="heading-flow">
+      <div class="section-header">
+        <span class="kicker">単元 39｜データ分析の流れ</span>
+        <h2 id="heading-flow" class="section-title">前処理とグラフ選びがカギになる<em>データ分析</em></h2>
+        <p class="lede">
+          集めたデータをいきなりグラフにしても正しい結論は出ません。「問い」を立て、データをきれいに整える「前処理」を行い、目的に合ったグラフで可視化します。
+        </p>
+      </div>
+
+      <!-- 5ステップ -->
+      <div class="flow-grid">
+        <div class="step-card">
+          <span class="step-num">STEP 1</span>
+          <h3 class="subhead">問題の明確化</h3>
+          <p>何を解決したいのか、どんな仮説を検証したいのかを具体的に定義する。</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">STEP 2</span>
+          <h3 class="subhead">データの収集</h3>
+          <p>調査・アンケート・センサー計測・オープンデータから必要な項目を集める。</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">STEP 3</span>
+          <h3 class="subhead">前処理</h3>
+          <p>欠損値・外れ値・表記ゆれ・重複を整える（データクレンジング）。</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">STEP 4</span>
+          <h3 class="subhead">可視化と分析</h3>
+          <p>目的に合うグラフを選び、代表値や相関係数を計算して傾向をつかむ。</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">STEP 5</span>
+          <h3 class="subhead">考察と提案</h3>
+          <p>分析結果を根拠に結論や解決策をまとめる。新たな疑問が出たらSTEP 1へ戻る。</p>
+        </div>
+      </div>
+
+      <!-- 前処理のポイント -->
+      <div class="card-grid">
+        <div class="card">
+          <span class="tag">前処理①</span>
+          <h3 class="subhead">欠損値（けっそんち）の扱い</h3>
+          <p>アンケートの無回答や通信エラーなどで値が抜け落ちている状態（空欄・<code>null</code>・<code>NaN</code>）。</p>
+          <div class="well highlight-pink">
+            <strong>主な対処法</strong>
+            <span>・欠損を含む行を除外する<br>・他のデータの<strong>平均値や中央値</strong>などで補完する（データの偏りに注意）</span>
+          </div>
+        </div>
+        <div class="card shadow-sky">
+          <span class="tag tag-sky">前処理②</span>
+          <h3 class="subhead">外れ値（はずれち）の見極め</h3>
+          <p>他のデータと比べて極端に大きい・小さい値。まずは<strong>「入力ミス（異常値）」</strong>か<strong>「本当に起きたレアな値」</strong>かを確認します。</p>
+          <div class="well highlight-sky">
+            <strong>主な対処法</strong>
+            <span>・明らかな入力ミス（例：年齢250歳）は修正または除外<br>・正しい値なら残し、影響を受けにくい<strong>中央値</strong>や<strong>箱ひげ図</strong>で分析</span>
+          </div>
+        </div>
+        <div class="card shadow-grape">
+          <span class="tag">前処理③</span>
+          <h3 class="subhead">表記ゆれと重複の統一</h3>
+          <p>「東京」「東京都」「TOKYO」のように同じ意味なのに表記がバラバラなデータや、二重送信された重複レコード。</p>
+          <div class="well">
+            <strong>主な対処法</strong>
+            <span>・表記ルールを1つに統一（名寄せ）<br>・重複行を検出して削除し、集計の二重カウントを防ぐ</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 目的に応じたグラフ選択 -->
+      <div class="card">
+        <h3 class="subhead">目的に応じた適切なグラフの選び方</h3>
+        <p style="color:var(--on-surface-variant);">定期考査・共通テストでは「調べたい目的に最適なグラフはどれか」がよく問われます。</p>
+
+        <div class="card-grid">
+          <div class="well">
+            <div class="mini-chart-box" aria-hidden="true">
+              <svg width="160" height="90" viewBox="0 0 160 90">
+                <line x1="16" y1="76" x2="144" y2="76" stroke="var(--outline)" stroke-width="2" stroke-linecap="round"/>
+                <rect x="26" y="34" width="20" height="42" rx="6" fill="var(--data-1)"/>
+                <rect x="58" y="18" width="20" height="58" rx="6" fill="var(--data-2)"/>
+                <rect x="90" y="46" width="20" height="30" rx="6" fill="var(--data-3)"/>
+                <rect x="122" y="28" width="20" height="48" rx="6" fill="var(--data-1)"/>
+              </svg>
+            </div>
+            <strong>棒グラフ</strong>
+            <span>項目どうしの<strong>大小の比較</strong>（例：学年別の図書貸出冊数）</span>
+          </div>
+
+          <div class="well">
+            <div class="mini-chart-box" aria-hidden="true">
+              <svg width="160" height="90" viewBox="0 0 160 90">
+                <line x1="16" y1="76" x2="144" y2="76" stroke="var(--outline)" stroke-width="2" stroke-linecap="round"/>
+                <polyline points="22,62 52,48 82,54 112,24 140,18" fill="none" stroke="var(--data-1)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="22" cy="62" r="4.5" fill="var(--data-1)"/>
+                <circle cx="52" cy="48" r="4.5" fill="var(--data-1)"/>
+                <circle cx="82" cy="54" r="4.5" fill="var(--data-1)"/>
+                <circle cx="112" cy="24" r="4.5" fill="var(--data-1)"/>
+                <circle cx="140" cy="18" r="4.5" fill="var(--data-1)"/>
+              </svg>
+            </div>
+            <strong>折れ線グラフ</strong>
+            <span>時間経過による<strong>変化・推移</strong>（例：月別の気温やアクセス数）</span>
+          </div>
+
+          <div class="well">
+            <div class="mini-chart-box" aria-hidden="true">
+              <svg width="160" height="90" viewBox="0 0 160 90">
+                <rect x="20" y="28" width="120" height="28" rx="14" fill="var(--data-3)"/>
+                <rect x="20" y="28" width="76" height="28" rx="14" fill="var(--data-2)"/>
+                <rect x="20" y="28" width="46" height="28" rx="14" fill="var(--data-1)"/>
+              </svg>
+            </div>
+            <strong>円グラフ・帯グラフ</strong>
+            <span>全体に対する<strong>割合・構成比</strong>（例：通学手段の内訳）</span>
+          </div>
+
+          <div class="well">
+            <div class="mini-chart-box" aria-hidden="true">
+              <svg width="160" height="90" viewBox="0 0 160 90">
+                <line x1="16" y1="76" x2="144" y2="76" stroke="var(--outline)" stroke-width="2" stroke-linecap="round"/>
+                <rect x="22" y="56" width="22" height="20" rx="3" fill="var(--data-3)"/>
+                <rect x="45" y="34" width="22" height="42" rx="3" fill="var(--data-3)"/>
+                <rect x="68" y="16" width="22" height="60" rx="3" fill="var(--data-1)"/>
+                <rect x="91" y="30" width="22" height="46" rx="3" fill="var(--data-3)"/>
+                <rect x="114" y="60" width="22" height="16" rx="3" fill="var(--data-3)"/>
+              </svg>
+            </div>
+            <strong>ヒストグラム</strong>
+            <span>連続データの<strong>度数分布・山の形</strong>（例：テストの得点分布）</span>
+          </div>
+
+          <div class="well">
+            <div class="mini-chart-box" aria-hidden="true">
+              <svg width="160" height="90" viewBox="0 0 160 90">
+                <line x1="24" y1="45" x2="136" y2="45" stroke="var(--on-surface)" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="24" y1="35" x2="24" y2="55" stroke="var(--on-surface)" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="136" y1="35" x2="136" y2="55" stroke="var(--on-surface)" stroke-width="2.5" stroke-linecap="round"/>
+                <rect x="52" y="25" width="54" height="40" rx="8" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2.5"/>
+                <line x1="82" y1="25" x2="82" y2="65" stroke="var(--primary)" stroke-width="3.5"/>
+              </svg>
+            </div>
+            <strong>箱ひげ図</strong>
+            <span><strong>四分位数とばらつき</strong>の比較・外れ値の発見（例：クラス間の比較）</span>
+          </div>
+
+          <div class="well">
+            <div class="mini-chart-box" aria-hidden="true">
+              <svg width="160" height="90" viewBox="0 0 160 90">
+                <line x1="18" y1="76" x2="144" y2="76" stroke="var(--outline)" stroke-width="2" stroke-linecap="round"/>
+                <line x1="18" y1="14" x2="18" y2="76" stroke="var(--outline)" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="36" cy="64" r="4.5" fill="var(--data-1)"/>
+                <circle cx="52" cy="54" r="4.5" fill="var(--data-1)"/>
+                <circle cx="68" cy="50" r="4.5" fill="var(--data-1)"/>
+                <circle cx="88" cy="36" r="4.5" fill="var(--data-1)"/>
+                <circle cx="104" cy="32" r="4.5" fill="var(--data-1)"/>
+                <circle cx="126" cy="20" r="4.5" fill="var(--data-1)"/>
+              </svg>
+            </div>
+            <strong>散布図</strong>
+            <span><strong>2つの量的データの関係</strong>（例：勉強時間とテスト点数）</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: 40 散布図と相関 -->
+    <section id="sec-scatter" class="lesson-section" aria-labelledby="heading-scatter">
+      <div class="section-header">
+        <span class="kicker">単元 40｜2つの事柄の関係①</span>
+        <h2 id="heading-scatter" class="section-title">点の散らばりを数値化する<em>散布図と相関係数</em></h2>
+        <p class="lede">
+          2つのデータの関係を視覚的に確かめるのが「散布図」、その直線的な関係の強さと向きを −1 〜 +1 の数値で表したのが「相関係数 <em>r</em>」です。
+        </p>
+      </div>
+
+      <!-- 相関係数スケール -->
+      <div class="card">
+        <h3 class="subhead">相関係数 <em>r</em> の値と意味（−1 ≦ <em>r</em> ≦ +1）</h3>
+        <div class="r-scale-track" aria-hidden="true"></div>
+        <div class="r-scale-labels tabular">
+          <span>-1.0（強い負の相関）</span>
+          <span>0.0（無相関）</span>
+          <span>+1.0（強い正の相関）</span>
+        </div>
+        <div class="table-scroll" style="margin-top:var(--space-sm);">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">|r| の目安</th>
+                <th scope="col">関係の強さ</th>
+                <th scope="col">特徴と注意点</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="tabular"><strong>0.7 〜 1.0</strong></td>
+                <td>強い相関がある</td>
+                <td>点が細い帯状・直線近くに集まる。</td>
+              </tr>
+              <tr>
+                <td class="tabular"><strong>0.4 〜 0.7</strong></td>
+                <td>やや相関がある</td>
+                <td>右上がり（または右下がり）の傾向がはっきり見える。</td>
+              </tr>
+              <tr>
+                <td class="tabular"><strong>0.2 〜 0.4</strong></td>
+                <td>弱い相関がある</td>
+                <td>散らばりは大きいが、わずかな傾きがある。</td>
+              </tr>
+              <tr>
+                <td class="tabular"><strong>0.0 〜 0.2</strong></td>
+                <td>ほとんど相関がない</td>
+                <td>直線的な関係は見られない（※曲線関係が隠れている場合あり）。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 4つの散布図ギャラリー -->
+      <div class="card-grid-2">
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+            <h3 class="subhead">正の相関（r &gt; 0）</h3>
+            <span class="badge tabular">r = +0.88</span>
+          </div>
+          <svg class="scatter-gallery-svg" viewBox="0 0 280 160" aria-label="強い正の相関を示す散布図">
+            <line x1="30" y1="135" x2="260" y2="135" stroke="var(--outline)" stroke-width="2"/>
+            <line x1="30" y1="15" x2="30" y2="135" stroke="var(--outline)" stroke-width="2"/>
+            <line x1="42" y1="122" x2="246" y2="26" stroke="var(--data-2)" stroke-width="2.5" stroke-dasharray="5 5"/>
+            <circle cx="48" cy="120" r="5" fill="var(--data-1)"/>
+            <circle cx="66" cy="108" r="5" fill="var(--data-1)"/>
+            <circle cx="82" cy="112" r="5" fill="var(--data-1)"/>
+            <circle cx="98" cy="92" r="5" fill="var(--data-1)"/>
+            <circle cx="115" cy="84" r="5" fill="var(--data-1)"/>
+            <circle cx="132" cy="88" r="5" fill="var(--data-1)"/>
+            <circle cx="150" cy="68" r="5" fill="var(--data-1)"/>
+            <circle cx="172" cy="60" r="5" fill="var(--data-1)"/>
+            <circle cx="192" cy="54" r="5" fill="var(--data-1)"/>
+            <circle cx="215" cy="40" r="5" fill="var(--data-1)"/>
+            <circle cx="238" cy="30" r="5" fill="var(--data-1)"/>
+            <text x="145" y="153" font-size="11" fill="var(--on-surface-variant)" text-anchor="middle">Xが増えるとYも増える（例：気温と冷たい飲料の売上）</text>
+          </svg>
+        </div>
+
+        <div class="card shadow-grape">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+            <h3 class="subhead">負の相関（r &lt; 0）</h3>
+            <span class="badge tabular">r = -0.86</span>
+          </div>
+          <svg class="scatter-gallery-svg" viewBox="0 0 280 160" aria-label="強い負の相関を示す散布図">
+            <line x1="30" y1="135" x2="260" y2="135" stroke="var(--outline)" stroke-width="2"/>
+            <line x1="30" y1="15" x2="30" y2="135" stroke="var(--outline)" stroke-width="2"/>
+            <line x1="42" y1="28" x2="246" y2="122" stroke="var(--data-1)" stroke-width="2.5" stroke-dasharray="5 5"/>
+            <circle cx="50" cy="32" r="5" fill="var(--data-2)"/>
+            <circle cx="72" cy="42" r="5" fill="var(--data-2)"/>
+            <circle cx="88" cy="55" r="5" fill="var(--data-2)"/>
+            <circle cx="108" cy="50" r="5" fill="var(--data-2)"/>
+            <circle cx="128" cy="70" r="5" fill="var(--data-2)"/>
+            <circle cx="148" cy="78" r="5" fill="var(--data-2)"/>
+            <circle cx="168" cy="92" r="5" fill="var(--data-2)"/>
+            <circle cx="186" cy="90" r="5" fill="var(--data-2)"/>
+            <circle cx="206" cy="106" r="5" fill="var(--data-2)"/>
+            <circle cx="228" cy="116" r="5" fill="var(--data-2)"/>
+            <circle cx="242" cy="120" r="5" fill="var(--data-2)"/>
+            <text x="145" y="153" font-size="11" fill="var(--on-surface-variant)" text-anchor="middle">Xが増えるとYは減る（例：駅からの徒歩時間と家賃）</text>
+          </svg>
+        </div>
+
+        <div class="card shadow-sky">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+            <h3 class="subhead">無相関（r ≈ 0）</h3>
+            <span class="badge tabular">r = +0.04</span>
+          </div>
+          <svg class="scatter-gallery-svg" viewBox="0 0 280 160" aria-label="無相関を示す散布図">
+            <line x1="30" y1="135" x2="260" y2="135" stroke="var(--outline)" stroke-width="2"/>
+            <line x1="30" y1="15" x2="30" y2="135" stroke="var(--outline)" stroke-width="2"/>
+            <circle cx="52" cy="40" r="5" fill="var(--data-3)"/>
+            <circle cx="68" cy="110" r="5" fill="var(--data-3)"/>
+            <circle cx="94" cy="64" r="5" fill="var(--data-3)"/>
+            <circle cx="110" cy="30" r="5" fill="var(--data-3)"/>
+            <circle cx="126" cy="118" r="5" fill="var(--data-3)"/>
+            <circle cx="148" cy="76" r="5" fill="var(--data-3)"/>
+            <circle cx="164" cy="44" r="5" fill="var(--data-3)"/>
+            <circle cx="188" cy="108" r="5" fill="var(--data-3)"/>
+            <circle cx="212" cy="34" r="5" fill="var(--data-3)"/>
+            <circle cx="230" cy="86" r="5" fill="var(--data-3)"/>
+            <circle cx="244" cy="56" r="5" fill="var(--data-3)"/>
+            <text x="145" y="153" font-size="11" fill="var(--on-surface-variant)" text-anchor="middle">点がバラバラ（例：出席番号とテストの点数）</text>
+          </svg>
+        </div>
+
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+            <h3 class="subhead">注意！曲線的な関係（U字型）</h3>
+            <span class="tag tag-error tabular">r = 0.00 でも関係あり</span>
+          </div>
+          <svg class="scatter-gallery-svg" viewBox="0 0 280 160" aria-label="相関係数は0だがU字型の関係がある散布図">
+            <line x1="30" y1="135" x2="260" y2="135" stroke="var(--outline)" stroke-width="2"/>
+            <line x1="30" y1="15" x2="30" y2="135" stroke="var(--outline)" stroke-width="2"/>
+            <circle cx="46" cy="30" r="5" fill="var(--data-4)"/>
+            <circle cx="66" cy="62" r="5" fill="var(--data-4)"/>
+            <circle cx="88" cy="92" r="5" fill="var(--data-4)"/>
+            <circle cx="114" cy="114" r="5" fill="var(--data-4)"/>
+            <circle cx="144" cy="122" r="5" fill="var(--data-4)"/>
+            <circle cx="174" cy="114" r="5" fill="var(--data-4)"/>
+            <circle cx="200" cy="92" r="5" fill="var(--data-4)"/>
+            <circle cx="222" cy="62" r="5" fill="var(--data-4)"/>
+            <circle cx="242" cy="30" r="5" fill="var(--data-4)"/>
+            <text x="145" y="153" font-size="11" fill="var(--on-surface-variant)" text-anchor="middle">相関係数だけで判断せず、必ず散布図を目で確認しよう</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: 40 疑似相関と因果関係 -->
+    <section id="sec-spurious" class="lesson-section" aria-labelledby="heading-spurious">
+      <div class="section-header">
+        <span class="kicker">単元 40｜2つの事柄の関係②（共通テスト最頻出）</span>
+        <h2 id="heading-spurious" class="section-title">見かけの関係にだまされない<em>疑似相関</em>と因果関係</h2>
+        <p class="lede">
+          散布図できれいな正の相関が出ても、「一方が原因で、もう一方が結果である」とは限りません。第3の要因を見抜く力が問われます。
+        </p>
+      </div>
+
+      <div class="card-grid-2">
+        <div class="card shadow-sky">
+          <span class="tag tag-sky">連動しているだけ</span>
+          <h3 class="subhead">相関関係（Correlation）</h3>
+          <p>2つの事柄が「一緒に増える（または減る）」というデータの傾向のこと。どちらが原因かまでは分かりません。</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-positive">原因と結果</span>
+          <h3 class="subhead">因果関係（Causation）</h3>
+          <p>「Xという<strong>原因</strong>によって、Yという<strong>結果</strong>が直接引き起こされる」関係のこと。</p>
+        </div>
+      </div>
+
+      <!-- 疑似相関のメカニズム図解 -->
+      <div class="card shadow-grape">
+        <div class="card-wrapper">
+          <div class="split-inner">
+            <div style="display:flex; flex-direction:column; gap:var(--space-md);">
+              <span class="badge">疑似相関の定番メカニズム</span>
+              <h3 class="subhead">なぜ「アイスの売上」と「水難事故」に相関があるの？</h3>
+              <p>
+                夏にアイスの売上が増えると水難事故の件数も増えるため、両者には強い正の相関が見られます。しかし「アイスを食べると溺れやすくなる」わけではありません。
+              </p>
+              <p>
+                背後に隠れた<strong>第3の要因（潜伏変数／交絡因子）である「気温の高さ」</strong>が、アイスの売上を増やし、同時に海や川で泳ぐ人も増やしているため、見かけ上の相関（<strong>疑似相関</strong>）が生まれています。
+              </p>
+              <div class="well highlight-pink">
+                <strong>もう1つの落とし穴「因果の逆転」</strong>
+                <span>「警察官が多い地域ほど犯罪件数が多い」のは、警察官が犯罪を起こしているからではなく、「犯罪が多い地域に警察官を多く配置している」という逆向きの因果によるものです。</span>
+              </div>
+            </div>
+
+            <div class="mini-chart-box" style="padding:var(--space-md);">
+              <svg width="100%" height="260" viewBox="0 0 360 260" role="img" aria-label="気温という潜伏変数がアイスの売上と水難事故の両方を増やす疑似相関の図解">
+                <!-- Z: 潜伏変数 -->
+                <rect x="90" y="16" width="180" height="58" rx="29" fill="var(--primary)"/>
+                <text x="180" y="40" fill="var(--on-primary)" font-size="12" font-weight="700" text-anchor="middle">第3の要因（潜伏変数）</text>
+                <text x="180" y="60" fill="var(--on-primary)" font-size="15" font-weight="900" text-anchor="middle">Z：気温が高い</text>
+
+                <!-- 矢印 Z -> X, Z -> Y -->
+                <line x1="135" y1="78" x2="88" y2="148" stroke="var(--primary)" stroke-width="3.5" stroke-linecap="round"/>
+                <polygon points="82,156 97,148 85,140" fill="var(--primary)"/>
+                <text x="80" y="114" fill="var(--primary)" font-size="12" font-weight="700" text-anchor="end">因果あり</text>
+
+                <line x1="225" y1="78" x2="272" y2="148" stroke="var(--primary)" stroke-width="3.5" stroke-linecap="round"/>
+                <polygon points="278,156 275,140 263,148" fill="var(--primary)"/>
+                <text x="280" y="114" fill="var(--primary)" font-size="12" font-weight="700" text-anchor="start">因果あり</text>
+
+                <!-- X -->
+                <rect x="12" y="162" width="144" height="58" rx="16" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="2.5"/>
+                <text x="84" y="186" fill="var(--secondary)" font-size="12" font-weight="700" text-anchor="middle">X（原因ではない）</text>
+                <text x="84" y="206" fill="var(--on-surface)" font-size="14" font-weight="800" text-anchor="middle">アイスの売上増</text>
+
+                <!-- Y -->
+                <rect x="204" y="162" width="144" height="58" rx="16" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="2.5"/>
+                <text x="276" y="186" fill="var(--secondary)" font-size="12" font-weight="700" text-anchor="middle">Y（結果ではない）</text>
+                <text x="276" y="206" fill="var(--on-surface)" font-size="14" font-weight="800" text-anchor="middle">水難事故の増加</text>
+
+                <!-- 見かけ上の相関 -->
+                <line x1="160" y1="191" x2="200" y2="191" stroke="var(--outline)" stroke-width="3" stroke-dasharray="4 4"/>
+                <text x="180" y="244" fill="var(--on-surface-variant)" font-size="12" font-weight="700" text-anchor="middle">XとYの間には「見かけ上の相関（疑似相関）」だけが見える</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: 体験ラボ -->
+    <section id="sec-lab" class="lesson-section" aria-labelledby="heading-lab">
+      <div class="section-header">
+        <span class="kicker">体験ラボ｜手を動かして体感する</span>
+        <h2 id="heading-lab" class="section-title">実験して身につける<em>インタラクティブ・ラボ</em></h2>
+        <p class="lede">
+          スライダーを動かして散布図と相関係数の変化を確かめたり、典型的な疑似相関のワナを見抜くトレーニングに挑戦しよう。
+        </p>
+      </div>
+
+      <!-- Lab 1: 散布図＆相関係数スライダーラボ -->
+      <div class="card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+          <div>
+            <span class="badge">体験ラボ 1</span>
+            <h3 class="subhead" style="margin-top:var(--space-xs);">散布図＆相関係数スライダーラボ</h3>
+          </div>
+          <button class="btn btn-soft" type="button" onclick="regenerateScatter()">点の配置を再生成</button>
+        </div>
+
+        <div class="card-grid-asymmetric" style="align-items:center;">
+          <!-- 散布図SVG -->
+          <div class="lab-svg-wrap">
+            <svg id="lab-scatter-svg" class="lab-svg" viewBox="0 0 420 320" role="img" aria-label="相関係数スライダーに連動して変化する散布図"></svg>
+          </div>
+
+          <!-- コントロールと数値 -->
+          <div style="display:flex; flex-direction:column; gap:var(--space-md);">
+            <div class="control-group">
+              <label class="control-label" for="r-slider">目標の相関係数 r を調整（-1.00 〜 +1.00）</label>
+              <div class="slider-row">
+                <input id="r-slider" type="range" min="-1" max="1" step="0.05" value="0.75" oninput="syncFromSlider(this.value)">
+                <input id="r-number" class="num-input" type="number" min="-1" max="1" step="0.05" value="0.75" aria-label="相関係数の数値入力" oninput="syncFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="control-group">
+              <span class="control-label">よく出るパターンをワンクリックで試す</span>
+              <div class="preset-row">
+                <button class="chip-btn" type="button" data-mode="linear" data-r="0.90" onclick="applyScatterPreset(0.90, 'linear', this)">強い正 (+0.90)</button>
+                <button class="chip-btn" type="button" data-mode="linear" data-r="0.55" onclick="applyScatterPreset(0.55, 'linear', this)">やや正 (+0.55)</button>
+                <button class="chip-btn" type="button" data-mode="linear" data-r="0.00" onclick="applyScatterPreset(0.00, 'linear', this)">無相関 (0.00)</button>
+                <button class="chip-btn" type="button" data-mode="linear" data-r="-0.55" onclick="applyScatterPreset(-0.55, 'linear', this)">やや負 (-0.55)</button>
+                <button class="chip-btn" type="button" data-mode="linear" data-r="-0.90" onclick="applyScatterPreset(-0.90, 'linear', this)">強い負 (-0.90)</button>
+                <button class="chip-btn" type="button" data-mode="outlier" data-r="0.00" onclick="applyScatterPreset(0.00, 'outlier', this)">ワナ① 外れ値1個</button>
+                <button class="chip-btn" type="button" data-mode="ushape" data-r="0.00" onclick="applyScatterPreset(0.00, 'ushape', this)">ワナ② U字型</button>
+              </div>
+            </div>
+
+            <div class="kpi-row">
+              <div class="kpi-card">
+                <span class="kpi-label">表示中の実測相関係数 r</span>
+                <span class="kpi-value accent tabular" id="lab-actual-r">+0.75</span>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-label">相関の強さ・判定</span>
+                <span class="subhead" id="lab-r-verdict" style="margin-top:var(--space-xs);">強い正の相関</span>
+              </div>
+            </div>
+
+            <div class="well highlight-pink" id="lab-r-note">
+              <strong>点の並び方を見てみよう</strong>
+              <span id="lab-r-desc">Xが増えるほどYも増える右上がりの帯状に点が並んでいます。</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lab 2: 疑似相関見抜きチェッカー -->
+      <div class="card shadow-grape">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+          <div>
+            <span class="badge">体験ラボ 2</span>
+            <h3 class="subhead" style="margin-top:var(--space-xs);">疑似相関見抜きチェッカー（全5問）</h3>
+          </div>
+          <span class="tag tabular" id="checker-progress-text">クリア：0 / 5 問</span>
+        </div>
+
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="checker-progress-bar"></div>
+        </div>
+
+        <div class="preset-row" id="checker-case-tabs" role="tablist" aria-label="事例の選択"></div>
+
+        <div class="card-wrapper" style="background-color:var(--surface-container); border-radius:var(--rounded); padding:var(--space-lg);">
+          <div class="split-inner">
+            <div style="display:flex; flex-direction:column; gap:var(--space-md);">
+              <span class="tag tag-sky" id="checker-case-badge">CASE 1</span>
+              <h4 class="subhead" id="checker-case-title">アイスクリームの売上 と 熱中症の救急搬送者数</h4>
+              <p id="checker-case-prompt">データを見ると強い正の相関があります。この関係について正しい見抜き方はどれでしょうか？</p>
+              <div class="choice-grid" id="checker-choices"></div>
+              <div class="feedback-box" id="checker-feedback" aria-live="polite">
+                <span class="feedback-title" id="checker-feedback-title"></span>
+                <span id="checker-feedback-body"></span>
+              </div>
+            </div>
+
+            <div class="mini-chart-box" style="background-color:var(--surface-container-low); padding:var(--space-md);">
+              <svg id="checker-diagram-svg" width="100%" height="230" viewBox="0 0 320 230" role="img" aria-label="事例の因果関係と潜伏変数を示す図解"></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: 理解度チェック -->
+    <section id="sec-quiz" class="lesson-section" aria-labelledby="heading-quiz">
+      <div class="section-header">
+        <span class="kicker">理解度チェック｜全8問・即時採点</span>
+        <h2 id="heading-quiz" class="section-title">定期考査・共通テスト対策<em>4択クイズ</em></h2>
+        <p class="lede">
+          選択肢をクリックするとその場で採点と詳しい解説が表示されます。全問正解をめざしてチャレンジしよう！
+        </p>
+      </div>
+
+      <!-- Quiz HUD -->
+      <div class="card shadow-sky">
+        <div class="quiz-hud">
+          <div class="quiz-stats">
+            <div>
+              <span class="kpi-label">現在のスコア</span>
+              <div class="kpi-value accent tabular" id="quiz-score-display">0 / 8</div>
+            </div>
+            <div>
+              <span class="kpi-label">解答済み</span>
+              <div class="kpi-value tabular" id="quiz-answered-display">0 / 8</div>
+            </div>
+            <div>
+              <span class="kpi-label">ランク</span>
+              <div class="subhead" id="quiz-rank-display">チャレンジ中</div>
+            </div>
+          </div>
+          <button class="btn btn-soft" type="button" id="quiz-reset-btn" onclick="resetQuiz(this)">解答をリセット</button>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill pink" id="quiz-progress-bar"></div>
+        </div>
+      </div>
+
+      <!-- Quiz Questions Container -->
+      <div id="quiz-list" style="display:flex; flex-direction:column; gap:var(--space-lg);"></div>
+    </section>
+
+      <footer class="uni-footer" aria-label="単元ナビゲーションと出典">
+    <nav class="uni-footer-nav" aria-label="前後の単元へ移動">
+      <a class="uni-footer-card" href="lesson-36-37.html">
+        <span class="uni-footer-dir">← 前の単元</span>
+        <span class="uni-footer-title">36〜37. データベースとデータの活用</span>
+      </a>
+      <a class="uni-footer-card is-next" href="lesson-other4.html">
+        <span class="uni-footer-dir">次の単元 →</span>
+        <span class="uni-footer-title">4章 補足資料｜重要資料 1〜6</span>
+      </a>
+    </nav>
+    <div class="uni-footer-meta">
+      <div>出典：高等学校『新編 情報Ⅰ』第4章（38 データの形式／39 データ分析の流れ／40 2つの事柄の関係）</div>
+      <div class="uni-footer-actions">
+        <a class="uni-nav-btn" href="../../quizzes/quiz-chapter4.html">第4章クイズ</a>
+        <a class="uni-nav-btn" href="../../index.html">ポータルへ戻る</a>
+        <a class="uni-nav-btn" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑ ページ先頭へ</a>
+      </div>
+    </div>
+  </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================
+    // Application State (persisted via notebookAppApi)
+    // =========================================================
+    const appState = {
+      activeFormatTab: 'csv',
+      scatterTargetR: 0.75,
+      scatterMode: 'linear',
+      scatterSeed: 42,
+      checkerActiveIdx: 0,
+      checkerAnswers: {},
+      quizAnswers: {}
+    };
+
+    async function saveAppState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        // Ignore persistence errors in standalone preview
+      }
+    }
+
+    // =========================================================
+    // Section 1: Format Tab Switcher
+    // =========================================================
+    function switchFormatTab(tab) {
+      appState.activeFormatTab = tab;
+      const tabs = ['csv', 'json', 'table'];
+      tabs.forEach(function (name) {
+        const btn = document.getElementById('tab-' + name);
+        const panel = document.getElementById('format-panel-' + name);
+        const active = name === tab;
+        if (btn) btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        if (panel) panel.hidden = !active;
+      });
+      saveAppState();
+    }
+
+    // =========================================================
+    // Section 5-1: Scatter Plot & Correlation Slider Lab
+    // =========================================================
+    function seededRandom(seed) {
+      let s = seed % 2147483647;
+      if (s <= 0) s += 2147483646;
+      return function () {
+        s = (s * 16807) % 2147483647;
+        return (s - 1) / 2147483646;
+      };
+    }
+
+    function gaussianPair(rng) {
+      const u1 = Math.max(0.0001, rng());
+      const u2 = rng();
+      const mag = Math.sqrt(-2.0 * Math.log(u1));
+      return [
+        mag * Math.cos(2.0 * Math.PI * u2),
+        mag * Math.sin(2.0 * Math.PI * u2)
+      ];
+    }
+
+    function computePearsonR(points) {
+      const n = points.length;
+      if (n < 2) return 0;
+      let sumX = 0;
+      let sumY = 0;
+      for (let i = 0; i < n; i++) {
+        sumX += points[i].x;
+        sumY += points[i].y;
+      }
+      const meanX = sumX / n;
+      const meanY = sumY / n;
+      let num = 0;
+      let denX = 0;
+      let denY = 0;
+      for (let i = 0; i < n; i++) {
+        const dx = points[i].x - meanX;
+        const dy = points[i].y - meanY;
+        num += dx * dy;
+        denX += dx * dx;
+        denY += dy * dy;
+      }
+      const den = Math.sqrt(denX * denY);
+      if (den === 0) return 0;
+      return num / den;
+    }
+
+    function generateScatterPoints(targetR, mode, seed) {
+      const rng = seededRandom(seed);
+      const pts = [];
+
+      if (mode === 'outlier') {
+        for (let i = 0; i < 24; i++) {
+          const x = 10 + rng() * 28;
+          const y = 14 + rng() * 26;
+          pts.push({ x: x, y: y, isOutlier: false });
+        }
+        pts.push({ x: 92, y: 92, isOutlier: true });
+        return pts;
+      }
+
+      if (mode === 'ushape') {
+        for (let i = 0; i < 27; i++) {
+          const t = -1 + (2 * i) / 26;
+          const x = 50 + t * 38;
+          const y = 20 + t * t * 65 + (rng() - 0.5) * 6;
+          pts.push({ x: x, y: Math.max(8, Math.min(92, y)), isOutlier: false });
+        }
+        return pts;
+      }
+
+      const r = Math.max(-0.99, Math.min(0.99, targetR));
+      for (let i = 0; i < 32; i++) {
+        const pair = gaussianPair(rng);
+        const z1 = pair[0];
+        const z2 = pair[1];
+        const yRaw = r * z1 + Math.sqrt(1 - r * r) * z2;
+        const x = 50 + z1 * 16;
+        const y = 50 + yRaw * 16;
+        pts.push({
+          x: Math.max(8, Math.min(92, x)),
+          y: Math.max(8, Math.min(92, y)),
+          isOutlier: false
+        });
+      }
+      return pts;
+    }
+
+    function updatePresetButtons() {
+      const buttons = document.querySelectorAll('#sec-lab .chip-btn');
+      buttons.forEach(function (btn) {
+        const bMode = btn.getAttribute('data-mode');
+        const bR = parseFloat(btn.getAttribute('data-r'));
+        const isMatch = bMode === appState.scatterMode &&
+          (bMode !== 'linear' || Math.abs(bR - appState.scatterTargetR) < 0.01);
+        if (isMatch) {
+          btn.classList.add('active');
+        } else {
+          btn.classList.remove('active');
+        }
+      });
+    }
+
+    function renderScatterLab() {
+      const svg = document.getElementById('lab-scatter-svg');
+      const rTextEl = document.getElementById('lab-actual-r');
+      const verdictEl = document.getElementById('lab-r-verdict');
+      const descEl = document.getElementById('lab-r-desc');
+      if (!svg || !rTextEl || !verdictEl || !descEl) return;
+
+      const pts = generateScatterPoints(appState.scatterTargetR, appState.scatterMode, appState.scatterSeed);
+      const actualR = computePearsonR(pts);
+      const absR = Math.abs(actualR);
+
+      // Update numeric readout
+      const formattedR = (actualR >= 0 ? '+' : '') + actualR.toFixed(2);
+      rTextEl.textContent = formattedR;
+
+      let verdict = '';
+      let desc = '';
+      if (appState.scatterMode === 'outlier') {
+        verdict = '外れ値による見かけの相関！';
+        desc = `左下の24点はほぼ無相関ですが、右上のオレンジ色の外れ値（1点）に引っ張られて r = ${formattedR} と強い正の相関に見えてしまいます。`;
+      } else if (appState.scatterMode === 'ushape') {
+        verdict = '非線形（U字型）の強い関係！';
+        desc = `XとYにはきれいなU字型の関係がありますが、直線的な関係しか測れない相関係数は r = ${formattedR}（ほぼ0）になります。散布図を見る大切さが分かります。`;
+      } else if (absR >= 0.7) {
+        verdict = actualR > 0 ? '強い正の相関' : '強い負の相関';
+        desc = actualR > 0
+          ? `Xが増えるとYも大きく増える傾向があり、点が右上がりの細い帯状に集まっています。`
+          : `Xが増えるほどYは大きく減る傾向があり、点が右下がりの細い帯状に集まっています。`;
+      } else if (absR >= 0.4) {
+        verdict = actualR > 0 ? 'やや正の相関' : 'やや負の相関';
+        desc = actualR > 0
+          ? `多少のばらつきはあるものの、全体として右上がりの傾向が読み取れます。`
+          : `多少のばらつきはあるものの、全体として右下がりの傾向が読み取れます。`;
+      } else if (absR >= 0.2) {
+        verdict = actualR > 0 ? '弱い正の相関' : '弱い負の相関';
+        desc = `点が広く散らばっており、わずかな傾きがある程度の弱い関係です。`;
+      } else {
+        verdict = 'ほとんど相関なし（無相関）';
+        desc = `点が全体に散らばっていて、XとYの間に直線的な関係は見られません。`;
+      }
+      verdictEl.textContent = verdict;
+      descEl.textContent = desc;
+
+      // Build SVG
+      const padL = 44;
+      const padR = 20;
+      const padT = 20;
+      const padB = 38;
+      const plotW = 420 - padL - padR;
+      const plotH = 320 - padT - padB;
+
+      function mapX(val) { return padL + (val / 100) * plotW; }
+      function mapY(val) { return padT + ((100 - val) / 100) * plotH; }
+
+      let html = '';
+      // Dashed gridlines
+      [20, 40, 60, 80].forEach(function (tick) {
+        const yPos = mapY(tick).toFixed(1);
+        const xPos = mapX(tick).toFixed(1);
+        html += `<line x1="${padL}" y1="${yPos}" x2="${420 - padR}" y2="${yPos}" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 4"/>`;
+        html += `<line x1="${xPos}" y1="${padT}" x2="${xPos}" y2="${320 - padB}" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 4"/>`;
+        html += `<text x="${padL - 8}" y="${parseFloat(yPos) + 4}" font-size="11" fill="var(--on-surface-variant)" text-anchor="end">${tick}</text>`;
+        html += `<text x="${xPos}" y="${320 - padB + 16}" font-size="11" fill="var(--on-surface-variant)" text-anchor="middle">${tick}</text>`;
+      });
+
+      // Axes
+      html += `<line x1="${padL}" y1="${320 - padB}" x2="${420 - padR}" y2="${320 - padB}" stroke="var(--outline)" stroke-width="2" stroke-linecap="round"/>`;
+      html += `<line x1="${padL}" y1="${padT}" x2="${padL}" y2="${320 - padB}" stroke="var(--outline)" stroke-width="2" stroke-linecap="round"/>`;
+      html += `<text x="${padL + plotW / 2}" y="312" font-size="12" font-weight="700" fill="var(--on-surface-variant)" text-anchor="middle">変数 X</text>`;
+      html += `<text x="16" y="${padT + plotH / 2}" font-size="12" font-weight="700" fill="var(--on-surface-variant)" text-anchor="middle" transform="rotate(-90 16 ${padT + plotH / 2})">変数 Y</text>`;
+
+      // Regression trend line when |r| >= 0.25 and not ushape
+      if (appState.scatterMode !== 'ushape' && absR >= 0.25) {
+        let sumX = 0, sumY = 0;
+        pts.forEach(function (p) { sumX += p.x; sumY += p.y; });
+        const mx = sumX / pts.length;
+        const my = sumY / pts.length;
+        let num = 0, den = 0;
+        pts.forEach(function (p) {
+          num += (p.x - mx) * (p.y - my);
+          den += (p.x - mx) * (p.x - mx);
+        });
+        const slope = den > 0 ? num / den : 0;
+        const intercept = my - slope * mx;
+        const y1 = Math.max(5, Math.min(95, slope * 10 + intercept));
+        const y2 = Math.max(5, Math.min(95, slope * 90 + intercept));
+        html += `<line x1="${mapX(10).toFixed(1)}" y1="${mapY(y1).toFixed(1)}" x2="${mapX(90).toFixed(1)}" y2="${mapY(y2).toFixed(1)}" stroke="var(--data-2)" stroke-width="2.5" stroke-dasharray="6 5" stroke-linecap="round"/>`;
+      }
+
+      // Data dots
+      pts.forEach(function (p) {
+        const cx = mapX(p.x).toFixed(1);
+        const cy = mapY(p.y).toFixed(1);
+        const fill = p.isOutlier ? 'var(--data-4)' : 'var(--data-1)';
+        const rad = p.isOutlier ? 8 : 5.5;
+        html += `<circle cx="${cx}" cy="${cy}" r="${rad}" fill="${fill}" opacity="0.9"/>`;
+        if (p.isOutlier) {
+          html += `<text x="${parseFloat(cx) - 12}" y="${parseFloat(cy) - 12}" font-size="11" font-weight="700" fill="var(--warning)" text-anchor="end">外れ値</text>`;
+        }
+      });
+
+      svg.innerHTML = html;
+      updatePresetButtons();
+    }
+
+    function syncFromSlider(val) {
+      const num = parseFloat(val);
+      if (isNaN(num)) return;
+      const numInput = document.getElementById('r-number');
+      if (numInput) numInput.value = num.toFixed(2);
+      appState.scatterTargetR = num;
+      appState.scatterMode = 'linear';
+      renderScatterLab();
+      saveAppState();
+    }
+
+    function syncFromNumber(val) {
+      let num = parseFloat(val);
+      if (isNaN(num)) return;
+      num = Math.max(-1, Math.min(1, num));
+      const slider = document.getElementById('r-slider');
+      if (slider) slider.value = num;
+      appState.scatterTargetR = num;
+      appState.scatterMode = 'linear';
+      renderScatterLab();
+      saveAppState();
+    }
+
+    function applyScatterPreset(rVal, mode) {
+      appState.scatterTargetR = rVal;
+      appState.scatterMode = mode;
+      const slider = document.getElementById('r-slider');
+      const numInput = document.getElementById('r-number');
+      if (slider) slider.value = rVal;
+      if (numInput) numInput.value = rVal.toFixed(2);
+      renderScatterLab();
+      saveAppState();
+    }
+
+    function regenerateScatter() {
+      appState.scatterSeed = appState.scatterSeed + 17;
+      renderScatterLab();
+      saveAppState();
+    }
+
+    // =========================================================
+    // Section 5-2: Spurious Correlation Checker
+    // =========================================================
+    const checkerCases = [
+      {
+        id: 'case1',
+        badge: 'CASE 1｜夏のデータ',
+        title: `「アイスクリームの売上」と「熱中症搬送者数」`,
+        xLabel: `アイスの売上`,
+        yLabel: `熱中症搬送者`,
+        zLabel: `気温（猛暑）`,
+        prompt: `グラフにすると強い正の相関があります。この2つの関係について正しい説明はどれでしょう？`,
+        choices: [
+          `アイスを食べると体温が上がり、熱中症になる因果関係がある`,
+          `疑似相関であり、「気温の高さ」という潜伏変数が両方を増やしている`,
+          `熱中症になった人が増えたため、病院でアイスが売れている`
+        ],
+        correctIdx: 1,
+        isDirectCausal: false,
+        explanation: `正解！気温が高い日ほど冷たいアイスが売れ、同時に熱中症になる人も増えます。「気温（暑さ）」という第3の要因（潜伏変数）が引き起こした疑似相関です。`
+      },
+      {
+        id: 'case2',
+        badge: 'CASE 2｜生活と学習',
+        title: `「朝食を毎日食べる割合」と「学力テストの点数」`,
+        xLabel: `朝食の摂取`,
+        yLabel: `テストの点数`,
+        zLabel: `生活リズム・学習環境`,
+        prompt: `調査すると正の相関が見られます。このデータを読むうえで最も注意すべき解釈はどれでしょう？`,
+        choices: [
+          `疑似相関の可能性が高く、背後に「規則正しい生活習慣や家庭のサポート」がある`,
+          `朝食のメニューをパンからごはんに変えるだけで必ず点数が20点上がる`,
+          `テストの点が高いと、翌日から急にお腹が空く因果関係がある`
+        ],
+        correctIdx: 0,
+        isDirectCausal: false,
+        explanation: `正解！「朝食をとる時間がある＝早寝早起きで生活リズムが整っている・家庭の学習環境が整っている」といった潜伏変数が影響している可能性を考慮する必要があります。`
+      },
+      {
+        id: 'case3',
+        badge: 'CASE 3｜子どもの成長',
+        title: `「小学生の靴のサイズ」と「漢字テストの点数」`,
+        xLabel: `靴のサイズ`,
+        yLabel: `漢字テストの点数`,
+        zLabel: `年齢（学年）`,
+        prompt: `全校児童（1〜6年生）で調べると強い正の相関が出ました。背後に潜む第3の要因は？`,
+        choices: [
+          `靴を大きいサイズに買い替えると、漢字を覚えやすくなる`,
+          `「年齢（学年）」が上がるにつれて足も大きくなり、習う漢字も増える`,
+          `漢字をたくさん書くと足の成長ホルモンが増える`
+        ],
+        correctIdx: 1,
+        isDirectCausal: false,
+        explanation: `正解！1年生から6年生まで混ぜて調べると、「年齢（学年）」という潜伏変数によって、靴のサイズも漢字の知識も一緒に増えていくため疑似相関が生じます。`
+      },
+      {
+        id: 'case4',
+        badge: 'CASE 4｜防災データ',
+        title: `「出動した消防車の台数」と「火災の被害額」`,
+        xLabel: `消防車の台数`,
+        yLabel: `火災の被害額`,
+        zLabel: `火災の規模の大きさ`,
+        prompt: `消防車が多く出動するほど被害額が大きいというデータから言える正しい結論は？`,
+        choices: [
+          `消防車が現場で被害を広げているので、出動台数を減らすべきだ`,
+          `「火災の規模が大きい」という要因が、出動台数と被害額の両方を増やしている`,
+          `被害額が大きいので、消防車の値段が高くなっている`
+        ],
+        correctIdx: 1,
+        isDirectCausal: false,
+        explanation: `正解！大規模な火災ほど多くの消防車が出動し、被害額も大きくなります。相関関係だけを見て「消防車を減らそう」とするのは誤った意思決定の典型例です。`
+      },
+      {
+        id: 'case5',
+        badge: 'CASE 5｜見極めテスト',
+        title: `「スマホを充電した時間」と「バッテリー残量（%）」`,
+        xLabel: `充電した時間`,
+        yLabel: `バッテリー残量`,
+        zLabel: `直接の因果関係`,
+        prompt: `これは疑似相関でしょうか、それとも直接の因果関係でしょうか？（満充電前までの範囲）`,
+        choices: [
+          `疑似相関であり、スマホの画面サイズが潜伏変数になっている`,
+          `直接の因果関係であり、充電することで電気が蓄えられ残量が増える`,
+          `逆の因果であり、残量が増えたから充電時間が増えている`
+        ],
+        correctIdx: 1,
+        isDirectCausal: true,
+        explanation: `見抜き成功！何でも疑似相関と決めつけるのではなく、「充電する（原因）→ バッテリー残量が増える（結果）」という直接のメカニズムがあるものは正しい因果関係と判断できます。`
+      }
+    ];
+
+    function renderCheckerDiagram(item, answered, isCorrect) {
+      const svg = document.getElementById('checker-diagram-svg');
+      if (!svg) return;
+
+      const zDisplay = answered ? item.zLabel : '第3の要因（？）';
+      const zFill = answered
+        ? (item.isDirectCausal ? 'var(--surface-container-high)' : 'var(--primary)')
+        : 'var(--secondary)';
+      const zTextColor = answered && item.isDirectCausal ? 'var(--on-surface)' : 'var(--on-primary)';
+
+      let html = '';
+      if (answered && item.isDirectCausal) {
+        // Direct causal arrow X -> Y
+        html += `
+          <rect x="30" y="20" width="260" height="44" rx="22" fill="var(--positive-container)" stroke="var(--positive)" stroke-width="2"/>
+          <text x="160" y="47" fill="var(--positive)" font-size="13" font-weight="800" text-anchor="middle">判定：直接の因果関係（X → Y）</text>
+
+          <rect x="16" y="108" width="118" height="62" rx="14" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="2.5"/>
+          <text x="75" y="132" fill="var(--primary)" font-size="11" font-weight="700" text-anchor="middle">原因 X</text>
+          <text x="75" y="152" fill="var(--on-surface)" font-size="13" font-weight="800" text-anchor="middle">${item.xLabel}</text>
+
+          <line x1="140" y1="139" x2="178" y2="139" stroke="var(--positive)" stroke-width="4" stroke-linecap="round"/>
+          <polygon points="186,139 174,132 174,146" fill="var(--positive)"/>
+
+          <rect x="188" y="108" width="118" height="62" rx="14" fill="var(--surface-container-low)" stroke="var(--positive)" stroke-width="2.5"/>
+          <text x="247" y="132" fill="var(--positive)" font-size="11" font-weight="700" text-anchor="middle">結果 Y</text>
+          <text x="247" y="152" fill="var(--on-surface)" font-size="13" font-weight="800" text-anchor="middle">${item.yLabel}</text>
+        `;
+      } else {
+        // Spurious triangle Z -> X, Z -> Y
+        html += `
+          <rect x="65" y="14" width="190" height="50" rx="25" fill="${zFill}"/>
+          <text x="160" y="34" fill="${zTextColor}" font-size="11" font-weight="700" text-anchor="middle">潜伏変数 Z</text>
+          <text x="160" y="53" fill="${zTextColor}" font-size="13" font-weight="800" text-anchor="middle">${zDisplay}</text>
+
+          <line x1="120" y1="68" x2="82" y2="128" stroke="${answered ? 'var(--primary)' : 'var(--outline-variant)'}" stroke-width="3" stroke-linecap="round"/>
+          <polygon points="77,136 90,128 79,121" fill="${answered ? 'var(--primary)' : 'var(--outline-variant)'}"/>
+
+          <line x1="200" y1="68" x2="238" y2="128" stroke="${answered ? 'var(--primary)' : 'var(--outline-variant)'}" stroke-width="3" stroke-linecap="round"/>
+          <polygon points="243,136 241,121 230,128" fill="${answered ? 'var(--primary)' : 'var(--outline-variant)'}"/>
+
+          <rect x="14" y="140" width="124" height="56" rx="14" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="2"/>
+          <text x="76" y="162" fill="var(--secondary)" font-size="11" font-weight="700" text-anchor="middle">事柄 X</text>
+          <text x="76" y="182" fill="var(--on-surface)" font-size="13" font-weight="800" text-anchor="middle">${item.xLabel}</text>
+
+          <rect x="182" y="140" width="124" height="56" rx="14" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="2"/>
+          <text x="244" y="162" fill="var(--secondary)" font-size="11" font-weight="700" text-anchor="middle">事柄 Y</text>
+          <text x="244" y="182" fill="var(--on-surface)" font-size="13" font-weight="800" text-anchor="middle">${item.yLabel}</text>
+
+          <line x1="142" y1="168" x2="178" y2="168" stroke="var(--outline)" stroke-width="2.5" stroke-dasharray="4 4"/>
+          <text x="160" y="218" fill="var(--on-surface-variant)" font-size="11" font-weight="700" text-anchor="middle">${answered ? '見かけ上の正の相関（疑似相関）' : 'XとYには相関が見える…原因は？'}</text>
+        `;
+      }
+      svg.innerHTML = html;
+    }
+
+    function selectCheckerCase(idx) {
+      appState.checkerActiveIdx = idx;
+      renderChecker();
+      saveAppState();
+    }
+
+    function answerCheckerCase(choiceIdx) {
+      const item = checkerCases[appState.checkerActiveIdx];
+      if (!item) return;
+      appState.checkerAnswers[item.id] = choiceIdx;
+      renderChecker();
+      updateHeroScoreCounters();
+      saveAppState();
+    }
+
+    function renderChecker() {
+      const tabsEl = document.getElementById('checker-case-tabs');
+      const badgeEl = document.getElementById('checker-case-badge');
+      const titleEl = document.getElementById('checker-case-title');
+      const promptEl = document.getElementById('checker-case-prompt');
+      const choicesEl = document.getElementById('checker-choices');
+      const fbBox = document.getElementById('checker-feedback');
+      const fbTitle = document.getElementById('checker-feedback-title');
+      const fbBody = document.getElementById('checker-feedback-body');
+      const progText = document.getElementById('checker-progress-text');
+      const progBar = document.getElementById('checker-progress-bar');
+
+      if (!tabsEl || !choicesEl || !fbBox) return;
+
+      // Render tabs
+      let solvedCount = 0;
+      let tabsHtml = '';
+      checkerCases.forEach(function (c, i) {
+        const userAns = appState.checkerAnswers[c.id];
+        const isDone = userAns === c.correctIdx;
+        if (isDone) solvedCount++;
+        const isActive = i === appState.checkerActiveIdx;
+        tabsHtml += `<button class="chip-btn ${isActive ? 'active' : ''}" type="button" role="tab" aria-selected="${isActive ? 'true' : 'false'}" onclick="selectCheckerCase(${i})">Case ${i + 1}${isDone ? '（済）' : ''}</button>`;
+      });
+      tabsEl.innerHTML = tabsHtml;
+
+      if (progText) progText.textContent = `クリア：${solvedCount} / ${checkerCases.length} 問`;
+      if (progBar) progBar.style.width = `${(solvedCount / checkerCases.length) * 100}%`;
+
+      const current = checkerCases[appState.checkerActiveIdx] || checkerCases[0];
+      if (badgeEl) badgeEl.textContent = current.badge;
+      if (titleEl) titleEl.textContent = current.title;
+      if (promptEl) promptEl.textContent = current.prompt;
+
+      const selected = appState.checkerAnswers[current.id];
+      const hasAnswered = typeof selected === 'number';
+      const isCorrect = hasAnswered && selected === current.correctIdx;
+
+      const keys = ['A', 'B', 'C'];
+      let choicesHtml = '';
+      current.choices.forEach(function (text, i) {
+        let cls = 'choice-btn';
+        if (hasAnswered) {
+          if (i === current.correctIdx) cls += ' correct';
+          else if (i === selected) cls += ' wrong';
+        }
+        choicesHtml += `
+          <button class="${cls}" type="button" onclick="answerCheckerCase(${i})">
+            <span class="choice-key">${keys[i]}</span>
+            <span>${text}</span>
+          </button>`;
+      });
+      choicesEl.innerHTML = choicesHtml;
+
+      if (hasAnswered) {
+        fbBox.className = `feedback-box visible ${isCorrect ? 'ok' : 'ng'}`;
+        if (fbTitle) fbTitle.textContent = isCorrect ? '見抜き成功！' : '惜しい！もう一度考えてみよう';
+        if (fbBody) fbBody.textContent = isCorrect ? current.explanation : 'ヒント：2つの事柄に共通して影響を与える第3の要因や、実際の仕組みがあるかを考えてみよう。';
+      } else {
+        fbBox.className = 'feedback-box';
+      }
+
+      renderCheckerDiagram(current, isCorrect, isCorrect);
+    }
+
+    // =========================================================
+    // Section 6: 理解度チェック（4択クイズ8問）
+    // =========================================================
+    const quizQuestions = [
+      {
+        id: 'q1',
+        unit: '38 データの形式',
+        question: `Web APIの通信などで広く使われ、「キーと値のペア」や配列を用いて階層構造（入れ子）を表現できる半構造化データの形式はどれか。`,
+        choices: [
+          `CSV形式`,
+          `JSON形式`,
+          `JPEG形式`,
+          `PDF形式`
+        ],
+        correctIdx: 1,
+        explanation: `JSON（JavaScript Object Notation）は、{ "key": value } と配列 [ ] で階層構造を柔軟に表現できるテキスト形式です。CSVは単純な表形式（構造化データ）に向いています。`
+      },
+      {
+        id: 'q2',
+        unit: '38 オープンデータ',
+        question: `国や自治体が公開する「オープンデータ」の条件として、最も適切なものはどれか。`,
+        choices: [
+          `改ざんを防ぐため、すべて画像やスキャンしたPDFのみで公開すること`,
+          `営利目的での二次利用は禁止し、個人の閲覧のみ許可すること`,
+          `機械判読に適した形式（CSV・JSONなど）で、二次利用可能なルールのもと無償公開すること`,
+          `利用するには毎回、行政機関へ書面で事前申請を行うこと`
+        ],
+        correctIdx: 2,
+        explanation: `オープンデータは「①営利・非営利を問わず二次利用可能なルール」「②機械判読に適したデータ形式」「③無償公開」の3点を満たすことが重要です。`
+      },
+      {
+        id: 'q3',
+        unit: '39 前処理',
+        question: `アンケートの集計データに、1つだけ明らかな入力ミスと思われる極端な「外れ値（異常値）」が含まれていた。前処理として最も適切な対応はどれか。`,
+        choices: [
+          `データの一部なので、理由を確認せずそのまま平均値の計算に使う`,
+          `元の値や調査記録を確認し、明らかな入力ミスであれば修正または除外する`,
+          `外れ値がある質問項目ごとアンケート全体を破棄する`,
+          `すべて0に書き換えて集計する`
+        ],
+        correctIdx: 1,
+        explanation: `外れ値が見つかったら、まず「入力ミス・計測異常」か「本当に起こった意味のある値」かを確認します。明らかな入力ミスは修正または除外します。`
+      },
+      {
+        id: 'q4',
+        unit: '39 グラフ選択',
+        question: `3つのクラス（A組・B組・C組）の数学テストの点数について、「中央値・四分位数・ばらつきの範囲・外れ値」を並べて比較したい。最も適切なグラフはどれか。`,
+        choices: [
+          `円グラフ`,
+          `折れ線グラフ`,
+          `箱ひげ図`,
+          `帯グラフ`
+        ],
+        correctIdx: 2,
+        explanation: `複数グループのデータ分布（最小値・第1四分位数・中央値・第3四分位数・最大値）と外れ値を並べて比較するには「箱ひげ図」が最適です。`
+      },
+      {
+        id: 'q5',
+        unit: '40 相関係数',
+        question: `2つの量的データXとYの相関係数 r に関する記述として、正しいものはどれか。`,
+        choices: [
+          `相関係数 r は -100 から +100 の間の値をとる`,
+          `相関係数 r が 0 に近ければ、XとYには曲線的な関係も含めて一切の関係がないと言える`,
+          `相関係数 r は -1 から +1 の値をとり、直線的な関係の強さと向きを表す`,
+          `Xの単位を「cm」から「m」に変えると、相関係数 r の値も100分の1になる`
+        ],
+        correctIdx: 2,
+        explanation: `相関係数 r は必ず -1 ≦ r ≦ +1 の範囲をとり、単位を変えても値は変わりません。また r ≈ 0 でもU字型などの曲線的な関係が隠れていることがあります。`
+      },
+      {
+        id: 'q6',
+        unit: '40 散布図',
+        question: `駅からの徒歩分数（X）と1か月の家賃（Y）を調べたところ、「駅から遠くなるほど家賃が下がる」傾向が見られた。このデータの散布図と相関係数 r の組み合わせとして最も自然なものはどれか。`,
+        choices: [
+          `点は右上がりに並び、r = +0.78`,
+          `点は右下がりに並び、r = -0.78`,
+          `点は全体にバラバラに散らばり、r = +0.02`,
+          `点はU字型に並び、r = -0.95`
+        ],
+        correctIdx: 1,
+        explanation: `X（徒歩分数）が増えるとY（家賃）が減る関係は「負の相関」です。散布図の点は右下がりに並び、相関係数 r は負の値（-0.78）をとります。`
+      },
+      {
+        id: 'q7',
+        unit: '40 疑似相関',
+        question: `全国の市区町村のデータで「アイスクリームの年間購入額」と「水難事故の件数」に強い正の相関が見られた。この現象の説明として最も適切なものはどれか。`,
+        choices: [
+          `アイスの購入額と水難事故は、互いに影響し合う強い因果関係にある`,
+          `「気温（暑さ）」という潜伏変数が両方に影響しているため生じた疑似相関である`,
+          `サンプル数が多すぎるために生じた外れ値の影響である`,
+          `相関係数の計算ミスであり、負の相関になるはずである`
+        ],
+        correctIdx: 1,
+        explanation: `直接の因果関係がない2つの変数の背後に、両方に影響を与える第3の要因（潜伏変数：気温）が存在して相関があるように見える現象を「疑似相関」と呼びます。`
+      },
+      {
+        id: 'q8',
+        unit: '40 批判的思考',
+        question: `「学習アプリの利用時間が長い生徒ほど定期テストの点数が高い（r = +0.68）」という調査結果だけを見て、直ちに「このアプリを使えば誰でも必ず点数が上がる」と結論づけるべきでない理由はどれか。`,
+        choices: [
+          `相関係数 0.68 は負の相関を意味するから`,
+          `「もともと勉強意欲が高い生徒ほどアプリもよく使い、テストの点数も高い」という潜伏変数の可能性があるから`,
+          `テストの点数は構造化データではないから`,
+          `散布図に描けるデータの個数は30個までと決まっているから`
+        ],
+        correctIdx: 1,
+        explanation: `相関関係（r = +0.68）があっても、すぐに「アプリ→高得点」の因果関係とは断定できません。「学習意欲」などの潜伏変数や、ほかの学習時間の影響を検証する必要があります。`
+      }
+    ];
+
+    function answerQuiz(qId, choiceIdx) {
+      appState.quizAnswers[qId] = choiceIdx;
+      renderQuiz();
+      updateHeroScoreCounters();
+      saveAppState();
+    }
+
+    function resetQuiz(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = 'もう一度押すとリセット';
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.textContent = '解答をリセット';
+      }
+      appState.quizAnswers = {};
+      renderQuiz();
+      updateHeroScoreCounters();
+      saveAppState();
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-list');
+      const scoreEl = document.getElementById('quiz-score-display');
+      const answeredEl = document.getElementById('quiz-answered-display');
+      const rankEl = document.getElementById('quiz-rank-display');
+      const barEl = document.getElementById('quiz-progress-bar');
+      if (!container) return;
+
+      let correctCount = 0;
+      let answeredCount = 0;
+      const keys = ['A', 'B', 'C', 'D'];
+
+      let html = '';
+      quizQuestions.forEach(function (q, idx) {
+        const userChoice = appState.quizAnswers[q.id];
+        const hasAns = typeof userChoice === 'number';
+        const isCorrect = hasAns && userChoice === q.correctIdx;
+        if (hasAns) answeredCount++;
+        if (isCorrect) correctCount++;
+
+        let choicesHtml = '';
+        q.choices.forEach(function (choiceText, cIdx) {
+          let cls = 'choice-btn';
+          if (hasAns) {
+            if (cIdx === q.correctIdx) cls += ' correct';
+            else if (cIdx === userChoice) cls += ' wrong';
+          }
+          choicesHtml += `
+            <button class="${cls}" type="button" ${hasAns ? 'disabled' : ''} onclick="answerQuiz('${q.id}', ${cIdx})">
+              <span class="choice-key">${keys[cIdx]}</span>
+              <span>${choiceText}</span>
+            </button>`;
+        });
+
+        html += `
+          <article class="card ${idx % 3 === 1 ? 'shadow-sky' : idx % 3 === 2 ? 'shadow-grape' : ''}">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+              <span class="badge">Q${idx + 1}｜${q.unit}</span>
+              ${hasAns ? (isCorrect ? '<span class="tag tag-positive">正解！</span>' : '<span class="tag tag-error">不正解</span>') : ''}
+            </div>
+            <h3 class="subhead">${q.question}</h3>
+            <div class="choice-grid">${choicesHtml}</div>
+            <div class="feedback-box ${hasAns ? (isCorrect ? 'visible ok' : 'visible ng') : ''}" aria-live="polite">
+              <span class="feedback-title">${isCorrect ? '正解！' : `正解は「${keys[q.correctIdx]}」です`}</span>
+              <span>${q.explanation}</span>
+            </div>
+          </article>`;
+      });
+
+      container.innerHTML = html;
+
+      if (scoreEl) scoreEl.textContent = `${correctCount} / ${quizQuestions.length}`;
+      if (answeredEl) answeredEl.textContent = `${answeredCount} / ${quizQuestions.length}`;
+      if (barEl) barEl.style.width = `${(answeredCount / quizQuestions.length) * 100}%`;
+
+      if (rankEl) {
+        if (answeredCount < quizQuestions.length) {
+          rankEl.textContent = `解答中（残り${quizQuestions.length - answeredCount}問）`;
+        } else if (correctCount === quizQuestions.length) {
+          rankEl.textContent = 'パーフェクト！（情報Ⅰマスター）';
+        } else if (correctCount >= 6) {
+          rankEl.textContent = '合格レベル！よく理解できています';
+        } else {
+          rankEl.textContent = '復習のチャンス！解説を見直そう';
+        }
+      }
+    }
+
+    function updateHeroScoreCounters() {
+      const heroChecker = document.getElementById('hero-checker-score');
+      const heroQuiz = document.getElementById('hero-quiz-score');
+
+      if (heroChecker) {
+        let cSolved = 0;
+        checkerCases.forEach(function (c) {
+          if (appState.checkerAnswers[c.id] === c.correctIdx) cSolved++;
+        });
+        heroChecker.textContent = `${cSolved} / ${checkerCases.length}`;
+      }
+
+      if (heroQuiz) {
+        let qSolved = 0;
+        quizQuestions.forEach(function (q) {
+          if (appState.quizAnswers[q.id] === q.correctIdx) qSolved++;
+        });
+        heroQuiz.textContent = `${qSolved} / ${quizQuestions.length}`;
+      }
+    }
+
+    // =========================================================
+    // Initialize App & Load Persisted State
+    // =========================================================
+    function restoreState(saved) {
+      if (!saved || typeof saved !== 'object') return;
+      if (saved.activeFormatTab) appState.activeFormatTab = saved.activeFormatTab;
+      if (typeof saved.scatterTargetR === 'number') appState.scatterTargetR = saved.scatterTargetR;
+      if (saved.scatterMode) appState.scatterMode = saved.scatterMode;
+      if (typeof saved.scatterSeed === 'number') appState.scatterSeed = saved.scatterSeed;
+      if (typeof saved.checkerActiveIdx === 'number') appState.checkerActiveIdx = saved.checkerActiveIdx;
+      if (saved.checkerAnswers && typeof saved.checkerAnswers === 'object') appState.checkerAnswers = saved.checkerAnswers;
+      if (saved.quizAnswers && typeof saved.quizAnswers === 'object') appState.quizAnswers = saved.quizAnswers;
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved) restoreState(saved);
+        }
+      } catch (err) {
+        // Proceed with defaults
+      }
+
+      // Sync UI controls from state
+      switchFormatTab(appState.activeFormatTab);
+      const slider = document.getElementById('r-slider');
+      const numInput = document.getElementById('r-number');
+      if (slider) slider.value = appState.scatterTargetR;
+      if (numInput) numInput.value = Number(appState.scatterTargetR).toFixed(2);
+
+      renderScatterLab();
+      renderChecker();
+      renderQuiz();
+      updateHeroScoreCounters();
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+          window.notebookAppApi.notifyAppReady();
+        }
+      } catch (err) {
+        // Ignore outside sandbox
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

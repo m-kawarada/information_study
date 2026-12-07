@@ -1,0 +1,2904 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="narrative">
+<meta name="design-style" content="showroom">
+<title>情報Ⅰ｜第4章 35 情報セキュリティ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+<style>
+:root {
+  color-scheme: light;
+
+  /* 1. Showroom style tokens */
+  --background: #fbfbfd;
+  --surface-container-low: #f5f5f7;
+  --surface-container: #e8e8ed;
+  --surface-container-high: #dcdce1;
+
+  --on-surface: #1d1d1f;
+  --on-surface-variant: #5c5c61;
+
+  --outline: #d2d2d7;
+  --outline-variant: #e5e5ea;
+
+  --primary: #006bd6;
+  --primary-hover: #0055ad;
+  --on-primary: #ffffff;
+  --primary-container: #e8f1fd;
+  --on-primary-container: #0050a3;
+  --secondary: #bf4800;
+  --tertiary: #1d1d1f;
+  --error: #d70015;
+  --on-error: #ffffff;
+
+  --data-1: #006bd6;
+  --data-2: #bf4800;
+  --data-3: #248a3d;
+  --data-4: #8944ab;
+  --data-context: #aeaeb2;
+
+  /* Fonts (Japanese primary + Showroom families + monospace for keys/hashes) */
+  --font-headline: 'Noto Sans JP', 'Inter Tight', sans-serif;
+  --font-body: 'Noto Sans JP', 'Inter', sans-serif;
+  --font-label: 'Noto Sans JP', 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Shape */
+  --rounded: 9999px;
+  --rounded-md: 0.75rem;
+  --rounded-lg: 1.25rem;
+  --rounded-full: 9999px;
+
+  /* Style effects */
+  --headline-tracking: -0.02em;
+  --figure-tracking: -0.025em;
+  --tile-shadow-hover: 0 8px 28px rgb(0 0 0 / 0.08);
+  --shadow-focus: 0 0 0 3px rgb(0 107 214 / 0.25);
+  --chevron: " \203A";
+
+  /* 3. Shared semantic & container tokens */
+  --positive: #248a3d;
+  --positive-container: #e8f5ec;
+  --on-positive-container: #165c28;
+  --warning: #bf4800;
+  --warning-container: #fdf0e8;
+  --on-warning-container: #8f3500;
+  --error-container: #fdebec;
+  --on-error-container: #a80010;
+  --purple-container: #f4ecf8;
+  --on-purple-container: #632b82;
+
+  --focus: var(--primary);
+
+  /* Type scale (Narrative) */
+  --display-size: clamp(2.25rem, 1.4rem + 3.2vw, 3.75rem);
+  --headline-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.375rem);
+  --subhead-size: clamp(1.125rem, 1.05rem + 0.45vw, 1.375rem);
+  --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+  --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+  /* Spacing scale (4pt base) */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 5.5rem;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+}
+
+/* Base reset */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background-color: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+header { position: static !important; }
+button, input, select, textarea { font-family: inherit; }
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding-inline: var(--space-lg);
+}
+.container * { min-width: 0; }
+
+/* Navigation & Hero Header */
+.site-header {
+  background-color: var(--background);
+  padding-top: var(--space-lg);
+  padding-bottom: var(--space-xl);
+  border-bottom: 1px solid var(--outline-variant);
+}
+
+.top-nav-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  margin-bottom: var(--space-xl);
+}
+
+.course-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  background-color: var(--primary-container);
+  color: var(--on-primary-container);
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--rounded-full);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 700;
+}
+
+.nav-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.nav-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--rounded-full);
+  background-color: var(--surface-container-low);
+  color: var(--on-surface);
+  text-decoration: none;
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+}
+.nav-pill:hover {
+  background-color: var(--primary-container);
+  color: var(--on-primary-container);
+}
+
+/* Showroom Treatment 1: Centered headline stack */
+.headline-stack {
+  text-align: center;
+  padding-block: var(--space-lg) var(--space-md);
+}
+.headline-stack.section-head {
+  padding-block: 0 var(--space-xl);
+}
+.eyebrow {
+  display: inline-block;
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 700;
+  color: var(--secondary);
+  margin-bottom: var(--space-sm);
+}
+.headline-stack h1 {
+  font-family: var(--font-headline);
+  font-weight: 800;
+  font-size: var(--display-size);
+  letter-spacing: var(--headline-tracking);
+  line-height: 1.1;
+  color: var(--on-surface);
+  margin: 0;
+}
+.headline-stack h2 {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: var(--headline-size);
+  letter-spacing: var(--headline-tracking);
+  line-height: 1.15;
+  color: var(--on-surface);
+  margin: 0;
+}
+.headline-stack .lede {
+  color: var(--on-surface-variant);
+  max-width: 56ch;
+  margin: var(--space-md) auto 0;
+  font-size: clamp(1rem, 0.96rem + 0.25vw, 1.125rem);
+  line-height: 1.65;
+}
+
+.hero-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: var(--space-md);
+  margin-top: var(--space-xl);
+}
+
+/* Showroom Treatment 4: Tonal section bands */
+.band {
+  padding-block: var(--space-2xl);
+  background-color: var(--background);
+}
+.band.alt {
+  background-color: var(--surface-container-low);
+}
+
+/* Showroom Treatment 2: Borderless rounded tiles */
+.tile {
+  background-color: var(--surface-container-low);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-xl) var(--space-lg);
+  border: 0;
+  transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+}
+.band.alt .tile {
+  background-color: var(--background);
+}
+.tile.interactive:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--tile-shadow-hover);
+}
+.tile.figure {
+  text-align: center;
+  padding: var(--space-lg);
+}
+.tile.figure .label {
+  color: var(--on-surface-variant);
+  font-size: var(--label-size);
+  font-weight: 600;
+  margin-bottom: var(--space-xs);
+}
+.tile.figure .value {
+  font-family: var(--font-headline);
+  font-weight: 800;
+  font-size: clamp(1.375rem, 1.2rem + 0.7vw, 1.875rem);
+  letter-spacing: var(--figure-tracking);
+  line-height: 1.15;
+  color: var(--on-surface);
+  font-variant-numeric: tabular-nums;
+}
+.tile.figure .caption {
+  color: var(--on-surface-variant);
+  font-size: var(--label-size);
+  font-weight: 500;
+  margin-top: var(--space-xs);
+}
+
+/* Grids */
+.card-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+  gap: var(--space-lg);
+}
+.card-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr));
+  gap: var(--space-lg);
+}
+.card-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+  gap: var(--space-md);
+}
+
+/* Typography inside tiles */
+.tile h3 {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: var(--subhead-size);
+  margin: 0 0 var(--space-sm) 0;
+  color: var(--on-surface);
+  line-height: 1.25;
+}
+.tile p {
+  margin: 0 0 var(--space-md) 0;
+  color: var(--on-surface);
+  max-width: 65ch;
+}
+.tile p:last-child { margin-bottom: 0; }
+.muted-text { color: var(--on-surface-variant); }
+
+/* Chips & Badges */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--rounded-full);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  line-height: 1.3;
+  background-color: var(--primary-container);
+  color: var(--on-primary-container);
+}
+.chip.positive {
+  background-color: var(--positive-container);
+  color: var(--on-positive-container);
+}
+.chip.warning {
+  background-color: var(--warning-container);
+  color: var(--on-warning-container);
+}
+.chip.error {
+  background-color: var(--error-container);
+  color: var(--on-error-container);
+}
+.chip.purple {
+  background-color: var(--purple-container);
+  color: var(--on-purple-container);
+}
+
+.icon-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--rounded-full);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--space-md);
+}
+.icon-badge.blue { background-color: var(--primary-container); color: var(--on-primary-container); }
+.icon-badge.green { background-color: var(--positive-container); color: var(--on-positive-container); }
+.icon-badge.orange { background-color: var(--warning-container); color: var(--on-warning-container); }
+.icon-badge.purple { background-color: var(--purple-container); color: var(--on-purple-container); }
+.icon-badge.red { background-color: var(--error-container); color: var(--on-error-container); }
+
+/* Buttons (Showroom Treatment 3: Pills) */
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-lg);
+  border-radius: var(--rounded);
+  font-family: var(--font-label);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  border: 0;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+}
+.btn:active { transform: scale(0.98); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-primary {
+  background-color: var(--primary);
+  color: var(--on-primary);
+}
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--primary-hover);
+}
+.btn-secondary {
+  background-color: var(--surface-container);
+  color: var(--on-surface);
+}
+.btn-secondary:hover:not(:disabled) {
+  background-color: var(--surface-container-high);
+}
+.btn-warning {
+  background-color: var(--warning-container);
+  color: var(--on-warning-container);
+}
+.btn-warning:hover:not(:disabled) {
+  background-color: var(--warning);
+  color: var(--on-primary);
+}
+.btn-error {
+  background-color: var(--error-container);
+  color: var(--on-error-container);
+}
+.btn-error:hover:not(:disabled) {
+  background-color: var(--error);
+  color: var(--on-error);
+}
+.btn-pill-choice {
+  background-color: var(--surface-container-low);
+  color: var(--on-surface);
+  border: 1px solid var(--outline);
+}
+.band.alt .btn-pill-choice {
+  background-color: var(--background);
+}
+.btn-pill-choice[aria-pressed="true"],
+.btn-pill-choice.active {
+  background-color: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+
+/* Segmented Controls */
+.segmented {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  padding: var(--space-xs);
+  border-radius: var(--rounded-full);
+  background-color: var(--surface-container);
+}
+.seg-btn {
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-lg);
+  border-radius: var(--rounded-full);
+  border: 0;
+  background-color: transparent;
+  color: var(--on-surface);
+  font-family: var(--font-label);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+}
+.seg-btn[aria-pressed="true"] {
+  background-color: var(--background);
+  color: var(--primary);
+  box-shadow: var(--tile-shadow-hover);
+}
+
+/* Inputs & Labels */
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-md);
+}
+.field-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  color: var(--on-surface);
+}
+.text-input, .select-input, .textarea-input {
+  width: 100%;
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-md);
+  background-color: var(--background);
+  color: var(--on-surface);
+  border: 1px solid var(--outline);
+  border-radius: var(--rounded-md);
+  font-size: 0.9375rem;
+  transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+}
+.select-input {
+  padding-right: var(--space-xl);
+}
+.text-input:focus, .select-input:focus, .textarea-input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: var(--shadow-focus);
+}
+.mono-box {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  line-height: 1.5;
+  background-color: var(--surface-container-low);
+  color: var(--on-surface);
+  padding: var(--space-md);
+  border-radius: var(--rounded-md);
+  word-break: break-all;
+  overflow-wrap: anywhere;
+}
+.band.alt .mono-box {
+  background-color: var(--surface-container-low);
+}
+
+/* Lists inside tiles */
+.clean-list {
+  margin: var(--space-sm) 0 0 0;
+  padding-left: var(--space-lg);
+}
+.clean-list li {
+  margin-bottom: var(--space-xs);
+}
+
+/* Detail / Example sub-blocks */
+.example-box {
+  margin-top: var(--space-md);
+  padding: var(--space-md);
+  border-radius: var(--rounded-md);
+  background-color: var(--background);
+  font-size: 0.9375rem;
+}
+.band.alt .example-box {
+  background-color: var(--surface-container-low);
+}
+
+/* Tables (Showroom style: no vertical lines, hairline rows) */
+.table-wrap {
+  overflow-x: auto;
+  margin-top: var(--space-lg);
+}
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.9375rem;
+}
+.data-table th {
+  color: var(--on-surface-variant);
+  font-weight: 600;
+  font-size: var(--label-size);
+  padding: var(--space-md) var(--space-md);
+  border-bottom: 1px solid var(--outline);
+}
+.data-table td {
+  padding: var(--space-md) var(--space-md);
+  border-bottom: 1px solid var(--outline-variant);
+  vertical-align: top;
+  font-variant-numeric: tabular-nums;
+}
+.data-table tr:last-child td { border-bottom: 0; }
+
+/* Section spacing helpers */
+.mt-xs { margin-top: var(--space-xs); }
+.mt-md { margin-top: var(--space-md); }
+.mt-lg { margin-top: var(--space-lg); }
+.mt-xl { margin-top: var(--space-xl); }
+.mb-xs { margin-bottom: var(--space-xs); }
+.mb-md { margin-bottom: var(--space-md); }
+.mb-lg { margin-bottom: var(--space-lg); }
+
+/* Flow steps */
+.flow-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+  gap: var(--space-md);
+  margin-top: var(--space-lg);
+}
+.step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--rounded-full);
+  background-color: var(--primary);
+  color: var(--on-primary);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  margin-bottom: var(--space-sm);
+}
+
+/* Lab Pipeline */
+.lab-shell {
+  margin-top: var(--space-lg);
+}
+.lab-header-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+.lab-pipeline {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: var(--space-lg);
+  align-items: start;
+}
+.lab-stage {
+  background-color: var(--background);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+.stage-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 700;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--rounded-full);
+  width: fit-content;
+}
+.stage-badge.sender { background-color: var(--primary-container); color: var(--on-primary-container); }
+.stage-badge.network { background-color: var(--warning-container); color: var(--on-warning-container); }
+.stage-badge.receiver { background-color: var(--positive-container); color: var(--on-positive-container); }
+
+.status-banner {
+  padding: var(--space-md);
+  border-radius: var(--rounded-md);
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+.status-banner.neutral { background-color: var(--surface-container-low); color: var(--on-surface); }
+.status-banner.info { background-color: var(--primary-container); color: var(--on-primary-container); }
+.status-banner.success { background-color: var(--positive-container); color: var(--on-positive-container); }
+.status-banner.warning { background-color: var(--warning-container); color: var(--on-warning-container); }
+.status-banner.error { background-color: var(--error-container); color: var(--on-error-container); }
+
+/* MFA interactive checkboxes */
+.mfa-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: var(--space-md);
+  margin-top: var(--space-md);
+}
+.mfa-option {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--rounded-md);
+  background-color: var(--surface-container-low);
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+.mfa-option:hover {
+  background-color: var(--primary-container);
+}
+.mfa-option input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+/* Quiz Section */
+.quiz-progress-bar {
+  width: 100%;
+  height: 10px;
+  border-radius: var(--rounded-full);
+  background-color: var(--surface-container);
+  overflow: hidden;
+  margin-top: var(--space-sm);
+}
+.quiz-progress-fill {
+  height: 100%;
+  width: 0%;
+  background-color: var(--primary);
+  border-radius: var(--rounded-full);
+  transition: width var(--dur-long) var(--ease-out);
+}
+.quiz-list {
+  display: grid;
+  gap: var(--space-lg);
+  margin-top: var(--space-xl);
+}
+.quiz-card {
+  background-color: var(--surface-container-low);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-xl) var(--space-lg);
+}
+.quiz-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+.quiz-opt-btn {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  text-align: left;
+  min-height: 48px;
+  padding: var(--space-md);
+  border-radius: var(--rounded-md);
+  border: 1px solid var(--outline);
+  background-color: var(--background);
+  color: var(--on-surface);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+.quiz-opt-btn:hover:not(:disabled) {
+  background-color: var(--primary-container);
+  border-color: var(--primary);
+}
+.quiz-opt-btn:disabled {
+  cursor: default;
+}
+.quiz-opt-btn.correct {
+  background-color: var(--positive-container);
+  border-color: var(--positive);
+  color: var(--on-positive-container);
+  font-weight: 700;
+}
+.quiz-opt-btn.wrong {
+  background-color: var(--error-container);
+  border-color: var(--error);
+  color: var(--on-error-container);
+}
+.quiz-opt-btn.dimmed {
+  opacity: 0.65;
+}
+.quiz-feedback {
+  margin-top: var(--space-md);
+  padding: var(--space-md);
+  border-radius: var(--rounded-md);
+  font-size: 0.9375rem;
+}
+.quiz-feedback.correct {
+  background-color: var(--positive-container);
+  color: var(--on-positive-container);
+}
+.quiz-feedback.wrong {
+  background-color: var(--error-container);
+  color: var(--on-error-container);
+}
+
+/* Inline controls alignment */
+.inline-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--space-md);
+}
+.inline-controls .field-group {
+  margin-bottom: 0;
+  flex: 1 1 200px;
+}
+
+/* Diagram wrapper */
+.svg-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin-top: var(--space-md);
+}
+.diagram-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Container query for interactive cards */
+.card-wrapper { container-type: inline-size; }
+@container (min-width: 520px) {
+  .split-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--space-lg);
+    align-items: start;
+  }
+}
+@container (max-width: 519px) {
+  .split-inner {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-md);
+  }
+}
+
+/* Lab checklist */
+.checklist-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+.check-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--rounded-full);
+  font-size: var(--label-size);
+  font-weight: 600;
+  background-color: var(--surface-container);
+  color: var(--on-surface);
+}
+.check-item.done {
+  background-color: var(--positive-container);
+  color: var(--on-positive-container);
+}
+
+/* Footer */
+.site-footer {
+  background-color: var(--surface-container-low);
+  padding-block: var(--space-xl);
+  border-top: 1px solid var(--outline-variant);
+  text-align: center;
+  color: var(--on-surface-variant);
+  font-size: var(--label-size);
+}
+
+@media (max-width: 640px) {
+  .container { padding-inline: var(--space-md); }
+  .tile { padding: var(--space-lg) var(--space-md); }
+  .band { padding-block: var(--space-xl); }
+  .top-nav-row { flex-direction: column; align-items: flex-start; }
+  .nav-pills { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+    /* ===== Unified Chapter 4 Theme (Amber-Orange), Header, Footer & Quiz UI ===== */
+    :root {
+      --background: #fffaf2;
+      --surface-container-low: #ffffff;
+      --surface-container: #fdf1e0;
+      --surface-container-high: #fae5c8;
+      --on-surface: #2f1d0e;
+      --on-surface-variant: #694d34;
+      --outline: #a68262;
+      --outline-variant: #ecd1b0;
+      --primary: #c25900;
+      --on-primary: #ffffff;
+      --primary-container: #ffe3c2;
+      --on-primary-container: #5c2700;
+      --secondary: #9a3412;
+      --on-secondary: #ffffff;
+      --secondary-container: #fde2d8;
+      --on-secondary-container: #4d1706;
+      --tertiary: #0f766e;
+      --on-tertiary: #ffffff;
+      --tertiary-container: #d4f4ef;
+      --on-tertiary-container: #073b37;
+      --focus: #c25900;
+      --uni-shadow: 0 6px 20px rgb(194 89 0 / 0.14);
+      --uni-shadow-sm: 0 3px 12px rgb(194 89 0 / 0.10);
+    }
+
+    body {
+      background-color: var(--background) !important;
+      color: var(--on-surface);
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    code, pre, .code-block, .inline-code, svg text {
+      font-variant-ligatures: none;
+      font-feature-settings: "liga" 0, "calt" 0;
+    }
+
+    h1, h2, h3, .display, .section-title, .card-title, .quiz-q {
+      text-wrap: pretty;
+      overflow-wrap: anywhere;
+    }
+
+    /* Unified Sticky Top Portal Bar */
+    .uni-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      background: color-mix(in srgb, var(--surface-container-low) 92%, transparent);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--outline-variant);
+      box-shadow: var(--uni-shadow-sm);
+    }
+    .uni-topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.55rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem 0.75rem;
+    }
+    .uni-topbar-left,
+    .uni-topbar-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .uni-portal-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.38rem 0.85rem;
+      border-radius: 9999px;
+      background: var(--primary);
+      color: var(--on-primary) !important;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none !important;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .uni-portal-link:hover {
+      transform: translateY(-1px);
+      opacity: 0.92;
+    }
+    .uni-chapter-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.32rem 0.78rem;
+      border-radius: 9999px;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-size: 0.8rem;
+      font-weight: 700;
+      border: 1.5px solid var(--outline-variant);
+    }
+    .uni-nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.34rem 0.75rem;
+      border-radius: 9999px;
+      background: var(--surface-container);
+      color: var(--on-surface) !important;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-decoration: none !important;
+      border: 1.5px solid var(--outline-variant);
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+    }
+    .uni-nav-btn:hover {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container) !important;
+      transform: translateY(-1px);
+    }
+    .uni-nav-btn.uni-quiz-jump {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container) !important;
+      border-color: var(--tertiary);
+    }
+    .uni-nav-btn.uni-quiz-jump:hover {
+      background: var(--tertiary);
+      color: var(--on-tertiary) !important;
+    }
+
+    /* Unified Quiz Section Polish */
+    #sec-quiz, #sec-6, #quiz {
+      scroll-margin-top: 72px;
+    }
+    #sec-quiz .quiz-card, #sec-6 .quiz-card, #quiz .quiz-card {
+      border: 2px solid var(--outline-variant);
+      border-radius: 1.25rem;
+      background: var(--surface-container-low);
+      box-shadow: var(--uni-shadow-sm);
+    }
+    #sec-quiz .quiz-opt, #sec-6 .quiz-opt, #quiz .quiz-opt,
+    #sec-quiz .quiz-option, #sec-6 .quiz-option, #quiz .quiz-option {
+      border-radius: 0.85rem;
+      transition: transform 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
+    }
+    #sec-quiz .quiz-opt:hover:not(:disabled), #sec-6 .quiz-opt:hover:not(:disabled), #quiz .quiz-opt:hover:not(:disabled),
+    #sec-quiz .quiz-option:hover:not(:disabled), #sec-6 .quiz-option:hover:not(:disabled), #quiz .quiz-option:hover:not(:disabled) {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    /* Unified Footer Navigation */
+    .uni-footer {
+      max-width: 1120px;
+      margin: 3rem auto 2rem;
+      padding: 1.5rem 1.25rem 0;
+      border-top: 2px solid var(--outline-variant);
+    }
+    .uni-footer-nav {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    @media (max-width: 640px) {
+      .uni-footer-nav {
+        grid-template-columns: 1fr;
+      }
+    }
+    .uni-footer-card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      padding: 1rem 1.25rem;
+      border-radius: 1.25rem;
+      background: var(--surface-container-low);
+      border: 2px solid var(--outline-variant);
+      box-shadow: var(--uni-shadow-sm);
+      text-decoration: none !important;
+      color: var(--on-surface) !important;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .uni-footer-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      box-shadow: var(--uni-shadow);
+    }
+    .uni-footer-card.is-next {
+      text-align: right;
+    }
+    .uni-footer-dir {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .uni-footer-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--on-surface);
+    }
+    .uni-footer-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1rem;
+      padding: 1rem 0 0.5rem;
+      font-size: 0.84rem;
+      color: var(--on-surface-variant);
+    }
+    .uni-footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+  </style>
+</head>
+<body>
+  <nav class="uni-topbar" aria-label="情報Ⅰ 学習ポータル 共通ナビゲーション">
+    <div class="uni-topbar-inner">
+      <div class="uni-topbar-left">
+        <a class="uni-portal-link" href="../../index.html">← 情報Ⅰ 学習ポータル</a>
+        <span class="uni-chapter-pill">第4章｜単元 5（通し 35）</span>
+      </div>
+      <div class="uni-topbar-right">
+        <a class="uni-nav-btn" href="lesson-33-34.html" title="33〜34. インターネットの仕組みとサービス">← 前の単元</a>
+        <a class="uni-nav-btn" href="lesson-36-37.html" title="36〜37. データベースとデータの活用">次の単元 →</a>
+        <a class="uni-nav-btn uni-quiz-jump" href="#sec-quiz">理解度チェック ↓</a>
+        <a class="uni-nav-btn" href="../../quizzes/quiz-chapter4.html">第4章クイズ →</a>
+      </div>
+    </div>
+  </nav>
+
+
+<header class="site-header">
+  <div class="container">
+    <div class="top-nav-row">
+      <div class="course-badge">
+        <i data-lucide="shield-check" style="width:18px;height:18px;" aria-hidden="true"></i>
+        <span>情報Ⅰ｜第4章 35</span>
+      </div>
+      <nav class="nav-pills" aria-label="ページ内ナビゲーション">
+        <a class="nav-pill" href="#sec-cia">1. 情報セキュリティの3大要素</a>
+        <a class="nav-pill" href="#sec-crypto">2. 暗号化の仕組み</a>
+        <a class="nav-pill" href="#sec-auth">3. ディジタル署名と認証</a>
+        <a class="nav-pill" href="#sec-malware">4. マルウェアと対策</a>
+        <a class="nav-pill" href="#sec-lab">体験ラボ</a>
+        <a class="nav-pill" href="#sec-quiz">理解度チェック</a>
+      </nav>
+    </div>
+
+    <div class="headline-stack">
+      <span class="eyebrow">第4章 データを活用する — 情報社会を守る技術とルール</span>
+      <h1>情報セキュリティ</h1>
+      <p class="lede">
+        ネットワーク社会で安心してデータをやり取りするために欠かせない「CIAの3大要素」から、共通鍵・公開鍵暗号、ディジタル署名、多要素認証、そしてマルウェア対策までを体系的に理解し、シミュレーターで仕組みを体験します。
+      </p>
+    </div>
+
+    <div class="hero-metrics">
+      <div class="tile figure">
+        <div class="label">基本の3大要素</div>
+        <div class="value">C・I・A</div>
+        <div class="caption">機密性・完全性・可用性の維持</div>
+      </div>
+      <div class="tile figure">
+        <div class="label">体験ラボ達成項目</div>
+        <div class="value" id="hero-lab-progress">0 / 5</div>
+        <div class="caption">暗号化・盗聴防御・署名検証を実験</div>
+      </div>
+      <div class="tile figure">
+        <div class="label">理解度チェック</div>
+        <div class="value" id="hero-quiz-score">0 / 8 問</div>
+        <div class="caption">4択クイズで学習内容を定着</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- Section 1: CIA -->
+  <section id="sec-cia" class="band alt">
+    <div class="container">
+      <div class="headline-stack section-head">
+        <span class="eyebrow">1. 情報セキュリティの考え方</span>
+        <h2>情報を守る「3大要素（CIA）」と7つの特性</h2>
+        <p class="lede">
+          情報セキュリティとは、単に「秘密を隠す」だけではなく、情報が正確で、必要なときにいつでも安全に使える状態を保つことです。国際規格（ISO/IEC 27000）では、次の3つを中核としています。
+        </p>
+      </div>
+
+      <div class="card-grid-3">
+        <article class="tile interactive">
+          <div class="icon-badge blue">
+            <i data-lucide="lock" style="width:22px;height:22px;" aria-hidden="true"></i>
+          </div>
+          <span class="chip">C：Confidentiality</span>
+          <h3 class="mt-md">機密性（きみつせい）</h3>
+          <p>
+            許可された正規の利用者だけが情報にアクセスでき、権限のない第三者に知られないようにすることです。
+          </p>
+          <div class="example-box">
+            <strong>主な対策：</strong>パスワード認証、データの暗号化、アクセス権限の設定、のぞき見防止フィルタ<br>
+            <strong>脅威の例：</strong>不正アクセスによる個人情報流出、盗聴
+          </div>
+        </article>
+
+        <article class="tile interactive">
+          <div class="icon-badge green">
+            <i data-lucide="file-check-2" style="width:22px;height:22px;" aria-hidden="true"></i>
+          </div>
+          <span class="chip positive">I：Integrity</span>
+          <h3 class="mt-md">完全性（かんぜんせい）</h3>
+          <p>
+            情報が破壊されたり、許可なく改ざん・消去されたりせず、正確かつ最新の内容に保たれていることです。
+          </p>
+          <div class="example-box">
+            <strong>主な対策：</strong>ハッシュ値による改ざん検知、ディジタル署名、変更履歴（ログ）の記録<br>
+            <strong>脅威の例：</strong>Webサイトの書き換え、通信途中のデータ改ざん
+          </div>
+        </article>
+
+        <article class="tile interactive">
+          <div class="icon-badge orange">
+            <i data-lucide="server" style="width:22px;height:22px;" aria-hidden="true"></i>
+          </div>
+          <span class="chip warning">A：Availability</span>
+          <h3 class="mt-md">可用性（かようせい）</h3>
+          <p>
+            許可された利用者が、必要なときにいつでも情報やシステムにアクセスして利用できる状態を保つことです。
+          </p>
+          <div class="example-box">
+            <strong>主な対策：</strong>データのバックアップ、サーバの二重化（冗長化）、DDoS攻撃対策、無停電電源装置（UPS）<br>
+            <strong>脅威の例：</strong>DDoS攻撃によるサーバ停止、ランサムウェアによるファイル凍結
+          </div>
+        </article>
+      </div>
+
+      <!-- Interactive CIA Scenario Diagnosis -->
+      <div class="tile mt-xl">
+        <h3>実践ミニチェック：どの要素が損なわれた？</h3>
+        <p class="muted-text">
+          下の4つのトラブル事例から1つを選ぶと、CIAのどの要素が脅かされたかと対策のポイントが表示されます。
+        </p>
+        <div class="btn-row mt-md" role="group" aria-label="セキュリティインシデント事例">
+          <button type="button" class="btn btn-pill-choice active" id="cia-btn-0" onclick="selectCiaCase(0)">事例1：DDoS攻撃で予約サイトが停止</button>
+          <button type="button" class="btn btn-pill-choice" id="cia-btn-1" onclick="selectCiaCase(1)">事例2：通販サイトの価格表示を書き換えられた</button>
+          <button type="button" class="btn btn-pill-choice" id="cia-btn-2" onclick="selectCiaCase(2)">事例3：名簿入りUSBメモリを電車で紛失</button>
+          <button type="button" class="btn btn-pill-choice" id="cia-btn-3" onclick="selectCiaCase(3)">事例4：パスワード制限が厳しすぎて業務が進まない</button>
+        </div>
+        <div id="cia-diagnosis" class="status-banner info mt-md">
+          <strong>損なわれた要素：可用性（Availability）</strong><br>
+          大量のアクセスを送りつけてサーバをダウンさせるDDoS攻撃は、「必要なときにシステムが使えない」状態を引き起こすため、可用性への攻撃です。通信制限や負荷分散（CDN・冗長化）で対策します。
+        </div>
+      </div>
+
+      <!-- Extended 4 elements -->
+      <div class="mt-xl">
+        <h3 style="text-align:center; margin-bottom: var(--space-lg);">CIAを補完する4つの拡張要素</h3>
+        <div class="card-grid-4">
+          <div class="tile">
+            <span class="chip">Authenticity</span>
+            <h3 class="mt-md">真正性（しんせいせい）</h3>
+            <p class="muted-text">利用者や送信元が「なりすまし」ではなく、間違いなく本人・本物であると確認できること。</p>
+          </div>
+          <div class="tile">
+            <span class="chip purple">Accountability</span>
+            <h3 class="mt-md">責任追跡性</h3>
+            <p class="muted-text">「誰が・いつ・何をしたか」の操作ログを記録し、後から行動を追跡できるようにすること。</p>
+          </div>
+          <div class="tile">
+            <span class="chip positive">Non-repudiation</span>
+            <h3 class="mt-md">否認防止（ひにんぼうし）</h3>
+            <p class="muted-text">後から「そんな操作や送信はしていない」と事実を否定できないよう証拠を残すこと。</p>
+          </div>
+          <div class="tile">
+            <span class="chip warning">Reliability</span>
+            <h3 class="mt-md">信頼性（しんらいせい）</h3>
+            <p class="muted-text">システムが意図した通りに安定して動作すること。障害時に安全側へ倒す「フェイルセーフ」やミスを防ぐ「フールプルーフ」も重要です。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Cryptography -->
+  <section id="sec-crypto" class="band">
+    <div class="container">
+      <div class="headline-stack section-head">
+        <span class="eyebrow">2. 暗号化技術</span>
+        <h2>盗聴を防ぐ「暗号」の進化と鍵の仕組み</h2>
+        <p class="lede">
+          インターネットは多くの機器を経由するため、通信内容が盗み見られる危険があります。第三者に読めない形（暗号文）へ変換する技術が「暗号化」です。
+        </p>
+      </div>
+
+      <!-- Caesar Cipher Mini Widget -->
+      <div class="tile mb-lg card-wrapper">
+        <div class="split-inner">
+          <div>
+            <span class="chip warning">古典暗号の体験</span>
+            <h3 class="mt-md">シーザー暗号と「アルゴリズム・鍵」</h3>
+            <p>
+              古代ローマのカエサル（シーザー）が使ったとされる暗号は、アルファベットを一定の文字数だけずらす仕組みです。この「ずらす手順」を<strong>アルゴリズム</strong>、「何文字ずらすか」を<strong>鍵（キー）</strong>と呼びます。
+            </p>
+            <p class="muted-text">
+              現代の暗号では「暗号化の仕組み自体は公開しても、鍵が秘密なら安全が保たれる」という原則（ケルクホフスの原理）が採用されています。
+            </p>
+          </div>
+          <div>
+            <div class="inline-controls">
+              <div class="field-group">
+                <label class="field-label" for="caesar-input">平文（英大文字・小文字）</label>
+                <input type="text" id="caesar-input" class="text-input" value="SECURITY" maxlength="32" oninput="updateCaesar()">
+              </div>
+              <div class="field-group" style="flex: 0 1 180px;">
+                <label class="field-label" for="caesar-shift">鍵（ずらす数）：<span id="caesar-shift-val">3</span></label>
+                <input type="range" id="caesar-shift" min="1" max="25" value="3" style="width:100%; min-height:44px;" oninput="updateCaesar()">
+              </div>
+            </div>
+            <div class="mt-md">
+              <div class="field-label mb-xs">暗号文（A〜Zのみシフト）</div>
+              <div id="caesar-output" class="mono-box">VHFXULWB</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Symmetric vs Public Key -->
+      <div class="card-grid-2">
+        <article class="tile">
+          <div class="icon-badge purple">
+            <i data-lucide="key-round" style="width:22px;height:22px;" aria-hidden="true"></i>
+          </div>
+          <span class="chip purple">Symmetric-key Cryptography</span>
+          <h3 class="mt-md">共通鍵暗号方式（例：AES）</h3>
+          <p>
+            <strong>暗号化</strong>と<strong>復号</strong>（元の文に戻すこと）の両方に、<strong>まったく同じ1つの鍵（共通鍵）</strong>を使う方式です。
+          </p>
+          <div class="svg-wrap">
+            <svg class="diagram-svg" viewBox="0 0 460 120" aria-hidden="true">
+              <rect x="8" y="22" width="110" height="72" rx="14" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5"/>
+              <text x="63" y="52" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">送信者</text>
+              <text x="63" y="72" text-anchor="middle" font-size="11" fill="var(--data-4)">共通鍵で暗号化</text>
+
+              <line x1="122" y1="58" x2="180" y2="58" stroke="var(--data-4)" stroke-width="2.5"/>
+              <polygon points="180,53 190,58 180,63" fill="var(--data-4)"/>
+
+              <rect x="192" y="34" width="84" height="48" rx="24" fill="var(--purple-container)"/>
+              <text x="234" y="62" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-purple-container)">暗号文</text>
+
+              <line x1="280" y1="58" x2="334" y2="58" stroke="var(--data-4)" stroke-width="2.5"/>
+              <polygon points="334,53 344,58 334,63" fill="var(--data-4)"/>
+
+              <rect x="346" y="22" width="106" height="72" rx="14" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5"/>
+              <text x="399" y="52" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">受信者</text>
+              <text x="399" y="72" text-anchor="middle" font-size="11" fill="var(--data-4)">同じ共通鍵で復号</text>
+            </svg>
+          </div>
+          <ul class="clean-list">
+            <li><strong>メリット：</strong>計算が単純で、暗号化・復号の<strong>処理速度が速い</strong>。</li>
+            <li><strong>デメリット：</strong>通信相手にどうやって安全に鍵を渡すかという<strong>「鍵の配送問題」</strong>がある。また、通信相手ごとに別々の鍵を管理する必要がある。</li>
+          </ul>
+        </article>
+
+        <article class="tile">
+          <div class="icon-badge blue">
+            <i data-lucide="key-square" style="width:22px;height:22px;" aria-hidden="true"></i>
+          </div>
+          <span class="chip">Public-key Cryptography</span>
+          <h3 class="mt-md">公開鍵暗号方式（例：RSA）</h3>
+          <p>
+            ペアになる2つの鍵——誰にでも配る<strong>「公開鍵」</strong>と、自分だけが持つ<strong>「秘密鍵」</strong>——を使い分ける方式です。
+          </p>
+          <div class="svg-wrap">
+            <svg class="diagram-svg" viewBox="0 0 460 120" aria-hidden="true">
+              <rect x="8" y="22" width="118" height="72" rx="14" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5"/>
+              <text x="67" y="50" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">送信者</text>
+              <text x="67" y="70" text-anchor="middle" font-size="11" fill="var(--data-1)">受信者の公開鍵で暗号化</text>
+
+              <line x1="130" y1="58" x2="180" y2="58" stroke="var(--data-1)" stroke-width="2.5"/>
+              <polygon points="180,53 190,58 180,63" fill="var(--data-1)"/>
+
+              <rect x="192" y="34" width="84" height="48" rx="24" fill="var(--primary-container)"/>
+              <text x="234" y="62" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-primary-container)">暗号文</text>
+
+              <line x1="280" y1="58" x2="328" y2="58" stroke="var(--data-2)" stroke-width="2.5"/>
+              <polygon points="328,53 338,58 328,63" fill="var(--data-2)"/>
+
+              <rect x="340" y="22" width="112" height="72" rx="14" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5"/>
+              <text x="396" y="50" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">受信者</text>
+              <text x="396" y="70" text-anchor="middle" font-size="11" fill="var(--data-2)">自分の秘密鍵で復号</text>
+            </svg>
+          </div>
+          <ul class="clean-list">
+            <li><strong>メリット：</strong>公開鍵は盗まれても復号できないため、<strong>鍵の配送問題が解決</strong>する。</li>
+            <li><strong>デメリット：</strong>大きな数の素因数分解などの複雑な計算を使うため、<strong>処理速度が遅い</strong>。</li>
+          </ul>
+        </article>
+      </div>
+
+      <!-- Key Count Interactive Comparison -->
+      <div class="tile mt-lg card-wrapper">
+        <div class="split-inner">
+          <div>
+            <h3>鍵の管理本数は何本必要？</h3>
+            <p class="muted-text">
+              <em>N</em> 人のグループ全員が互いに秘密通信するとき、共通鍵暗号ではすべての2人組ごとに鍵（<em>N</em>(<em>N</em> − 1) ÷ 2 本）が必要ですが、公開鍵暗号では1人2本（計 2<em>N</em> 本）で済みます。人数を変えて比較してみましょう。
+            </p>
+            <div class="field-group mt-md">
+              <label class="field-label" for="key-users-slider">通信する人数（N）：<span id="key-users-val">10</span> 人</label>
+              <input type="range" id="key-users-slider" min="2" max="50" value="10" style="width:100%; min-height:44px;" oninput="updateKeyCount()">
+            </div>
+          </div>
+          <div class="card-grid-2" style="gap: var(--space-md);">
+            <div class="tile figure" style="background-color: var(--background);">
+              <div class="label">共通鍵暗号（全員が相互通信）</div>
+              <div class="value" id="sym-key-count" style="color: var(--data-4);">45 本</div>
+              <div class="caption">計算式：N × (N − 1) ÷ 2</div>
+            </div>
+            <div class="tile figure" style="background-color: var(--background);">
+              <div class="label">公開鍵暗号（1人あたり2本）</div>
+              <div class="value" id="pub-key-count" style="color: var(--data-1);">20 本</div>
+              <div class="caption">計算式：N × 2（公開鍵＋秘密鍵）</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hybrid Encryption (SSL/TLS) -->
+      <div class="tile mt-lg">
+        <span class="chip positive">SSL / TLS（HTTPS通信）</span>
+        <h3 class="mt-md">ハイブリッド暗号方式：2つの長所を組み合わせる</h3>
+        <p>
+          実際のWebサイト（URLが <code>https://</code> で始まる通信）では、<strong>共通鍵の「速さ」</strong>と<strong>公開鍵の「鍵配送の安全性」</strong>のいいとこ取りをした<strong>ハイブリッド暗号方式</strong>が使われています。
+        </p>
+        <div class="flow-grid">
+          <div class="example-box" style="margin-top:0;">
+            <div class="step-num">1</div>
+            <strong>共通鍵（セッション鍵）を生成</strong>
+            <p class="muted-text mt-xs" style="font-size:0.875rem;">ブラウザが一時的な共通鍵をランダムに作成します。</p>
+          </div>
+          <div class="example-box" style="margin-top:0;">
+            <div class="step-num">2</div>
+            <strong>公開鍵で「共通鍵」を暗号化</strong>
+            <p class="muted-text mt-xs" style="font-size:0.875rem;">サーバの<strong>公開鍵</strong>を使い、安全な状態で共通鍵だけをサーバへ送ります。</p>
+          </div>
+          <div class="example-box" style="margin-top:0;">
+            <div class="step-num">3</div>
+            <strong>秘密鍵で「共通鍵」を復号</strong>
+            <p class="muted-text mt-xs" style="font-size:0.875rem;">サーバは自身の<strong>秘密鍵</strong>で復号し、両者が同じ共通鍵を安全に共有します。</p>
+          </div>
+          <div class="example-box" style="margin-top:0;">
+            <div class="step-num">4</div>
+            <strong>共通鍵で高速に本データを通信</strong>
+            <p class="muted-text mt-xs" style="font-size:0.875rem;">画像やHTML・個人情報などの大きなデータは<strong>共通鍵</strong>で高速に暗号化通信します。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Digital Signature & Auth -->
+  <section id="sec-auth" class="band alt">
+    <div class="container">
+      <div class="headline-stack section-head">
+        <span class="eyebrow">3. ディジタル署名と認証技術</span>
+        <h2>「本人であること」と「改ざんなし」を証明する</h2>
+        <p class="lede">
+          公開鍵は誰でも入手できるため、「本当に相手本人から届いたか（なりすまし防止）」「途中で書き換えられていないか（改ざん検知）」を確かめる仕組みが必要です。
+        </p>
+      </div>
+
+      <!-- Hash Function Live Demo -->
+      <div class="tile mb-lg card-wrapper">
+        <div class="split-inner">
+          <div>
+            <span class="chip positive">改ざん検知の基礎</span>
+            <h3 class="mt-md">ハッシュ関数（例：SHA-256）</h3>
+            <p>
+              入力データから固定長の要約値（<strong>ハッシュ値／メッセージダイジェスト</strong>）を計算する関数です。次の3つの性質を持ちます。
+            </p>
+            <ul class="clean-list">
+              <li><strong>一方向性（不可逆性）：</strong>ハッシュ値から元のデータを復元できない。</li>
+              <li><strong>固定長：</strong>元が数文字でも長文でも、決まった長さ（SHA-256なら256ビット＝16進数64文字）になる。</li>
+              <li><strong>雪崩効果：</strong>元データが<strong>1文字でも変わると</strong>、まったく別のハッシュ値に変化する。</li>
+            </ul>
+            <div class="btn-row mt-md">
+              <button type="button" class="btn btn-secondary" onclick="setHashSample('情報Ⅰのテストは金曜日です。')">例文1に戻す</button>
+              <button type="button" class="btn btn-warning" onclick="setHashSample('情報Ⅰのテストは金曜日です！')">末尾を1文字変更（。→！）</button>
+            </div>
+          </div>
+          <div>
+            <div class="field-group">
+              <label class="field-label" for="hash-demo-input">入力テキスト（1文字変えて変化を観察）</label>
+              <input type="text" id="hash-demo-input" class="text-input" value="情報Ⅰのテストは金曜日です。" oninput="updateLiveHashDemo()">
+            </div>
+            <div class="field-label">SHA-256 ハッシュ値（16進数64桁）</div>
+            <div id="hash-demo-output" class="mono-box mt-xs">計算中…</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Digital Signature & CA -->
+      <div class="card-grid-2">
+        <article class="tile">
+          <span class="chip warning">鍵の使い分けが暗号化と逆！</span>
+          <h3 class="mt-md">ディジタル署名の仕組み</h3>
+          <p>
+            暗号化とは逆に、<strong>送信者が自分の「秘密鍵」で署名</strong>を作り、<strong>受信者が送信者の「公開鍵」で検証</strong>します。秘密鍵は本人しか持たないため、検証に成功すれば本人からの送信（真正性）と未改ざん（完全性）、否認防止が証明できます。
+          </p>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>目的</th>
+                  <th>使う鍵（作成・暗号化）</th>
+                  <th>使う鍵（検証・復号）</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>暗号化（機密性）</strong></td>
+                  <td>受信者の公開鍵</td>
+                  <td>受信者の秘密鍵</td>
+                </tr>
+                <tr>
+                  <td><strong>ディジタル署名（完全性・真正性）</strong></td>
+                  <td>送信者の秘密鍵</td>
+                  <td>送信者の公開鍵</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="tile">
+          <span class="chip">PKI・公開鍵基盤</span>
+          <h3 class="mt-md">認証局（CA）とディジタル証明書</h3>
+          <p>
+            「受け取った公開鍵が、本当に相手本人のものか？」を保証するのが、信頼できる第三者機関である<strong>認証局（CA：Certificate Authority）</strong>です。
+          </p>
+          <ol class="clean-list">
+            <li>サーバや企業は、自分の公開鍵と身元情報を認証局へ提出して審査を受ける。</li>
+            <li>認証局は間違いなく本人の公開鍵であると確認したうえで、<strong>認証局の秘密鍵で署名</strong>を付けた<strong>ディジタル証明書</strong>を発行する。</li>
+            <li>ブラウザはあらかじめ組み込まれた認証局の公開鍵を使って証明書を検証し、安全なWebサイト（アドレスバーの鍵マーク）であることを確認する。</li>
+          </ol>
+        </article>
+      </div>
+
+      <!-- Multi-Factor Authentication Checker -->
+      <div class="tile mt-lg">
+        <span class="chip purple">Authentication</span>
+        <h3 class="mt-md">多要素認証（MFA）チェッカー</h3>
+        <p class="muted-text">
+          認証の要素は<strong>「知識情報」「所持情報」「生体情報」</strong>の3種類に分類されます。<strong>異なる2つ以上の要素</strong>を組み合わせるのが「多要素認証」です。認証手段にチェックを入れて判定を試してみましょう。
+        </p>
+
+        <div class="mfa-grid">
+          <label class="mfa-option">
+            <input type="checkbox" class="mfa-chk" data-cat="knowledge" value="パスワード" checked onchange="evaluateMfa()">
+            <span>パスワード（知識情報）</span>
+          </label>
+          <label class="mfa-option">
+            <input type="checkbox" class="mfa-chk" data-cat="knowledge" value="秘密の質問" onchange="evaluateMfa()">
+            <span>秘密の質問（知識情報）</span>
+          </label>
+          <label class="mfa-option">
+            <input type="checkbox" class="mfa-chk" data-cat="possession" value="SMSワンタイムコード" onchange="evaluateMfa()">
+            <span>スマホのSMSコード（所持情報）</span>
+          </label>
+          <label class="mfa-option">
+            <input type="checkbox" class="mfa-chk" data-cat="possession" value="ICカード・認証アプリ" onchange="evaluateMfa()">
+            <span>ICカード / 認証アプリ（所持情報）</span>
+          </label>
+          <label class="mfa-option">
+            <input type="checkbox" class="mfa-chk" data-cat="biometric" value="指紋認証" onchange="evaluateMfa()">
+            <span>指紋認証（生体情報）</span>
+          </label>
+          <label class="mfa-option">
+            <input type="checkbox" class="mfa-chk" data-cat="biometric" value="顔認証" onchange="evaluateMfa()">
+            <span>顔認証（生体情報）</span>
+          </label>
+        </div>
+
+        <div id="mfa-result" class="status-banner warning mt-md">
+          判定：1要素認証（知識のみ）— パスワード単体では流出や総当たり攻撃に弱いため、所持情報や生体情報の追加が推奨されます。
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Malware & Countermeasures -->
+  <section id="sec-malware" class="band">
+    <div class="container">
+      <div class="headline-stack section-head">
+        <span class="eyebrow">4. マルウェアと対策</span>
+        <h2>主なサイバー脅威の分類と多層防御</h2>
+        <p class="lede">
+          悪意のあるソフトウェア「マルウェア（Malware）」や人の心理を突く攻撃の手口を正しく見分け、技術面と運用面の両方から対策を講じます。
+        </p>
+      </div>
+
+      <div class="card-grid-3">
+        <article class="tile">
+          <div class="icon-badge red">
+            <i data-lucide="bug" style="width:22px;height:22px;" aria-hidden="true"></i>
+          </div>
+          <h3>コンピュータウイルス</h3>
+          <p>他の正常なファイルやプログラムに<strong>寄生（感染）</strong>し、そのファイルが開かれたときに悪意ある処理や自己増殖を行います。</p>
+        </article>
+
+        <article class="tile">
+          <div class="icon-badge orange">
+            <i data-lucide="network" style="width:22px;height:22px;" aria-hidden="true"></i>
+          </div>
+          <h3>ワーム</h3>
+          <p>他のファイルに寄生せず、<strong>単独のプログラムとして</strong>ネットワーク経由で自動的に次々と自己増殖し、感染を広げます。</p>
+        </article>
+
+        <article class="tile">
+          <div class="icon-badge purple">
+            <i data-lucide="package-open" style="width:22px;height:22px;" aria-hidden="true"></i>
+          </div>
+          <h3>トロイの木馬</h3>
+          <p>便利なソフトや安全なファイルに<strong>偽装して侵入</strong>し、裏で情報窃取や遠隔操作用の入り口（バックドア）を作ります。自己増殖はしません。</p>
+        </article>
+
+        <article class="tile">
+          <div class="icon-badge red">
+            <i data-lucide="lock-keyhole" style="width:22px;height:22px;" aria-hidden="true"></i>
+          </div>
+          <h3>ランサムウェア</h3>
+          <p>PC内のデータを勝手に暗号化して使えない状態にし、復号する代わりに<strong>身代金（Ransom）</strong>を要求します。可用性と機密性の両方を脅かします。</p>
+        </article>
+
+        <article class="tile">
+          <div class="icon-badge blue">
+            <i data-lucide="eye" style="width:22px;height:22px;" aria-hidden="true"></i>
+          </div>
+          <h3>スパイウェア / キーロガー</h3>
+          <p>利用者に気づかれないよう裏で動作し、閲覧履歴やキーボード入力（ID・パスワード）などを外部へ送信します。</p>
+        </article>
+
+        <article class="tile">
+          <div class="icon-badge orange">
+            <i data-lucide="fish" style="width:22px;height:22px;" aria-hidden="true"></i>
+          </div>
+          <h3>フィッシング詐欺</h3>
+          <p>銀行や宅配業者などを装った偽のメールやSMSから本物そっくりの偽サイトへ誘導し、パスワードやカード番号を盗み取ります。人間の油断を突く<strong>ソーシャルエンジニアリング</strong>の一種です。</p>
+        </article>
+      </div>
+
+      <div class="tile mt-xl">
+        <h3>セキュリティ対策の4つの柱</h3>
+        <div class="card-grid-2 mt-md">
+          <div class="example-box" style="margin-top:0;">
+            <strong>1. 脆弱性（ぜいじゃくせい）とセキュリティパッチ</strong>
+            <p class="muted-text mt-xs">
+              OSやアプリの設計ミス・バグによる安全上の弱点を<strong>脆弱性（セキュリティホール）</strong>といいます。開発元が公開する修正プログラム（<strong>セキュリティパッチ</strong>）を速やかに適用し、アップデートを最新に保つことが最重要です。
+            </p>
+          </div>
+          <div class="example-box" style="margin-top:0;">
+            <strong>2. ファイアウォールとアクセス制御</strong>
+            <p class="muted-text mt-xs">
+              外部ネットワークと内部ネットワークの境界に置き、あらかじめ定めたルールに従って不審な通信を遮断する「防火壁」が<strong>ファイアウォール</strong>です。業務に必要な最小限の権限だけを付与することも重要です。
+            </p>
+          </div>
+          <div class="example-box" style="margin-top:0;">
+            <strong>3. ウイルス対策ソフト（2つの検知方式）</strong>
+            <p class="muted-text mt-xs">
+              既知のマルウェアの特徴一覧（定義ファイル）と照合する<strong>パターンマッチング方式</strong>と、定義されていない新種を怪しい動作から見抜く<strong>振る舞い検知（ヒューリスティック）方式</strong>を併用します。
+            </p>
+          </div>
+          <div class="example-box" style="margin-top:0;">
+            <strong>4. バックアップと情報セキュリティポリシー</strong>
+            <p class="muted-text mt-xs">
+              ランサムウェア対策として、ネットワークから切り離した媒体へ定期的にバックアップを取ります。また、組織として守るべき基本方針や行動基準をまとめた<strong>情報セキュリティポリシー</strong>を策定し、教育を徹底します。
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: Interactive Experience Lab -->
+  <section id="sec-lab" class="band alt">
+    <div class="container">
+      <div class="headline-stack section-head">
+        <span class="eyebrow">体験ラボ — Interactive Security Simulator</span>
+        <h2>公開鍵・共通鍵暗号＆ディジタル署名シミュレーター</h2>
+        <p class="lede">
+          送信者（Alice）、ネットワーク上の攻撃者（Eve / Mallory）、受信者（Bob）の3者の視点に立って、「鍵の選び方」「盗聴への強さ」「改ざん・なりすましの検知」を自分の手で実験してみましょう。
+        </p>
+      </div>
+
+      <div class="tile lab-shell">
+        <div class="lab-header-bar">
+          <div class="segmented" role="group" aria-label="シミュレーターのモード切替">
+            <button type="button" class="seg-btn" id="lab-tab-crypto" aria-pressed="true" onclick="switchLabMode('crypto')">モード1：暗号化と盗聴防御</button>
+            <button type="button" class="seg-btn" id="lab-tab-sign" aria-pressed="false" onclick="switchLabMode('sign')">モード2：ディジタル署名と改ざん検知</button>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-secondary" onclick="resetLabSession()">実験をリセット</button>
+          </div>
+        </div>
+
+        <!-- Lab Checklist -->
+        <div>
+          <div class="field-label">実験ミッション（5つすべて試してみよう）</div>
+          <div class="checklist-row" id="lab-checklist">
+            <span class="check-item" id="mission-enc-ok">未達成：正しい鍵ペアで暗号化・復号</span>
+            <span class="check-item" id="mission-eve-block">未達成：盗聴者の解読ブロックを確認</span>
+            <span class="check-item" id="mission-wrong-key">未達成：間違った鍵で復号失敗を体験</span>
+            <span class="check-item" id="mission-sign-ok">未達成：ディジタル署名で本人検証に成功</span>
+            <span class="check-item" id="mission-tamper-fail">未達成：データ改ざんで署名検証が失敗</span>
+          </div>
+        </div>
+
+        <!-- MODE 1: ENCRYPTION -->
+        <div id="lab-panel-crypto" class="mt-lg">
+          <div class="inline-controls mb-lg">
+            <div class="field-group">
+              <label class="field-label" for="crypto-scheme">暗号方式を選択</label>
+              <select id="crypto-scheme" class="select-input" onchange="onCryptoSchemeChange()">
+                <option value="public">公開鍵暗号方式（RSAイメージ）</option>
+                <option value="symmetric">共通鍵暗号方式（AESイメージ）</option>
+                <option value="hybrid">ハイブリッド暗号方式（SSL/TLS）</option>
+              </select>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-secondary" onclick="setLabPlaintext('明日の文化祭の暗証番号は 4829 です。')">例文A：暗証番号</button>
+              <button type="button" class="btn btn-secondary" onclick="setLabPlaintext('生徒会予算案の最終承認をお願いします。')">例文B：重要連絡</button>
+            </div>
+          </div>
+
+          <div class="lab-pipeline">
+            <!-- Stage 1: Sender Alice -->
+            <div class="lab-stage">
+              <span class="stage-badge sender">1. 送信者（Alice）</span>
+              <div class="field-group" style="margin-bottom:0;">
+                <label class="field-label" for="crypto-plaintext">平文（送りたい元のメッセージ）</label>
+                <textarea id="crypto-plaintext" class="textarea-input" rows="3">明日の文化祭の暗証番号は 4829 です。</textarea>
+              </div>
+              <div class="field-group" style="margin-bottom:0;">
+                <label class="field-label" for="sender-key-select">暗号化に使う鍵を選択</label>
+                <select id="sender-key-select" class="select-input">
+                  <option value="bob_pub">Bobの公開鍵（正規の暗号化）</option>
+                  <option value="alice_priv">Aliceの秘密鍵（誤った使い方）</option>
+                  <option value="eve_pub">Eveの公開鍵（別人の鍵）</option>
+                </select>
+              </div>
+              <button type="button" class="btn btn-primary" onclick="runCryptoEncrypt()">暗号化して送信する</button>
+              <div id="crypto-sender-note" class="status-banner neutral">
+                送信前：使用する鍵を選び、「暗号化して送信する」を押してください。
+              </div>
+            </div>
+
+            <!-- Stage 2: Network / Eavesdropper Eve -->
+            <div class="lab-stage">
+              <span class="stage-badge network">2. 通信経路（盗聴者 Eve が監視中）</span>
+              <div>
+                <div class="field-label">ネットワーク上を流れるデータ（暗号文）</div>
+                <div id="crypto-wire-box" class="mono-box mt-xs">（まだ送信されていません）</div>
+              </div>
+              <div id="hybrid-key-box" class="status-banner info" style="display:none;"></div>
+              <div class="btn-row">
+                <button type="button" class="btn btn-warning" id="btn-eve-sniff" onclick="runEveIntercept()" disabled>盗聴者Eve：鍵なしで解読を試みる</button>
+                <button type="button" class="btn btn-error" id="btn-eve-tamper" onclick="runCryptoTamper()" disabled>暗号文を1文字改ざん</button>
+              </div>
+              <div id="eve-result-box" class="status-banner neutral">
+                待機中：暗号文が送信されると、盗聴テストができます。
+              </div>
+            </div>
+
+            <!-- Stage 3: Receiver Bob -->
+            <div class="lab-stage">
+              <span class="stage-badge receiver">3. 受信者（Bob）</span>
+              <div class="field-group" style="margin-bottom:0;">
+                <label class="field-label" for="receiver-key-select">復号に使う鍵を選択</label>
+                <select id="receiver-key-select" class="select-input">
+                  <option value="bob_priv">Bobの秘密鍵（自分だけが保持）</option>
+                  <option value="bob_pub">Bobの公開鍵（全員に公開）</option>
+                  <option value="alice_pub">Aliceの公開鍵</option>
+                  <option value="wrong_key">無関係なダミー鍵</option>
+                </select>
+              </div>
+              <button type="button" class="btn btn-primary" id="btn-bob-decrypt" onclick="runBobDecrypt()" disabled>復号を実行する</button>
+              <div id="bob-decrypt-result" class="status-banner neutral">
+                待機中：受信したデータを復号する鍵を選んでください。
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MODE 2: DIGITAL SIGNATURE -->
+        <div id="lab-panel-sign" class="mt-lg" style="display:none;">
+          <div class="btn-row mb-lg">
+            <button type="button" class="btn btn-secondary" onclick="setSignPlaintext('振込先：情報銀行 123456 / 金額：5,000円')">例文A：送金指示</button>
+            <button type="button" class="btn btn-secondary" onclick="setSignPlaintext('生徒総会決議：文化祭の開催日を10月12日とする。')">例文B：公式通知</button>
+          </div>
+
+          <div class="lab-pipeline">
+            <!-- Stage 1: Signer Alice -->
+            <div class="lab-stage">
+              <span class="stage-badge sender">1. 送信者（Alice）が署名</span>
+              <div class="field-group" style="margin-bottom:0;">
+                <label class="field-label" for="sign-plaintext">送信メッセージ（平文）</label>
+                <textarea id="sign-plaintext" class="textarea-input" rows="3" oninput="previewSenderHash()">振込先：情報銀行 123456 / 金額：5,000円</textarea>
+              </div>
+              <div>
+                <div class="field-label">元のメッセージのハッシュ値（SHA-256）</div>
+                <div id="sign-sender-hash" class="mono-box mt-xs">計算中…</div>
+              </div>
+              <div class="field-group" style="margin-bottom:0;">
+                <label class="field-label" for="sign-key-select">署名に使う鍵</label>
+                <select id="sign-key-select" class="select-input">
+                  <option value="alice_priv">Aliceの秘密鍵（本人による正規署名）</option>
+                  <option value="mallory_priv">攻撃者Malloryの秘密鍵（なりすまし）</option>
+                </select>
+              </div>
+              <button type="button" class="btn btn-primary" onclick="runCreateSignature()">署名を作成して送信</button>
+              <div id="sign-sender-status" class="status-banner neutral">
+                待機中：ハッシュ値を秘密鍵で署名して送信します。
+              </div>
+            </div>
+
+            <!-- Stage 2: Network / Tampering Mallory -->
+            <div class="lab-stage">
+              <span class="stage-badge network">2. 通信経路（攻撃者 Mallory が介入可能）</span>
+              <div>
+                <div class="field-label">送信中のメッセージ内容</div>
+                <div id="sign-wire-msg" class="mono-box mt-xs">（未送信）</div>
+              </div>
+              <div>
+                <div class="field-label">添付されたディジタル署名（ハッシュ値を秘密鍵で暗号化）</div>
+                <div id="sign-wire-sig" class="mono-box mt-xs">（未送信）</div>
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn btn-error" id="btn-sign-tamper" onclick="runSignTamper()" disabled>金額や1文字を改ざんする</button>
+                <button type="button" class="btn btn-secondary" id="btn-sign-restore" onclick="runSignRestore()" disabled>元の送信データに戻す</button>
+              </div>
+              <div id="sign-wire-status" class="status-banner neutral">
+                待機中：送信後、通信途中のメッセージを改ざんして検証の変化を試せます。
+              </div>
+            </div>
+
+            <!-- Stage 3: Verifier Bob -->
+            <div class="lab-stage">
+              <span class="stage-badge receiver">3. 受信者（Bob）が検証</span>
+              <div class="field-group" style="margin-bottom:0;">
+                <label class="field-label" for="verify-key-select">検証に使う公開鍵（CA証明書で確認）</label>
+                <select id="verify-key-select" class="select-input">
+                  <option value="alice_pub">Aliceの公開鍵（CA認証局で本人確認済）</option>
+                  <option value="bob_pub">Bobの公開鍵（誤った鍵）</option>
+                </select>
+              </div>
+              <button type="button" class="btn btn-primary" id="btn-bob-verify" onclick="runVerifySignature()" disabled>ディジタル署名を検証する</button>
+              <div>
+                <div class="field-label">① 受信データから再計算したハッシュ値</div>
+                <div id="verify-hash-recalc" class="mono-box mt-xs">—</div>
+              </div>
+              <div>
+                <div class="field-label">② 署名を公開鍵で復号した元のハッシュ値</div>
+                <div id="verify-hash-decoded" class="mono-box mt-xs">—</div>
+              </div>
+              <div id="bob-verify-result" class="status-banner neutral">
+                待機中：①と②のハッシュ値が完全一致するか検証します。
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 6: Quiz -->
+  <section id="sec-quiz" class="band">
+    <div class="container">
+      <div class="headline-stack section-head">
+        <span class="eyebrow">理解度チェック — 4択クイズ</span>
+        <h2>情報Ⅰ 定期考査・共通テスト対策チェック</h2>
+        <p class="lede">
+          全8問の4択クイズで学習内容を確認しましょう。選択肢をクリックすると即座に採点と解説が表示されます。
+        </p>
+      </div>
+
+      <div class="tile">
+        <div class="lab-header-bar" style="margin-bottom: var(--space-sm);">
+          <div>
+            <strong>現在のスコア：</strong>
+            <span id="quiz-score-label" style="font-family:var(--font-mono); font-weight:700; color:var(--primary);">0 / 8 問正解（回答済 0 / 8）</span>
+          </div>
+          <button type="button" class="btn btn-secondary" id="quiz-reset-btn" onclick="resetQuiz(this)">クイズをやり直す</button>
+        </div>
+        <div class="quiz-progress-bar" aria-hidden="true">
+          <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
+        </div>
+      </div>
+
+      <div id="quiz-container" class="quiz-list"></div>
+    </div>
+  </section>
+</main>
+
+  <footer class="uni-footer" aria-label="単元ナビゲーションと出典">
+    <nav class="uni-footer-nav" aria-label="前後の単元へ移動">
+      <a class="uni-footer-card" href="lesson-33-34.html">
+        <span class="uni-footer-dir">← 前の単元</span>
+        <span class="uni-footer-title">33〜34. インターネットの仕組みとサービス</span>
+      </a>
+      <a class="uni-footer-card is-next" href="lesson-36-37.html">
+        <span class="uni-footer-dir">次の単元 →</span>
+        <span class="uni-footer-title">36〜37. データベースとデータの活用</span>
+      </a>
+    </nav>
+    <div class="uni-footer-meta">
+      <div>出典：高等学校『新編 情報Ⅰ』第4章（35 情報セキュリティ）</div>
+      <div class="uni-footer-actions">
+        <a class="uni-nav-btn" href="../../quizzes/quiz-chapter4.html">第4章クイズ</a>
+        <a class="uni-nav-btn" href="../../index.html">ポータルへ戻る</a>
+        <a class="uni-nav-btn" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑ ページ先頭へ</a>
+      </div>
+    </div>
+  </footer>
+
+<api-shim></api-shim>
+<script>
+/* ==========================================================================
+   State & Persistence (notebookAppApi)
+   ========================================================================== */
+const appState = {
+  labMode: 'crypto',
+  missions: {
+    encOk: false,
+    eveBlock: false,
+    wrongKey: false,
+    signOk: false,
+    tamperFail: false
+  },
+  quizAnswers: {}
+};
+
+async function loadAppState() {
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+      const saved = await window.notebookAppApi.getAppState();
+      if (saved && typeof saved === 'object') {
+        if (saved.labMode === 'crypto' || saved.labMode === 'sign') {
+          appState.labMode = saved.labMode;
+        }
+        if (saved.missions && typeof saved.missions === 'object') {
+          appState.missions = Object.assign({}, appState.missions, saved.missions);
+        }
+        if (saved.quizAnswers && typeof saved.quizAnswers === 'object') {
+          appState.quizAnswers = Object.assign({}, saved.quizAnswers);
+        }
+      }
+    }
+  } catch (e) {
+    /* ignore storage error in standalone mode */
+  }
+}
+
+async function saveAppState() {
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+      await window.notebookAppApi.setAppState({
+        labMode: appState.labMode,
+        missions: appState.missions,
+        quizAnswers: appState.quizAnswers
+      });
+    }
+  } catch (e) {
+    /* ignore storage error in standalone mode */
+  }
+}
+
+/* ==========================================================================
+   Utility: Deterministic SHA-256 (Web Crypto + Fallback) & Cipher Sim
+   ========================================================================== */
+async function computeSha256Hex(text) {
+  try {
+    if (window.crypto && window.crypto.subtle && typeof TextEncoder !== 'undefined') {
+      const data = new TextEncoder().encode(text);
+      const buf = await window.crypto.subtle.digest('SHA-256', data);
+      const arr = Array.from(new Uint8Array(buf));
+      return arr.map(function (b) { return b.toString(16).padStart(2, '0'); }).join('');
+    }
+  } catch (e) {
+    /* fallback below */
+  }
+  return fallbackSha256Hex(text);
+}
+
+function fallbackSha256Hex(str) {
+  const bytes = unescape(encodeURIComponent(str));
+  let h1 = 0x6a09e667, h2 = 0xbb67ae85, h3 = 0x3c6ef372, h4 = 0xa54ff53a;
+  let h5 = 0x510e527f, h6 = 0x9b05688c, h7 = 0x1f83d9ab, h8 = 0x5be0cd19;
+  for (let i = 0; i < bytes.length; i++) {
+    const c = bytes.charCodeAt(i);
+    h1 = Math.imul(h1 ^ c, 0x85ebca6b) >>> 0;
+    h2 = Math.imul(h2 ^ (c + i), 0xc2b2ae35) >>> 0;
+    h3 = (h3 + Math.imul(h1, 0x27d4eb2f)) >>> 0;
+    h4 = (h4 ^ ((h2 << 7) | (h2 >>> 25))) >>> 0;
+    h5 = Math.imul(h5 ^ h3, 0x165667b1) >>> 0;
+    h6 = (h6 + Math.imul(h4 ^ c, 0x9e3779b1)) >>> 0;
+    h7 = Math.imul(h7 ^ h5, 0x85ebca77) >>> 0;
+    h8 = (h8 ^ ((h6 << 11) | (h6 >>> 21)) ^ c) >>> 0;
+  }
+  const mix = [h1, h2, h3, h4, h5, h6, h7, h8];
+  for (let r = 0; r < 8; r++) {
+    mix[r] = (mix[r] ^ mix[(r + 3) % 8] ^ (mix[(r + 5) % 8] >>> 3)) >>> 0;
+  }
+  return mix.map(function (v) { return v.toString(16).padStart(8, '0'); }).join('');
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function encodeCipherHex(text, keySecret) {
+  const utf8 = unescape(encodeURIComponent(text));
+  let out = '';
+  let state = 0x5a;
+  for (let k = 0; k < keySecret.length; k++) {
+    state = (state * 31 + keySecret.charCodeAt(k)) & 0xff;
+  }
+  for (let i = 0; i < utf8.length; i++) {
+    const keyByte = (keySecret.charCodeAt(i % keySecret.length) + state + i * 17) & 0xff;
+    const encByte = utf8.charCodeAt(i) ^ keyByte;
+    out += encByte.toString(16).padStart(2, '0');
+  }
+  return out.toUpperCase();
+}
+
+function decodeCipherHex(hexStr, keySecret) {
+  if (!hexStr || hexStr.length % 2 !== 0 || !/^[0-9A-Fa-f]+$/.test(hexStr)) {
+    return null;
+  }
+  let state = 0x5a;
+  for (let k = 0; k < keySecret.length; k++) {
+    state = (state * 31 + keySecret.charCodeAt(k)) & 0xff;
+  }
+  let raw = '';
+  for (let i = 0; i < hexStr.length; i += 2) {
+    const idx = i / 2;
+    const encByte = parseInt(hexStr.slice(i, i + 2), 16);
+    const keyByte = (keySecret.charCodeAt(idx % keySecret.length) + state + idx * 17) & 0xff;
+    raw += String.fromCharCode(encByte ^ keyByte);
+  }
+  try {
+    return decodeURIComponent(escape(raw));
+  } catch (e) {
+    return null;
+  }
+}
+
+/* ==========================================================================
+   Section 1: CIA Diagnosis
+   ========================================================================== */
+const ciaCases = [
+  {
+    type: `info`,
+    title: `損なわれた要素：可用性（Availability）`,
+    body: `大量のアクセスを送りつけてサーバをダウンさせるDDoS攻撃は、「必要なときにシステムが使えない」状態を引き起こすため、可用性への攻撃です。通信制限や負荷分散（CDN・冗長化）で対策します。`
+  },
+  {
+    type: `success`,
+    title: `損なわれた要素：完全性（Integrity）`,
+    body: `本来正しいデータである価格やWebページの内容が不正に書き換えられた状態は、情報の正確性が失われたため「完全性」の侵害です。入力値検証（サニタイジング）、アクセス権限管理、改ざん検知で対策します。`
+  },
+  {
+    type: `warning`,
+    title: `損なわれた要素：機密性（Confidentiality）`,
+    body: `許可された人だけが見られるべき個人情報が外部の第三者に流出する危険は、「機密性」の侵害です。USBメモリの持ち出し禁止や、ファイル自体の暗号化・パスワード保護が必須です。`
+  },
+  {
+    type: `info`,
+    title: `トレードオフ：機密性と可用性のバランス`,
+    body: `機密性を極端に高くすると、正規の利用者すらアクセスしづらくなり「可用性」や利便性が下がります。情報セキュリティは3つのバランスを保つ設計が大切です。`
+  }
+];
+
+function selectCiaCase(index) {
+  const box = document.getElementById('cia-diagnosis');
+  if (!box || !ciaCases[index]) return;
+  for (let i = 0; i < ciaCases.length; i++) {
+    const btn = document.getElementById('cia-btn-' + i);
+    if (btn) {
+      btn.classList.toggle('active', i === index);
+    }
+  }
+  const item = ciaCases[index];
+  box.className = 'status-banner mt-md ' + item.type;
+  box.innerHTML = `<strong>${item.title}</strong><br>${item.body}`;
+}
+
+/* ==========================================================================
+   Section 2: Caesar Cipher & Key Count
+   ========================================================================== */
+function updateCaesar() {
+  const inputEl = document.getElementById('caesar-input');
+  const shiftEl = document.getElementById('caesar-shift');
+  const shiftValEl = document.getElementById('caesar-shift-val');
+  const outEl = document.getElementById('caesar-output');
+  if (!inputEl || !shiftEl || !shiftValEl || !outEl) return;
+
+  const shift = parseInt(shiftEl.value, 10) || 0;
+  shiftValEl.textContent = String(shift);
+  const text = inputEl.value || '';
+  let result = '';
+  for (let i = 0; i < text.length; i++) {
+    const code = text.charCodeAt(i);
+    if (code >= 65 && code <= 90) {
+      result += String.fromCharCode(((code - 65 + shift) % 26) + 65);
+    } else if (code >= 97 && code <= 122) {
+      result += String.fromCharCode(((code - 97 + shift) % 26) + 97);
+    } else {
+      result += text[i];
+    }
+  }
+  outEl.textContent = result || '（英字を入力してください）';
+}
+
+function updateKeyCount() {
+  const slider = document.getElementById('key-users-slider');
+  const valEl = document.getElementById('key-users-val');
+  const symEl = document.getElementById('sym-key-count');
+  const pubEl = document.getElementById('pub-key-count');
+  if (!slider || !valEl || !symEl || !pubEl) return;
+
+  const n = parseInt(slider.value, 10) || 2;
+  valEl.textContent = String(n);
+  symEl.textContent = `${(n * (n - 1)) / 2} 本`;
+  pubEl.textContent = `${n * 2} 本`;
+}
+
+/* ==========================================================================
+   Section 3: Live Hash Demo & MFA Checker
+   ========================================================================== */
+async function updateLiveHashDemo() {
+  const inputEl = document.getElementById('hash-demo-input');
+  const outEl = document.getElementById('hash-demo-output');
+  if (!inputEl || !outEl) return;
+  const hex = await computeSha256Hex(inputEl.value || '');
+  outEl.textContent = hex;
+}
+
+function setHashSample(text) {
+  const inputEl = document.getElementById('hash-demo-input');
+  if (!inputEl) return;
+  inputEl.value = text;
+  updateLiveHashDemo();
+}
+
+function evaluateMfa() {
+  const checks = document.querySelectorAll('.mfa-chk');
+  const resEl = document.getElementById('mfa-result');
+  if (!resEl) return;
+
+  const cats = new Set();
+  const selected = [];
+  checks.forEach(function (chk) {
+    if (chk.checked) {
+      cats.add(chk.dataset.cat);
+      selected.push(chk.value);
+    }
+  });
+
+  if (selected.length === 0) {
+    resEl.className = 'status-banner error mt-md';
+    resEl.innerHTML = `<strong>判定：認証手段が選ばれていません</strong><br>少なくとも1つ以上を選択してください。`;
+  } else if (cats.size === 1) {
+    const catName = cats.has('knowledge') ? '知識情報のみ' : (cats.has('possession') ? '所持情報のみ' : '生体情報のみ');
+    const trapNote = selected.length >= 2
+      ? `2つ以上選んでいますが、同じカテゴリー（${catName}）の重複であるため<strong>「多要素認証」にはなりません</strong>。`
+      : `1つの要素だけでは突破されるリスクが高くなります。`;
+    resEl.className = 'status-banner warning mt-md';
+    resEl.innerHTML = `<strong>判定：単要素認証（1要素：${catName}）</strong><br>${trapNote} 異なるカテゴリーを組み合わせてみましょう。`;
+  } else if (cats.size === 2) {
+    resEl.className = 'status-banner success mt-md';
+    resEl.innerHTML = `<strong>判定：多要素認証（2要素認証）OK！</strong><br>異なる2つの要素（${selected.join(' ＋ ')}）を組み合わせているため、片方が破られても不正ログインを防げます。`;
+  } else {
+    resEl.className = 'status-banner success mt-md';
+    resEl.innerHTML = `<strong>判定：極めて強固な多要素認証（3要素すべて使用）！</strong><br>知識・所持・生体の全3要素（${selected.join(' ＋ ')}）を組み合わせた最高水準の認証です。`;
+  }
+}
+
+/* ==========================================================================
+   Section 5: Experience Lab (Crypto & Digital Signature Simulator)
+   ========================================================================== */
+const labCryptoState = {
+  scheme: 'public',
+  senderKey: 'bob_pub',
+  plaintext: '',
+  ciphertext: '',
+  tampered: false,
+  sessionKeyName: ''
+};
+
+const labSignState = {
+  originalMsg: '',
+  wireMsg: '',
+  originalHash: '',
+  signerKey: 'alice_priv',
+  signatureHex: '',
+  sent: false,
+  tampered: false
+};
+
+const KEY_PAIR_SECRET = {
+  bob_pair: `KEYPAIR-BOB-2048-ALPHA`,
+  alice_pair: `KEYPAIR-ALICE-2048-BETA`,
+  eve_pair: `KEYPAIR-EVE-2048-GAMMA`,
+  shared_aes: `AES-SHARED-KEY-AB-256`,
+  session_aes: `AES-SESSION-7F9A2C`
+};
+
+function renderMissions() {
+  const map = [
+    ['mission-enc-ok', appState.missions.encOk, '正しい鍵ペアで暗号化・復号'],
+    ['mission-eve-block', appState.missions.eveBlock, '盗聴者の解読ブロックを確認'],
+    ['mission-wrong-key', appState.missions.wrongKey, '間違った鍵で復号失敗を体験'],
+    ['mission-sign-ok', appState.missions.signOk, 'ディジタル署名で本人検証に成功'],
+    ['mission-tamper-fail', appState.missions.tamperFail, 'データ改ざんで署名検証が失敗']
+  ];
+  let count = 0;
+  for (let i = 0; i < map.length; i++) {
+    const id = map[i][0];
+    const done = map[i][1];
+    const label = map[i][2];
+    if (done) count++;
+    const el = document.getElementById(id);
+    if (el) {
+      el.className = done ? 'check-item done' : 'check-item';
+      el.textContent = (done ? '達成：' : '未達成：') + label;
+    }
+  }
+  const heroLab = document.getElementById('hero-lab-progress');
+  if (heroLab) {
+    heroLab.textContent = `${count} / 5`;
+  }
+}
+
+function completeMission(key) {
+  if (!appState.missions[key]) {
+    appState.missions[key] = true;
+    renderMissions();
+    saveAppState();
+  }
+}
+
+function switchLabMode(mode) {
+  appState.labMode = mode;
+  const tabCrypto = document.getElementById('lab-tab-crypto');
+  const tabSign = document.getElementById('lab-tab-sign');
+  const panelCrypto = document.getElementById('lab-panel-crypto');
+  const panelSign = document.getElementById('lab-panel-sign');
+  if (!tabCrypto || !tabSign || !panelCrypto || !panelSign) return;
+
+  if (mode === 'crypto') {
+    tabCrypto.setAttribute('aria-pressed', 'true');
+    tabSign.setAttribute('aria-pressed', 'false');
+    panelCrypto.style.display = 'block';
+    panelSign.style.display = 'none';
+  } else {
+    tabCrypto.setAttribute('aria-pressed', 'false');
+    tabSign.setAttribute('aria-pressed', 'true');
+    panelCrypto.style.display = 'none';
+    panelSign.style.display = 'block';
+    previewSenderHash();
+  }
+  saveAppState();
+}
+
+function setLabPlaintext(txt) {
+  const el = document.getElementById('crypto-plaintext');
+  if (el) el.value = txt;
+}
+
+function setSignPlaintext(txt) {
+  const el = document.getElementById('sign-plaintext');
+  if (el) {
+    el.value = txt;
+    previewSenderHash();
+  }
+}
+
+function onCryptoSchemeChange() {
+  const schemeEl = document.getElementById('crypto-scheme');
+  const senderSel = document.getElementById('sender-key-select');
+  const receiverSel = document.getElementById('receiver-key-select');
+  if (!schemeEl || !senderSel || !receiverSel) return;
+
+  const scheme = schemeEl.value;
+  labCryptoState.scheme = scheme;
+
+  if (scheme === 'symmetric') {
+    senderSel.innerHTML = `
+      <option value="shared_ab">Alice・Bob共通の秘密鍵</option>
+      <option value="eve_sym">別の鍵（鍵の不一致テスト）</option>
+    `;
+    receiverSel.innerHTML = `
+      <option value="shared_ab">Alice・Bob共通の秘密鍵</option>
+      <option value="wrong_key">無関係なダミー鍵</option>
+    `;
+  } else if (scheme === 'hybrid') {
+    senderSel.innerHTML = `
+      <option value="hybrid_auto">一時共通鍵生成 ＋ Bobの公開鍵で鍵配送</option>
+      <option value="eve_pub">一時共通鍵 ＋ Eveの公開鍵（誤った宛先）</option>
+    `;
+    receiverSel.innerHTML = `
+      <option value="bob_priv">Bobの秘密鍵で共通鍵を取得 → 共通鍵で復号</option>
+      <option value="bob_pub">Bobの公開鍵（誤った復号鍵）</option>
+    `;
+  } else {
+    senderSel.innerHTML = `
+      <option value="bob_pub">Bobの公開鍵（正規の暗号化）</option>
+      <option value="alice_priv">Aliceの秘密鍵（誤った使い方）</option>
+      <option value="eve_pub">Eveの公開鍵（別人の鍵）</option>
+    `;
+    receiverSel.innerHTML = `
+      <option value="bob_priv">Bobの秘密鍵（自分だけが保持）</option>
+      <option value="bob_pub">Bobの公開鍵（全員に公開）</option>
+      <option value="alice_pub">Aliceの公開鍵</option>
+      <option value="wrong_key">無関係なダミー鍵</option>
+    `;
+  }
+
+  resetCryptoWireOnly();
+}
+
+function resetCryptoWireOnly() {
+  labCryptoState.ciphertext = '';
+  labCryptoState.tampered = false;
+  const wireBox = document.getElementById('crypto-wire-box');
+  const hybridBox = document.getElementById('hybrid-key-box');
+  const eveBox = document.getElementById('eve-result-box');
+  const bobBox = document.getElementById('bob-decrypt-result');
+  const btnSniff = document.getElementById('btn-eve-sniff');
+  const btnTamper = document.getElementById('btn-eve-tamper');
+  const btnDec = document.getElementById('btn-bob-decrypt');
+
+  if (wireBox) wireBox.textContent = '（まだ送信されていません）';
+  if (hybridBox) hybridBox.style.display = 'none';
+  if (eveBox) {
+    eveBox.className = 'status-banner neutral';
+    eveBox.textContent = '待機中：暗号文が送信されると、盗聴テストができます。';
+  }
+  if (bobBox) {
+    bobBox.className = 'status-banner neutral';
+    bobBox.textContent = '待機中：受信したデータを復号する鍵を選んでください。';
+  }
+  if (btnSniff) btnSniff.disabled = true;
+  if (btnTamper) btnTamper.disabled = true;
+  if (btnDec) btnDec.disabled = true;
+}
+
+function runCryptoEncrypt() {
+  const plainEl = document.getElementById('crypto-plaintext');
+  const schemeEl = document.getElementById('crypto-scheme');
+  const senderSel = document.getElementById('sender-key-select');
+  const senderNote = document.getElementById('crypto-sender-note');
+  const wireBox = document.getElementById('crypto-wire-box');
+  const hybridBox = document.getElementById('hybrid-key-box');
+  const eveBox = document.getElementById('eve-result-box');
+  const bobBox = document.getElementById('bob-decrypt-result');
+  const btnSniff = document.getElementById('btn-eve-sniff');
+  const btnTamper = document.getElementById('btn-eve-tamper');
+  const btnDec = document.getElementById('btn-bob-decrypt');
+
+  if (!plainEl || !schemeEl || !senderSel || !wireBox) return;
+
+  const plain = plainEl.value.trim();
+  if (!plain) {
+    if (senderNote) {
+      senderNote.className = 'status-banner error';
+      senderNote.textContent = '平文を1文字以上入力してください。';
+    }
+    return;
+  }
+
+  const scheme = schemeEl.value;
+  const senderKey = senderSel.value;
+  labCryptoState.scheme = scheme;
+  labCryptoState.senderKey = senderKey;
+  labCryptoState.plaintext = plain;
+  labCryptoState.tampered = false;
+
+  let secret = KEY_PAIR_SECRET.bob_pair;
+  if (senderKey === 'alice_priv') secret = KEY_PAIR_SECRET.alice_pair;
+  if (senderKey === 'eve_pub') secret = KEY_PAIR_SECRET.eve_pair;
+  if (senderKey === 'shared_ab') secret = KEY_PAIR_SECRET.shared_aes;
+  if (senderKey === 'eve_sym') secret = KEY_PAIR_SECRET.eve_pair;
+  if (senderKey === 'hybrid_auto') secret = KEY_PAIR_SECRET.session_aes;
+
+  const cipher = encodeCipherHex(plain, secret);
+  labCryptoState.ciphertext = cipher;
+
+  wireBox.textContent = cipher;
+  if (hybridBox) {
+    if (scheme === 'hybrid') {
+      const wrappedKey = encodeCipherHex('SESSION-KEY', senderKey === 'hybrid_auto' ? KEY_PAIR_SECRET.bob_pair : KEY_PAIR_SECRET.eve_pair);
+      hybridBox.style.display = 'block';
+      hybridBox.innerHTML = `<strong>鍵配送パケット：</strong>一時共通鍵を${senderKey === 'hybrid_auto' ? 'Bobの公開鍵' : 'Eveの公開鍵'}で暗号化して同梱（${wrappedKey.slice(0, 24)}…）`;
+    } else {
+      hybridBox.style.display = 'none';
+    }
+  }
+
+  if (senderNote) {
+    if (scheme === 'public' && senderKey === 'alice_priv') {
+      senderNote.className = 'status-banner warning';
+      senderNote.textContent = '注意：Aliceの秘密鍵で暗号化しました（これでは誰にでも手に入るAliceの公開鍵で復号できてしまい、機密になりません！）。';
+    } else {
+      senderNote.className = 'status-banner info';
+      senderNote.textContent = '暗号化完了！通信経路（Stage 2）へ暗号文を送信しました。';
+    }
+  }
+
+  if (eveBox) {
+    eveBox.className = 'status-banner neutral';
+    eveBox.textContent = '暗号文を傍受しました。鍵なしで解読できるかテストしてみましょう。';
+  }
+  if (bobBox) {
+    bobBox.className = 'status-banner neutral';
+    bobBox.textContent = '受信完了：下の鍵を選んで「復号を実行する」を押してください。';
+  }
+  if (btnSniff) btnSniff.disabled = false;
+  if (btnTamper) btnTamper.disabled = false;
+  if (btnDec) btnDec.disabled = false;
+}
+
+function runEveIntercept() {
+  const eveBox = document.getElementById('eve-result-box');
+  if (!eveBox || !labCryptoState.ciphertext) return;
+
+  const garbled = decodeCipherHex(labCryptoState.ciphertext, 'WRONG-ATTACKER-KEY-000');
+  const preview = garbled ? garbled.replace(/[^\x20-\x7E]/g, '?').slice(0, 24) : '$9#x@!??8f&*';
+
+  if (labCryptoState.scheme === 'public' && labCryptoState.senderKey === 'alice_priv') {
+    eveBox.className = 'status-banner error';
+    eveBox.innerHTML = `<strong>盗聴成功（機密性崩壊！）：</strong>送信者が「Aliceの秘密鍵」で暗号化したため、公開されているAliceの公開鍵を使えば盗聴者Eveでも復号できてしまいます！<br>復元結果：<code>${escapeHtml(labCryptoState.plaintext)}</code>`;
+  } else {
+    eveBox.className = 'status-banner success';
+    eveBox.innerHTML = `<strong>解読失敗（機密性が守られました）：</strong>正しい秘密鍵／共通鍵を持たない盗聴者Eveには意味のないデータ（<code>${escapeHtml(preview)}…</code>）にしか見えず、元の内容を読み取れません。`;
+    completeMission('eveBlock');
+  }
+}
+
+function runCryptoTamper() {
+  const wireBox = document.getElementById('crypto-wire-box');
+  const eveBox = document.getElementById('eve-result-box');
+  if (!wireBox || !eveBox || !labCryptoState.ciphertext) return;
+
+  const c = labCryptoState.ciphertext;
+  const mid = Math.floor(c.length / 2);
+  const flipChar = c[mid] === 'F' ? '0' : 'F';
+  labCryptoState.ciphertext = c.slice(0, mid) + flipChar + c.slice(mid + 1);
+  labCryptoState.tampered = true;
+  wireBox.textContent = labCryptoState.ciphertext;
+
+  eveBox.className = 'status-banner warning';
+  eveBox.textContent = '暗号文の一部を改ざんしました。この状態で受信者Bobが復号するとどうなるか試してください。';
+}
+
+function runBobDecrypt() {
+  const receiverSel = document.getElementById('receiver-key-select');
+  const bobBox = document.getElementById('bob-decrypt-result');
+  if (!receiverSel || !bobBox || !labCryptoState.ciphertext) return;
+
+  const rKey = receiverSel.value;
+  const sKey = labCryptoState.senderKey;
+  const scheme = labCryptoState.scheme;
+
+  if (labCryptoState.tampered) {
+    bobBox.className = 'status-banner error';
+    bobBox.innerHTML = `<strong>復号エラー / 文字化け検知：</strong>通信途中で暗号文が改ざんされたため、正しいメッセージに戻りませんでした（暗号化だけでなく「署名」による改ざん検知の併用が重要です）。`;
+    completeMission('wrongKey');
+    return;
+  }
+
+  let validMatch = false;
+  let reason = '';
+
+  if (scheme === 'public') {
+    if (sKey === 'bob_pub' && rKey === 'bob_priv') {
+      validMatch = true;
+    } else if (sKey === 'alice_priv' && rKey === 'alice_pub') {
+      validMatch = true;
+      reason = '※ただしAliceの公開鍵は誰でも使えるため、機密性は守れていません。';
+    } else if (sKey === 'bob_pub' && rKey === 'bob_pub') {
+      reason = 'Bobの「公開鍵」で暗号化したデータは、ペアになる「Bobの秘密鍵」でしか復号できません（同じ公開鍵では戻せません）。';
+    } else if (sKey === 'eve_pub') {
+      reason = 'Eveの公開鍵で暗号化されているため、Bobの鍵では復号できません。';
+    } else {
+      reason = '暗号化に使った鍵とペアにならない鍵を選んだため、復号に失敗しました。';
+    }
+  } else if (scheme === 'symmetric') {
+    if (sKey === 'shared_ab' && rKey === 'shared_ab') {
+      validMatch = true;
+    } else {
+      reason = '送信者と受信者で異なる共通鍵を使用しているため、復号に失敗しました。';
+    }
+  } else if (scheme === 'hybrid') {
+    if (sKey === 'hybrid_auto' && rKey === 'bob_priv') {
+      validMatch = true;
+    } else {
+      reason = '一時共通鍵を復号する「Bobの秘密鍵」が一致しないため、セッション鍵を取り出せず復号に失敗しました。';
+    }
+  }
+
+  if (validMatch) {
+    bobBox.className = 'status-banner success';
+    bobBox.innerHTML = `<strong>復号成功！</strong>${reason ? '<br>' + reason : ''}<div class="mono-box mt-xs">${escapeHtml(labCryptoState.plaintext)}</div>`;
+    if (!(scheme === 'public' && sKey === 'alice_priv')) {
+      completeMission('encOk');
+    }
+  } else {
+    bobBox.className = 'status-banner error';
+    bobBox.innerHTML = `<strong>復号失敗：</strong>${reason}`;
+    completeMission('wrongKey');
+  }
+}
+
+/* Mode 2: Digital Signature */
+async function previewSenderHash() {
+  const inputEl = document.getElementById('sign-plaintext');
+  const hashEl = document.getElementById('sign-sender-hash');
+  if (!inputEl || !hashEl) return;
+  const hex = await computeSha256Hex(inputEl.value || '');
+  hashEl.textContent = hex;
+}
+
+async function runCreateSignature() {
+  const plainEl = document.getElementById('sign-plaintext');
+  const keyEl = document.getElementById('sign-key-select');
+  const senderStatus = document.getElementById('sign-sender-status');
+  const wireMsgEl = document.getElementById('sign-wire-msg');
+  const wireSigEl = document.getElementById('sign-wire-sig');
+  const wireStatus = document.getElementById('sign-wire-status');
+  const btnTamper = document.getElementById('btn-sign-tamper');
+  const btnRestore = document.getElementById('btn-sign-restore');
+  const btnVerify = document.getElementById('btn-bob-verify');
+  const bobBox = document.getElementById('bob-verify-result');
+
+  if (!plainEl || !keyEl || !wireMsgEl || !wireSigEl) return;
+  const msg = plainEl.value.trim();
+  if (!msg) {
+    if (senderStatus) {
+      senderStatus.className = 'status-banner error';
+      senderStatus.textContent = 'メッセージを入力してください。';
+    }
+    return;
+  }
+
+  const hashHex = await computeSha256Hex(msg);
+  const signerKey = keyEl.value;
+  const signSecret = signerKey === 'alice_priv' ? KEY_PAIR_SECRET.alice_pair : KEY_PAIR_SECRET.eve_pair;
+  const sigHex = encodeCipherHex(hashHex, signSecret);
+
+  labSignState.originalMsg = msg;
+  labSignState.wireMsg = msg;
+  labSignState.originalHash = hashHex;
+  labSignState.signerKey = signerKey;
+  labSignState.signatureHex = sigHex;
+  labSignState.sent = true;
+  labSignState.tampered = false;
+
+  wireMsgEl.textContent = msg;
+  wireSigEl.textContent = sigHex.slice(0, 64) + '…';
+
+  if (senderStatus) {
+    senderStatus.className = signerKey === 'alice_priv' ? 'status-banner info' : 'status-banner warning';
+    senderStatus.textContent = signerKey === 'alice_priv'
+      ? 'Aliceの秘密鍵でハッシュ値に署名し、送信しました。'
+      : 'Malloryの秘密鍵で偽装署名（なりすまし）を作成して送信しました。';
+  }
+  if (wireStatus) {
+    wireStatus.className = 'status-banner neutral';
+    wireStatus.textContent = '送信完了：通信途中でメッセージを改ざんするか、そのままBobで検証してください。';
+  }
+  if (bobBox) {
+    bobBox.className = 'status-banner neutral';
+    bobBox.textContent = '受信完了：「ディジタル署名を検証する」を押してください。';
+  }
+  if (btnTamper) btnTamper.disabled = false;
+  if (btnRestore) btnRestore.disabled = true;
+  if (btnVerify) btnVerify.disabled = false;
+}
+
+function runSignTamper() {
+  const wireMsgEl = document.getElementById('sign-wire-msg');
+  const wireStatus = document.getElementById('sign-wire-status');
+  const btnRestore = document.getElementById('btn-sign-restore');
+  if (!wireMsgEl || !labSignState.sent) return;
+
+  let tampered = labSignState.originalMsg;
+  if (tampered.indexOf('5,000') !== -1) {
+    tampered = tampered.replace('5,000', '95,000');
+  } else if (tampered.indexOf('10月12日') !== -1) {
+    tampered = tampered.replace('10月12日', '10月29日');
+  } else {
+    tampered = tampered + '（改ざん）';
+  }
+
+  labSignState.wireMsg = tampered;
+  labSignState.tampered = true;
+  wireMsgEl.textContent = tampered;
+
+  if (wireStatus) {
+    wireStatus.className = 'status-banner error';
+    wireStatus.textContent = '攻撃者Malloryが通信中のメッセージを書き換えました！（署名は元のままです）';
+  }
+  if (btnRestore) btnRestore.disabled = false;
+}
+
+function runSignRestore() {
+  const wireMsgEl = document.getElementById('sign-wire-msg');
+  const wireStatus = document.getElementById('sign-wire-status');
+  const btnRestore = document.getElementById('btn-sign-restore');
+  if (!wireMsgEl || !labSignState.sent) return;
+
+  labSignState.wireMsg = labSignState.originalMsg;
+  labSignState.tampered = false;
+  wireMsgEl.textContent = labSignState.originalMsg;
+
+  if (wireStatus) {
+    wireStatus.className = 'status-banner info';
+    wireStatus.textContent = '送信直後の正しいメッセージに戻しました。';
+  }
+  if (btnRestore) btnRestore.disabled = true;
+}
+
+async function runVerifySignature() {
+  const verifySel = document.getElementById('verify-key-select');
+  const recalcEl = document.getElementById('verify-hash-recalc');
+  const decodedEl = document.getElementById('verify-hash-decoded');
+  const bobBox = document.getElementById('bob-verify-result');
+
+  if (!verifySel || !recalcEl || !decodedEl || !bobBox || !labSignState.sent) return;
+
+  const recalcHash = await computeSha256Hex(labSignState.wireMsg);
+  recalcEl.textContent = recalcHash;
+
+  const vKey = verifySel.value;
+  const verifySecret = vKey === 'alice_pub' ? KEY_PAIR_SECRET.alice_pair : KEY_PAIR_SECRET.bob_pair;
+
+  let decodedHash = null;
+  if (labSignState.signerKey === 'alice_priv' && vKey === 'alice_pub') {
+    decodedHash = decodeCipherHex(labSignState.signatureHex, verifySecret);
+  }
+
+  if (!decodedHash) {
+    decodedEl.textContent = '（公開鍵と署名の秘密鍵が一致せず復号不可）';
+    bobBox.className = 'status-banner error';
+    bobBox.innerHTML = `<strong>検証失敗（なりすまし・鍵不一致を検知）：</strong>Aliceの公開鍵で署名を復号できませんでした。正規のAliceによる署名ではありません。`;
+    completeMission('tamperFail');
+    return;
+  }
+
+  decodedEl.textContent = decodedHash;
+
+  if (recalcHash === decodedHash) {
+    bobBox.className = 'status-banner success';
+    bobBox.innerHTML = `<strong>検証成功！</strong>①と②のハッシュ値が完全に一致しました。<br>送信者が間違いなくAlice本人であり（真正性・否認防止）、途中で改ざんされていないこと（完全性）が証明されました。`;
+    completeMission('signOk');
+  } else {
+    bobBox.className = 'status-banner error';
+    bobBox.innerHTML = `<strong>検証失敗（改ざん検知！）：</strong>受信データから再計算したハッシュ値（①）と、署名から取り出した元のハッシュ値（②）が一致しません！通信途中で内容が書き換えられています。`;
+    completeMission('tamperFail');
+  }
+}
+
+function resetLabSession() {
+  resetCryptoWireOnly();
+  labSignState.sent = false;
+  labSignState.tampered = false;
+  const wireMsg = document.getElementById('sign-wire-msg');
+  const wireSig = document.getElementById('sign-wire-sig');
+  const recalcEl = document.getElementById('verify-hash-recalc');
+  const decodedEl = document.getElementById('verify-hash-decoded');
+  const bobVerify = document.getElementById('bob-verify-result');
+  const wireStatus = document.getElementById('sign-wire-status');
+  const senderStatus = document.getElementById('sign-sender-status');
+  const senderNote = document.getElementById('crypto-sender-note');
+  const btnTamper = document.getElementById('btn-sign-tamper');
+  const btnRestore = document.getElementById('btn-sign-restore');
+  const btnVerify = document.getElementById('btn-bob-verify');
+
+  if (wireMsg) wireMsg.textContent = '（未送信）';
+  if (wireSig) wireSig.textContent = '（未送信）';
+  if (recalcEl) recalcEl.textContent = '—';
+  if (decodedEl) decodedEl.textContent = '—';
+  if (bobVerify) {
+    bobVerify.className = 'status-banner neutral';
+    bobVerify.textContent = '待機中：①と②のハッシュ値が完全一致するか検証します。';
+  }
+  if (wireStatus) {
+    wireStatus.className = 'status-banner neutral';
+    wireStatus.textContent = '待機中：送信後、通信途中のメッセージを改ざんして検証の変化を試せます。';
+  }
+  if (senderStatus) {
+    senderStatus.className = 'status-banner neutral';
+    senderStatus.textContent = '待機中：ハッシュ値を秘密鍵で署名して送信します。';
+  }
+  if (senderNote) {
+    senderNote.className = 'status-banner neutral';
+    senderNote.textContent = '送信前：使用する鍵を選び、「暗号化して送信する」を押してください。';
+  }
+  if (btnTamper) btnTamper.disabled = true;
+  if (btnRestore) btnRestore.disabled = true;
+  if (btnVerify) btnVerify.disabled = true;
+}
+
+/* ==========================================================================
+   Section 6: 4-Choice Quiz
+   ========================================================================== */
+const quizQuestions = [
+  {
+    id: `q1`,
+    topic: `CIAの3大要素`,
+    question: `大量のデータを送りつけてWebサーバを過負荷状態にし、正規の利用者がアクセスできなくする「DDoS攻撃」によって損なわれる情報セキュリティの要素はどれか。`,
+    options: [
+      `機密性（Confidentiality）`,
+      `完全性（Integrity）`,
+      `可用性（Availability）`,
+      `否認防止（Non-repudiation）`
+    ],
+    correct: 2,
+    explanation: `「必要なときにいつでも利用できる状態」を保つのが可用性（Availability）です。サーバの二重化やアクセス制限などで守ります。`
+  },
+  {
+    id: `q2`,
+    topic: `CIAの3大要素`,
+    question: `システムに保存された成績データやWebページの文章が、許可なく書き換えられたり破壊されたりしないように保たれている性質を何というか。`,
+    options: [
+      `機密性（Confidentiality）`,
+      `完全性（Integrity）`,
+      `可用性（Availability）`,
+      `責任追跡性（Accountability）`
+    ],
+    correct: 1,
+    explanation: `情報が改ざん・破壊されず正確・最新に保たれている性質は「完全性（Integrity）」です。ハッシュ値やディジタル署名で維持します。`
+  },
+  {
+    id: `q3`,
+    topic: `公開鍵暗号方式`,
+    question: `AさんがBさんへ秘密のメッセージを公開鍵暗号方式で送るとき、Aさんが暗号化に使う鍵と、Bさんが復号に使う鍵の正しい組み合わせはどれか。`,
+    options: [
+      `暗号化：Aさんの公開鍵 ／ 復号：Aさんの秘密鍵`,
+      `暗号化：Aさんの秘密鍵 ／ 復号：Bさんの公開鍵`,
+      `暗号化：Bさんの公開鍵 ／ 復号：Bさんの秘密鍵`,
+      `暗号化：Bさんの秘密鍵 ／ 復号：Bさんの公開鍵`
+    ],
+    correct: 2,
+    explanation: `受信者Bさんだけが読めるようにするため、誰にでも配られている「Bさんの公開鍵」で暗号化し、Bさんだけが持つ「Bさんの秘密鍵」で復号します。`
+  },
+  {
+    id: `q4`,
+    topic: `ディジタル署名`,
+    question: `Aさんが送った文書が確かにAさん本人のものであり、改ざんされていないことをBさんが確認するため、ディジタル署名で使う鍵の組み合わせはどれか。`,
+    options: [
+      `署名作成：Aさんの秘密鍵 ／ 検証：Aさんの公開鍵`,
+      `署名作成：Aさんの公開鍵 ／ 検証：Aさんの秘密鍵`,
+      `署名作成：Bさんの公開鍵 ／ 検証：Bさんの秘密鍵`,
+      `署名作成：Bさんの秘密鍵 ／ 検証：Aさんの公開鍵`
+    ],
+    correct: 0,
+    explanation: `ディジタル署名では暗号化と逆に、送信者本人しか持たない「Aさんの秘密鍵」で署名し、受信者は「Aさんの公開鍵」を使って検証します。`
+  },
+  {
+    id: `q5`,
+    topic: `ハッシュ関数`,
+    question: `SHA-256などのハッシュ関数の性質として、最も適切な説明はどれか。`,
+    options: [
+      `ハッシュ値から元の入力データを簡単に復元できる。`,
+      `入力データの長さに応じて、出力されるハッシュ値の長さも比例して長くなる。`,
+      `入力データが1文字でも変化すると、まったく異なる固定長のハッシュ値が出力される。`,
+      `異なる入力データからは、必ず同じハッシュ値が生成される仕組みになっている。`
+    ],
+    correct: 2,
+    explanation: `ハッシュ関数は不可逆（元に戻せない）、固定長、そして1文字でも変わると出力が大きく変わる（雪崩効果）という性質を持ち、改ざん検知に活用されます。`
+  },
+  {
+    id: `q6`,
+    topic: `ハイブリッド暗号方式`,
+    question: `HTTPS通信（SSL/TLS）で共通鍵暗号方式と公開鍵暗号方式を組み合わせた「ハイブリッド暗号方式」が使われる主な理由はどれか。`,
+    options: [
+      `共通鍵暗号は鍵の配送が安全だが処理が遅いため、公開鍵暗号で高速化したいから。`,
+      `公開鍵暗号で「共通鍵」を安全に受け渡しし、実際のデータ通信は高速な共通鍵暗号で行うため。`,
+      `認証局（CA）を通さずにディジタル証明書を自動生成できるようにするため。`,
+      `パスワードを入力しなくても多要素認証を完了できるようにするため。`
+    ],
+    correct: 1,
+    explanation: `公開鍵暗号は「鍵配送が安全（ただし処理が遅い）」、共通鍵暗号は「処理が速い（ただし鍵配送が課題）」という長所と短所を補い合うため、両者を併用します。`
+  },
+  {
+    id: `q7`,
+    topic: `多要素認証`,
+    question: `次のうち、異なるカテゴリーを組み合わせた「多要素認証（MFA）」に該当するものはどれか。`,
+    options: [
+      `ログイン時に「パスワード」と「秘密の質問の答え」の両方を入力する。`,
+      `ログイン時に「PINコード（暗証番号）」と「生年月日」を入力する。`,
+      `ログイン時に「パスワード」を入力し、さらに「スマートフォンに届いたSMSワンタイムコード」を入力する。`,
+      `ログイン時に「1回目と2回目で同じパスワード」を2回入力して確認する。`
+    ],
+    correct: 2,
+    explanation: `「パスワード（知識情報）」＋「SMSワンタイムコード（所持情報）」は異なる2要素の組合せです。パスワードと秘密の質問はどちらも「知識情報」のため多要素認証になりません。`
+  },
+  {
+    id: `q8`,
+    topic: `マルウェアの特徴`,
+    question: `PC内のファイルやシステムを勝手に暗号化して利用不能にし、元に戻すことと引き換えに金銭を要求するマルウェアはどれか。`,
+    options: [
+      `ワーム`,
+      `トロイの木馬`,
+      `スパイウェア`,
+      `ランサムウェア`
+    ],
+    correct: 3,
+    explanation: `Ransom（身代金）に由来する「ランサムウェア」はデータを暗号化して身代金を要求します。定期的なオフラインバックアップが重要な対策になります。`
+  }
+];
+
+function renderQuiz() {
+  const container = document.getElementById('quiz-container');
+  if (!container) return;
+
+  let html = '';
+  for (let i = 0; i < quizQuestions.length; i++) {
+    const q = quizQuestions[i];
+    const chosen = appState.quizAnswers[q.id];
+    const isAnswered = typeof chosen === 'number';
+    const isCorrect = isAnswered && chosen === q.correct;
+
+    let optionsHtml = '';
+    for (let j = 0; j < q.options.length; j++) {
+      let cls = 'quiz-opt-btn';
+      if (isAnswered) {
+        if (j === q.correct) {
+          cls += ' correct';
+        } else if (j === chosen) {
+          cls += ' wrong';
+        } else {
+          cls += ' dimmed';
+        }
+      }
+      optionsHtml += `<button type="button" class="${cls}" ${isAnswered ? 'disabled' : ''} onclick="answerQuiz('${q.id}', ${j})"><span>${j + 1}.</span><span>${q.options[j]}</span></button>`;
+    }
+
+    let fbHtml = '';
+    if (isAnswered) {
+      fbHtml = `
+        <div class="quiz-feedback ${isCorrect ? 'correct' : 'wrong'}">
+          <strong>${isCorrect ? '正解！' : '不正解'}</strong>（正解：${q.correct + 1}. ${q.options[q.correct]}）<br>
+          ${q.explanation}
+        </div>
+      `;
+    }
+
+    html += `
+      <article class="quiz-card">
+        <span class="chip">第${i + 1}問｜${q.topic}</span>
+        <h3 class="mt-md">${q.question}</h3>
+        <div class="quiz-options">${optionsHtml}</div>
+        ${fbHtml}
+      </article>
+    `;
+  }
+  container.innerHTML = html;
+  updateQuizScoreUI();
+}
+
+function answerQuiz(qId, optIdx) {
+  if (typeof appState.quizAnswers[qId] === 'number') return;
+  appState.quizAnswers[qId] = optIdx;
+  renderQuiz();
+  saveAppState();
+}
+
+function updateQuizScoreUI() {
+  let answered = 0;
+  let correctCount = 0;
+  for (let i = 0; i < quizQuestions.length; i++) {
+    const q = quizQuestions[i];
+    const ans = appState.quizAnswers[q.id];
+    if (typeof ans === 'number') {
+      answered++;
+      if (ans === q.correct) correctCount++;
+    }
+  }
+  const labelEl = document.getElementById('quiz-score-label');
+  const heroScoreEl = document.getElementById('hero-quiz-score');
+  const fillEl = document.getElementById('quiz-progress-fill');
+  if (labelEl) {
+    labelEl.textContent = `${correctCount} / ${quizQuestions.length} 問正解（回答済 ${answered} / ${quizQuestions.length}）`;
+  }
+  if (heroScoreEl) {
+    heroScoreEl.textContent = `${correctCount} / ${quizQuestions.length} 問`;
+  }
+  if (fillEl) {
+    fillEl.style.width = `${Math.round((answered / quizQuestions.length) * 100)}%`;
+  }
+}
+
+function resetQuiz(btn) {
+  if (!btn) return;
+  if (btn.dataset.armed !== 'true') {
+    btn.dataset.armed = 'true';
+    btn.textContent = 'もう一度クリックしてリセット';
+    btn.classList.remove('btn-secondary');
+    btn.classList.add('btn-warning');
+    return;
+  }
+  btn.dataset.armed = 'false';
+  btn.textContent = 'クイズをやり直す';
+  btn.classList.remove('btn-warning');
+  btn.classList.add('btn-secondary');
+  appState.quizAnswers = {};
+  renderQuiz();
+  saveAppState();
+}
+
+/* ==========================================================================
+   Init
+   ========================================================================== */
+async function initPage() {
+  if (window.lucide && typeof window.lucide.createIcons === 'function') {
+    window.lucide.createIcons();
+  }
+  await loadAppState();
+  updateCaesar();
+  updateKeyCount();
+  updateLiveHashDemo();
+  evaluateMfa();
+  renderMissions();
+  switchLabMode(appState.labMode);
+  renderQuiz();
+
+  if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+    window.notebookAppApi.notifyAppReady();
+  }
+}
+
+document.addEventListener('DOMContentLoaded', initPage);
+</script>
+</body>
+</html>
