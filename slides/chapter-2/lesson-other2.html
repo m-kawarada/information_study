@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="artifact-type" content="narrative">
-  <meta name="design-style" content="showroom">
+  <meta name="design-style" content="sticker">
   <title>情報Ⅰ｜第2章「情報を伝える」章末重要資料まとめ</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..900;1,9..40,400..900&family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
   <style>
     :root {
@@ -1299,6 +1299,236 @@
       gap: 0.5rem;
     }
     
+  
+    /* ===== Sticker Design Unification (Chapter 2 Pink-Lavender) ===== */
+    :root {
+      --font-headline: 'Noto Sans JP', 'DM Sans', sans-serif;
+      --font-body: 'Noto Sans JP', 'DM Sans', sans-serif;
+      --font-label: 'Noto Sans JP', 'DM Sans', sans-serif;
+      --font-mono: 'JetBrains Mono', 'Noto Sans JP', monospace;
+      --rounded-sm: 0.75rem;
+      --rounded-md: 1rem;
+      --rounded-lg: 2rem;
+      --rounded-full: 9999px;
+      --sticker-shadow: 0 6px 20px rgb(194 32 127 / 0.13);
+      --sticker-shadow-deep: 0 12px 28px rgb(194 32 127 / 0.22);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    code, pre, .mono, .code-block, .inline-code, svg text {
+      font-variant-ligatures: none;
+      font-feature-settings: "liga" 0, "calt" 0;
+    }
+
+    body {
+      background-color: var(--background) !important;
+      font-family: var(--font-body) !important;
+    }
+
+    /* Sticker Hero Card */
+    header#top.band {
+      max-width: 1120px;
+      margin: 1.5rem auto 0;
+      padding: 2rem 2.25rem !important;
+      background: var(--surface-container-low) !important;
+      border-radius: 2rem !important;
+      border: 1.5px solid var(--outline-variant) !important;
+      box-shadow: var(--sticker-shadow) !important;
+    }
+    header#top.band > .container {
+      padding-inline: 0 !important;
+      max-width: none !important;
+    }
+    @media (max-width: 640px) {
+      header#top.band {
+        margin: 1rem 0.75rem 0;
+        padding: 1.5rem 1.25rem !important;
+        border-radius: 1.5rem !important;
+      }
+    }
+
+    /* Left-aligned bold Sticker typography & pill kickers */
+    .hero-stack,
+    .headline-stack {
+      text-align: left !important;
+      padding-block: 0 1.25rem !important;
+    }
+    .hero-stack h1,
+    .headline-stack h2 {
+      font-family: var(--font-headline) !important;
+      font-weight: 900 !important;
+      letter-spacing: 0 !important;
+      margin: 0 !important;
+      max-width: none !important;
+    }
+    .hero-stack .lede,
+    .headline-stack .lede {
+      margin: 0.75rem 0 0 !important;
+      max-width: 66ch !important;
+    }
+    .status-strip {
+      justify-content: flex-start !important;
+    }
+    .hero-badge {
+      background: var(--primary) !important;
+      color: var(--on-primary) !important;
+      font-weight: 800 !important;
+      box-shadow: var(--sticker-shadow) !important;
+    }
+    .eyebrow {
+      display: inline-flex !important;
+      align-items: center;
+      padding: 0.28rem 0.9rem !important;
+      border-radius: 9999px !important;
+      background: var(--primary-container) !important;
+      color: var(--on-primary-container) !important;
+      font-size: 0.8rem !important;
+      font-weight: 800 !important;
+      margin-bottom: 0.65rem !important;
+      border: 1.5px solid var(--outline-variant);
+    }
+
+    /* Nav shell & pills inside hero card */
+    .nav-shell {
+      background: var(--surface-container) !important;
+      border-radius: 1.25rem !important;
+      border: 1.5px solid var(--outline-variant);
+      margin-bottom: 0 !important;
+      padding: 1rem !important;
+    }
+    .nav-label {
+      text-align: left !important;
+      font-weight: 700 !important;
+    }
+    .nav-pills {
+      justify-content: flex-start !important;
+    }
+    .nav-pill {
+      background: var(--surface-container-low) !important;
+      border: 1.5px solid var(--outline-variant) !important;
+      font-weight: 700 !important;
+      transition: transform 0.2s var(--ease-bounce), background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease !important;
+    }
+    .nav-pill:hover {
+      background: var(--primary-container) !important;
+      color: var(--on-primary-container) !important;
+      border-color: var(--primary) !important;
+      transform: scale(1.03) !important;
+      box-shadow: var(--sticker-shadow) !important;
+    }
+    .nav-pill.nav-quiz {
+      background: var(--primary) !important;
+      color: var(--on-primary) !important;
+      border-color: var(--primary) !important;
+      box-shadow: var(--sticker-shadow) !important;
+    }
+    .nav-pill.nav-quiz:hover {
+      background: #9f1867 !important;
+      color: var(--on-primary) !important;
+    }
+
+    /* Remove alternating full-width Showroom bands */
+    main .band,
+    main .band.alt {
+      background: transparent !important;
+      padding-block: 2rem !important;
+    }
+    .container {
+      max-width: 1120px !important;
+    }
+
+    /* Sticker Cards */
+    .tile,
+    .band.alt .tile,
+    .persona-card {
+      background: var(--surface-container-low) !important;
+      border-radius: 1.5rem !important;
+      border: 1.5px solid var(--outline-variant) !important;
+      box-shadow: var(--sticker-shadow) !important;
+      transition: transform 0.22s var(--ease-bounce), box-shadow 0.22s ease !important;
+    }
+    .tile.figure {
+      background: var(--surface-container-low) !important;
+      border-radius: 1.5rem !important;
+    }
+    .tile-nested,
+    .band.alt .tile-nested {
+      background: var(--surface-container) !important;
+      border-radius: 1.1rem !important;
+      border: 1px solid var(--outline-variant);
+    }
+
+    /* Buttons, segmented controls, CC cards & quiz buttons */
+    .btn {
+      border-radius: 9999px !important;
+      font-weight: 700 !important;
+      transition: transform 0.18s var(--ease-bounce), background-color 0.18s ease, box-shadow 0.18s ease !important;
+    }
+    .btn:hover:not(:disabled) {
+      transform: scale(1.03) !important;
+    }
+    .btn-primary {
+      background: var(--primary) !important;
+      color: var(--on-primary) !important;
+      box-shadow: var(--sticker-shadow) !important;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: #9f1867 !important;
+      box-shadow: var(--sticker-shadow-deep) !important;
+    }
+    .btn-secondary {
+      background: var(--surface-container) !important;
+      color: var(--on-surface) !important;
+      border: 1.5px solid var(--outline-variant) !important;
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--primary-container) !important;
+      color: var(--on-primary-container) !important;
+      border-color: var(--primary) !important;
+    }
+
+    .segmented {
+      border-radius: 9999px !important;
+      background: var(--surface-container) !important;
+      border: 1.5px solid var(--outline-variant);
+      padding: 0.3rem !important;
+    }
+    .seg-btn {
+      border-radius: 9999px !important;
+      font-weight: 700 !important;
+    }
+    .seg-btn.is-active {
+      background: var(--primary) !important;
+      color: var(--on-primary) !important;
+      box-shadow: var(--sticker-shadow) !important;
+    }
+
+    .cc-btn {
+      border-radius: 1.15rem !important;
+      background: var(--surface-container) !important;
+      border: 1.5px solid var(--outline-variant) !important;
+    }
+    .cc-btn.is-active {
+      background: var(--primary-container) !important;
+      border-color: var(--primary) !important;
+      box-shadow: var(--sticker-shadow) !important;
+    }
+
+    .choice-btn {
+      border-radius: 1rem !important;
+      border: 1.5px solid var(--outline-variant) !important;
+      background: var(--background) !important;
+    }
+    .choice-btn:hover:not(:disabled) {
+      background: var(--primary-container) !important;
+      border-color: var(--primary) !important;
+      transform: translateY(-1px);
+    }
+
   </style>
 </head>
 <body>
@@ -1312,6 +1542,7 @@
         <a class="uni-nav-btn" href="lesson-18-20.html" title="18〜20. 情報デザインと問題解決">← 前の単元</a>
         <a class="uni-nav-btn" href="../chapter-3/lesson-21.html" title="21. コンピュータとは何か">次の単元 →</a>
         <a class="uni-nav-btn uni-quiz-jump" href="#quiz">理解度チェック ↓</a>
+        <a class="uni-nav-btn" href="../../quizzes/quiz-chapter2.html">第2章クイズ →</a>
       </div>
     </div>
   </nav>
@@ -2313,6 +2544,7 @@
       <div>出典：高等学校『新編 情報Ⅰ』第2章（重要資料 1〜7：アラブの春・クラウドファンディング・集合知・QRコード・データ計算・文字コード・ペルソナ手法）</div>
       <div class="uni-footer-actions">
         
+        <a class="uni-nav-btn" href="../../quizzes/quiz-chapter2.html">第2章クイズ</a>
         <a class="uni-nav-btn" href="../../index.html">ポータルへ戻る</a>
         <a class="uni-nav-btn" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑ ページ先頭へ</a>
       </div>
@@ -2338,15 +2570,21 @@
       }
     };
 
+    const SLIDE_LS_KEY = `info_study_slide_other2`;
+
     async function persistState() {
+      const payload = {
+        completedSections: appState.completedSections,
+        quizAnswers: appState.quizAnswers,
+        currentQuizIdx: appState.currentQuizIdx,
+        persona: appState.persona
+      };
+      try {
+        localStorage.setItem(SLIDE_LS_KEY, JSON.stringify(payload));
+      } catch (err) {}
       if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
         try {
-          await window.notebookAppApi.setAppState({
-            completedSections: appState.completedSections,
-            quizAnswers: appState.quizAnswers,
-            currentQuizIdx: appState.currentQuizIdx,
-            persona: appState.persona
-          });
+          await window.notebookAppApi.setAppState(payload);
         } catch (err) {
           // Graceful fallback if host rejects transient update
         }
@@ -3478,10 +3716,21 @@
 
     async function initApp() {
       // Load persisted state if available
+      let saved = null;
       if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
         try {
-          const saved = await window.notebookAppApi.getAppState();
-          if (saved) {
+          saved = await window.notebookAppApi.getAppState();
+        } catch (err) {}
+      }
+      if (!saved) {
+        try {
+          const raw = localStorage.getItem(SLIDE_LS_KEY);
+          if (raw) saved = JSON.parse(raw);
+        } catch (err) {}
+      }
+      if (saved) {
+        try {
+          if (true) {
             if (Array.isArray(saved.completedSections)) {
               appState.completedSections = saved.completedSections;
             }
