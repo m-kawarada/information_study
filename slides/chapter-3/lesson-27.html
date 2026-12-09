@@ -1483,9 +1483,9 @@
             <label for="lab1-divisor-input">割る数（k % D == 0）</label>
             <div style="display: flex; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
               <div class="chip-group" role="group" aria-label="割る数プリセット">
-                <button type="button" class="chip selected" data-div="7" onclick="setLab1Divisor(7)">7（教科書例）</button>
-                <button type="button" class="chip" data-div="3" onclick="setLab1Divisor(3)">3の倍数</button>
-                <button type="button" class="chip" data-div="5" onclick="setLab1Divisor(5)">5の倍数</button>
+                <button type="button" class="chip selected" data-div="7" onclick="setLab1Divisor(7)">7の倍数</button>
+                <button type="button" class="chip" data-div="3" onclick="setLab1Divisor(5)">5の倍数</button>
+                <button type="button" class="chip" data-div="5" onclick="setLab1Divisor(3)">3の倍数</button>
                 <button type="button" class="chip" data-div="2" onclick="setLab1Divisor(2)">2（偶数）</button>
               </div>
               <input id="lab1-divisor-input" class="pill-input mono" type="number" min="2" max="20" value="7" style="width: 78px;" oninput="setLab1Divisor(this.value)">
