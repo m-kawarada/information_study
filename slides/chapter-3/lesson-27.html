@@ -1993,8 +1993,11 @@
         stopLab1Timer();
         return;
       }
-      if (lab1State.phase === 'idle' || lab1State.phase === 'body') {
-        lab1State.currentK = lab1State.currentK < 0 ? 0 : lab1State.currentK + 1;
+      if (lab1State.phase === 'idle') {
+        lab1State.currentK = 0;
+      } else if (lab1State.phase === 'body' ||
+          (lab1State.phase === 'if' && lab1State.results[lab1State.currentK] === 'skip')) {
+        lab1State.currentK += 1;
       } else if (lab1State.phase === 'for' || lab1State.phase === 'if') {
         // evaluate currentK immediately
       }
