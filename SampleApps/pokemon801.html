@@ -1,0 +1,1866 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ポケデータ801 アリーナ＆探究ラボ</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans JP', sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px) rotate(-1deg); }
+      40% { transform: translateX(8px) rotate(1deg); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+    @keyframes lungeRight {
+      0% { transform: translateX(0); }
+      40% { transform: translateX(24px) scale(1.04); }
+      100% { transform: translateX(0); }
+    }
+    @keyframes lungeLeft {
+      0% { transform: translateX(0); }
+      40% { transform: translateX(-24px) scale(1.04); }
+      100% { transform: translateX(0); }
+    }
+    @keyframes popFloat {
+      0% { opacity: 1; transform: translateY(0) scale(0.9); }
+      30% { opacity: 1; transform: translateY(-16px) scale(1.15); }
+      100% { opacity: 0; transform: translateY(-40px) scale(1); }
+    }
+    .anim-shake { animation: shake 0.42s ease-in-out; }
+    .anim-lunge-right { animation: lungeRight 0.35s ease-out; }
+    .anim-lunge-left { animation: lungeLeft 0.35s ease-out; }
+    .damage-pop {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      font-weight: 900;
+      font-size: 1.4rem;
+      pointer-events: none;
+      animation: popFloat 0.9s ease-out forwards;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.35);
+      z-index: 20;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-full bg-gradient-to-br from-rose-500 to-amber-500 flex items-center justify-center text-white shadow-sm">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="12" cy="12" r="9"></circle>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <circle cx="12" cy="12" r="2.5" fill="white"></circle>
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 leading-tight">ポケデータ801 アリーナ＆探究ラボ</h1>
+          <p class="text-[11px] text-slate-500 font-medium">No.1〜801 全18タイプ収録・対戦＆データ分析</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="btn-sound-toggle" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+          <i data-lucide="volume-2" class="w-4 h-4" id="icon-sound"></i>
+          <span id="label-sound">SE: ON</span>
+        </button>
+        <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200">
+          <i data-lucide="trophy" class="w-4 h-4"></i>
+          <span>勝利: <strong id="header-wins">0</strong> (連勝: <strong id="header-streak">0</strong>)</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 flex gap-1 overflow-x-auto no-scrollbar border-t border-slate-100">
+      <button type="button" data-tab="battle" class="tab-btn flex items-center gap-1.5 px-4 py-2.5 text-sm font-bold border-b-2 border-rose-500 text-rose-600 whitespace-nowrap transition">
+        <i data-lucide="swords" class="w-4 h-4"></i> バトルアリーナ
+      </button>
+      <button type="button" data-tab="dex" class="tab-btn flex items-center gap-1.5 px-4 py-2.5 text-sm font-semibold border-b-2 border-transparent text-slate-600 hover:text-slate-900 whitespace-nowrap transition">
+        <i data-lucide="book-open" class="w-4 h-4"></i> 図鑑＆2匹比較
+      </button>
+      <button type="button" data-tab="quiz" class="tab-btn flex items-center gap-1.5 px-4 py-2.5 text-sm font-semibold border-b-2 border-transparent text-slate-600 hover:text-slate-900 whitespace-nowrap transition">
+        <i data-lucide="help-circle" class="w-4 h-4"></i> 801匹クイズ
+      </button>
+      <button type="button" data-tab="lab" class="tab-btn flex items-center gap-1.5 px-4 py-2.5 text-sm font-semibold border-b-2 border-transparent text-slate-600 hover:text-slate-900 whitespace-nowrap transition">
+        <i data-lucide="bar-chart-3" class="w-4 h-4"></i> データ探究ラボ
+      </button>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5">
+
+    <!-- ==================== TAB 1: BATTLE ARENA ==================== -->
+    <section id="tab-battle" class="tab-panel space-y-5">
+      <!-- Top Controls -->
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" id="btn-random-match" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+            <i data-lucide="shuffle" class="w-4 h-4"></i> ランダム対決
+          </button>
+          <button type="button" id="btn-gacha" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+            <i data-lucide="sparkles" class="w-4 h-4"></i> 運命の3連ガチャ
+          </button>
+          <button type="button" id="btn-reset-battle" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-semibold transition">
+            <i data-lucide="rotate-ccw" class="w-4 h-4"></i> 仕切り直し
+          </button>
+          <button type="button" id="btn-img-style" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-semibold transition">
+            <i data-lucide="image" class="w-4 h-4"></i> <span id="label-img-style">画像: 公式アート</span>
+          </button>
+        </div>
+        <div class="text-xs text-slate-500 flex items-center gap-2">
+          <span class="inline-block w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span>タイプ相性18種・急所・防御回復対応</span>
+        </div>
+      </div>
+
+      <!-- Gacha Result Drawer (hidden by default) -->
+      <div id="gacha-panel" class="hidden bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-200 rounded-2xl p-4 shadow-sm">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-sm font-extrabold text-amber-900 flex items-center gap-1.5">
+            <i data-lucide="sparkles" class="w-4 h-4 text-amber-600"></i> 運命の3連ガチャ！味方に迎える1匹を選んでください
+          </h3>
+          <button type="button" id="btn-close-gacha" class="text-xs text-amber-700 hover:underline font-semibold">閉じる</button>
+        </div>
+        <div id="gacha-cards" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+      </div>
+
+      <!-- Arena Stage -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+        <!-- Player Card -->
+        <div class="lg:col-span-5 flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-full">PLAYER（あなた）</span>
+            <button type="button" id="btn-pick-player" class="text-xs font-bold text-indigo-600 hover:text-indigo-800 flex items-center gap-1">
+              <i data-lucide="search" class="w-3.5 h-3.5"></i> ポケモンを変更
+            </button>
+          </div>
+          <div id="player-card" class="relative bg-white rounded-2xl p-5 shadow-md border-2 border-indigo-100 flex-1 flex flex-col justify-between transition-all"></div>
+        </div>
+
+        <!-- VS & Matchup Info -->
+        <div class="lg:col-span-2 flex flex-col items-center justify-center gap-2 py-2">
+          <div class="w-12 h-12 rounded-full bg-slate-900 text-white font-black text-lg flex items-center justify-center shadow-md">VS</div>
+          <div id="matchup-badge" class="text-center text-xs font-bold px-3 py-1.5 rounded-xl bg-white border border-slate-200 shadow-sm w-full"></div>
+        </div>
+
+        <!-- Enemy Card -->
+        <div class="lg:col-span-5 flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-rose-600 bg-rose-50 px-2.5 py-1 rounded-full">ENEMY（相手）</span>
+            <button type="button" id="btn-pick-enemy" class="text-xs font-bold text-rose-600 hover:text-rose-800 flex items-center gap-1">
+              <i data-lucide="search" class="w-3.5 h-3.5"></i> 相手を変更
+            </button>
+          </div>
+          <div id="enemy-card" class="relative bg-white rounded-2xl p-5 shadow-md border-2 border-rose-100 flex-1 flex flex-col justify-between transition-all"></div>
+        </div>
+      </div>
+
+      <!-- Command & Log -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Commands -->
+        <div class="lg:col-span-6 bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-extrabold text-slate-800">バトルコマンド</h3>
+            <span id="battle-turn-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700">ターン 1</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" id="cmd-normal" class="cmd-btn flex flex-col items-start p-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-left transition disabled:opacity-40 disabled:cursor-not-allowed">
+              <span class="text-sm font-extrabold text-slate-800">たいあたり</span>
+              <span class="text-[11px] text-slate-500">ノーマル・威力40 / 回数無制限</span>
+            </button>
+            <button type="button" id="cmd-type" class="cmd-btn flex flex-col items-start p-3 rounded-xl border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-left transition disabled:opacity-40 disabled:cursor-not-allowed">
+              <span class="text-sm font-extrabold text-indigo-900" id="cmd-type-name">タイプわざ</span>
+              <span class="text-[11px] text-indigo-700" id="cmd-type-desc">威力65・相性あり (残り 3/3)</span>
+            </button>
+            <button type="button" id="cmd-guard" class="cmd-btn flex flex-col items-start p-3 rounded-xl border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-left transition disabled:opacity-40 disabled:cursor-not-allowed">
+              <span class="text-sm font-extrabold text-emerald-900">まもる＆かいふく</span>
+              <span class="text-[11px] text-emerald-700" id="cmd-guard-desc">被ダメ半減＋HP20%回復 (残り 2/2)</span>
+            </button>
+            <button type="button" id="cmd-auto" class="flex flex-col items-start p-3 rounded-xl border border-amber-200 bg-amber-50 hover:bg-amber-100 text-left transition">
+              <span class="text-sm font-extrabold text-amber-900" id="cmd-auto-label">おまかせオート</span>
+              <span class="text-[11px] text-amber-700">決着まで自動で進行</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Battle Log -->
+        <div class="lg:col-span-6 bg-slate-900 text-slate-100 rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">実況バトルログ</h3>
+            <span id="battle-status-text" class="text-xs font-bold text-amber-400">バトル準備OK！</span>
+          </div>
+          <div id="battle-log" class="flex-1 h-36 overflow-y-auto space-y-1.5 text-xs sm:text-sm font-medium pr-1"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: DEX & COMPARE ==================== -->
+    <section id="tab-dex" class="tab-panel hidden space-y-5">
+      <!-- Compare Bar -->
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+          <h2 class="text-sm font-extrabold text-slate-800 flex items-center gap-1.5">
+            <i data-lucide="git-compare" class="w-4 h-4 text-indigo-600"></i> 2匹ステータス直接比較
+          </h2>
+          <div class="flex items-center gap-2">
+            <button type="button" id="btn-random-compare" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition">ランダム比較</button>
+            <button type="button" id="btn-send-to-battle" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white transition">この2匹でバトル！</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+          <div class="md:col-span-4 space-y-2" id="compare-a-box"></div>
+          <div class="md:col-span-4">
+            <div class="relative h-56">
+              <canvas id="compare-radar-chart"></canvas>
+            </div>
+          </div>
+          <div class="md:col-span-4 space-y-2" id="compare-b-box"></div>
+        </div>
+      </div>
+
+      <!-- Search & Filter -->
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+          <div class="sm:col-span-5 relative">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+            <input id="dex-search" type="text" placeholder="なまえ または 図鑑No.（例: ピカチュウ, 25）" class="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          </div>
+          <div class="sm:col-span-4">
+            <select id="dex-sort" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm font-medium bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="no-asc">図鑑No. 昇順 (1 → 801)</option>
+              <option value="total-desc">合計ステータス 高い順</option>
+              <option value="atk-desc">こうげき 高い順</option>
+              <option value="def-desc">ぼうぎょ 高い順</option>
+              <option value="spd-desc">すばやさ 高い順</option>
+              <option value="hp-desc">HP 高い順</option>
+            </select>
+          </div>
+          <div class="sm:col-span-3 flex items-center gap-2">
+            <button type="button" id="dex-fav-only" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm font-bold text-slate-700 hover:bg-slate-50 flex items-center justify-center gap-1.5 transition">
+              <i data-lucide="heart" class="w-4 h-4"></i>
+              <span>お気に入りのみ (<span id="fav-count">0</span>)</span>
+            </button>
+          </div>
+        </div>
+        <div id="dex-type-chips" class="flex flex-wrap gap-1.5 pt-1"></div>
+      </div>
+
+      <!-- Results Count -->
+      <div class="flex items-center justify-between text-xs font-semibold text-slate-500 px-1">
+        <span id="dex-result-count">801匹表示中</span>
+        <span>カードをクリックで詳細＆レーダーチャート表示</span>
+      </div>
+
+      <!-- Grid -->
+      <div id="dex-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5"></div>
+
+      <div class="text-center pt-2">
+        <button type="button" id="btn-load-more" class="hidden px-6 py-2.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-sm font-bold text-slate-700 shadow-sm transition">
+          さらに表示する
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: QUIZ ==================== -->
+    <section id="tab-quiz" class="tab-panel hidden space-y-5">
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">801匹ポケデータ・チャレンジクイズ</h2>
+            <p class="text-xs text-slate-500">実データから毎回ランダム出題！連続正解コンボを狙おう</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-extrabold">スコア: <span id="quiz-score">0</span></span>
+            <span class="px-3 py-1 rounded-full bg-amber-50 text-amber-700 text-xs font-extrabold">連続正解: <span id="quiz-combo">0</span></span>
+            <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-extrabold">最高記録: <span id="quiz-best">0</span></span>
+          </div>
+        </div>
+
+        <!-- Mode Selector -->
+        <div class="flex flex-wrap gap-2 mb-5">
+          <button type="button" data-qmode="highlow" class="qmode-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 text-white transition">どっちが高い？ハイ＆ロー</button>
+          <button type="button" data-qmode="type" class="qmode-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">タイプ4択クイズ</button>
+          <button type="button" data-qmode="top4" class="qmode-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">合計値No.1当て</button>
+        </div>
+
+        <!-- Quiz Body -->
+        <div id="quiz-stage" class="bg-slate-50 rounded-2xl p-4 sm:p-6 border border-slate-200"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: DATA LAB ==================== -->
+    <section id="tab-lab" class="tab-panel hidden space-y-5">
+      <!-- Summary KPIs -->
+      <div id="lab-kpis" class="grid grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
+
+      <!-- Top: 18-Type Summary Statistics Table (Full Width) -->
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-extrabold text-slate-800">18タイプ別 基本統計量テーブル</h3>
+            <p class="text-xs text-slate-500">列見出しクリックでソート・行クリックで下の散布図をそのタイプに絞り込み</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <select id="lab-table-metric" class="px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-bold bg-white">
+              <option value="total">指標: 合計</option>
+              <option value="atk">指標: こうげき</option>
+              <option value="def">指標: ぼうぎょ</option>
+              <option value="spd">指標: すばやさ</option>
+              <option value="hp">指標: HP</option>
+            </select>
+            <button type="button" id="btn-export-csv" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i> CSV出力
+            </button>
+          </div>
+        </div>
+        <div class="overflow-x-auto max-h-96 overflow-y-auto border border-slate-100 rounded-xl">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead class="bg-slate-50 sticky top-0 text-slate-600 font-bold border-b border-slate-200 whitespace-nowrap">
+              <tr>
+                <th class="py-2.5 px-3">タイプ</th>
+                <th class="py-2.5 px-2.5 text-right cursor-pointer hover:text-indigo-600 lab-th" data-sort="count">匹数</th>
+                <th class="py-2.5 px-2.5 text-right cursor-pointer hover:text-indigo-600 lab-th" data-sort="avg">平均</th>
+                <th class="py-2.5 px-2.5 text-right cursor-pointer hover:text-indigo-600 lab-th" data-sort="min">最小</th>
+                <th class="py-2.5 px-2.5 text-right cursor-pointer hover:text-indigo-600 lab-th" data-sort="q1">第1四分位値</th>
+                <th class="py-2.5 px-2.5 text-right cursor-pointer hover:text-indigo-600 lab-th" data-sort="median">中央値</th>
+                <th class="py-2.5 px-2.5 text-right cursor-pointer hover:text-indigo-600 lab-th" data-sort="q3">第3四分位値</th>
+                <th class="py-2.5 px-2.5 text-right cursor-pointer hover:text-indigo-600 lab-th" data-sort="max">最大値</th>
+                <th class="py-2.5 px-2.5 text-right cursor-pointer hover:text-indigo-600 lab-th" data-sort="sd">標準偏差</th>
+                <th class="py-2.5 px-3">最強ポケモン</th>
+              </tr>
+            </thead>
+            <tbody id="lab-stats-tbody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Bottom: Ranking + Scatter Chart Side-by-Side -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Top 10 & Specialist Ranking -->
+        <div class="lg:col-span-5 bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-extrabold text-slate-800">部門別トップ10 ＆ 一芸特化ランキング</h3>
+              <p class="text-xs text-slate-500">クリックで詳細レーダーチャートを表示</p>
+            </div>
+            <select id="lab-rank-mode" class="px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-bold bg-white">
+              <option value="total">合計ステータス TOP10</option>
+              <option value="atk">こうげき TOP10</option>
+              <option value="def">ぼうぎょ TOP10</option>
+              <option value="spd">すばやさ TOP10</option>
+              <option value="hp">HP TOP10</option>
+              <option value="specialist">一芸特化（尖り度）TOP10</option>
+            </select>
+          </div>
+          <div id="lab-rank-list" class="space-y-2 max-h-96 overflow-y-auto pr-1"></div>
+        </div>
+
+        <!-- Scatter Chart: Correlation + Regression -->
+        <div class="lg:col-span-7 bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-extrabold text-slate-800">801匹 相関散布図＆回帰直線</h3>
+              <p class="text-xs text-slate-500">2つの能力値の関係を分析（点クリックで詳細表示）</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5 text-xs">
+              <select id="lab-scatter-x" class="px-2 py-1.5 rounded-lg border border-slate-200 font-bold bg-white">
+                <option value="atk">X: こうげき</option>
+                <option value="def">X: ぼうぎょ</option>
+                <option value="spd" selected>X: すばやさ</option>
+                <option value="hp">X: HP</option>
+              </select>
+              <span class="text-slate-400 font-bold">×</span>
+              <select id="lab-scatter-y" class="px-2 py-1.5 rounded-lg border border-slate-200 font-bold bg-white">
+                <option value="atk" selected>Y: こうげき</option>
+                <option value="def">Y: ぼうぎょ</option>
+                <option value="spd">Y: すばやさ</option>
+                <option value="hp">Y: HP</option>
+              </select>
+              <div class="relative" id="lab-type-dropdown">
+                <button type="button" id="btn-lab-type-toggle" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-200 font-bold bg-white hover:bg-slate-50 text-slate-800 transition">
+                  <span id="lab-type-btn-label">全タイプ (18)</span>
+                  <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-500"></i>
+                </button>
+                <div id="lab-type-popover" class="hidden absolute right-0 mt-1.5 w-72 bg-white border border-slate-200 rounded-xl shadow-xl p-3 z-40">
+                  <div class="flex items-center justify-between pb-2 mb-2 border-b border-slate-100">
+                    <span class="text-[11px] font-extrabold text-slate-500">表示タイプを選択</span>
+                    <div class="flex items-center gap-2">
+                      <button type="button" id="btn-lab-type-all" class="text-[11px] font-bold text-indigo-600 hover:underline">全選択</button>
+                      <button type="button" id="btn-lab-type-none" class="text-[11px] font-bold text-slate-500 hover:underline">全解除</button>
+                    </div>
+                  </div>
+                  <div id="lab-type-checkboxes" class="grid grid-cols-2 gap-1.5 max-h-60 overflow-y-auto"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div id="lab-corr-badge" class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs"></div>
+          <div class="relative h-80">
+            <canvas id="lab-scatter-chart"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Detail Modal -->
+  <div id="detail-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-3">
+        <div id="modal-title-area"></div>
+        <button type="button" id="btn-close-modal" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="relative h-56">
+        <canvas id="modal-radar-chart"></canvas>
+      </div>
+      <div id="modal-type-eff" class="space-y-2 text-xs"></div>
+      <div class="flex flex-wrap gap-2 pt-2 border-t border-slate-100">
+        <button type="button" id="modal-btn-fav" class="flex-1 py-2 px-3 rounded-xl border border-slate-200 font-bold text-xs sm:text-sm hover:bg-slate-50 transition"></button>
+        <button type="button" id="modal-btn-comp-a" class="py-2 px-3 rounded-xl bg-indigo-50 text-indigo-700 font-bold text-xs sm:text-sm hover:bg-indigo-100 transition">比較Aへ</button>
+        <button type="button" id="modal-btn-comp-b" class="py-2 px-3 rounded-xl bg-rose-50 text-rose-700 font-bold text-xs sm:text-sm hover:bg-rose-100 transition">比較Bへ</button>
+        <button type="button" id="modal-btn-battle" class="w-full py-2.5 px-4 rounded-xl bg-slate-900 text-white font-bold text-sm hover:bg-slate-800 transition">このポケモンをバトルに出す！</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Picker Modal (for Battle Player/Enemy selection) -->
+  <div id="picker-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full p-5 shadow-2xl flex flex-col max-h-[85vh]">
+      <div class="flex items-center justify-between mb-3">
+        <h3 id="picker-title" class="text-base font-extrabold text-slate-900">ポケモンを選択</h3>
+        <button type="button" id="btn-close-picker" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="flex gap-2 mb-3">
+        <input id="picker-search" type="text" placeholder="なまえ・No.で検索..." class="flex-1 px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+        <select id="picker-type" class="px-3 py-2 rounded-xl border border-slate-200 text-sm font-medium bg-white">
+          <option value="ALL">全タイプ</option>
+        </select>
+      </div>
+      <div id="picker-list" class="flex-1 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 gap-2 pr-1"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 text-white px-4 py-2.5 rounded-xl shadow-lg text-xs sm:text-sm font-bold"></div>
+
+<script>
+// ==================== 1. EMBEDDED 801 POKEMON DATA ====================
+// [no, name, type, atk, def, spd, hp]
+const RAW_DATA = [[1,"フシギダネ","くさ",49,49,45,45],[2,"フシギソウ","くさ",62,63,60,60],[3,"フシギバナ","くさ",100,123,80,80],[4,"ヒトカゲ","ほのお",52,43,65,39],[5,"リザード","ほのお",64,58,80,58],[6,"リザードン","ほのお",104,78,100,78],[7,"ゼニガメ","みず",48,65,43,44],[8,"カメール","みず",63,80,58,59],[9,"カメックス","みず",103,120,78,79],[10,"キャタピー","むし",30,35,45,45],[11,"トランセル","むし",20,55,30,50],[12,"バタフリー","むし",45,50,70,60],[13,"ビードル","むし",35,30,50,40],[14,"コクーン","むし",25,50,35,45],[15,"スピアー","むし",150,40,145,65],[16,"ポッポ","ノーマル",45,40,56,40],[17,"ピジョン","ノーマル",60,55,71,63],[18,"ピジョット","ノーマル",80,80,121,83],[19,"コラッタ","ノーマル",56,35,72,30],[20,"ラッタ","ノーマル",71,70,77,75],[21,"オニスズメ","ノーマル",60,30,70,40],[22,"オニドリル","ノーマル",90,65,100,65],[23,"アーボ","どく",60,44,55,35],[24,"アーボック","どく",95,69,80,60],[25,"ピカチュウ","でんき",55,40,90,35],[26,"ライチュウ","でんき",85,50,110,60],[27,"サンド","じめん",75,90,40,50],[28,"サンドパン","じめん",100,120,65,75],[29,"ニドラン♀","どく",47,52,41,55],[30,"ニドリーナ","どく",62,67,56,70],[31,"ニドクイン","どく",92,87,76,90],[32,"ニドラン♂","どく",57,40,50,46],[33,"ニドリーノ","どく",72,57,65,61],[34,"ニドキング","どく",102,77,85,81],[35,"ピッピ","フェアリー",45,48,35,70],[36,"ピクシー","フェアリー",70,73,60,95],[37,"ロコン","ほのお",41,40,65,38],[38,"キュウコン","ほのお",67,75,109,73],[39,"プリン","ノーマル",45,20,20,115],[40,"プクリン","ノーマル",70,45,45,140],[41,"ズバット","どく",45,35,55,40],[42,"ゴルバット","どく",80,70,90,75],[43,"ナゾノクサ","くさ",50,55,30,45],[44,"クサイハナ","くさ",65,70,40,60],[45,"ラフレシア","くさ",80,85,50,75],[46,"パラス","むし",70,55,25,35],[47,"パラセクト","むし",95,80,30,60],[48,"コンパン","むし",55,50,45,60],[49,"モルフォン","むし",65,60,90,70],[50,"ディグダ","じめん",55,30,90,10],[51,"ダグトリオ","じめん",100,60,110,35],[52,"ニャース","ノーマル",35,35,90,40],[53,"ペルシアン","ノーマル",60,60,115,65],[54,"コダック","みず",52,48,55,50],[55,"ゴルダック","みず",82,78,85,80],[56,"マンキー","かくとう",80,35,70,40],[57,"オコリザル","かくとう",105,60,95,65],[58,"ガーディ","ほのお",70,45,60,55],[59,"ウインディ","ほのお",110,80,95,90],[60,"ニョロモ","みず",50,40,90,40],[61,"ニョロゾ","みず",65,65,90,65],[62,"ニョロボン","みず",95,95,70,90],[63,"ケーシィ","エスパー",20,15,90,25],[64,"ユンゲラー","エスパー",35,30,105,40],[65,"フーディン","エスパー",50,65,150,55],[66,"ワンリキー","かくとう",80,50,35,70],[67,"ゴーリキー","かくとう",100,70,45,80],[68,"カイリキー","かくとう",130,80,55,90],[69,"マダツボミ","くさ",75,35,40,50],[70,"ウツドン","くさ",90,50,55,65],[71,"ウツボット","くさ",105,65,70,80],[72,"メノクラゲ","みず",40,35,70,40],[73,"ドククラゲ","みず",70,65,100,80],[74,"イシツブテ","いわ",80,100,20,40],[75,"ゴローン","いわ",95,115,35,55],[76,"ゴローニャ","いわ",120,130,45,80],[77,"ポニータ","ほのお",85,55,90,50],[78,"ギャロップ","ほのお",100,70,105,65],[79,"ヤドン","みず",65,65,15,90],[80,"ヤドラン","みず",75,180,30,95],[81,"コイル","でんき",35,70,45,25],[82,"レアコイル","でんき",60,95,70,50],[83,"カモネギ","ノーマル",90,55,60,52],[84,"ドードー","ノーマル",85,45,75,35],[85,"ドードリオ","ノーマル",110,70,110,60],[86,"パウワウ","みず",45,55,45,65],[87,"ジュゴン","みず",70,80,70,90],[88,"ベトベター","どく",80,50,25,80],[89,"ベトベトン","どく",105,75,50,105],[90,"シェルダー","みず",65,100,40,30],[91,"パルシェン","みず",95,180,70,50],[92,"ゴース","ゴースト",35,30,80,30],[93,"ゴースト","ゴースト",50,45,95,45],[94,"ゲンガー","ゴースト",65,80,130,60],[95,"イワーク","いわ",45,160,70,35],[96,"スリープ","エスパー",48,45,42,60],[97,"スリーパー","エスパー",73,70,67,85],[98,"クラブ","みず",105,90,50,30],[99,"キングラー","みず",130,115,75,55],[100,"ビリリダマ","でんき",30,50,100,40],[101,"マルマイン","でんき",50,70,150,60],[102,"タマタマ","くさ",40,80,40,60],[103,"ナッシー","くさ",105,85,45,95],[104,"カラカラ","じめん",50,95,35,50],[105,"ガラガラ","じめん",80,110,45,60],[106,"サワムラー","かくとう",120,53,87,50],[107,"エビワラー","かくとう",105,79,76,50],[108,"ベロリンガ","ノーマル",55,75,30,90],[109,"ドガース","どく",65,95,35,40],[110,"マタドガス","どく",90,120,60,65],[111,"サイホーン","じめん",85,95,25,80],[112,"サイドン","じめん",130,120,40,105],[113,"ラッキー","ノーマル",5,5,50,250],[114,"モンジャラ","くさ",55,115,60,65],[115,"ガルーラ","ノーマル",125,100,100,105],[116,"タッツー","みず",40,70,60,30],[117,"シードラ","みず",65,95,85,55],[118,"トサキント","みず",67,60,63,45],[119,"アズマオウ","みず",92,65,68,80],[120,"ヒトデマン","みず",45,55,85,30],[121,"スターミー","みず",75,85,115,60],[122,"バリヤード","エスパー",45,65,90,40],[123,"ストライク","むし",110,80,105,70],[124,"ルージュラ","こおり",50,35,95,65],[125,"エレブー","でんき",83,57,105,65],[126,"ブーバー","ほのお",95,57,93,65],[127,"カイロス","むし",155,120,105,65],[128,"ケンタロス","ノーマル",100,95,110,75],[129,"コイキング","みず",10,55,80,20],[130,"ギャラドス","みず",155,109,81,95],[131,"ラプラス","みず",85,80,60,130],[132,"メタモン","ノーマル",48,48,48,48],[133,"イーブイ","ノーマル",55,50,55,55],[134,"シャワーズ","みず",65,60,65,130],[135,"サンダース","でんき",65,60,130,65],[136,"ブースター","ほのお",130,60,65,65],[137,"ポリゴン","ノーマル",60,70,40,65],[138,"オムナイト","いわ",40,100,35,35],[139,"オムスター","いわ",60,125,55,70],[140,"カブト","いわ",80,90,55,30],[141,"カブトプス","いわ",115,105,80,60],[142,"プテラ","いわ",135,85,150,80],[143,"カビゴン","ノーマル",110,65,30,160],[144,"フリーザー","こおり",85,100,85,90],[145,"サンダー","でんき",90,85,100,90],[146,"ファイヤー","ほのお",100,90,90,90],[147,"ミニリュウ","ドラゴン",64,45,50,41],[148,"ハクリュー","ドラゴン",84,65,70,61],[149,"カイリュー","ドラゴン",134,95,80,91],[150,"ミュウツー","エスパー",150,70,140,106],[151,"ミュウ","エスパー",100,100,100,100],[152,"チコリータ","くさ",49,65,45,45],[153,"ベイリーフ","くさ",62,80,60,60],[154,"メガニウム","くさ",82,100,80,80],[155,"ヒノアラシ","ほのお",52,43,65,39],[156,"マグマラシ","ほのお",64,58,80,58],[157,"バクフーン","ほのお",84,78,100,78],[158,"ワニノコ","みず",65,64,43,50],[159,"アリゲイツ","みず",80,80,58,65],[160,"オーダイル","みず",105,100,78,85],[161,"オタチ","ノーマル",46,34,20,35],[162,"オオタチ","ノーマル",76,64,90,85],[163,"ホーホー","ノーマル",30,30,50,60],[164,"ヨルノズク","ノーマル",50,50,70,100],[165,"レディバ","むし",20,30,55,40],[166,"レディアン","むし",35,50,85,55],[167,"イトマル","むし",60,40,30,40],[168,"アリアドス","むし",90,70,40,70],[169,"クロバット","どく",90,80,130,85],[170,"チョンチー","みず",38,38,67,75],[171,"ランターン","みず",58,58,67,125],[172,"ピチュー","でんき",40,15,60,20],[173,"ピィ","フェアリー",25,28,15,50],[174,"ププリン","ノーマル",30,15,15,90],[175,"トゲピー","フェアリー",20,65,20,35],[176,"トゲチック","フェアリー",40,85,40,55],[177,"ネイティ","エスパー",50,45,70,40],[178,"ネイティオ","エスパー",75,70,95,65],[179,"メリープ","でんき",40,40,35,55],[180,"モココ","でんき",55,55,45,70],[181,"デンリュウ","でんき",95,105,45,90],[182,"キレイハナ","くさ",80,95,50,75],[183,"マリル","みず",20,50,40,70],[184,"マリルリ","みず",50,80,50,100],[185,"ウソッキー","いわ",100,115,30,70],[186,"ニョロトノ","みず",75,75,70,90],[187,"ハネッコ","くさ",35,40,50,35],[188,"ポポッコ","くさ",45,50,80,55],[189,"ワタッコ","くさ",55,70,110,75],[190,"エイパム","ノーマル",70,55,85,55],[191,"ヒマナッツ","くさ",30,30,30,30],[192,"キマワリ","くさ",75,55,30,75],[193,"ヤンヤンマ","むし",65,45,95,65],[194,"ウパー","みず",45,45,15,55],[195,"ヌオー","みず",85,85,35,95],[196,"エーフィ","エスパー",65,60,110,65],[197,"ブラッキー","あく",65,110,65,95],[198,"ヤミカラス","あく",85,42,91,60],[199,"ヤドキング","みず",75,80,30,95],[200,"ムウマ","ゴースト",60,60,85,60],[201,"アンノーン","エスパー",72,48,48,48],[202,"ソーナンス","エスパー",33,58,33,190],[203,"キリンリキ","ノーマル",80,65,85,70],[204,"クヌギダマ","むし",65,90,15,50],[205,"フォレトス","むし",90,140,40,75],[206,"ノコッチ","ノーマル",70,70,45,100],[207,"グライガー","じめん",75,105,85,65],[208,"ハガネール","はがね",125,230,30,75],[209,"ブルー","フェアリー",80,50,30,60],[210,"グランブル","フェアリー",120,75,45,90],[211,"ハリーセン","みず",95,85,85,65],[212,"ハッサム","むし",150,140,75,70],[213,"ツボツボ","むし",10,230,5,20],[214,"ヘラクロス","むし",185,115,75,80],[215,"ニューラ","あく",95,55,115,55],[216,"ヒメグマ","ノーマル",80,50,40,60],[217,"リングマ","ノーマル",130,75,55,90],[218,"マグマッグ","ほのお",40,40,20,40],[219,"マグカルゴ","ほのお",50,120,30,60],[220,"ウリムー","こおり",50,40,50,50],[221,"イノムー","こおり",100,80,50,100],[222,"サニーゴ","みず",55,95,35,65],[223,"テッポウオ","みず",65,35,65,35],[224,"オクタン","みず",105,75,45,75],[225,"デリバード","こおり",55,45,75,45],[226,"マンタイン","みず",40,70,70,85],[227,"エアームド","はがね",80,140,70,65],[228,"デルビル","あく",60,30,65,45],[229,"ヘルガー","あく",90,90,115,75],[230,"キングドラ","みず",95,95,85,75],[231,"ゴマゾウ","じめん",60,60,40,90],[232,"ドンファン","じめん",120,120,50,90],[233,"ポリゴン２","ノーマル",80,90,60,85],[234,"オドシシ","ノーマル",95,62,85,73],[235,"ドーブル","ノーマル",20,35,75,55],[236,"バルキー","かくとう",35,35,35,35],[237,"カポエラー","かくとう",95,95,70,50],[238,"ムチュール","こおり",30,15,65,45],[239,"エレキッド","でんき",63,37,95,45],[240,"ブビィ","ほのお",75,37,83,45],[241,"ミルタンク","ノーマル",80,105,100,95],[242,"ハピナス","ノーマル",10,10,55,255],[243,"ライコウ","でんき",85,75,115,90],[244,"エンテイ","ほのお",115,85,100,115],[245,"スイクン","みず",75,115,85,100],[246,"ヨーギラス","いわ",64,50,41,50],[247,"サナギラス","いわ",84,70,51,70],[248,"バンギラス","いわ",164,150,71,100],[249,"ルギア","エスパー",90,130,110,106],[250,"ホウオウ","ほのお",130,90,90,106],[251,"セレビィ","エスパー",100,100,100,100],[252,"キモリ","くさ",45,35,70,40],[253,"ジュプトル","くさ",65,45,95,50],[254,"ジュカイン","くさ",110,75,145,70],[255,"アチャモ","ほのお",60,40,45,45],[256,"ワカシャモ","ほのお",85,60,55,60],[257,"バシャーモ","ほのお",160,80,100,80],[258,"ミズゴロウ","みず",70,50,40,50],[259,"ヌマクロー","みず",85,70,50,70],[260,"ラグラージ","みず",150,110,70,100],[261,"ポチエナ","あく",55,35,35,35],[262,"グラエナ","あく",90,70,70,70],[263,"ジグザグマ","ノーマル",30,41,60,38],[264,"マッスグマ","ノーマル",70,61,100,78],[265,"ケムッソ","むし",45,35,20,45],[266,"カラサリス","むし",35,55,15,50],[267,"アゲハント","むし",70,50,65,60],[268,"マユルド","むし",35,55,15,50],[269,"ドクケイル","むし",50,70,65,60],[270,"ハスボー","みず",30,30,30,40],[271,"ハスブレロ","みず",50,50,50,60],[272,"ルンパッパ","みず",70,70,70,80],[273,"タネボー","くさ",40,50,30,40],[274,"コノハナ","くさ",70,40,60,70],[275,"ダーテング","くさ",100,60,80,90],[276,"スバメ","ノーマル",55,30,85,40],[277,"オオスバメ","ノーマル",85,60,125,60],[278,"キャモメ","みず",30,30,85,40],[279,"ペリッパー","みず",50,100,65,60],[280,"ラルトス","エスパー",25,25,40,28],[281,"キルリア","エスパー",35,35,50,38],[282,"サーナイト","エスパー",85,65,100,68],[283,"アメタマ","むし",30,32,65,40],[284,"アメモース","むし",60,62,80,70],[285,"キノココ","くさ",40,60,35,60],[286,"キノガッサ","くさ",130,80,70,60],[287,"ナマケロ","ノーマル",60,60,30,60],[288,"ヤルキモノ","ノーマル",80,80,90,80],[289,"ケッキング","ノーマル",160,100,100,150],[290,"ツチニン","むし",45,90,40,31],[291,"テッカニン","むし",90,45,160,61],[292,"ヌケニン","むし",90,45,40,1],[293,"ゴニョニョ","ノーマル",51,23,28,64],[294,"ドゴーム","ノーマル",71,43,48,84],[295,"バクオング","ノーマル",91,63,68,104],[296,"マクノシタ","かくとう",60,30,25,72],[297,"ハリテヤマ","かくとう",120,60,50,144],[298,"ルリリ","ノーマル",20,40,20,50],[299,"ノズパス","いわ",45,135,30,30],[300,"エネコ","ノーマル",45,45,50,50],[301,"エネコロロ","ノーマル",65,65,90,70],[302,"ヤミラミ","あく",85,125,20,50],[303,"クチート","はがね",105,125,50,50],[304,"ココドラ","はがね",70,100,30,50],[305,"コドラ","はがね",90,140,40,60],[306,"ボスゴドラ","はがね",140,230,50,70],[307,"アサナン","かくとう",40,55,60,30],[308,"チャーレム","かくとう",100,85,100,60],[309,"ラクライ","でんき",45,40,65,40],[310,"ライボルト","でんき",75,80,135,70],[311,"プラスル","でんき",50,40,95,60],[312,"マイナン","でんき",40,50,95,60],[313,"バルビート","むし",73,75,85,65],[314,"イルミーゼ","むし",47,75,85,65],[315,"ロゼリア","くさ",60,45,65,50],[316,"ゴクリン","どく",43,53,40,70],[317,"マルノーム","どく",73,83,55,100],[318,"キバニア","みず",90,20,65,45],[319,"サメハダー","みず",140,70,105,70],[320,"ホエルコ","みず",70,35,60,130],[321,"ホエルオー","みず",90,45,60,170],[322,"ドンメル","ほのお",60,40,35,60],[323,"バクーダ","ほのお",120,100,20,70],[324,"コータス","ほのお",85,140,20,70],[325,"バネブー","エスパー",25,35,60,60],[326,"ブーピッグ","エスパー",45,65,80,80],[327,"パッチール","ノーマル",60,60,60,60],[328,"ナックラー","じめん",100,45,10,45],[329,"ビブラーバ","じめん",70,50,70,50],[330,"フライゴン","じめん",100,80,100,80],[331,"サボネア","くさ",85,40,35,50],[332,"ノクタス","くさ",115,60,55,70],[333,"チルット","ノーマル",40,60,50,45],[334,"チルタリス","ドラゴン",110,110,80,75],[335,"ザングース","ノーマル",115,60,90,73],[336,"ハブネーク","どく",100,60,65,73],[337,"ルナトーン","いわ",55,65,70,90],[338,"ソルロック","いわ",95,85,70,90],[339,"ドジョッチ","みず",48,43,60,50],[340,"ナマズン","みず",78,73,60,110],[341,"ヘイガニ","みず",80,65,35,43],[342,"シザリガー","みず",120,85,55,63],[343,"ヤジロン","じめん",40,55,55,40],[344,"ネンドール","じめん",70,105,75,60],[345,"リリーラ","いわ",41,77,23,66],[346,"ユレイドル","いわ",81,97,43,86],[347,"アノプス","いわ",95,50,75,45],[348,"アーマルド","いわ",125,100,45,75],[349,"ヒンバス","みず",15,20,80,20],[350,"ミロカロス","みず",60,79,81,95],[351,"ポワルン","ノーマル",70,70,70,70],[352,"カクレオン","ノーマル",90,70,40,60],[353,"カゲボウズ","ゴースト",75,35,45,44],[354,"ジュペッタ","ゴースト",165,75,75,64],[355,"ヨマワル","ゴースト",40,90,25,20],[356,"サマヨール","ゴースト",70,130,25,40],[357,"トロピウス","くさ",68,83,51,99],[358,"チリーン","エスパー",50,80,65,75],[359,"アブソル","あく",150,60,115,65],[360,"ソーナノ","エスパー",23,48,23,95],[361,"ユキワラシ","こおり",50,50,50,50],[362,"オニゴーリ","こおり",120,80,100,80],[363,"タマザラシ","こおり",40,50,25,70],[364,"トドグラー","こおり",60,70,45,90],[365,"トドゼルガ","こおり",80,90,65,110],[366,"パールル","みず",64,85,32,35],[367,"ハンテール","みず",104,105,52,55],[368,"サクラビス","みず",84,105,52,55],[369,"ジーランス","みず",90,130,55,100],[370,"ラブカス","みず",30,55,97,43],[371,"タツベイ","ドラゴン",75,60,50,45],[372,"コモルー","ドラゴン",95,100,50,65],[373,"ボーマンダ","ドラゴン",145,130,120,95],[374,"ダンバル","はがね",55,80,30,40],[375,"メタング","はがね",75,100,50,60],[376,"メタグロス","はがね",145,150,110,80],[377,"レジロック","いわ",100,200,50,80],[378,"レジアイス","こおり",50,100,50,80],[379,"レジスチル","はがね",75,150,50,80],[380,"ラティアス","ドラゴン",100,120,110,80],[381,"ラティオス","ドラゴン",130,100,110,80],[382,"カイオーガ","みず",150,90,90,100],[383,"グラードン","じめん",180,160,90,100],[384,"レックウザ","ドラゴン",180,100,115,105],[385,"ジラーチ","はがね",100,100,100,100],[386,"デオキシス","エスパー",95,90,180,50],[387,"ナエトル","くさ",68,64,31,55],[388,"ハヤシガメ","くさ",89,85,36,75],[389,"ドダイトス","くさ",109,105,56,95],[390,"ヒコザル","ほのお",58,44,61,44],[391,"モウカザル","ほのお",78,52,81,64],[392,"ゴウカザル","ほのお",104,71,108,76],[393,"ポッチャマ","みず",51,53,40,53],[394,"ポッタイシ","みず",66,68,50,64],[395,"エンペルト","みず",86,88,60,84],[396,"ムックル","ノーマル",55,30,60,40],[397,"ムクバード","ノーマル",75,50,80,55],[398,"ムクホーク","ノーマル",120,70,100,85],[399,"ビッパ","ノーマル",45,40,31,59],[400,"ビーダル","ノーマル",85,60,71,79],[401,"コロボーシ","むし",25,41,25,37],[402,"コロトック","むし",85,51,65,77],[403,"コリンク","でんき",65,34,45,45],[404,"ルクシオ","でんき",85,49,60,60],[405,"レントラー","でんき",120,79,70,80],[406,"スボミー","くさ",30,35,55,40],[407,"ロズレイド","くさ",70,65,90,60],[408,"ズガイドス","いわ",125,40,58,67],[409,"ラムパルド","いわ",165,60,58,97],[410,"タテトプス","いわ",42,118,30,30],[411,"トリデプス","いわ",52,168,30,60],[412,"ミノムッチ","むし",29,45,36,40],[413,"ミノマダム","むし",69,95,36,60],[414,"ガーメイル","むし",94,50,66,70],[415,"ミツハニー","むし",30,42,70,30],[416,"ビークイン","むし",80,102,40,70],[417,"パチリス","でんき",45,70,95,60],[418,"ブイゼル","みず",65,35,85,55],[419,"フローゼル","みず",105,55,115,85],[420,"チェリンボ","くさ",35,45,35,45],[421,"チェリム","くさ",60,70,85,70],[422,"カラナクシ","みず",48,48,34,76],[423,"トリトドン","みず",83,68,39,111],[424,"エテボース","ノーマル",100,66,115,75],[425,"フワンテ","ゴースト",50,34,70,90],[426,"フワライド","ゴースト",80,44,80,150],[427,"ミミロル","ノーマル",66,44,85,55],[428,"ミミロップ","ノーマル",136,94,135,65],[429,"ムウマージ","ゴースト",60,60,105,60],[430,"ドンカラス","あく",125,52,71,100],[431,"ニャルマー","ノーマル",55,42,85,49],[432,"ブニャット","ノーマル",82,64,112,71],[433,"リーシャン","エスパー",30,50,45,45],[434,"スカンプー","どく",63,47,74,63],[435,"スカタンク","どく",93,67,84,103],[436,"ドーミラー","はがね",24,86,23,57],[437,"ドータクン","はがね",89,116,33,67],[438,"ウソハチ","いわ",80,95,10,50],[439,"マネネ","エスパー",25,45,60,20],[440,"ピンプク","ノーマル",5,5,30,100],[441,"ペラップ","ノーマル",65,45,91,76],[442,"ミカルゲ","ゴースト",92,108,35,50],[443,"フカマル","ドラゴン",70,45,42,58],[444,"ガバイト","ドラゴン",90,65,82,68],[445,"ガブリアス","ドラゴン",170,115,92,108],[446,"ゴンベ","ノーマル",85,40,5,135],[447,"リオル","かくとう",70,40,60,40],[448,"ルカリオ","かくとう",145,88,112,70],[449,"ヒポポタス","じめん",72,78,32,68],[450,"カバルドン","じめん",112,118,47,108],[451,"スコルピ","どく",50,90,65,40],[452,"ドラピオン","どく",90,110,95,70],[453,"グレッグル","どく",61,40,50,48],[454,"ドクロッグ","どく",106,65,85,83],[455,"マスキッパ","くさ",100,72,46,74],[456,"ケイコウオ","みず",49,56,66,49],[457,"ネオラント","みず",69,76,91,69],[458,"タマンタ","みず",20,50,50,45],[459,"ユキカブリ","くさ",62,50,40,60],[460,"ユキノオー","くさ",132,105,30,90],[461,"マニューラ","あく",120,65,125,70],[462,"ジバコイル","でんき",70,115,60,70],[463,"ベロベルト","ノーマル",85,95,50,110],[464,"ドサイドン","じめん",140,130,40,115],[465,"モジャンボ","くさ",100,125,50,100],[466,"エレキブル","でんき",123,67,95,75],[467,"ブーバーン","ほのお",95,67,83,75],[468,"トゲキッス","フェアリー",50,95,80,85],[469,"メガヤンマ","むし",76,86,95,86],[470,"リーフィア","くさ",110,130,95,65],[471,"グレイシア","こおり",60,110,65,65],[472,"グライオン","じめん",95,125,95,75],[473,"マンムー","こおり",130,80,80,110],[474,"ポリゴンＺ","ノーマル",80,70,90,85],[475,"エルレイド","エスパー",165,95,110,68],[476,"ダイノーズ","いわ",55,145,40,60],[477,"ヨノワール","ゴースト",100,135,45,45],[478,"ユキメノコ","こおり",80,70,110,70],[479,"ロトム","でんき",65,107,86,50],[480,"ユクシー","エスパー",75,130,95,75],[481,"エムリット","エスパー",105,105,80,80],[482,"アグノム","エスパー",125,70,115,75],[483,"ディアルガ","はがね",120,120,90,100],[484,"パルキア","みず",120,100,100,90],[485,"ヒードラン","ほのお",90,106,77,91],[486,"レジギガス","ノーマル",160,110,100,110],[487,"ギラティナ","ゴースト",120,100,90,150],[488,"クレセリア","エスパー",70,120,85,120],[489,"フィオネ","みず",80,80,80,80],[490,"マナフィ","みず",100,100,100,100],[491,"ダークライ","あく",90,90,125,70],[492,"シェイミ","くさ",103,75,127,100],[493,"アルセウス","ノーマル",120,120,120,120],[494,"ビクティニ","エスパー",100,100,100,100],[495,"ツタージャ","くさ",45,55,63,45],[496,"ジャノビー","くさ",60,75,83,60],[497,"ジャローダ","くさ",75,95,113,75],[498,"ポカブ","ほのお",63,45,45,65],[499,"チャオブー","ほのお",93,55,55,90],[500,"エンブオー","ほのお",123,65,65,110],[501,"ミジュマル","みず",55,45,45,55],[502,"フタチマル","みず",75,60,60,75],[503,"ダイケンキ","みず",100,85,70,95],[504,"ミネズミ","ノーマル",55,39,42,45],[505,"ミルホッグ","ノーマル",85,69,77,60],[506,"ヨーテリー","ノーマル",60,45,55,45],[507,"ハーデリア","ノーマル",80,65,60,65],[508,"ムーランド","ノーマル",110,90,80,85],[509,"チョロネコ","あく",50,37,66,41],[510,"レパルダス","あく",88,50,106,64],[511,"ヤナップ","くさ",53,48,64,50],[512,"ヤナッキー","くさ",98,63,101,75],[513,"バオップ","ほのお",53,48,64,50],[514,"バオッキー","ほのお",98,63,101,75],[515,"ヒヤップ","みず",53,48,64,50],[516,"ヒヤッキー","みず",98,63,101,75],[517,"ムンナ","エスパー",25,45,24,76],[518,"ムシャーナ","エスパー",55,85,29,116],[519,"マメパト","ノーマル",55,50,43,50],[520,"ハトーボー","ノーマル",77,62,65,62],[521,"ケンホロウ","ノーマル",115,80,93,80],[522,"シママ","でんき",60,32,76,45],[523,"ゼブライカ","でんき",100,63,116,75],[524,"ダンゴロ","いわ",75,85,15,55],[525,"ガントル","いわ",105,105,20,70],[526,"ギガイアス","いわ",135,130,25,85],[527,"コロモリ","エスパー",45,43,72,65],[528,"ココロモリ","エスパー",57,55,114,67],[529,"モグリュー","じめん",85,40,68,60],[530,"ドリュウズ","じめん",135,60,88,110],[531,"タブンネ","ノーマル",60,126,50,103],[532,"ドッコラー","かくとう",80,55,35,75],[533,"ドテッコツ","かくとう",105,85,40,85],[534,"ローブシン","かくとう",140,95,45,105],[535,"オタマロ","みず",50,40,64,50],[536,"ガマガル","みず",65,55,69,75],[537,"ガマゲロゲ","みず",95,75,74,105],[538,"ナゲキ","かくとう",100,85,45,120],[539,"ダゲキ","かくとう",125,75,85,75],[540,"クルミル","むし",53,70,42,45],[541,"クルマユ","むし",63,90,42,55],[542,"ハハコモリ","むし",103,80,92,75],[543,"フシデ","むし",45,59,57,30],[544,"ホイーガ","むし",55,99,47,40],[545,"ペンドラー","むし",100,89,112,60],[546,"モンメン","くさ",27,60,66,40],[547,"エルフーン","くさ",67,85,116,60],[548,"チュリネ","くさ",35,50,30,45],[549,"ドレディア","くさ",60,75,90,70],[550,"バスラオ","みず",92,65,98,70],[551,"メグロコ","じめん",72,35,65,50],[552,"ワルビル","じめん",82,45,74,60],[553,"ワルビアル","じめん",117,80,92,95],[554,"ダルマッカ","ほのお",90,45,50,70],[555,"ヒヒダルマ","ほのお",30,105,55,105],[556,"マラカッチ","くさ",86,67,60,75],[557,"イシズマイ","むし",65,85,55,50],[558,"イワパレス","むし",105,125,45,70],[559,"ズルッグ","あく",75,70,48,50],[560,"ズルズキン","あく",90,115,58,65],[561,"シンボラー","エスパー",58,80,97,72],[562,"デスマス","ゴースト",30,85,30,38],[563,"デスカーン","ゴースト",50,145,30,58],[564,"プロトーガ","みず",78,103,22,54],[565,"アバゴーラ","みず",108,133,32,74],[566,"アーケン","いわ",112,45,70,55],[567,"アーケオス","いわ",140,65,110,75],[568,"ヤブクロン","どく",50,62,65,50],[569,"ダストダス","どく",95,82,75,80],[570,"ゾロア","あく",65,40,65,40],[571,"ゾロアーク","あく",105,60,105,60],[572,"チラーミィ","ノーマル",50,40,75,55],[573,"チラチーノ","ノーマル",95,60,115,75],[574,"ゴチム","エスパー",30,50,45,45],[575,"ゴチミル","エスパー",45,70,55,60],[576,"ゴチルゼル","エスパー",55,95,65,70],[577,"ユニラン","エスパー",30,40,20,45],[578,"ダブラン","エスパー",40,50,30,65],[579,"ランクルス","エスパー",65,75,30,110],[580,"コアルヒー","みず",44,50,55,62],[581,"スワンナ","みず",87,63,98,75],[582,"バニプッチ","こおり",50,50,44,36],[583,"バニリッチ","こおり",65,65,59,51],[584,"バイバニラ","こおり",95,85,79,71],[585,"シキジカ","ノーマル",60,50,75,60],[586,"メブキジカ","ノーマル",100,70,95,80],[587,"エモンガ","でんき",75,60,103,55],[588,"カブルモ","むし",75,45,60,50],[589,"シュバルゴ","むし",135,105,20,70],[590,"タマゲタケ","くさ",55,45,15,69],[591,"モロバレル","くさ",85,70,30,114],[592,"プルリル","みず",40,50,40,55],[593,"ブルンゲル","みず",60,70,60,100],[594,"ママンボウ","みず",75,80,65,165],[595,"バチュル","むし",47,50,65,50],[596,"デンチュラ","むし",77,60,108,70],[597,"テッシード","くさ",50,91,10,44],[598,"ナットレイ","くさ",94,131,20,74],[599,"ギアル","はがね",55,70,30,40],[600,"ギギアル","はがね",80,95,50,60],[601,"ギギギアル","はがね",100,115,90,60],[602,"シビシラス","でんき",55,40,60,35],[603,"シビビール","でんき",85,70,40,65],[604,"シビルドン","でんき",115,80,50,85],[605,"リグレー","エスパー",55,55,30,55],[606,"オーベム","エスパー",75,75,40,75],[607,"ヒトモシ","ゴースト",30,55,20,50],[608,"ランプラー","ゴースト",40,60,55,60],[609,"シャンデラ","ゴースト",55,90,80,60],[610,"キバゴ","ドラゴン",87,60,57,46],[611,"オノンド","ドラゴン",117,70,67,66],[612,"オノノクス","ドラゴン",147,90,97,76],[613,"クマシュン","こおり",70,40,40,55],[614,"ツンベアー","こおり",130,80,50,95],[615,"フリージオ","こおり",50,50,105,80],[616,"チョボマキ","むし",40,85,25,50],[617,"アギルダー","むし",70,40,145,80],[618,"マッギョ","じめん",66,84,32,109],[619,"コジョフー","かくとう",85,50,65,45],[620,"コジョンド","かくとう",125,60,105,65],[621,"クリムガン","ドラゴン",120,90,48,77],[622,"ゴビット","じめん",74,50,35,59],[623,"ゴルーグ","じめん",124,80,55,89],[624,"コマタナ","あく",85,70,60,45],[625,"キリキザン","あく",125,100,70,65],[626,"バッフロン","ノーマル",110,95,55,95],[627,"ワシボン","ノーマル",83,50,60,70],[628,"ウォーグル","ノーマル",123,75,80,100],[629,"バルチャイ","あく",55,75,60,70],[630,"バルジーナ","あく",65,105,80,110],[631,"クイタラン","ほのお",97,66,65,85],[632,"アイアント","むし",109,112,109,58],[633,"モノズ","あく",65,50,38,52],[634,"ジヘッド","あく",85,70,58,72],[635,"サザンドラ","あく",105,90,98,92],[636,"メラルバ","むし",85,55,60,55],[637,"ウルガモス","むし",60,65,100,85],[638,"コバルオン","はがね",90,129,108,91],[639,"テラキオン","いわ",129,90,108,91],[640,"ビリジオン","くさ",90,72,108,91],[641,"トルネロス","ひこう",100,80,121,79],[642,"ボルトロス","でんき",105,70,101,79],[643,"レシラム","ドラゴン",120,100,90,100],[644,"ゼクロム","ドラゴン",150,120,90,100],[645,"ランドロス","じめん",145,90,91,89],[646,"キュレム","ドラゴン",120,90,95,125],[647,"ケルディオ","みず",72,90,108,91],[648,"メロエッタ","ノーマル",128,90,128,100],[649,"ゲノセクト","むし",120,95,99,71],[650,"ハリマロン","くさ",61,65,38,56],[651,"ハリボーグ","くさ",78,95,57,61],[652,"ブリガロン","くさ",107,122,64,88],[653,"フォッコ","ほのお",45,40,60,40],[654,"テールナー","ほのお",59,58,73,59],[655,"マフォクシー","ほのお",69,72,104,75],[656,"ケロマツ","みず",56,40,71,41],[657,"ゲコガシラ","みず",63,52,97,54],[658,"ゲッコウガ","みず",145,67,132,72],[659,"ホルビー","ノーマル",36,38,57,38],[660,"ホルード","ノーマル",56,77,78,85],[661,"ヤヤコマ","ノーマル",50,43,62,45],[662,"ヒノヤコマ","ほのお",73,55,84,62],[663,"ファイアロー","ほのお",81,71,126,78],[664,"コフキムシ","むし",35,40,35,38],[665,"コフーライ","むし",22,60,29,45],[666,"ビビヨン","むし",52,50,89,80],[667,"シシコ","ほのお",50,58,72,62],[668,"カエンジシ","ほのお",68,72,106,86],[669,"フラベベ","フェアリー",38,39,42,44],[670,"フラエッテ","フェアリー",65,67,92,74],[671,"フラージェス","フェアリー",65,68,75,78],[672,"メェークル","くさ",65,48,52,66],[673,"ゴーゴート","くさ",100,62,68,123],[674,"ヤンチャム","かくとう",82,62,43,67],[675,"ゴロンダ","かくとう",124,78,58,95],[676,"トリミアン","ノーマル",80,60,102,75],[677,"ニャスパー","エスパー",48,54,68,62],[678,"ニャオニクス","エスパー",48,76,104,74],[679,"ヒトツキ","はがね",80,100,28,45],[680,"ニダンギル","はがね",110,150,35,59],[681,"ギルガルド","はがね",150,50,60,60],[682,"シュシュプ","フェアリー",52,60,23,78],[683,"フレフワン","フェアリー",72,72,29,101],[684,"ペロッパフ","フェアリー",48,66,49,62],[685,"ペロリーム","フェアリー",80,86,72,82],[686,"マーイーカ","あく",54,53,45,53],[687,"カラマネロ","あく",92,88,73,86],[688,"カメテテ","いわ",52,67,50,42],[689,"ガメノデス","いわ",105,115,68,72],[690,"クズモー","どく",60,60,30,50],[691,"ドラミドロ","どく",75,90,44,65],[692,"ウデッポウ","みず",53,62,44,50],[693,"ブロスター","みず",73,88,59,71],[694,"エリキテル","でんき",38,33,70,44],[695,"エレザード","でんき",55,52,109,62],[696,"チゴラス","いわ",89,77,48,58],[697,"ガチゴラス","いわ",121,119,71,82],[698,"アマルス","いわ",59,50,46,77],[699,"アマルルガ","いわ",77,72,58,123],[700,"ニンフィア","フェアリー",65,65,60,95],[701,"ルチャブル","かくとう",92,75,118,78],[702,"デデンネ","でんき",58,57,101,67],[703,"メレシー","いわ",50,150,50,50],[704,"ヌメラ","ドラゴン",50,35,40,45],[705,"ヌメイル","ドラゴン",75,53,60,68],[706,"ヌメルゴン","ドラゴン",100,70,80,90],[707,"クレッフィ","はがね",80,91,75,57],[708,"ボクレー","ゴースト",70,48,38,43],[709,"オーロット","ゴースト",110,76,56,85],[710,"バケッチャ","ゴースト",66,70,41,59],[711,"パンプジン","ゴースト",100,122,54,85],[712,"カチコール","こおり",69,85,28,55],[713,"クレベース","こおり",117,184,28,95],[714,"オンバット","ひこう",30,35,55,40],[715,"オンバーン","ひこう",70,80,123,85],[716,"ゼルネアス","フェアリー",131,95,99,126],[717,"イベルタル","あく",131,95,99,126],[718,"ジガルデ","ドラゴン",100,121,85,216],[719,"ディアンシー","いわ",160,110,110,50],[720,"フーパ","エスパー",160,60,80,80],[721,"ボルケニオン","ほのお",110,120,70,80],[722,"モクロー","くさ",55,55,42,68],[723,"フクスロー","くさ",75,75,52,78],[724,"ジュナイパー","くさ",107,75,70,78],[725,"ニャビー","ほのお",65,40,70,45],[726,"ニャヒート","ほのお",85,50,90,65],[727,"ガオガエン","ほのお",115,90,60,95],[728,"アシマリ","みず",54,54,40,50],[729,"オシャマリ","みず",69,69,50,60],[730,"アシレーヌ","みず",74,74,60,80],[731,"ツツケラ","ノーマル",75,30,65,35],[732,"ケララッパ","ノーマル",85,50,75,55],[733,"ドデカバシ","ノーマル",120,75,60,80],[734,"ヤングース","ノーマル",70,30,45,48],[735,"デカグース","ノーマル",110,60,45,88],[736,"アゴジムシ","むし",62,45,46,47],[737,"デンヂムシ","むし",82,95,36,57],[738,"クワガノン","むし",70,90,43,77],[739,"マケンカニ","かくとう",82,57,63,47],[740,"ケケンカニ","かくとう",132,77,43,97],[741,"オドリドリ","ほのお",70,70,93,75],[742,"アブリー","むし",45,40,84,40],[743,"アブリボン","むし",55,60,124,60],[744,"イワンコ","いわ",65,40,60,45],[745,"ルガルガン","いわ",115,75,82,85],[746,"ヨワシ","みず",140,130,30,45],[747,"ヒドイデ","どく",53,62,45,50],[748,"ドヒドイデ","どく",63,152,35,50],[749,"ドロバンコ","じめん",100,70,45,70],[750,"バンバドロ","じめん",125,100,35,100],[751,"シズクモ","みず",40,52,27,38],[752,"オニシズクモ","みず",70,92,42,68],[753,"カリキリ","くさ",55,35,35,40],[754,"ラランテス","くさ",105,90,45,70],[755,"ネマシュ","くさ",35,55,15,40],[756,"マシェード","くさ",45,80,30,60],[757,"ヤトウモリ","どく",44,40,77,48],[758,"エンニュート","どく",64,60,117,68],[759,"ヌイコグマ","ノーマル",75,50,50,70],[760,"キテルグマ","ノーマル",125,80,60,120],[761,"アマカジ","くさ",30,38,32,42],[762,"アママイコ","くさ",40,48,62,52],[763,"アマージョ","くさ",120,98,72,72],[764,"キュワワー","フェアリー",52,90,100,51],[765,"ヤレユータン","ノーマル",60,80,60,90],[766,"ナゲツケサル","かくとう",120,90,80,100],[767,"コソクムシ","むし",35,40,80,25],[768,"グソクムシャ","むし",125,140,40,75],[769,"スナバァ","ゴースト",55,80,15,55],[770,"シロデスナ","ゴースト",75,110,35,85],[771,"ナマコブシ","みず",60,130,5,55],[772,"タイプ：ヌル","ノーマル",95,95,59,95],[773,"シルヴァディ","ノーマル",95,95,95,95],[774,"メテノ","いわ",100,60,120,60],[775,"ネッコアラ","ノーマル",115,65,65,65],[776,"バクガメス","ほのお",78,135,36,60],[777,"トゲデマル","でんき",98,63,96,65],[778,"ミミッキュ","ゴースト",90,80,96,55],[779,"ハギギシリ","みず",105,70,92,68],[780,"ジジーロン","ノーマル",60,85,36,78],[781,"ダダリン","ゴースト",131,100,40,70],[782,"ジャラコ","ドラゴン",55,65,45,45],[783,"ジャランゴ","ドラゴン",75,90,65,55],[784,"ジャラランガ","ドラゴン",110,125,85,75],[785,"カプ・コケコ","でんき",115,85,130,70],[786,"カプ・テテフ","エスパー",85,75,95,70],[787,"カプ・ブルル","くさ",130,115,75,70],[788,"カプ・レヒレ","みず",75,115,85,70],[789,"コスモッグ","エスパー",29,31,37,43],[790,"コスモウム","エスパー",29,131,37,43],[791,"ソルガレオ","エスパー",137,107,97,137],[792,"ルナアーラ","エスパー",113,89,97,137],[793,"ウツロイド","いわ",53,47,103,109],[794,"マッシブーン","むし",139,139,79,107],[795,"フェローチェ","むし",137,37,151,71],[796,"デンジュモク","でんき",89,71,83,83],[797,"テッカグヤ","はがね",101,103,61,97],[798,"カミツルギ","くさ",181,131,109,59],[799,"アクジキング","あく",101,53,43,223],[800,"ネクロズマ","エスパー",107,101,79,97],[801,"マギアナ","はがね",95,115,65,80]];
+
+const POKEMONS = RAW_DATA.map(r => ({
+  no: r[0],
+  name: r[1],
+  type: r[2],
+  atk: r[3],
+  def: r[4],
+  spd: r[5],
+  hp: r[6],
+  total: r[3] + r[4] + r[5] + r[6]
+}));
+
+const TYPE_META = {
+  'ノーマル':   { color: '#94a3b8', bg: '#f1f5f9', text: '#334155', icon: '⚪' },
+  'ほのお':     { color: '#f97316', bg: '#ffedd5', text: '#9a3412', icon: '🔥' },
+  'みず':       { color: '#3b82f6', bg: '#dbeafe', text: '#1e40af', icon: '💧' },
+  'くさ':       { color: '#22c55e', bg: '#dcfce7', text: '#166534', icon: '🌿' },
+  'でんき':     { color: '#eab308', bg: '#fef9c3', text: '#854d0e', icon: '⚡' },
+  'こおり':     { color: '#06b6d4', bg: '#cffafe', text: '#155e75', icon: '❄️' },
+  'かくとう':   { color: '#dc2626', bg: '#fee2e2', text: '#991b1b', icon: '🥊' },
+  'どく':       { color: '#a855f7', bg: '#f3e8ff', text: '#6b21a8', icon: '☠️' },
+  'じめん':     { color: '#d97706', bg: '#fef3c7', text: '#92400e', icon: '⛰️' },
+  'ひこう':     { color: '#6366f1', bg: '#e0e7ff', text: '#3730a3', icon: '🕊️' },
+  'エスパー':   { color: '#ec4899', bg: '#fce7f3', text: '#9d174d', icon: '🔮' },
+  'むし':       { color: '#84cc16', bg: '#ecfccb', text: '#3f6212', icon: '🐛' },
+  'いわ':       { color: '#78716c', bg: '#f5f5f4', text: '#44403c', icon: '🪨' },
+  'ゴースト':   { color: '#7c3aed', bg: '#ede9fe', text: '#5b21b6', icon: '👻' },
+  'ドラゴン':   { color: '#4f46e5', bg: '#e0e7ff', text: '#312e81', icon: '🐉' },
+  'あく':       { color: '#334155', bg: '#e2e8f0', text: '#0f172a', icon: '🌙' },
+  'はがね':     { color: '#64748b', bg: '#e2e8f0', text: '#1e293b', icon: '⚙️' },
+  'フェアリー': { color: '#f472b6', bg: '#fce7f3', text: '#9d174d', icon: '✨' }
+};
+
+const ALL_TYPES = Object.keys(TYPE_META);
+
+// Type effectiveness chart: EFF[atkType][defType] = multiplier (default 1)
+const EFF = {
+  'ノーマル':   { 'いわ': 0.5, 'ゴースト': 0, 'はがね': 0.5 },
+  'ほのお':     { 'ほのお': 0.5, 'みず': 0.5, 'くさ': 2, 'こおり': 2, 'むし': 2, 'いわ': 0.5, 'ドラゴン': 0.5, 'はがね': 2 },
+  'みず':       { 'ほのお': 2, 'みず': 0.5, 'くさ': 0.5, 'じめん': 2, 'いわ': 2, 'ドラゴン': 0.5 },
+  'くさ':       { 'ほのお': 0.5, 'みず': 2, 'くさ': 0.5, 'どく': 0.5, 'じめん': 2, 'ひこう': 0.5, 'むし': 0.5, 'いわ': 2, 'ドラゴン': 0.5, 'はがね': 0.5 },
+  'でんき':     { 'みず': 2, 'くさ': 0.5, 'でんき': 0.5, 'じめん': 0, 'ひこう': 2, 'ドラゴン': 0.5 },
+  'こおり':     { 'ほのお': 0.5, 'みず': 0.5, 'くさ': 2, 'こおり': 0.5, 'じめん': 2, 'ひこう': 2, 'ドラゴン': 2, 'はがね': 0.5 },
+  'かくとう':   { 'ノーマル': 2, 'こおり': 2, 'どく': 0.5, 'ひこう': 0.5, 'エスパー': 0.5, 'むし': 0.5, 'いわ': 2, 'ゴースト': 0, 'あく': 2, 'はがね': 2, 'フェアリー': 0.5 },
+  'どく':       { 'くさ': 2, 'どく': 0.5, 'じめん': 0.5, 'いわ': 0.5, 'ゴースト': 0.5, 'はがね': 0, 'フェアリー': 2 },
+  'じめん':     { 'ほのお': 2, 'くさ': 0.5, 'でんき': 2, 'どく': 2, 'ひこう': 0, 'むし': 0.5, 'いわ': 2, 'はがね': 2 },
+  'ひこう':     { 'くさ': 2, 'でんき': 0.5, 'かくとう': 2, 'むし': 2, 'いわ': 0.5, 'はがね': 0.5 },
+  'エスパー':   { 'かくとう': 2, 'どく': 2, 'エスパー': 0.5, 'あく': 0, 'はがね': 0.5 },
+  'むし':       { 'ほのお': 0.5, 'くさ': 2, 'かくとう': 0.5, 'どく': 0.5, 'ひこう': 0.5, 'エスパー': 2, 'ゴースト': 0.5, 'あく': 2, 'はがね': 0.5, 'フェアリー': 0.5 },
+  'いわ':       { 'ほのお': 2, 'こおり': 2, 'かくとう': 0.5, 'じめん': 0.5, 'ひこう': 2, 'むし': 2, 'はがね': 0.5 },
+  'ゴースト':   { 'ノーマル': 0, 'エスパー': 2, 'ゴースト': 2, 'あく': 0.5 },
+  'ドラゴン':   { 'ドラゴン': 2, 'はがね': 0.5, 'フェアリー': 0 },
+  'あく':       { 'かくとう': 0.5, 'エスパー': 2, 'ゴースト': 2, 'あく': 0.5, 'フェアリー': 0.5 },
+  'はがね':     { 'ほのお': 0.5, 'みず': 0.5, 'でんき': 0.5, 'こおり': 2, 'いわ': 2, 'はがね': 0.5, 'フェアリー': 2 },
+  'フェアリー': { 'ほのお': 0.5, 'かくとう': 2, 'どく': 0.5, 'ドラゴン': 2, 'あく': 2, 'はがね': 0.5 }
+};
+
+function getEff(atkType, defType) {
+  return (EFF[atkType] && EFF[atkType][defType] !== undefined) ? EFF[atkType][defType] : 1;
+}
+
+// ==================== 2. SOUND ENGINE (Web Audio API) ====================
+let soundEnabled = true;
+let audioCtx = null;
+function playTone(freq, duration = 0.08, type = 'square', gainVal = 0.06, delay = 0) {
+  if (!soundEnabled) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+    gain.gain.setValueAtTime(gainVal, audioCtx.currentTime + delay);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + duration);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(audioCtx.currentTime + delay);
+    osc.stop(audioCtx.currentTime + delay + duration);
+  } catch (e) {}
+}
+function playHitSound(mult) {
+  if (mult >= 2) {
+    playTone(587, 0.07, 'square', 0.07, 0);
+    playTone(880, 0.12, 'square', 0.07, 0.06);
+  } else if (mult === 0) {
+    playTone(150, 0.12, 'sawtooth', 0.05, 0);
+  } else if (mult < 1) {
+    playTone(240, 0.09, 'triangle', 0.06, 0);
+  } else {
+    playTone(380, 0.08, 'square', 0.06, 0);
+  }
+}
+function playWinSound() {
+  [523, 659, 784, 1046].forEach((f, i) => playTone(f, 0.14, 'square', 0.06, i * 0.09));
+}
+function playHealSound() {
+  [440, 554, 659].forEach((f, i) => playTone(f, 0.1, 'sine', 0.07, i * 0.07));
+}
+
+// ==================== 3. STATE & STORAGE ====================
+let favorites = new Set();
+let battleRecord = { wins: 0, streak: 0 };
+let quizBest = 0;
+
+try {
+  const savedFav = localStorage.getItem('poke801_favs');
+  if (savedFav) favorites = new Set(JSON.parse(savedFav));
+  const savedRec = localStorage.getItem('poke801_record');
+  if (savedRec) battleRecord = JSON.parse(savedRec);
+  const savedBest = localStorage.getItem('poke801_quiz_best');
+  if (savedBest) quizBest = parseInt(savedBest, 10) || 0;
+} catch (e) {}
+
+function saveState() {
+  try {
+    localStorage.setItem('poke801_favs', JSON.stringify([...favorites]));
+    localStorage.setItem('poke801_record', JSON.stringify(battleRecord));
+    localStorage.setItem('poke801_quiz_best', String(quizBest));
+  } catch (e) {}
+}
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.remove('hidden');
+  clearTimeout(el._timer);
+  el._timer = setTimeout(() => el.classList.add('hidden'), 2400);
+}
+
+function typeBadgeHTML(type) {
+  const m = TYPE_META[type] || TYPE_META['ノーマル'];
+  return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold" style="background:${m.bg};color:${m.text}">${m.icon} ${type}</span>`;
+}
+
+let imgStyle = 'artwork';
+function getPokeImg(no) {
+  if (imgStyle === 'sprite') {
+    return `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${no}.png`;
+  }
+  return `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${no}.png`;
+}
+function pokeImgHTML(poke, imgCls = 'w-20 h-20 object-contain', fallbackCls = 'text-3xl') {
+  const m = TYPE_META[poke.type] || TYPE_META['ノーマル'];
+  const url = getPokeImg(poke.no);
+  const pixelStyle = imgStyle === 'sprite' ? 'image-rendering:pixelated;' : '';
+  return `<img src="${url}" alt="${poke.name}" loading="lazy" style="${pixelStyle}" class="${imgCls} select-none" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex';"><span style="display:none" class="${fallbackCls} items-center justify-center">${m.icon}</span>`;
+}
+
+// ==================== 4. TAB NAVIGATION ====================
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const target = btn.dataset.tab;
+    document.querySelectorAll('.tab-btn').forEach(b => {
+      b.classList.remove('border-rose-500', 'text-rose-600', 'font-bold');
+      b.classList.add('border-transparent', 'text-slate-600', 'font-semibold');
+    });
+    btn.classList.add('border-rose-500', 'text-rose-600', 'font-bold');
+    btn.classList.remove('border-transparent', 'text-slate-600', 'font-semibold');
+
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+    document.getElementById(`tab-${target}`).classList.remove('hidden');
+
+    if (target === 'dex') renderCompareCharts();
+    if (target === 'lab') renderLabCharts();
+    playTone(520, 0.04, 'sine', 0.04);
+  });
+});
+
+document.getElementById('btn-sound-toggle').addEventListener('click', () => {
+  soundEnabled = !soundEnabled;
+  document.getElementById('label-sound').textContent = soundEnabled ? 'SE: ON' : 'SE: OFF';
+  if (soundEnabled) playTone(660, 0.06, 'sine', 0.06);
+});
+
+function updateHeaderStats() {
+  document.getElementById('header-wins').textContent = battleRecord.wins;
+  document.getElementById('header-streak').textContent = battleRecord.streak;
+  document.getElementById('fav-count').textContent = favorites.size;
+  document.getElementById('quiz-best').textContent = quizBest;
+}
+
+// ==================== 5. BATTLE ARENA ====================
+let battle = {
+  p: null, e: null,
+  pMaxHp: 100, pHp: 100, pTypePP: 3, pGuardPP: 2, pGuarding: false,
+  eMaxHp: 100, eHp: 100, eTypePP: 3, eGuardPP: 2, eGuarding: false,
+  turn: 1,
+  over: false,
+  busy: false,
+  autoTimer: null
+};
+
+function calcMaxHp(p) { return p.hp * 3 + 60; }
+
+function initBattle(pPoke, ePoke) {
+  clearInterval(battle.autoTimer);
+  battle.autoTimer = null;
+  battle.p = pPoke || POKEMONS[5]; // リザードン
+  battle.e = ePoke || POKEMONS[8]; // カメックス
+  battle.pMaxHp = calcMaxHp(battle.p);
+  battle.pHp = battle.pMaxHp;
+  battle.eMaxHp = calcMaxHp(battle.e);
+  battle.eHp = battle.eMaxHp;
+  battle.pTypePP = 3;
+  battle.pGuardPP = 2;
+  battle.pGuarding = false;
+  battle.eTypePP = 3;
+  battle.eGuardPP = 2;
+  battle.eGuarding = false;
+  battle.turn = 1;
+  battle.over = false;
+  battle.busy = false;
+
+  document.getElementById('battle-log').innerHTML = '';
+  addLog(`🔥 バトル開始！ ${battle.p.name} vs ${battle.e.name}！`, 'text-amber-300 font-bold');
+  document.getElementById('battle-status-text').textContent = 'コマンドを選択！';
+  document.getElementById('cmd-auto-label').textContent = 'おまかせオート';
+  renderBattleUI();
+}
+
+function addLog(msg, cls = 'text-slate-200') {
+  const log = document.getElementById('battle-log');
+  const div = document.createElement('div');
+  div.className = cls;
+  div.textContent = msg;
+  log.appendChild(div);
+  log.scrollTop = log.scrollHeight;
+}
+
+function renderFighterCard(poke, curHp, maxHp, isPlayer) {
+  const m = TYPE_META[poke.type];
+  const pct = Math.max(0, Math.min(100, Math.round((curHp / maxHp) * 100)));
+  const hpColor = pct > 50 ? 'bg-emerald-500' : pct > 22 ? 'bg-amber-400' : 'bg-rose-500';
+  return `
+    <div class="flex items-start justify-between gap-2 mb-3">
+      <div>
+        <div class="text-xs font-bold text-slate-400">No.${String(poke.no).padStart(3, '0')}</div>
+        <div class="text-xl sm:text-2xl font-black text-slate-900">${poke.name}</div>
+      </div>
+      <div class="flex flex-col items-end gap-1">
+        ${typeBadgeHTML(poke.type)}
+        <span class="text-[11px] font-bold text-slate-500">合計 ${poke.total}</span>
+      </div>
+    </div>
+
+    <div class="rounded-2xl p-4 mb-3 flex flex-col sm:flex-row items-center justify-between gap-3 relative overflow-hidden" style="background:${m.bg}">
+      <div class="relative flex items-center justify-center w-28 h-28 sm:w-32 sm:h-32 shrink-0 rounded-xl bg-white/60 backdrop-blur-xs shadow-inner p-1.5">
+        ${pokeImgHTML(poke, 'w-full h-full object-contain drop-shadow-md transition-transform duration-300' + (isPlayer ? ' -scale-x-100' : ''), 'text-5xl')}
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-2 gap-2 text-center flex-1 w-full">
+        <div class="bg-white/75 rounded-lg py-1.5 px-2"><div class="text-[10px] font-bold text-slate-500">こうげき</div><div class="text-base font-black text-slate-800">${poke.atk}</div></div>
+        <div class="bg-white/75 rounded-lg py-1.5 px-2"><div class="text-[10px] font-bold text-slate-500">ぼうぎょ</div><div class="text-base font-black text-slate-800">${poke.def}</div></div>
+        <div class="bg-white/75 rounded-lg py-1.5 px-2"><div class="text-[10px] font-bold text-slate-500">すばやさ</div><div class="text-base font-black text-slate-800">${poke.spd}</div></div>
+        <div class="bg-white/75 rounded-lg py-1.5 px-2"><div class="text-[10px] font-bold text-slate-500">素HP</div><div class="text-base font-black text-slate-800">${poke.hp}</div></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="flex justify-between text-xs font-extrabold mb-1">
+        <span class="text-slate-600">HP</span>
+        <span class="${pct <= 22 ? 'text-rose-600' : 'text-slate-800'}">${curHp} / ${maxHp} (${pct}%)</span>
+      </div>
+      <div class="w-full h-3.5 bg-slate-200 rounded-full overflow-hidden">
+        <div class="h-full ${hpColor} transition-all duration-500 rounded-full" style="width:${pct}%"></div>
+      </div>
+    </div>
+  `;
+}
+
+function renderBattleUI() {
+  document.getElementById('player-card').innerHTML = renderFighterCard(battle.p, battle.pHp, battle.pMaxHp, true);
+  document.getElementById('enemy-card').innerHTML = renderFighterCard(battle.e, battle.eHp, battle.eMaxHp, false);
+
+  const pToE = getEff(battle.p.type, battle.e.type);
+  const eToP = getEff(battle.e.type, battle.p.type);
+  const effText = (v) => v >= 2 ? '<span class="text-rose-600">×2.0 抜群</span>' : v === 0 ? '<span class="text-slate-400">×0 無効</span>' : v < 1 ? '<span class="text-sky-600">×0.5 今一つ</span>' : '<span class="text-slate-600">×1.0 等倍</span>';
+  document.getElementById('matchup-badge').innerHTML = `
+    <div class="text-[10px] text-slate-400 mb-0.5">タイプ相性</div>
+    <div>自→敵: ${effText(pToE)}</div>
+    <div>敵→自: ${effText(eToP)}</div>
+  `;
+
+  document.getElementById('battle-turn-badge').textContent = `ターン ${battle.turn}`;
+  document.getElementById('cmd-type-name').textContent = `${battle.p.type}のいちげき`;
+  document.getElementById('cmd-type-desc').textContent = `威力65・相性あり (残り ${battle.pTypePP}/3)`;
+  document.getElementById('cmd-guard-desc').textContent = `被ダメ半減＋20%回復 (残り ${battle.pGuardPP}/2)`;
+
+  const disabled = battle.over || battle.busy;
+  document.getElementById('cmd-normal').disabled = disabled;
+  document.getElementById('cmd-type').disabled = disabled || battle.pTypePP <= 0;
+  document.getElementById('cmd-guard').disabled = disabled || battle.pGuardPP <= 0;
+}
+
+function spawnDamagePop(cardId, text, colorClass) {
+  const card = document.getElementById(cardId);
+  const pop = document.createElement('div');
+  pop.className = `damage-pop ${colorClass}`;
+  pop.textContent = text;
+  card.appendChild(pop);
+  setTimeout(() => pop.remove(), 950);
+}
+
+function calcDamage(attacker, defender, power, moveType, isGuarding) {
+  const typeMult = getEff(moveType, defender.type);
+  if (typeMult === 0) return { dmg: 0, typeMult: 0, crit: false };
+  const crit = Math.random() < 0.1;
+  const critMult = crit ? 1.5 : 1.0;
+  const rand = 0.9 + Math.random() * 0.15;
+  let raw = ((power * (attacker.atk / Math.max(10, defender.def))) * 0.45 + 6) * typeMult * critMult * rand;
+  if (isGuarding) raw *= 0.5;
+  return { dmg: Math.max(1, Math.round(raw)), typeMult, crit };
+}
+
+function executeAction(side, actionType) {
+  const isP = side === 'p';
+  const atkPoke = isP ? battle.p : battle.e;
+  const defPoke = isP ? battle.e : battle.p;
+  const atkCardId = isP ? 'player-card' : 'enemy-card';
+  const defCardId = isP ? 'enemy-card' : 'player-card';
+
+  if (actionType === 'guard') {
+    if (isP) { battle.pGuardPP--; battle.pGuarding = true; }
+    else { battle.eGuardPP--; battle.eGuarding = true; }
+    const maxHp = isP ? battle.pMaxHp : battle.eMaxHp;
+    const heal = Math.round(maxHp * 0.2);
+    if (isP) battle.pHp = Math.min(maxHp, battle.pHp + heal);
+    else battle.eHp = Math.min(maxHp, battle.eHp + heal);
+    playHealSound();
+    spawnDamagePop(atkCardId, `+${heal}`, 'text-emerald-500');
+    addLog(`🛡️ ${atkPoke.name}は まもる＆かいふく！ HPが${heal}回復した！`, 'text-emerald-300');
+    renderBattleUI();
+    return;
+  }
+
+  let power = 40;
+  let moveType = 'ノーマル';
+  let moveName = 'たいあたり';
+  if (actionType === 'type') {
+    if (isP) battle.pTypePP--; else battle.eTypePP--;
+    power = 65;
+    moveType = atkPoke.type;
+    moveName = `${atkPoke.type}のいちげき`;
+  }
+
+  const defGuarding = isP ? battle.eGuarding : battle.pGuarding;
+  const res = calcDamage(atkPoke, defPoke, power, moveType, defGuarding);
+
+  const atkCard = document.getElementById(atkCardId);
+  const defCard = document.getElementById(defCardId);
+  atkCard.classList.add(isP ? 'anim-lunge-right' : 'anim-lunge-left');
+  setTimeout(() => atkCard.classList.remove('anim-lunge-right', 'anim-lunge-left'), 380);
+
+  if (res.dmg === 0) {
+    playHitSound(0);
+    spawnDamagePop(defCardId, '無効!', 'text-slate-400');
+    addLog(`💨 ${atkPoke.name}の ${moveName}！ しかし ${defPoke.name}には 効果がないようだ…`, 'text-slate-400');
+  } else {
+    if (isP) battle.eHp = Math.max(0, battle.eHp - res.dmg);
+    else battle.pHp = Math.max(0, battle.pHp - res.dmg);
+    playHitSound(res.typeMult);
+    defCard.classList.add('anim-shake');
+    setTimeout(() => defCard.classList.remove('anim-shake'), 440);
+
+    const popColor = res.typeMult >= 2 ? 'text-rose-500' : res.crit ? 'text-amber-500' : 'text-slate-800';
+    spawnDamagePop(defCardId, `-${res.dmg}${res.crit ? '!' : ''}`, popColor);
+
+    let note = '';
+    if (res.typeMult >= 2) note += ' 効果は抜群だ！';
+    else if (res.typeMult < 1) note += ' 効果はいまひとつ…';
+    if (res.crit) note += ' 急所に当たった！';
+    addLog(`⚔️ ${atkPoke.name}の ${moveName}！ ${defPoke.name}に ${res.dmg} のダメージ！${note}`, res.typeMult >= 2 ? 'text-rose-300 font-bold' : 'text-slate-100');
+  }
+  renderBattleUI();
+}
+
+function chooseEnemyAction() {
+  if (battle.eHp < battle.eMaxHp * 0.35 && battle.eGuardPP > 0 && Math.random() < 0.5) return 'guard';
+  const typeEff = getEff(battle.e.type, battle.p.type);
+  if (battle.eTypePP > 0 && typeEff >= 1 && Math.random() < 0.7) return 'type';
+  return 'normal';
+}
+
+function finishBattle(playerWon) {
+  battle.over = true;
+  battle.busy = false;
+  clearInterval(battle.autoTimer);
+  battle.autoTimer = null;
+  document.getElementById('cmd-auto-label').textContent = 'おまかせオート';
+
+  if (playerWon) {
+    battleRecord.wins++;
+    battleRecord.streak++;
+    saveState();
+    updateHeaderStats();
+    playWinSound();
+    if (typeof confetti === 'function') confetti({ particleCount: 70, spread: 65, origin: { y: 0.6 } });
+    addLog(`🏆 ${battle.e.name}は倒れた！ ${battle.p.name}の勝利！！`, 'text-amber-300 font-extrabold');
+    document.getElementById('battle-status-text').textContent = '勝利！！';
+  } else {
+    battleRecord.streak = 0;
+    saveState();
+    updateHeaderStats();
+    playTone(180, 0.25, 'sawtooth', 0.06);
+    addLog(`💀 ${battle.p.name}は倒れた… ${battle.e.name}の勝利。`, 'text-rose-400 font-extrabold');
+    document.getElementById('battle-status-text').textContent = '敗北…';
+  }
+  renderBattleUI();
+}
+
+function runTurn(playerCmd) {
+  if (battle.over || battle.busy) return;
+  battle.busy = true;
+  battle.pGuarding = false;
+  battle.eGuarding = false;
+  renderBattleUI();
+
+  const enemyCmd = chooseEnemyAction();
+  const pFirst = playerCmd === 'guard' ? true : (enemyCmd === 'guard' ? false : (battle.p.spd > battle.e.spd || (battle.p.spd === battle.e.spd && Math.random() < 0.5)));
+
+  const firstSide = pFirst ? 'p' : 'e';
+  const secondSide = pFirst ? 'e' : 'p';
+  const firstCmd = pFirst ? playerCmd : enemyCmd;
+  const secondCmd = pFirst ? enemyCmd : playerCmd;
+
+  executeAction(firstSide, firstCmd);
+
+  if (battle.eHp <= 0) { finishBattle(true); return; }
+  if (battle.pHp <= 0) { finishBattle(false); return; }
+
+  setTimeout(() => {
+    if (battle.over) return;
+    executeAction(secondSide, secondCmd);
+    if (battle.eHp <= 0) { finishBattle(true); return; }
+    if (battle.pHp <= 0) { finishBattle(false); return; }
+    battle.turn++;
+    battle.busy = false;
+    renderBattleUI();
+  }, 480);
+}
+
+document.getElementById('cmd-normal').addEventListener('click', () => runTurn('normal'));
+document.getElementById('cmd-type').addEventListener('click', () => runTurn('type'));
+document.getElementById('cmd-guard').addEventListener('click', () => runTurn('guard'));
+document.getElementById('cmd-auto').addEventListener('click', () => {
+  if (battle.over) return;
+  if (battle.autoTimer) {
+    clearInterval(battle.autoTimer);
+    battle.autoTimer = null;
+    document.getElementById('cmd-auto-label').textContent = 'おまかせオート';
+    return;
+  }
+  document.getElementById('cmd-auto-label').textContent = 'オート停止';
+  const step = () => {
+    if (battle.over || battle.busy) return;
+    const eff = getEff(battle.p.type, battle.e.type);
+    if (battle.pHp < battle.pMaxHp * 0.3 && battle.pGuardPP > 0) runTurn('guard');
+    else if (battle.pTypePP > 0 && eff >= 1) runTurn('type');
+    else runTurn('normal');
+  };
+  step();
+  battle.autoTimer = setInterval(step, 1050);
+});
+
+document.getElementById('btn-random-match').addEventListener('click', () => {
+  const p = POKEMONS[Math.floor(Math.random() * POKEMONS.length)];
+  const e = POKEMONS[Math.floor(Math.random() * POKEMONS.length)];
+  initBattle(p, e);
+  playTone(600, 0.06, 'triangle', 0.06);
+});
+
+document.getElementById('btn-reset-battle').addEventListener('click', () => {
+  initBattle(battle.p, battle.e);
+});
+document.getElementById('btn-img-style').addEventListener('click', () => {
+  imgStyle = imgStyle === 'artwork' ? 'sprite' : 'artwork';
+  document.getElementById('label-img-style').textContent = imgStyle === 'artwork' ? '画像: 公式アート' : '画像: ドット絵';
+  renderBattleUI();
+  renderCompareBoxes();
+  renderDex();
+  playTone(620, 0.05, 'sine', 0.05);
+});
+
+document.getElementById('btn-gacha').addEventListener('click', () => {
+  const panel = document.getElementById('gacha-panel');
+  const cards = document.getElementById('gacha-cards');
+  panel.classList.remove('hidden');
+  const picks = [];
+  for (let i = 0; i < 3; i++) picks.push(POKEMONS[Math.floor(Math.random() * POKEMONS.length)]);
+  cards.innerHTML = picks.map((p, idx) => `
+    <button type="button" data-gacha-no="${p.no}" class="gacha-pick bg-white hover:bg-amber-100/60 border border-amber-200 rounded-xl p-3 text-left transition shadow-xs flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-12 h-12 rounded-lg bg-amber-50 flex items-center justify-center shrink-0">
+          ${pokeImgHTML(p, 'w-11 h-11 object-contain', 'text-2xl')}
+        </div>
+        <div>
+          <div class="text-[11px] font-bold text-slate-400">No.${p.no}</div>
+          <div class="text-sm font-extrabold text-slate-900">${p.name}</div>
+          <div class="mt-1">${typeBadgeHTML(p.type)}</div>
+        </div>
+      </div>
+      <div class="text-right">
+        <div class="text-[10px] text-slate-500 font-bold">合計</div>
+        <div class="text-lg font-black text-amber-600">${p.total}</div>
+      </div>
+    </button>
+  `).join('');
+  cards.querySelectorAll('.gacha-pick').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const no = parseInt(btn.dataset.gachaNo, 10);
+      const chosen = POKEMONS.find(x => x.no === no);
+      panel.classList.add('hidden');
+      initBattle(chosen, battle.e);
+      showToast(`${chosen.name}を味方に迎えました！`);
+    });
+  });
+  playWinSound();
+});
+document.getElementById('btn-close-gacha').addEventListener('click', () => {
+  document.getElementById('gacha-panel').classList.add('hidden');
+});
+
+// Picker Modal
+let pickerTarget = 'p';
+function openPicker(target) {
+  pickerTarget = target;
+  document.getElementById('picker-title').textContent = target === 'p' ? '自分のポケモンを選択' : '相手のポケモンを選択';
+  document.getElementById('picker-search').value = '';
+  document.getElementById('picker-type').value = 'ALL';
+  renderPickerList();
+  document.getElementById('picker-modal').classList.remove('hidden');
+}
+function renderPickerList() {
+  const q = document.getElementById('picker-search').value.trim().toLowerCase();
+  const t = document.getElementById('picker-type').value;
+  const list = POKEMONS.filter(p => {
+    if (t !== 'ALL' && p.type !== t) return false;
+    if (q && !p.name.toLowerCase().includes(q) && !String(p.no).includes(q)) return false;
+    return true;
+  }).slice(0, 60);
+
+  const el = document.getElementById('picker-list');
+  el.innerHTML = list.map(p => `
+    <button type="button" data-pick-no="${p.no}" class="pick-item flex items-center justify-between p-2.5 rounded-xl border border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/50 text-left transition">
+      <div class="flex items-center gap-2.5">
+        <div class="w-10 h-10 rounded-lg bg-slate-50 flex items-center justify-center shrink-0">
+          ${pokeImgHTML(p, 'w-9 h-9 object-contain', 'text-xl')}
+        </div>
+        <div>
+          <span class="text-[11px] font-bold text-slate-400 mr-1">#${p.no}</span>
+          <span class="text-sm font-bold text-slate-900">${p.name}</span>
+          <div class="mt-0.5">${typeBadgeHTML(p.type)}</div>
+        </div>
+      </div>
+      <div class="text-right text-[11px] text-slate-500 font-semibold">
+        <div>合計 <strong class="text-slate-800">${p.total}</strong></div>
+        <div>攻${p.atk} 防${p.def} 速${p.spd}</div>
+      </div>
+    </button>
+  `).join('');
+  el.querySelectorAll('.pick-item').forEach(b => {
+    b.addEventListener('click', () => {
+      const p = POKEMONS.find(x => x.no === parseInt(b.dataset.pickNo, 10));
+      document.getElementById('picker-modal').classList.add('hidden');
+      if (pickerTarget === 'p') initBattle(p, battle.e);
+      else initBattle(battle.p, p);
+    });
+  });
+}
+document.getElementById('btn-pick-player').addEventListener('click', () => openPicker('p'));
+document.getElementById('btn-pick-enemy').addEventListener('click', () => openPicker('e'));
+document.getElementById('btn-close-picker').addEventListener('click', () => document.getElementById('picker-modal').classList.add('hidden'));
+document.getElementById('picker-search').addEventListener('input', renderPickerList);
+document.getElementById('picker-type').addEventListener('change', renderPickerList);
+
+// ==================== 6. DEX & 2-POKEMON COMPARE ====================
+let dexFilterType = 'ALL';
+let dexFavOnly = false;
+let dexLimit = 32;
+let compareA = POKEMONS[24]; // ピカチュウ
+let compareB = POKEMONS[149]; // ミュウツー
+let compareChart = null;
+let modalChart = null;
+
+function renderCompareBoxes() {
+  const renderBox = (p, label, color) => `
+    <div class="p-3 rounded-xl border border-slate-200 bg-slate-50">
+      <div class="flex items-center justify-between mb-1">
+        <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full ${color}">${label}</span>
+        <span class="text-xs font-bold text-slate-400">No.${p.no}</span>
+      </div>
+      <div class="flex items-center gap-2.5 my-1">
+        <div class="w-12 h-12 rounded-lg bg-white border border-slate-200 flex items-center justify-center shrink-0">
+          ${pokeImgHTML(p, 'w-11 h-11 object-contain', 'text-2xl')}
+        </div>
+        <div class="text-base font-black text-slate-900">${p.name}</div>
+      </div>
+      <div class="flex items-center justify-between mt-1">
+        ${typeBadgeHTML(p.type)}
+        <span class="text-xs font-extrabold text-slate-700">合計 ${p.total}</span>
+      </div>
+      <div class="grid grid-cols-4 gap-1 mt-2 text-center text-[11px] bg-white p-1.5 rounded-lg border border-slate-100">
+        <div>攻 <strong>${p.atk}</strong></div>
+        <div>防 <strong>${p.def}</strong></div>
+        <div>速 <strong>${p.spd}</strong></div>
+        <div>HP <strong>${p.hp}</strong></div>
+      </div>
+    </div>
+  `;
+  document.getElementById('compare-a-box').innerHTML = renderBox(compareA, '比較 A', 'bg-indigo-100 text-indigo-700');
+  document.getElementById('compare-b-box').innerHTML = renderBox(compareB, '比較 B', 'bg-rose-100 text-rose-700');
+  renderCompareCharts();
+}
+
+function renderCompareCharts() {
+  const ctx = document.getElementById('compare-radar-chart').getContext('2d');
+  if (compareChart) compareChart.destroy();
+  compareChart = new Chart(ctx, {
+    type: 'radar',
+    data: {
+      labels: ['こうげき', 'ぼうぎょ', 'すばやさ', 'HP'],
+      datasets: [
+        {
+          label: compareA.name,
+          data: [compareA.atk, compareA.def, compareA.spd, compareA.hp],
+          backgroundColor: 'rgba(79, 70, 229, 0.2)',
+          borderColor: 'rgb(79, 70, 229)',
+          borderWidth: 2
+        },
+        {
+          label: compareB.name,
+          data: [compareB.atk, compareB.def, compareB.spd, compareB.hp],
+          backgroundColor: 'rgba(225, 29, 72, 0.2)',
+          borderColor: 'rgb(225, 29, 72)',
+          borderWidth: 2
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      scales: { r: { beginAtZero: true, max: 200, ticks: { stepSize: 50, font: { size: 10 } } } },
+      plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } } }
+    }
+  });
+}
+
+document.getElementById('btn-random-compare').addEventListener('click', () => {
+  compareA = POKEMONS[Math.floor(Math.random() * POKEMONS.length)];
+  compareB = POKEMONS[Math.floor(Math.random() * POKEMONS.length)];
+  renderCompareBoxes();
+});
+
+document.getElementById('btn-send-to-battle').addEventListener('click', () => {
+  initBattle(compareA, compareB);
+  document.querySelector('[data-tab="battle"]').click();
+  showToast(`${compareA.name} vs ${compareB.name} をバトルにセット！`);
+});
+
+function buildTypeChips() {
+  const counts = {};
+  POKEMONS.forEach(p => counts[p.type] = (counts[p.type] || 0) + 1);
+  const container = document.getElementById('dex-type-chips');
+  let html = `<button type="button" data-type="ALL" class="type-chip px-2.5 py-1 rounded-full text-xs font-bold bg-slate-900 text-white transition">すべて (${POKEMONS.length})</button>`;
+  ALL_TYPES.forEach(t => {
+    const m = TYPE_META[t];
+    html += `<button type="button" data-type="${t}" class="type-chip px-2.5 py-1 rounded-full text-xs font-bold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition">${m.icon} ${t} (${counts[t] || 0})</button>`;
+  });
+  container.innerHTML = html;
+
+  container.querySelectorAll('.type-chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      dexFilterType = chip.dataset.type;
+      dexLimit = 32;
+      container.querySelectorAll('.type-chip').forEach(c => {
+        c.classList.remove('bg-slate-900', 'text-white');
+        c.classList.add('bg-white', 'text-slate-700');
+      });
+      chip.classList.add('bg-slate-900', 'text-white');
+      chip.classList.remove('bg-white', 'text-slate-700');
+      renderDex();
+    });
+  });
+
+  // Also populate picker-type & lab-type-checkboxes
+  const pickerSel = document.getElementById('picker-type');
+  ALL_TYPES.forEach(t => {
+    pickerSel.insertAdjacentHTML('beforeend', `<option value="${t}">${t}</option>`);
+  });
+  buildLabTypeCheckboxes();
+}
+
+function renderDex() {
+  const q = document.getElementById('dex-search').value.trim().toLowerCase();
+  const sort = document.getElementById('dex-sort').value;
+
+  let filtered = POKEMONS.filter(p => {
+    if (dexFilterType !== 'ALL' && p.type !== dexFilterType) return false;
+    if (dexFavOnly && !favorites.has(p.no)) return false;
+    if (q && !p.name.toLowerCase().includes(q) && !String(p.no).includes(q)) return false;
+    return true;
+  });
+
+  filtered.sort((a, b) => {
+    if (sort === 'no-asc') return a.no - b.no;
+    if (sort === 'total-desc') return b.total - a.total;
+    if (sort === 'atk-desc') return b.atk - a.atk;
+    if (sort === 'def-desc') return b.def - a.def;
+    if (sort === 'spd-desc') return b.spd - a.spd;
+    if (sort === 'hp-desc') return b.hp - a.hp;
+    return 0;
+  });
+
+  document.getElementById('dex-result-count').textContent = `${filtered.length}匹ヒット`;
+  const slice = filtered.slice(0, dexLimit);
+  const grid = document.getElementById('dex-grid');
+
+  if (slice.length === 0) {
+    grid.innerHTML = `<div class="col-span-full text-center py-12 text-slate-400 font-bold">条件に一致するポケモンが見つかりませんでした。</div>`;
+  } else {
+    grid.innerHTML = slice.map(p => {
+      const isFav = favorites.has(p.no);
+      const m = TYPE_META[p.type];
+      return `
+        <div data-dex-no="${p.no}" class="dex-card cursor-pointer bg-white rounded-2xl p-4 border border-slate-200 hover:border-indigo-400 hover:shadow-md transition flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-bold text-slate-400">No.${String(p.no).padStart(3, '0')}</span>
+              <span class="text-sm">${isFav ? '❤️' : ''}</span>
+            </div>
+            <div class="flex items-center gap-2.5 mb-2">
+              <div class="w-14 h-14 rounded-xl flex items-center justify-center shrink-0" style="background:${m.bg}">
+                ${pokeImgHTML(p, 'w-12 h-12 object-contain', 'text-2xl')}
+              </div>
+              <div class="min-w-0">
+                <div class="text-base font-black text-slate-900 truncate">${p.name}</div>
+                <div class="mt-1">${typeBadgeHTML(p.type)}</div>
+              </div>
+            </div>
+            <div class="flex items-center justify-end mb-2">
+              <span class="text-xs font-extrabold text-slate-700">合計 ${p.total}</span>
+            </div>
+          </div>
+          <div class="space-y-1 text-[11px]">
+            <div class="flex items-center gap-1.5"><span class="w-8 text-slate-500 font-bold">攻 ${p.atk}</span><div class="flex-1 h-1.5 bg-slate-100 rounded-full overflow-hidden"><div class="h-full rounded-full" style="width:${Math.min(100, p.atk/2)}%;background:${m.color}"></div></div></div>
+            <div class="flex items-center gap-1.5"><span class="w-8 text-slate-500 font-bold">防 ${p.def}</span><div class="flex-1 h-1.5 bg-slate-100 rounded-full overflow-hidden"><div class="h-full rounded-full" style="width:${Math.min(100, p.def/2.3)}%;background:${m.color}"></div></div></div>
+            <div class="flex items-center gap-1.5"><span class="w-8 text-slate-500 font-bold">速 ${p.spd}</span><div class="flex-1 h-1.5 bg-slate-100 rounded-full overflow-hidden"><div class="h-full rounded-full" style="width:${Math.min(100, p.spd/1.8)}%;background:${m.color}"></div></div></div>
+            <div class="flex items-center gap-1.5"><span class="w-8 text-slate-500 font-bold">HP ${p.hp}</span><div class="flex-1 h-1.5 bg-slate-100 rounded-full overflow-hidden"><div class="h-full rounded-full" style="width:${Math.min(100, p.hp/2.55)}%;background:${m.color}"></div></div></div>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  grid.querySelectorAll('.dex-card').forEach(card => {
+    card.addEventListener('click', () => {
+      const p = POKEMONS.find(x => x.no === parseInt(card.dataset.dexNo, 10));
+      openDetailModal(p);
+    });
+  });
+
+  const btnMore = document.getElementById('btn-load-more');
+  if (filtered.length > dexLimit) {
+    btnMore.classList.remove('hidden');
+    btnMore.textContent = `さらに表示する（残り ${filtered.length - dexLimit} 匹）`;
+  } else {
+    btnMore.classList.add('hidden');
+  }
+}
+
+document.getElementById('dex-search').addEventListener('input', () => { dexLimit = 32; renderDex(); });
+document.getElementById('dex-sort').addEventListener('change', () => { dexLimit = 32; renderDex(); });
+document.getElementById('btn-load-more').addEventListener('click', () => { dexLimit += 48; renderDex(); });
+document.getElementById('dex-fav-only').addEventListener('click', (e) => {
+  dexFavOnly = !dexFavOnly;
+  e.currentTarget.classList.toggle('bg-rose-50', dexFavOnly);
+  e.currentTarget.classList.toggle('border-rose-300', dexFavOnly);
+  e.currentTarget.classList.toggle('text-rose-700', dexFavOnly);
+  dexLimit = 32;
+  renderDex();
+});
+
+function openDetailModal(p) {
+  document.getElementById('modal-title-area').innerHTML = `
+    <div class="flex items-center gap-3">
+      <div class="w-16 h-16 rounded-2xl flex items-center justify-center shrink-0" style="background:${TYPE_META[p.type].bg}">
+        ${pokeImgHTML(p, 'w-14 h-14 object-contain', 'text-3xl')}
+      </div>
+      <div>
+        <div class="text-xs font-bold text-slate-400">No.${String(p.no).padStart(3, '0')}</div>
+        <div class="text-2xl font-black text-slate-900 flex items-center gap-2 flex-wrap">${p.name} ${typeBadgeHTML(p.type)}</div>
+        <div class="text-xs font-bold text-slate-500 mt-1">合計: ${p.total}（攻${p.atk} / 防${p.def} / 速${p.spd} / HP${p.hp}）</div>
+      </div>
+    </div>
+  `;
+
+  const weak = ALL_TYPES.filter(t => getEff(t, p.type) >= 2);
+  const resist = ALL_TYPES.filter(t => { const e = getEff(t, p.type); return e > 0 && e < 1; });
+  const immune = ALL_TYPES.filter(t => getEff(t, p.type) === 0);
+
+  document.getElementById('modal-type-eff').innerHTML = `
+    <div><span class="font-bold text-rose-600">弱点 (×2):</span> ${weak.length ? weak.map(typeBadgeHTML).join(' ') : 'なし'}</div>
+    <div><span class="font-bold text-sky-600">耐性 (×0.5):</span> ${resist.length ? resist.map(typeBadgeHTML).join(' ') : 'なし'}</div>
+    ${immune.length ? `<div><span class="font-bold text-slate-500">無効 (×0):</span> ${immune.map(typeBadgeHTML).join(' ')}</div>` : ''}
+  `;
+
+  const favBtn = document.getElementById('modal-btn-fav');
+  const updateFavBtn = () => {
+    favBtn.textContent = favorites.has(p.no) ? '❤️ お気に入り解除' : '🤍 お気に入りに追加';
+  };
+  updateFavBtn();
+  favBtn.onclick = () => {
+    if (favorites.has(p.no)) favorites.delete(p.no);
+    else favorites.add(p.no);
+    saveState();
+    updateHeaderStats();
+    updateFavBtn();
+    renderDex();
+  };
+
+  document.getElementById('modal-btn-comp-a').onclick = () => {
+    compareA = p; renderCompareBoxes();
+    document.getElementById('detail-modal').classList.add('hidden');
+    showToast(`${p.name}を比較Aにセットしました`);
+  };
+  document.getElementById('modal-btn-comp-b').onclick = () => {
+    compareB = p; renderCompareBoxes();
+    document.getElementById('detail-modal').classList.add('hidden');
+    showToast(`${p.name}を比較Bにセットしました`);
+  };
+  document.getElementById('modal-btn-battle').onclick = () => {
+    document.getElementById('detail-modal').classList.add('hidden');
+    initBattle(p, battle.e);
+    document.querySelector('[data-tab="battle"]').click();
+  };
+
+  document.getElementById('detail-modal').classList.remove('hidden');
+
+  const ctx = document.getElementById('modal-radar-chart').getContext('2d');
+  if (modalChart) modalChart.destroy();
+  const m = TYPE_META[p.type];
+  modalChart = new Chart(ctx, {
+    type: 'radar',
+    data: {
+      labels: ['こうげき', 'ぼうぎょ', 'すばやさ', 'HP'],
+      datasets: [{
+        label: p.name,
+        data: [p.atk, p.def, p.spd, p.hp],
+        backgroundColor: m.color + '33',
+        borderColor: m.color,
+        borderWidth: 2.5
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      scales: { r: { beginAtZero: true, max: 200, ticks: { stepSize: 50 } } },
+      plugins: { legend: { display: false } }
+    }
+  });
+}
+
+document.getElementById('btn-close-modal').addEventListener('click', () => {
+  document.getElementById('detail-modal').classList.add('hidden');
+});
+
+// ==================== 7. 801 QUIZ ====================
+let quizMode = 'highlow';
+let quizScore = 0;
+let quizCombo = 0;
+let quizAnswered = false;
+
+function nextQuiz() {
+  quizAnswered = false;
+  const stage = document.getElementById('quiz-stage');
+
+  if (quizMode === 'highlow') {
+    const metrics = [
+      { key: 'atk', label: 'こうげき' },
+      { key: 'def', label: 'ぼうぎょ' },
+      { key: 'spd', label: 'すばやさ' },
+      { key: 'hp', label: 'HP' },
+      { key: 'total', label: '合計ステータス' }
+    ];
+    const m = metrics[Math.floor(Math.random() * metrics.length)];
+    let a = POKEMONS[Math.floor(Math.random() * POKEMONS.length)];
+    let b = POKEMONS[Math.floor(Math.random() * POKEMONS.length)];
+    while (a[m.key] === b[m.key]) b = POKEMONS[Math.floor(Math.random() * POKEMONS.length)];
+
+    stage.innerHTML = `
+      <div class="text-center mb-5">
+        <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 bg-indigo-100 px-3 py-1 rounded-full">ハイ＆ロー対決</span>
+        <h3 class="text-lg sm:text-xl font-black text-slate-900 mt-2">「<span class="text-rose-600">${m.label}</span>」が高いのはどっち？</h3>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto">
+        ${[a, b].map((p, idx) => `
+          <button type="button" data-qchoice="${idx}" class="q-choice bg-white hover:bg-indigo-50 border-2 border-slate-200 hover:border-indigo-400 rounded-2xl p-5 text-center transition shadow-xs">
+            <div class="w-20 h-20 mx-auto mb-2 flex items-center justify-center">${pokeImgHTML(p, 'w-20 h-20 object-contain', 'text-4xl')}</div>
+            <div class="text-xs font-bold text-slate-400">No.${p.no}</div>
+            <div class="text-xl font-black text-slate-900 my-1">${p.name}</div>
+            <div class="mb-2">${typeBadgeHTML(p.type)}</div>
+            <div class="q-reveal hidden text-lg font-extrabold text-indigo-600 mt-2">${m.label}: ${p[m.key]}</div>
+          </button>
+        `).join('')}
+      </div>
+      <div id="quiz-feedback" class="text-center mt-5 hidden"></div>
+    `;
+
+    const correctIdx = a[m.key] > b[m.key] ? 0 : 1;
+    stage.querySelectorAll('.q-choice').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (quizAnswered) return;
+        quizAnswered = true;
+        stage.querySelectorAll('.q-reveal').forEach(r => r.classList.remove('hidden'));
+        const chosen = parseInt(btn.dataset.qchoice, 10);
+        handleQuizResult(chosen === correctIdx, `${a.name}(${a[m.key]}) vs ${b.name}(${b[m.key]})`);
+      });
+    });
+  } else if (quizMode === 'type') {
+    const target = POKEMONS[Math.floor(Math.random() * POKEMONS.length)];
+    const choices = new Set([target.type]);
+    while (choices.size < 4) choices.add(ALL_TYPES[Math.floor(Math.random() * ALL_TYPES.length)]);
+    const shuffled = [...choices].sort(() => Math.random() - 0.5);
+
+    stage.innerHTML = `
+      <div class="text-center mb-5">
+        <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 bg-indigo-100 px-3 py-1 rounded-full">タイプ4択クイズ</span>
+        <div class="text-xs font-bold text-slate-400 mt-3">No.${target.no}</div>
+        <h3 class="text-2xl font-black text-slate-900 mt-0.5">${target.name}</h3>
+        <p class="text-xs text-slate-500 mt-1">攻${target.atk} / 防${target.def} / 速${target.spd} / HP${target.hp} — このポケモンのタイプは？</p>
+      </div>
+      <div class="grid grid-cols-2 gap-3 max-w-md mx-auto">
+        ${shuffled.map(t => `
+          <button type="button" data-qtype="${t}" class="q-choice bg-white hover:bg-indigo-50 border-2 border-slate-200 hover:border-indigo-400 rounded-xl p-3.5 font-bold text-sm transition">
+            ${TYPE_META[t].icon} ${t}
+          </button>
+        `).join('')}
+      </div>
+      <div id="quiz-feedback" class="text-center mt-5 hidden"></div>
+    `;
+    stage.querySelectorAll('.q-choice').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (quizAnswered) return;
+        quizAnswered = true;
+        handleQuizResult(btn.dataset.qtype === target.type, `正解は「${target.type}」タイプでした！`);
+      });
+    });
+  } else {
+    const pool = [];
+    while (pool.length < 4) {
+      const cand = POKEMONS[Math.floor(Math.random() * POKEMONS.length)];
+      if (!pool.some(x => x.total === cand.total)) pool.push(cand);
+    }
+    const maxTotal = Math.max(...pool.map(x => x.total));
+    stage.innerHTML = `
+      <div class="text-center mb-5">
+        <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 bg-indigo-100 px-3 py-1 rounded-full">合計ステータスNo.1当て</span>
+        <h3 class="text-lg sm:text-xl font-black text-slate-900 mt-2">この4匹の中で「合計ステータス」が最も高いのは？</h3>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-2xl mx-auto">
+        ${pool.map(p => `
+          <button type="button" data-qtotal="${p.total}" class="q-choice bg-white hover:bg-indigo-50 border-2 border-slate-200 hover:border-indigo-400 rounded-xl p-4 text-left transition flex items-center justify-between">
+            <div>
+              <div class="text-xs font-bold text-slate-400">No.${p.no}</div>
+              <div class="text-base font-black text-slate-900">${p.name}</div>
+              <div class="mt-1">${typeBadgeHTML(p.type)}</div>
+            </div>
+            <div class="q-reveal hidden text-lg font-black text-indigo-600">計 ${p.total}</div>
+          </button>
+        `).join('')}
+      </div>
+      <div id="quiz-feedback" class="text-center mt-5 hidden"></div>
+    `;
+    stage.querySelectorAll('.q-choice').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (quizAnswered) return;
+        quizAnswered = true;
+        stage.querySelectorAll('.q-reveal').forEach(r => r.classList.remove('hidden'));
+        const winner = pool.find(x => x.total === maxTotal);
+        handleQuizResult(parseInt(btn.dataset.qtotal, 10) === maxTotal, `No.1は ${winner.name}（合計 ${winner.total}）！`);
+      });
+    });
+  }
+}
+
+function handleQuizResult(ok, detail) {
+  if (ok) {
+    quizScore += 10 + quizCombo * 2;
+    quizCombo++;
+    if (quizCombo > quizBest) {
+      quizBest = quizCombo;
+      saveState();
+    }
+    playWinSound();
+  } else {
+    quizCombo = 0;
+    playTone(180, 0.2, 'sawtooth', 0.06);
+  }
+  document.getElementById('quiz-score').textContent = quizScore;
+  document.getElementById('quiz-combo').textContent = quizCombo;
+  updateHeaderStats();
+
+  const fb = document.getElementById('quiz-feedback');
+  fb.classList.remove('hidden');
+  fb.innerHTML = `
+    <div class="inline-block px-4 py-2 rounded-xl font-extrabold text-sm ${ok ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'} mb-3">
+      ${ok ? '⭕ 正解！' : '❌ ざんねん！'} ${detail}
+    </div>
+    <div>
+      <button type="button" id="btn-next-quiz" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold transition">次の問題へ →</button>
+    </div>
+  `;
+  document.getElementById('btn-next-quiz').addEventListener('click', nextQuiz);
+}
+
+document.querySelectorAll('.qmode-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    quizMode = btn.dataset.qmode;
+    document.querySelectorAll('.qmode-btn').forEach(b => {
+      b.classList.remove('bg-indigo-600', 'text-white');
+      b.classList.add('bg-slate-100', 'text-slate-700');
+    });
+    btn.classList.add('bg-indigo-600', 'text-white');
+    btn.classList.remove('bg-slate-100', 'text-slate-700');
+    nextQuiz();
+  });
+});
+
+// ==================== 8. DATA LAB ====================
+let labScatterChart = null;
+
+function renderLabKPIs() {
+  const topTotal = POKEMONS.reduce((m, p) => p.total > m.total ? p : m, POKEMONS[0]);
+  const topAtk = POKEMONS.reduce((m, p) => p.atk > m.atk ? p : m, POKEMONS[0]);
+  const topSpd = POKEMONS.reduce((m, p) => p.spd > m.spd ? p : m, POKEMONS[0]);
+  const avgTotal = Math.round(POKEMONS.reduce((s, p) => s + p.total, 0) / POKEMONS.length);
+
+  document.getElementById('lab-kpis').innerHTML = `
+    <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs">
+      <div class="text-xs font-bold text-slate-400">収録データ総数</div>
+      <div class="text-2xl font-black text-slate-900 mt-1">${POKEMONS.length} <span class="text-xs font-bold text-slate-500">匹</span></div>
+      <div class="text-[11px] text-slate-500 mt-1">平均合計値: ${avgTotal}</div>
+    </div>
+    <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs">
+      <div class="text-xs font-bold text-slate-400">合計ステータス 1位</div>
+      <div class="text-xl font-black text-indigo-600 mt-1">${topTotal.name}</div>
+      <div class="text-[11px] text-slate-500 mt-1">合計 ${topTotal.total} (${topTotal.type})</div>
+    </div>
+    <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs">
+      <div class="text-xs font-bold text-slate-400">こうげき 1位</div>
+      <div class="text-xl font-black text-rose-600 mt-1">${topAtk.name}</div>
+      <div class="text-[11px] text-slate-500 mt-1">こうげき ${topAtk.atk} (${topAtk.type})</div>
+    </div>
+    <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs">
+      <div class="text-xs font-bold text-slate-400">すばやさ 1位</div>
+      <div class="text-xl font-black text-amber-600 mt-1">${topSpd.name}</div>
+      <div class="text-[11px] text-slate-500 mt-1">すばやさ ${topSpd.spd} (${topSpd.type})</div>
+    </div>
+  `;
+}
+
+function renderLabCharts() {
+  // Scatter Chart + Pearson r & Regression Line
+  const xKey = document.getElementById('lab-scatter-x').value;
+  const yKey = document.getElementById('lab-scatter-y').value;
+  const metricLabel = { atk: 'こうげき', def: 'ぼうぎょ', spd: 'すばやさ', hp: 'HP' };
+  const filtered = POKEMONS.filter(p => labSelectedTypes.has(p.type));
+  const pts = filtered.map(p => ({
+    x: p[xKey],
+    y: p[yKey],
+    no: p.no,
+    name: p.name,
+    type: p.type,
+    color: TYPE_META[p.type].color
+  }));
+
+  // Calculate Pearson correlation r and linear regression y = ax + b
+  const n = pts.length;
+  let sumX = 0, sumY = 0, sumXY = 0, sumX2 = 0, sumY2 = 0;
+  pts.forEach(p => {
+    sumX += p.x; sumY += p.y;
+    sumXY += p.x * p.y;
+    sumX2 += p.x * p.x; sumY2 += p.y * p.y;
+  });
+  const meanX = n ? sumX / n : 0;
+  const meanY = n ? sumY / n : 0;
+  const num = sumXY - n * meanX * meanY;
+  const den = Math.sqrt(Math.max(0, (sumX2 - n * meanX * meanX) * (sumY2 - n * meanY * meanY)));
+  const r = den > 0 ? num / den : 0;
+  const slope = (sumX2 - n * meanX * meanX) > 0 ? num / (sumX2 - n * meanX * meanX) : 0;
+  const intercept = meanY - slope * meanX;
+
+  const minX = n ? Math.min(...pts.map(p => p.x)) : 0;
+  const maxX = n ? Math.max(...pts.map(p => p.x)) : 100;
+  const regLine = n >= 2 ? [
+    { x: minX, y: Math.round((slope * minX + intercept) * 10) / 10 },
+    { x: maxX, y: Math.round((slope * maxX + intercept) * 10) / 10 }
+  ] : [];
+
+  const absR = Math.abs(r);
+  const corrStrength = absR >= 0.7 ? '強い' : absR >= 0.4 ? '中程度の' : absR >= 0.2 ? '弱い' : 'ほとんどない';
+  const corrDir = absR < 0.2 ? '相関' : (r >= 0 ? '正の相関' : '負の相関');
+  const selLabel = labSelectedTypes.size === ALL_TYPES.length
+    ? '全タイプ'
+    : labSelectedTypes.size === 0
+      ? 'タイプ未選択'
+      : labSelectedTypes.size <= 2
+        ? [...labSelectedTypes].join('・')
+        : `${labSelectedTypes.size}タイプ選択中`;
+  document.getElementById('lab-corr-badge').innerHTML = `
+    <div>対象: <strong>${n}匹</strong>（${selLabel}）</div>
+    <div>相関係数 r = <strong class="text-indigo-600 text-sm">${r.toFixed(3)}</strong> <span class="px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 font-bold ml-1">${corrStrength}${corrDir}</span></div>
+    <div class="text-slate-500">回帰式: y = ${slope.toFixed(2)}x + ${intercept.toFixed(1)}</div>
+  `;
+
+  const ctxSc = document.getElementById('lab-scatter-chart').getContext('2d');
+  if (labScatterChart) labScatterChart.destroy();
+  labScatterChart = new Chart(ctxSc, {
+    type: 'scatter',
+    data: {
+      datasets: [
+        {
+          label: 'ポケモン',
+          data: pts,
+          backgroundColor: pts.map(p => p.color + 'cc'),
+          pointRadius: labSelectedTypes.size === ALL_TYPES.length ? 3.5 : 5.5,
+          pointHoverRadius: 7,
+          order: 2
+        },
+        {
+          label: '回帰直線',
+          type: 'line',
+          data: regLine,
+          borderColor: '#0f172a',
+          borderWidth: 2,
+          borderDash: [6, 4],
+          pointRadius: 0,
+          fill: false,
+          order: 1
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      onClick: (e, elements) => {
+        if (elements.length > 0 && elements[0].datasetIndex === 0) {
+          const raw = pts[elements[0].index];
+          const poke = POKEMONS.find(x => x.no === raw.no);
+          if (poke) openDetailModal(poke);
+        }
+      },
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            label: (c) => {
+              if (c.datasetIndex === 1) return `回帰直線 (${c.raw.x}, ${c.raw.y})`;
+              const raw = c.raw;
+              return `${raw.name} (${raw.type}): ${metricLabel[xKey]} ${raw.x} / ${metricLabel[yKey]} ${raw.y}`;
+            }
+          }
+        }
+      },
+      scales: {
+        x: { title: { display: true, text: metricLabel[xKey] } },
+        y: { title: { display: true, text: metricLabel[yKey] } }
+      }
+    }
+  });
+
+  renderLabRankings();
+  renderLabStatsTable();
+}
+
+let labTableSort = 'avg';
+let labTableAsc = false;
+
+function renderLabRankings() {
+  const mode = document.getElementById('lab-rank-mode').value;
+  let ranked = [];
+  if (mode === 'specialist') {
+    ranked = POKEMONS.map(p => {
+      const vals = [p.atk, p.def, p.spd, p.hp];
+      const maxVal = Math.max(...vals);
+      const meanVal = p.total / 4;
+      const score = Math.round((maxVal - meanVal) * 10) / 10;
+      const bestStat = p.atk === maxVal ? 'こうげき' : p.def === maxVal ? 'ぼうぎょ' : p.spd === maxVal ? 'すばやさ' : 'HP';
+      return { poke: p, val: score, label: `${bestStat}${maxVal} / 尖り+${score}` };
+    }).sort((a, b) => b.val - a.val).slice(0, 10);
+  } else {
+    const labelMap = { total: '合計', atk: 'こうげき', def: 'ぼうぎょ', spd: 'すばやさ', hp: 'HP' };
+    ranked = [...POKEMONS].sort((a, b) => b[mode] - a[mode]).slice(0, 10).map(p => ({
+      poke: p,
+      val: p[mode],
+      label: `${labelMap[mode]} ${p[mode]}`
+    }));
+  }
+
+  const el = document.getElementById('lab-rank-list');
+  el.innerHTML = ranked.map((item, idx) => `
+    <button type="button" data-lab-no="${item.poke.no}" class="lab-rank-item w-full flex items-center justify-between p-2 rounded-xl border border-slate-100 hover:border-indigo-300 hover:bg-indigo-50/40 text-left transition">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-black shrink-0 ${idx < 3 ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-600'}">${idx + 1}</span>
+        <div class="w-9 h-9 rounded-lg bg-slate-50 flex items-center justify-center shrink-0">
+          ${pokeImgHTML(item.poke, 'w-8 h-8 object-contain', 'text-lg')}
+        </div>
+        <div class="min-w-0">
+          <div class="text-xs sm:text-sm font-extrabold text-slate-900 truncate">${item.poke.name}</div>
+          <div class="mt-0.5">${typeBadgeHTML(item.poke.type)}</div>
+        </div>
+      </div>
+      <div class="text-xs font-black text-indigo-700 shrink-0 ml-2">${item.label}</div>
+    </button>
+  `).join('');
+
+  el.querySelectorAll('.lab-rank-item').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const p = POKEMONS.find(x => x.no === parseInt(btn.dataset.labNo, 10));
+      if (p) openDetailModal(p);
+    });
+  });
+}
+
+function calcMedian(sortedArr) {
+  const len = sortedArr.length;
+  if (len === 0) return 0;
+  const m = Math.floor(len / 2);
+  return len % 2 !== 0 ? sortedArr[m] : (sortedArr[m - 1] + sortedArr[m]) / 2;
+}
+
+function renderLabStatsTable() {
+  const metric = document.getElementById('lab-table-metric').value;
+  const rows = ALL_TYPES.map(t => {
+    const grp = POKEMONS.filter(p => p.type === t);
+    const vals = grp.map(p => p[metric]).sort((a, b) => a - b);
+    const count = vals.length;
+    const avg = vals.reduce((s, v) => s + v, 0) / count;
+    const min = vals[0];
+    const max = vals[count - 1];
+    const median = calcMedian(vals);
+    const mid = Math.floor(count / 2);
+    const lowerHalf = count === 1 ? vals : vals.slice(0, mid);
+    const upperHalf = count === 1 ? vals : (count % 2 === 0 ? vals.slice(mid) : vals.slice(mid + 1));
+    const q1 = calcMedian(lowerHalf);
+    const q3 = calcMedian(upperHalf);
+    const variance = vals.reduce((s, v) => s + (v - avg) ** 2, 0) / count;
+    const sd = Math.sqrt(variance);
+    const maxPoke = grp.reduce((m, p) => p[metric] > m[metric] ? p : m, grp[0]);
+    return {
+      type: t,
+      count,
+      avg: Math.round(avg * 10) / 10,
+      min,
+      q1: Math.round(q1 * 10) / 10,
+      median: Math.round(median * 10) / 10,
+      q3: Math.round(q3 * 10) / 10,
+      max,
+      sd: Math.round(sd * 10) / 10,
+      topName: maxPoke.name
+    };
+  });
+
+  rows.sort((a, b) => labTableAsc ? a[labTableSort] - b[labTableSort] : b[labTableSort] - a[labTableSort]);
+
+  const tbody = document.getElementById('lab-stats-tbody');
+  tbody.innerHTML = rows.map(r => `
+    <tr data-lab-type="${r.type}" class="lab-type-row cursor-pointer hover:bg-indigo-50/50 transition whitespace-nowrap">
+      <td class="py-2 px-3 font-bold">${typeBadgeHTML(r.type)}</td>
+      <td class="py-2 px-2.5 text-right font-semibold text-slate-700">${r.count}</td>
+      <td class="py-2 px-2.5 text-right font-extrabold text-slate-900">${r.avg}</td>
+      <td class="py-2 px-2.5 text-right font-semibold text-slate-500">${r.min}</td>
+      <td class="py-2 px-2.5 text-right font-semibold text-slate-600">${r.q1}</td>
+      <td class="py-2 px-2.5 text-right font-bold text-slate-800">${r.median}</td>
+      <td class="py-2 px-2.5 text-right font-semibold text-slate-600">${r.q3}</td>
+      <td class="py-2 px-2.5 text-right font-bold text-indigo-700">${r.max}</td>
+      <td class="py-2 px-2.5 text-right font-semibold text-slate-500">${r.sd}</td>
+      <td class="py-2 px-3 font-semibold text-slate-700">${r.topName}</td>
+    </tr>
+  `).join('');
+
+  tbody.querySelectorAll('.lab-type-row').forEach(tr => {
+    tr.addEventListener('click', () => {
+      labSelectedTypes = new Set([tr.dataset.labType]);
+      syncLabTypeCheckboxes();
+      renderLabCharts();
+      showToast(`散布図を「${tr.dataset.labType}」タイプで絞り込みました`);
+    });
+  });
+}
+
+document.querySelectorAll('.lab-th').forEach(th => {
+  th.addEventListener('click', () => {
+    const k = th.dataset.sort;
+    if (labTableSort === k) labTableAsc = !labTableAsc;
+    else { labTableSort = k; labTableAsc = false; }
+    renderLabStatsTable();
+  });
+});
+
+document.getElementById('btn-export-csv').addEventListener('click', () => {
+  const header = 'ポケモンNO,なまえ,タイプ,こうげき,ぼうぎょ,すばやさ,HP,合計\n';
+  const body = POKEMONS.map(p => `${p.no},${p.name},${p.type},${p.atk},${p.def},${p.spd},${p.hp},${p.total}`).join('\n');
+  const bom = new Uint8Array([0xEF, 0xBB, 0xBF]);
+  const blob = new Blob([bom, header + body], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'pokemon801_stats.csv';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  showToast('801匹のCSVデータをダウンロードしました');
+});
+
+let labSelectedTypes = new Set(ALL_TYPES);
+
+function updateLabTypeBtnLabel() {
+  const lbl = document.getElementById('lab-type-btn-label');
+  if (labSelectedTypes.size === ALL_TYPES.length) lbl.textContent = `全タイプ (${ALL_TYPES.length})`;
+  else if (labSelectedTypes.size === 1) lbl.textContent = [...labSelectedTypes][0];
+  else lbl.textContent = `選択中 (${labSelectedTypes.size}/${ALL_TYPES.length})`;
+}
+
+function syncLabTypeCheckboxes() {
+  document.querySelectorAll('.lab-type-cb').forEach(cb => {
+    cb.checked = labSelectedTypes.has(cb.value);
+  });
+  updateLabTypeBtnLabel();
+}
+
+function buildLabTypeCheckboxes() {
+  const box = document.getElementById('lab-type-checkboxes');
+  box.innerHTML = ALL_TYPES.map(t => {
+    const m = TYPE_META[t];
+    return `
+      <label class="flex items-center gap-1.5 px-2 py-1 rounded-lg hover:bg-slate-50 cursor-pointer text-xs font-semibold text-slate-700">
+        <input type="checkbox" value="${t}" checked class="lab-type-cb rounded border-slate-300 text-indigo-600 focus:ring-indigo-500">
+        <span>${m.icon} ${t}</span>
+      </label>
+    `;
+  }).join('');
+
+  box.querySelectorAll('.lab-type-cb').forEach(cb => {
+    cb.addEventListener('change', () => {
+      if (cb.checked) labSelectedTypes.add(cb.value);
+      else labSelectedTypes.delete(cb.value);
+      updateLabTypeBtnLabel();
+      renderLabCharts();
+    });
+  });
+  updateLabTypeBtnLabel();
+}
+
+document.getElementById('btn-lab-type-toggle').addEventListener('click', (e) => {
+  e.stopPropagation();
+  document.getElementById('lab-type-popover').classList.toggle('hidden');
+});
+document.getElementById('lab-type-popover').addEventListener('click', (e) => e.stopPropagation());
+document.addEventListener('click', () => {
+  const pop = document.getElementById('lab-type-popover');
+  if (pop && !pop.classList.contains('hidden')) pop.classList.add('hidden');
+});
+document.getElementById('btn-lab-type-all').addEventListener('click', () => {
+  labSelectedTypes = new Set(ALL_TYPES);
+  syncLabTypeCheckboxes();
+  renderLabCharts();
+});
+document.getElementById('btn-lab-type-none').addEventListener('click', () => {
+  labSelectedTypes.clear();
+  syncLabTypeCheckboxes();
+  renderLabCharts();
+});
+
+document.getElementById('lab-scatter-x').addEventListener('change', renderLabCharts);
+document.getElementById('lab-scatter-y').addEventListener('change', renderLabCharts);
+document.getElementById('lab-rank-mode').addEventListener('change', renderLabRankings);
+document.getElementById('lab-table-metric').addEventListener('change', renderLabStatsTable);
+
+// ==================== 9. INIT ====================
+window.addEventListener('DOMContentLoaded', () => {
+  if (typeof lucide !== 'undefined') lucide.createIcons();
+  updateHeaderStats();
+  buildTypeChips();
+  initBattle(POKEMONS[5], POKEMONS[8]); // リザードン vs カメックス
+  renderCompareBoxes();
+  renderDex();
+  nextQuiz();
+  renderLabKPIs();
+});
+</script>
+</body>
+</html>
