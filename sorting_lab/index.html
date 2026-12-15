@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="design-style" content="sticker">
+  <title>並べ替え比較ラボ（5種同時シミュレーター）｜高校 情報Ⅰ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..900;1,9..40,400..900&family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --background: #f3f9ff;
+      --surface: #ffffff;
+      --surface-soft: #f8fbff;
+      --primary: #006cc7;
+      --primary-container: #d2e8ff;
+      --on-primary-container: #063566;
+      --secondary: #4f46e5;
+      --secondary-container: #e6e4ff;
+      --tertiary: #d63384;
+      --tertiary-container: #fce4f0;
+      --success: #0b7d63;
+      --success-container: #c8f2e4;
+      --warning: #c25900;
+      --warning-container: #ffe3c2;
+      --text: #152238;
+      --text-muted: #4b5c78;
+      --outline-variant: #c7d9ee;
+      --shadow-color: rgba(0, 108, 199, 0.10);
+      --font-headline: 'Noto Sans JP', 'DM Sans', sans-serif;
+      --font-body: 'Noto Sans JP', 'DM Sans', sans-serif;
+      --font-mono: 'JetBrains Mono', 'Noto Sans JP', monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background-color: var(--background);
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(0, 108, 199, 0.08) 0%, transparent 32%),
+        radial-gradient(circle at 88% 18%, rgba(79, 70, 229, 0.07) 0%, transparent 28%),
+        radial-gradient(circle at 82% 82%, rgba(214, 51, 132, 0.06) 0%, transparent 30%);
+      color: var(--text);
+      font-family: var(--font-body);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    [hidden] { display: none !important; }
+
+    code, pre, .mono {
+      font-family: var(--font-mono);
+      font-variant-ligatures: none;
+      font-feature-settings: "liga" 0, "calt" 0;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      background: rgba(243, 249, 255, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1.5px solid var(--outline-variant);
+    }
+
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 0.42rem 0.95rem;
+      border-radius: 9999px;
+      text-decoration: none;
+      box-shadow: 0 4px 12px rgba(0, 108, 199, 0.22);
+    }
+
+    .unit-badge {
+      display: inline-flex;
+      align-items: center;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 0.38rem 0.85rem;
+      border-radius: 9999px;
+      border: 1.5px solid rgba(0, 108, 199, 0.18);
+    }
+
+    .topbar-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 38px;
+      padding: 0.35rem 0.9rem;
+      border-radius: 9999px;
+      background: var(--surface);
+      color: var(--on-primary-container);
+      border: 1.5px solid var(--outline-variant);
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s, border-color 0.2s;
+    }
+
+    .nav-pill:hover {
+      transform: scale(1.04);
+      background: var(--primary-container);
+      border-color: var(--primary);
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 1.4rem 1.25rem 3.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+    }
+
+    h1, h2, h3 {
+      font-family: var(--font-headline);
+      margin: 0;
+      line-height: 1.3;
+    }
+
+    .hero-card {
+      background: var(--surface);
+      border-radius: 2rem;
+      border: 1.5px solid var(--outline-variant);
+      box-shadow: 0 12px 32px var(--shadow-color);
+      padding: 2rem 2.2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 0.35rem 0.9rem;
+      border-radius: 9999px;
+      margin-bottom: 0.85rem;
+    }
+
+    .hero-title {
+      font-size: clamp(1.65rem, 3vw, 2.35rem);
+      font-weight: 900;
+      margin-bottom: 0.65rem;
+    }
+
+    .hero-title .accent { color: var(--primary); }
+
+    .hero-desc {
+      font-size: 1rem;
+      color: var(--text-muted);
+      max-width: 780px;
+      margin: 0;
+    }
+
+    .section-card {
+      background: var(--surface);
+      border-radius: 1.5rem;
+      border: 1.5px solid var(--outline-variant);
+      box-shadow: 0 10px 26px var(--shadow-color);
+      padding: 1.6rem;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .section-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .section-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      flex-shrink: 0;
+    }
+
+    .section-title {
+      font-size: 1.3rem;
+      font-weight: 900;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      min-height: 42px;
+      padding: 0.45rem 1.05rem;
+      border-radius: 9999px;
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      font-weight: 700;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s, box-shadow 0.2s;
+    }
+
+    .btn:hover:not(:disabled) { transform: scale(1.03); }
+    .btn:disabled { opacity: 0.48; cursor: not-allowed; transform: none; }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(0, 108, 199, 0.24);
+    }
+    .btn-primary:hover:not(:disabled) { background: #0058a3; }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.22);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--on-primary-container);
+      border-color: var(--outline-variant);
+    }
+    .btn-outline:hover:not(:disabled) {
+      background: var(--primary-container);
+      border-color: var(--primary);
+    }
+    .btn-outline.active,
+    .btn-outline[aria-pressed="true"] {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .sim-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      background: var(--surface-soft);
+      border: 1.5px solid var(--outline-variant);
+      border-radius: 1.25rem;
+      padding: 0.9rem 1.05rem;
+      margin-bottom: 1rem;
+    }
+
+    .preset-group, .order-group, .playback-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .custom-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+
+    .text-input {
+      min-height: 42px;
+      padding: 0.4rem 0.95rem;
+      border-radius: 9999px;
+      border: 1.5px solid var(--outline-variant);
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      color: var(--text);
+      background: var(--surface);
+      min-width: 240px;
+      flex: 1;
+      max-width: 460px;
+    }
+
+    .text-input:focus {
+      outline: 2px solid var(--primary);
+      border-color: var(--primary);
+    }
+
+    .speed-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    /* 5-Card Arena Grid */
+    .arena-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 1.15rem;
+    }
+
+    .algo-card {
+      background: var(--surface);
+      border: 1.5px solid var(--outline-variant);
+      border-radius: 1.4rem;
+      box-shadow: 0 8px 22px var(--shadow-color);
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+
+    .algo-card.is-done {
+      border-color: var(--success);
+      box-shadow: 0 8px 22px rgba(11, 125, 99, 0.14);
+    }
+
+    .algo-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .algo-title {
+      font-size: 1.08rem;
+      font-weight: 900;
+      color: var(--text);
+    }
+
+    .status-pill {
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 0.22rem 0.65rem;
+      border-radius: 9999px;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      white-space: nowrap;
+    }
+
+    .algo-card.is-done .status-pill {
+      background: var(--success-container);
+      color: #064e3b;
+    }
+
+    .mini-stage {
+      background: var(--surface-soft);
+      border: 1.5px solid var(--outline-variant);
+      border-radius: 1rem;
+      padding: 0.75rem 0.5rem 0.55rem;
+      overflow-x: auto;
+    }
+
+    .mini-bars {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 4px;
+      height: 118px;
+    }
+
+    .mini-bar {
+      flex: 1;
+      min-width: 10px;
+      max-width: 34px;
+      border-radius: 6px 6px 3px 3px;
+      background: #4e97de;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 2px;
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      transition: height 0.18s ease, background-color 0.15s ease, opacity 0.15s ease;
+    }
+
+    .mini-bars.is-dense .mini-bar {
+      font-size: 0.56rem;
+      min-width: 8px;
+    }
+
+    .mini-bar.st-sorted { background: var(--success); }
+    .mini-bar.st-best { background: var(--tertiary); }
+    .mini-bar.st-scan { background: var(--warning); }
+    .mini-bar.st-base { background: var(--secondary); }
+    .mini-bar.st-dim { opacity: 0.42; }
+
+    .algo-hint {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      min-height: 2.4em;
+      line-height: 1.35;
+    }
+
+    .algo-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.45rem;
+    }
+
+    .m-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--outline-variant);
+      border-radius: 0.75rem;
+      padding: 0.4rem 0.45rem;
+      text-align: center;
+    }
+
+    .m-label {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .m-val {
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 1.1rem;
+      border: 1.5px solid var(--outline-variant);
+      margin-bottom: 1.2rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      background: var(--surface);
+    }
+
+    th, td {
+      padding: 0.75rem 0.95rem;
+      text-align: left;
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    th {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    .num-cell {
+      font-family: var(--font-mono);
+      font-weight: 700;
+    }
+
+    .best-badge {
+      display: inline-block;
+      background: var(--success-container);
+      color: #064e3b;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.12rem 0.5rem;
+      border-radius: 9999px;
+      margin-left: 0.35rem;
+    }
+
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.9rem;
+    }
+
+    .tip-card {
+      background: var(--surface-soft);
+      border: 1.5px solid var(--outline-variant);
+      border-radius: 1.15rem;
+      padding: 1rem;
+      font-size: 0.9rem;
+    }
+
+    .tip-card strong {
+      display: block;
+      color: var(--primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .footer-card {
+      background: var(--surface);
+      border-radius: 1.5rem;
+      border: 1.5px solid var(--outline-variant);
+      padding: 1.35rem 1.7rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      z-index: 1200;
+      background: var(--text);
+      color: #ffffff;
+      padding: 0.7rem 1.15rem;
+      border-radius: 9999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      box-shadow: 0 10px 24px rgba(21, 34, 56, 0.24);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 820px) {
+      .tips-grid { grid-template-columns: 1fr; }
+      .hero-card, .section-card { padding: 1.3rem; }
+    }
+  
+    .algo-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--surface);
+      border: 1.5px solid var(--outline-variant);
+      border-radius: 1.25rem;
+      padding: 0.65rem 0.9rem;
+      box-shadow: 0 4px 14px var(--shadow-color);
+    }
+    .algo-switcher-label {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-right: 0.25rem;
+    }
+    .switcher-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 36px;
+      padding: 0.28rem 0.85rem;
+      border-radius: 9999px;
+      border: 1.5px solid var(--outline-variant);
+      background: var(--surface-soft);
+      color: var(--on-primary-container);
+      font-size: 0.83rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.15s, border-color 0.15s;
+    }
+    .switcher-pill:hover {
+      transform: scale(1.03);
+      background: var(--primary-container);
+      border-color: var(--primary);
+    }
+    .switcher-pill.is-current {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <a href="../index.html" class="brand-badge">🏠 ポータルへ戻る</a>
+        <span class="unit-badge">第3章 アルゴリズム｜並べ替え比較ラボ</span>
+      </div>
+      <nav class="topbar-nav" aria-label="ページ内ナビゲーション">
+        <a href="#controls" class="nav-pill">実験条件</a>
+        <a href="#arena" class="nav-pill">5種同時シミュレーター</a>
+        <a href="#summary" class="nav-pill">比較結果・考察</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <nav class="algo-switcher" aria-label="並べ替え教材メニュー">
+      <span class="algo-switcher-label">教材切替:</span>
+      <a href="./index.html" class="switcher-pill is-current" aria-current="page">🔬 比較ラボ</a>
+      <a href="./selection_sort.html" class="switcher-pill">選択法</a>
+      <a href="./bubble_sort.html" class="switcher-pill">バブルソート</a>
+      <a href="./insertion_sort.html" class="switcher-pill">挿入法</a>
+      <a href="./quick_sort.html" class="switcher-pill">クイックソート</a>
+      <a href="./merge_sort.html" class="switcher-pill">マージソート</a>
+    </nav>
+    <section class="hero-card">
+      <span class="kicker">🔬 5つの並べ替えアルゴリズムを一斉実験</span>
+      <h1 class="hero-title"><span class="accent">並べ替え比較ラボ</span>で速さと回数の違いを比べよう</h1>
+      <p class="hero-desc">
+        同じデータを<strong>選択法・バブルソート・挿入法・クイックソート・マージソート</strong>へ同時に流し込み、比較回数・交換（移動）回数・完了までのステップ数がどう変わるかをリアルタイムで観察できます。
+      </p>
+    </section>
+
+    <section id="controls" class="section-card">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <span class="section-icon">🎛️</span>
+          <h2 class="section-title">1. 実験データと操作パネル</h2>
+        </div>
+        <div class="order-group" role="group" aria-label="並べ替えの向き">
+          <button type="button" class="btn btn-outline active" id="btnAsc" aria-pressed="true">昇順（小さい順）</button>
+          <button type="button" class="btn btn-outline" id="btnDesc" aria-pressed="false">降順（大きい順）</button>
+        </div>
+      </div>
+
+      <div class="sim-toolbar">
+        <div class="preset-group">
+          <button type="button" class="btn btn-outline" data-preset="5,2,8,1,4">基本 5個</button>
+          <button type="button" class="btn btn-outline" data-preset="1,2,3,5,4,6,7,8">ほぼ整列 8個</button>
+          <button type="button" class="btn btn-outline" data-preset="10,9,8,7,6,5,4,3,2,1">逆順 10個</button>
+          <button type="button" class="btn btn-outline" id="btnRandom15">⚡ 15個ランダム</button>
+          <button type="button" class="btn btn-outline" id="btnRandom">🎲 8個ランダム</button>
+        </div>
+        <div class="speed-wrap">
+          <label for="speedRange">再生速度</label>
+          <input type="range" id="speedRange" min="150" max="1100" step="50" value="700">
+          <span id="speedLabel">ふつう</span>
+        </div>
+      </div>
+
+      <div class="custom-input-wrap">
+        <label for="customData" style="font-weight:700; font-size:0.9rem;">自由入力（2〜20個、0〜10000）:</label>
+        <input type="text" id="customData" class="text-input" value="5, 2, 8, 1, 4" aria-label="並べ替える数値">
+        <button type="button" class="btn btn-outline" id="btnApplyCustom">一括セット</button>
+      </div>
+
+      <div class="playback-group">
+        <button type="button" class="btn btn-primary" id="btnPlay">▶ 一斉再生</button>
+        <button type="button" class="btn btn-secondary" id="btnNext">⏭ 全員1ステップ進む</button>
+        <button type="button" class="btn btn-outline" id="btnPrev">⏮ 全員1ステップ戻る</button>
+        <button type="button" class="btn btn-outline" id="btnReset">🔄 最初に戻す</button>
+      </div>
+    </section>
+
+    <section id="arena">
+      <div class="arena-grid" id="arenaGrid"></div>
+    </section>
+
+    <section id="summary" class="section-card">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <span class="section-icon">📊</span>
+          <h2 class="section-title">2. 比較結果サマリー &amp; 実験のヒント</h2>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>アルゴリズム</th>
+              <th>状態</th>
+              <th>比較回数（現在 / 最終）</th>
+              <th>交換・移動（現在 / 最終）</th>
+              <th>最終ステップ数</th>
+            </tr>
+          </thead>
+          <tbody id="summaryBody"></tbody>
+        </table>
+      </div>
+
+      <div class="tips-grid">
+        <div class="tip-card">
+          <strong>実験1：「ほぼ整列 8個」を試そう</strong>
+          すでに並んでいる箇所が多いと、<strong>挿入法</strong>が圧倒的に少ない比較回数で真っ先にゴールします。
+        </div>
+        <div class="tip-card">
+          <strong>実験2：「逆順 10個」を試そう</strong>
+          バブルソートや挿入法は交換・移動が激増しますが、<strong>選択法</strong>は1パス最大1回しか交換しないため交換回数が少なく済みます。
+        </div>
+        <div class="tip-card">
+          <strong>実験3：「15個ランダム」を試そう</strong>
+          データ数が増えると、<strong>クイックソート</strong>と<strong>マージソート</strong>が他の3つを大きく引き離して完了します。
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer-card">
+      <div>
+        <strong>出典：</strong>高等学校『新編 情報Ⅰ』第3章（アルゴリズムとプログラミング）
+      </div>
+      <div>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;"><a href="../index.html" class="nav-pill">🏠 ポータルへ戻る</a><a href="#top" class="nav-pill">▲ ページの先頭へ</a></div>
+      </div>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      let rawArray = [5, 2, 8, 1, 4];
+      let order = 'asc';
+      let globalStep = 0;
+      let maxSteps = 0;
+      let timerId = null;
+      let algoStates = [];
+
+      const arenaGrid = document.getElementById('arenaGrid');
+      const summaryBody = document.getElementById('summaryBody');
+      const btnPlay = document.getElementById('btnPlay');
+      const btnNext = document.getElementById('btnNext');
+      const btnPrev = document.getElementById('btnPrev');
+      const btnReset = document.getElementById('btnReset');
+      const btnAsc = document.getElementById('btnAsc');
+      const btnDesc = document.getElementById('btnDesc');
+      const btnRandom = document.getElementById('btnRandom');
+      const btnRandom15 = document.getElementById('btnRandom15');
+      const btnApplyCustom = document.getElementById('btnApplyCustom');
+      const customDataInput = document.getElementById('customData');
+      const speedRange = document.getElementById('speedRange');
+      const speedLabel = document.getElementById('speedLabel');
+      const toastEl = document.getElementById('toast');
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastEl._timer);
+        toastEl._timer = setTimeout(() => {
+          toastEl.classList.remove('show');
+        }, 2200);
+      }
+
+      function buildSelection(inputArr, sortOrder) {
+        const arr = inputArr.slice();
+        const n = arr.length;
+        const steps = [];
+        let comp = 0, swap = 0;
+        steps.push({ arr: arr.slice(), sorted: [], best: -1, scan: -1, base: -1, dimOut: null, comp, swap, hint: '開始前' });
+        for (let i = 0; i < n - 1; i++) {
+          let best = i;
+          const done = Array.from({ length: i }, (_, k) => k);
+          for (let j = i + 1; j < n; j++) {
+            comp++;
+            const better = sortOrder === 'asc' ? arr[j] < arr[best] : arr[j] > arr[best];
+            steps.push({ arr: arr.slice(), sorted: done, best, scan: j, base: i, dimOut: null, comp, swap, hint: `位置[${j}]と比較中` });
+            if (better) best = j;
+          }
+          if (best !== i) {
+            [arr[i], arr[best]] = [arr[best], arr[i]];
+            swap++;
+          }
+          const doneAfter = Array.from({ length: i + 1 }, (_, k) => k);
+          steps.push({ arr: arr.slice(), sorted: doneAfter, best: -1, scan: -1, base: i, dimOut: null, comp, swap, hint: `位置[${i}]が確定` });
+        }
+        const all = Array.from({ length: n }, (_, k) => k);
+        steps.push({ arr: arr.slice(), sorted: all, best: -1, scan: -1, base: -1, dimOut: null, comp, swap, hint: '完了！' });
+        return steps;
+      }
+
+      function buildBubble(inputArr, sortOrder) {
+        const arr = inputArr.slice();
+        const n = arr.length;
+        const steps = [];
+        let comp = 0, swap = 0;
+        steps.push({ arr: arr.slice(), sorted: [], best: -1, scan: -1, base: -1, dimOut: null, comp, swap, hint: '開始前' });
+        for (let i = 0; i < n - 1; i++) {
+          const done = Array.from({ length: i }, (_, k) => n - 1 - k);
+          for (let j = 0; j < n - 1 - i; j++) {
+            comp++;
+            const doSwap = sortOrder === 'asc' ? arr[j] > arr[j + 1] : arr[j] < arr[j + 1];
+            steps.push({ arr: arr.slice(), sorted: done, best: -1, scan: j + 1, base: j, dimOut: null, comp, swap, hint: `[${j}]と[${j + 1}]を比較` });
+            if (doSwap) {
+              [arr[j], arr[j + 1]] = [arr[j + 1], arr[j]];
+              swap++;
+              steps.push({ arr: arr.slice(), sorted: done, best: j + 1, scan: -1, base: j, dimOut: null, comp, swap, hint: `隣同士を交換` });
+            }
+          }
+        }
+        const all = Array.from({ length: n }, (_, k) => k);
+        steps.push({ arr: arr.slice(), sorted: all, best: -1, scan: -1, base: -1, dimOut: null, comp, swap, hint: '完了！' });
+        return steps;
+      }
+
+      function buildInsertion(inputArr, sortOrder) {
+        const arr = inputArr.slice();
+        const n = arr.length;
+        const steps = [];
+        let comp = 0, moves = 0;
+        steps.push({ arr: arr.slice(), sorted: [0], best: -1, scan: -1, base: -1, dimOut: null, comp, swap: moves, hint: '開始前' });
+        for (let i = 1; i < n; i++) {
+          const key = arr[i];
+          let j = i - 1;
+          const done = Array.from({ length: i }, (_, k) => k);
+          steps.push({ arr: arr.slice(), sorted: done, best: i, scan: -1, base: -1, dimOut: null, comp, swap: moves, hint: `key=${key}を取り出す` });
+          while (j >= 0) {
+            comp++;
+            const shift = sortOrder === 'asc' ? arr[j] > key : arr[j] < key;
+            steps.push({ arr: arr.slice(), sorted: done, best: j + 1, scan: j, base: -1, dimOut: null, comp, swap: moves, hint: `[${j}]とkeyを比較` });
+            if (shift) {
+              arr[j + 1] = arr[j];
+              arr[j] = key;
+              moves++;
+              steps.push({ arr: arr.slice(), sorted: done, best: j, scan: -1, base: j + 1, dimOut: null, comp, swap: moves, hint: `右へ1つずらす` });
+              j--;
+            } else {
+              break;
+            }
+          }
+          arr[j + 1] = key;
+          moves++;
+          const doneAfter = Array.from({ length: i + 1 }, (_, k) => k);
+          steps.push({ arr: arr.slice(), sorted: doneAfter, best: -1, scan: -1, base: j + 1, dimOut: null, comp, swap: moves, hint: `[${j + 1}]へ挿入` });
+        }
+        const all = Array.from({ length: n }, (_, k) => k);
+        steps.push({ arr: arr.slice(), sorted: all, best: -1, scan: -1, base: -1, dimOut: null, comp, swap: moves, hint: '完了！' });
+        return steps;
+      }
+
+      function buildQuick(inputArr, sortOrder) {
+        const arr = inputArr.slice();
+        const n = arr.length;
+        const steps = [];
+        const fixed = new Set();
+        let comp = 0, swap = 0;
+        steps.push({ arr: arr.slice(), sorted: [], best: -1, scan: -1, base: -1, dimOut: null, comp, swap, hint: '開始前' });
+
+        function qs(l, r) {
+          if (l > r) return;
+          if (l === r) {
+            fixed.add(l);
+            return;
+          }
+          const pivot = arr[r];
+          let i = l;
+          for (let j = l; j < r; j++) {
+            comp++;
+            const goesLeft = sortOrder === 'asc' ? arr[j] < pivot : arr[j] > pivot;
+            steps.push({ arr: arr.slice(), sorted: Array.from(fixed), best: r, scan: j, base: i, dimOut: [l, r], comp, swap, hint: `ピボット${pivot}と比較` });
+            if (goesLeft) {
+              if (i !== j) {
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+                swap++;
+              }
+              i++;
+            }
+          }
+          if (i !== r) {
+            [arr[i], arr[r]] = [arr[r], arr[i]];
+            swap++;
+          }
+          fixed.add(i);
+          steps.push({ arr: arr.slice(), sorted: Array.from(fixed), best: i, scan: -1, base: -1, dimOut: [l, r], comp, swap, hint: `ピボット位置[${i}]確定` });
+          qs(l, i - 1);
+          qs(i + 1, r);
+        }
+
+        qs(0, n - 1);
+        const all = Array.from({ length: n }, (_, k) => k);
+        steps.push({ arr: arr.slice(), sorted: all, best: -1, scan: -1, base: -1, dimOut: null, comp, swap, hint: '完了！' });
+        return steps;
+      }
+
+      function buildMerge(inputArr, sortOrder) {
+        const arr = inputArr.slice();
+        const n = arr.length;
+        const steps = [];
+        let comp = 0, writes = 0;
+        steps.push({ arr: arr.slice(), sorted: [], best: -1, scan: -1, base: -1, dimOut: null, comp, swap: writes, hint: '開始前' });
+
+        function ms(l, r) {
+          if (l >= r) return;
+          const mid = Math.floor((l + r) / 2);
+          steps.push({ arr: arr.slice(), sorted: [], best: -1, scan: -1, base: -1, dimOut: [l, r], comp, swap: writes, hint: `[${l}..${r}]を半分に分割` });
+          ms(l, mid);
+          ms(mid + 1, r);
+
+          const leftPart = arr.slice(l, mid + 1);
+          const rightPart = arr.slice(mid + 1, r + 1);
+          let i = 0, j = 0, k = l;
+          while (i < leftPart.length && j < rightPart.length) {
+            comp++;
+            const pickLeft = sortOrder === 'asc' ? leftPart[i] <= rightPart[j] : leftPart[i] >= rightPart[j];
+            if (pickLeft) { arr[k] = leftPart[i]; i++; }
+            else { arr[k] = rightPart[j]; j++; }
+            writes++;
+            steps.push({ arr: arr.slice(), sorted: [], best: k, scan: -1, base: -1, dimOut: [l, r], comp, swap: writes, hint: `[${l}..${r}]合体中` });
+            k++;
+          }
+          while (i < leftPart.length) {
+            arr[k] = leftPart[i++]; writes++;
+            steps.push({ arr: arr.slice(), sorted: [], best: k, scan: -1, base: -1, dimOut: [l, r], comp, swap: writes, hint: `左の残りを戻す` });
+            k++;
+          }
+          while (j < rightPart.length) {
+            arr[k] = rightPart[j++]; writes++;
+            steps.push({ arr: arr.slice(), sorted: [], best: k, scan: -1, base: -1, dimOut: [l, r], comp, swap: writes, hint: `右の残りを戻す` });
+            k++;
+          }
+        }
+
+        ms(0, n - 1);
+        const all = Array.from({ length: n }, (_, k) => k);
+        steps.push({ arr: arr.slice(), sorted: all, best: -1, scan: -1, base: -1, dimOut: null, comp, swap: writes, hint: '完了！' });
+        return steps;
+      }
+
+      const ALGO_DEFS = [
+        { id: 'selection', name: '選択法', href: './selection_sort.html', swapLabel: '交換', builder: buildSelection },
+        { id: 'bubble', name: 'バブルソート', href: './bubble_sort.html', swapLabel: '交換', builder: buildBubble },
+        { id: 'insertion', name: '挿入法', href: './insertion_sort.html', swapLabel: '移動・挿入', builder: buildInsertion },
+        { id: 'quick', name: 'クイックソート', href: './quick_sort.html', swapLabel: '交換', builder: buildQuick },
+        { id: 'merge', name: 'マージソート', href: './merge_sort.html', swapLabel: '書き戻し', builder: buildMerge }
+      ];
+
+      function initCards() {
+        arenaGrid.innerHTML = '';
+        ALGO_DEFS.forEach((def) => {
+          const card = document.createElement('article');
+          card.className = 'algo-card';
+          card.id = `card-${def.id}`;
+          card.innerHTML = `
+            <div class="algo-head">
+              <h3 class="algo-title">${def.name}</h3>
+              <span style="display:inline-flex;align-items:center;gap:0.4rem;"><a href="${def.href}" class="nav-pill" style="min-height:30px;padding:0.15rem 0.65rem;font-size:0.75rem;">個別解説 →</a><span class="status-pill" id="status-${def.id}">待機中</span></span>
+            </div>
+            <div class="mini-stage">
+              <div class="mini-bars" id="bars-${def.id}"></div>
+            </div>
+            <div class="algo-hint" id="hint-${def.id}"></div>
+            <div class="algo-metrics">
+              <div class="m-box"><span class="m-label">比較回数</span><span class="m-val" id="comp-${def.id}">0</span></div>
+              <div class="m-box"><span class="m-label">${def.swapLabel}</span><span class="m-val" id="swap-${def.id}">0</span></div>
+              <div class="m-box"><span class="m-label">ステップ</span><span class="m-val" id="step-${def.id}">0/0</span></div>
+            </div>
+          `;
+          arenaGrid.appendChild(card);
+        });
+      }
+
+      function renderAll() {
+        const maxVal = Math.max(...rawArray, 1);
+        const isDense = rawArray.length > 10;
+
+        let minComp = Infinity;
+        let minTotalSteps = Infinity;
+        algoStates.forEach((st) => {
+          const last = st.steps[st.steps.length - 1];
+          if (last.comp < minComp) minComp = last.comp;
+          if (st.steps.length - 1 < minTotalSteps) minTotalSteps = st.steps.length - 1;
+        });
+
+        summaryBody.innerHTML = '';
+
+        algoStates.forEach((st) => {
+          const total = st.steps.length - 1;
+          const idx = Math.min(globalStep, total);
+          const s = st.steps[idx];
+          const last = st.steps[total];
+          const isDone = idx >= total;
+
+          const card = document.getElementById(`card-${st.id}`);
+          const statusEl = document.getElementById(`status-${st.id}`);
+          const barsEl = document.getElementById(`bars-${st.id}`);
+          const hintEl = document.getElementById(`hint-${st.id}`);
+          const compEl = document.getElementById(`comp-${st.id}`);
+          const swapEl = document.getElementById(`swap-${st.id}`);
+          const stepEl = document.getElementById(`step-${st.id}`);
+
+          card.classList.toggle('is-done', isDone);
+          statusEl.textContent = isDone ? `✅ 完了 (${total}手)` : (idx === 0 ? '待機中' : '実行中');
+
+          barsEl.classList.toggle('is-dense', isDense);
+          barsEl.innerHTML = '';
+          const sortedSet = new Set(s.sorted);
+
+          s.arr.forEach((val, pos) => {
+            const b = document.createElement('div');
+            b.className = 'mini-bar';
+            b.style.height = Math.max(24, Math.round((val / maxVal) * 102)) + 'px';
+            b.textContent = rawArray.length <= 15 ? String(val) : '';
+            b.title = `[${pos}] = ${val}`;
+
+            if (s.dimOut && (pos < s.dimOut[0] || pos > s.dimOut[1]) && !sortedSet.has(pos)) {
+              b.classList.add('st-dim');
+            }
+            if (sortedSet.has(pos)) b.classList.add('st-sorted');
+            else if (pos === s.best) b.classList.add('st-best');
+            else if (pos === s.scan) b.classList.add('st-scan');
+            else if (pos === s.base) b.classList.add('st-base');
+
+            barsEl.appendChild(b);
+          });
+
+          hintEl.textContent = s.hint;
+          compEl.textContent = String(s.comp);
+          swapEl.textContent = String(s.swap);
+          stepEl.textContent = `${idx}/${total}`;
+
+          const tr = document.createElement('tr');
+          const compBadge = last.comp === minComp ? '<span class="best-badge">最少</span>' : '';
+          const stepBadge = total === minTotalSteps ? '<span class="best-badge">最短</span>' : '';
+          tr.innerHTML = `
+            <td><strong>${st.name}</strong></td>
+            <td>${isDone ? '✅ 完了' : `${Math.round((idx / Math.max(total, 1)) * 100)}%`}</td>
+            <td class="num-cell">${s.comp} / ${last.comp}${compBadge}</td>
+            <td class="num-cell">${s.swap} / ${last.swap}</td>
+            <td class="num-cell">${total} ステップ${stepBadge}</td>
+          `;
+          summaryBody.appendChild(tr);
+        });
+
+        btnPrev.disabled = globalStep === 0;
+        btnNext.disabled = globalStep >= maxSteps;
+        if (globalStep >= maxSteps && timerId) {
+          stopPlay();
+        }
+      }
+
+      function stopPlay() {
+        if (timerId) {
+          clearInterval(timerId);
+          timerId = null;
+        }
+        btnPlay.textContent = '▶ 一斉再生';
+      }
+
+      function getDelayMs() {
+        return 1250 - Number(speedRange.value);
+      }
+
+      function startPlay() {
+        if (globalStep >= maxSteps) {
+          globalStep = 0;
+        }
+        stopPlay();
+        btnPlay.textContent = '⏸ 一時停止';
+        timerId = setInterval(() => {
+          if (globalStep < maxSteps) {
+            globalStep++;
+            renderAll();
+          } else {
+            stopPlay();
+          }
+        }, getDelayMs());
+      }
+
+      function resetAll(newArr) {
+        stopPlay();
+        if (newArr) {
+          rawArray = newArr.slice();
+          customDataInput.value = rawArray.join(', ');
+        }
+        algoStates = ALGO_DEFS.map((def) => ({
+          id: def.id,
+          name: def.name,
+          steps: def.builder(rawArray, order)
+        }));
+        maxSteps = Math.max(...algoStates.map((st) => st.steps.length - 1));
+        globalStep = 0;
+        renderAll();
+      }
+
+      btnPlay.addEventListener('click', () => {
+        if (timerId) stopPlay();
+        else startPlay();
+      });
+
+      btnNext.addEventListener('click', () => {
+        stopPlay();
+        if (globalStep < maxSteps) {
+          globalStep++;
+          renderAll();
+        }
+      });
+
+      btnPrev.addEventListener('click', () => {
+        stopPlay();
+        if (globalStep > 0) {
+          globalStep--;
+          renderAll();
+        }
+      });
+
+      btnReset.addEventListener('click', () => resetAll());
+
+      btnAsc.addEventListener('click', () => {
+        order = 'asc';
+        btnAsc.classList.add('active');
+        btnAsc.setAttribute('aria-pressed', 'true');
+        btnDesc.classList.remove('active');
+        btnDesc.setAttribute('aria-pressed', 'false');
+        resetAll();
+      });
+
+      btnDesc.addEventListener('click', () => {
+        order = 'desc';
+        btnDesc.classList.add('active');
+        btnDesc.setAttribute('aria-pressed', 'true');
+        btnAsc.classList.remove('active');
+        btnAsc.setAttribute('aria-pressed', 'false');
+        resetAll();
+      });
+
+      document.querySelectorAll('[data-preset]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const parsed = btn.dataset.preset.split(',').map(Number);
+          resetAll(parsed);
+        });
+      });
+
+      function makeRandom(len) {
+        const arr = [];
+        for (let k = 0; k < len; k++) {
+          arr.push(Math.floor(Math.random() * 90) + 5);
+        }
+        resetAll(arr);
+      }
+
+      btnRandom.addEventListener('click', () => makeRandom(8));
+      btnRandom15.addEventListener('click', () => makeRandom(15));
+
+      btnApplyCustom.addEventListener('click', () => {
+        const tokens = customDataInput.value
+          .split(/[,、\s]+/)
+          .map((s) => s.trim())
+          .filter(Boolean);
+        const parts = tokens
+          .map(Number)
+          .filter((n) => Number.isInteger(n) && n >= 0 && n <= 10000);
+
+        if (parts.length !== tokens.length || parts.length < 2 || parts.length > 20) {
+          showToast('0〜10000の整数を2〜20個入力してください');
+          return;
+        }
+        resetAll(parts);
+        showToast('全5種にデータをセットしました');
+      });
+
+      speedRange.addEventListener('input', () => {
+        const v = Number(speedRange.value);
+        if (v < 450) speedLabel.textContent = 'ゆっくり';
+        else if (v < 850) speedLabel.textContent = 'ふつう';
+        else speedLabel.textContent = 'はやい';
+
+        if (timerId) startPlay();
+      });
+
+      initCards();
+      resetAll();
+    })();
+  </script>
+</body>
+</html>

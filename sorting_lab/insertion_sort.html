@@ -1,0 +1,1654 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="design-style" content="sticker">
+  <title>挿入法（挿入ソート）をわかりやすく学ぼう｜高校 情報Ⅰ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..900;1,9..40,400..900&family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --background: #f3f9ff;
+      --surface: #ffffff;
+      --surface-soft: #f8fbff;
+      --primary: #006cc7;
+      --primary-container: #d2e8ff;
+      --on-primary-container: #063566;
+      --secondary: #4f46e5;
+      --secondary-container: #e6e4ff;
+      --tertiary: #d63384;
+      --tertiary-container: #fce4f0;
+      --success: #0b7d63;
+      --success-container: #c8f2e4;
+      --warning: #c25900;
+      --warning-container: #ffe3c2;
+      --text: #152238;
+      --text-muted: #4b5c78;
+      --outline-variant: #c7d9ee;
+      --shadow-color: rgba(0, 108, 199, 0.10);
+      --font-headline: 'Noto Sans JP', 'DM Sans', sans-serif;
+      --font-body: 'Noto Sans JP', 'DM Sans', sans-serif;
+      --font-mono: 'JetBrains Mono', 'Noto Sans JP', monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background-color: var(--background);
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(0, 108, 199, 0.08) 0%, transparent 32%),
+        radial-gradient(circle at 88% 18%, rgba(79, 70, 229, 0.07) 0%, transparent 28%),
+        radial-gradient(circle at 82% 82%, rgba(214, 51, 132, 0.06) 0%, transparent 30%);
+      color: var(--text);
+      font-family: var(--font-body);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    [hidden] { display: none !important; }
+
+    code, pre, .code-block, .inline-code, svg text {
+      font-family: var(--font-mono);
+      font-variant-ligatures: none;
+      font-feature-settings: "liga" 0, "calt" 0;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      background: rgba(243, 249, 255, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1.5px solid var(--outline-variant);
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 0.42rem 0.95rem;
+      border-radius: 9999px;
+      text-decoration: none;
+      box-shadow: 0 4px 12px rgba(0, 108, 199, 0.22);
+    }
+
+    .unit-badge {
+      display: inline-flex;
+      align-items: center;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 0.38rem 0.85rem;
+      border-radius: 9999px;
+      border: 1.5px solid rgba(0, 108, 199, 0.18);
+    }
+
+    .topbar-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 38px;
+      padding: 0.32rem 0.78rem;
+      border-radius: 9999px;
+      background: var(--surface);
+      color: var(--on-primary-container);
+      border: 1.5px solid var(--outline-variant);
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s, border-color 0.2s;
+    }
+
+    .nav-pill:hover {
+      transform: scale(1.04);
+      background: var(--primary-container);
+      border-color: var(--primary);
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 3.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .hero-card {
+      background: var(--surface);
+      border-radius: 2rem;
+      border: 1.5px solid var(--outline-variant);
+      box-shadow: 0 12px 32px var(--shadow-color);
+      padding: 2.25rem 2.25rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      right: -40px;
+      top: -40px;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(210, 232, 255, 0.7) 0%, rgba(210, 232, 255, 0) 70%);
+      pointer-events: none;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 0.32rem 0.78rem;
+      border-radius: 9999px;
+      margin-bottom: 0.9rem;
+    }
+
+    h1, h2, h3 {
+      font-family: var(--font-headline);
+      margin: 0;
+      line-height: 1.3;
+    }
+
+    .hero-title {
+      font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+      font-weight: 900;
+      color: var(--text);
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-title .accent { color: var(--primary); }
+
+    .hero-desc {
+      font-size: 1.02rem;
+      color: var(--text-muted);
+      max-width: 740px;
+      margin: 0 0 1.4rem;
+    }
+
+    .hero-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .info-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.4rem 0.85rem;
+      border-radius: 9999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      background: var(--surface-soft);
+      border: 1.5px solid var(--outline-variant);
+      color: var(--text);
+    }
+
+    .section-card {
+      background: var(--surface);
+      border-radius: 1.5rem;
+      border: 1.5px solid var(--outline-variant);
+      box-shadow: 0 10px 26px var(--shadow-color);
+      padding: 1.85rem;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .section-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .section-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      flex-shrink: 0;
+    }
+
+    .section-title {
+      font-size: 1.38rem;
+      font-weight: 900;
+      color: var(--text);
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .step-card {
+      background: var(--surface-soft);
+      border: 1.5px solid var(--outline-variant);
+      border-radius: 1.25rem;
+      padding: 1.15rem;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s;
+    }
+
+    .step-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 18px rgba(0, 108, 199, 0.10);
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.2rem 0.7rem;
+      border-radius: 9999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      margin-bottom: 0.55rem;
+    }
+
+    .step-num.s1 { background: var(--tertiary-container); color: #831843; }
+    .step-num.s2 { background: var(--secondary-container); color: #312e81; }
+    .step-num.s3 { background: var(--success-container); color: #064e3b; }
+
+    .step-card h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 0.4rem;
+    }
+
+    .step-card p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .highlight-box {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-radius: 1.25rem;
+      padding: 1.1rem 1.25rem;
+      border: 1.5px solid rgba(0, 108, 199, 0.2);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    .metric-item strong {
+      display: block;
+      font-size: 0.85rem;
+      opacity: 0.9;
+      margin-bottom: 0.15rem;
+    }
+
+    .metric-item span {
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      min-height: 44px;
+      padding: 0.5rem 1.15rem;
+      border-radius: 9999px;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 700;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s, box-shadow 0.2s;
+    }
+
+    .btn:hover:not(:disabled) { transform: scale(1.03); }
+    .btn:disabled { opacity: 0.48; cursor: not-allowed; transform: none; }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(0, 108, 199, 0.24);
+    }
+    .btn-primary:hover:not(:disabled) { background: #0058a3; }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.22);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--on-primary-container);
+      border-color: var(--outline-variant);
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      background: var(--primary-container);
+      border-color: var(--primary);
+    }
+
+    .btn-outline.active,
+    .btn-outline[aria-pressed="true"] {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .sim-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      background: var(--surface-soft);
+      border: 1.5px solid var(--outline-variant);
+      border-radius: 1.25rem;
+      padding: 0.9rem 1.1rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .preset-group, .order-group, .playback-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .custom-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+
+    .text-input {
+      min-height: 44px;
+      padding: 0.45rem 0.95rem;
+      border-radius: 9999px;
+      border: 1.5px solid var(--outline-variant);
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      color: var(--text);
+      background: var(--surface);
+      min-width: 210px;
+    }
+
+    .text-input:focus {
+      outline: 2px solid var(--primary);
+      border-color: var(--primary);
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--surface-soft);
+      padding: 0.28rem 0.7rem;
+      border-radius: 9999px;
+      border: 1px solid var(--outline-variant);
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .dot-sorted { background: var(--success); }
+    .dot-base { background: var(--secondary); }
+    .dot-scan { background: var(--warning); }
+    .dot-best { background: var(--tertiary); }
+
+    .stage-box {
+      background: #f8fbff;
+      border: 1.5px solid var(--outline-variant);
+      border-radius: 1.35rem;
+      padding: 1.4rem 1rem 1.2rem;
+      margin-bottom: 1rem;
+      overflow-x: auto;
+    }
+
+    .bars-area {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 0.7rem;
+      min-height: 220px;
+      padding: 0.75rem 0.5rem 0.4rem;
+    }
+
+    .bar-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      flex: 1;
+      max-width: 78px;
+      min-width: 38px;
+      transition: transform 0.25s ease;
+    }
+
+    .bar-col.is-swapping { transform: translateY(-8px); }
+
+    .bar-tag {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.15rem 0.45rem;
+      border-radius: 9999px;
+      margin-bottom: 0.35rem;
+      min-height: 22px;
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+    }
+
+    .bar-rect {
+      width: 100%;
+      border-radius: 14px 14px 8px 8px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 0.45rem;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 1.02rem;
+      color: #ffffff;
+      background: #4e97de;
+      box-shadow: 0 6px 14px rgba(0, 108, 199, 0.16);
+      transition: height 0.25s ease, background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .bar-col.state-sorted .bar-rect {
+      background: var(--success);
+      box-shadow: 0 6px 14px rgba(11, 125, 99, 0.22);
+    }
+    .bar-col.state-sorted .bar-tag {
+      background: var(--success-container);
+      color: #064e3b;
+    }
+
+    .bar-col.state-best .bar-rect {
+      background: var(--tertiary);
+      box-shadow: 0 6px 16px rgba(214, 51, 132, 0.28);
+    }
+    .bar-col.state-best .bar-tag {
+      background: var(--tertiary-container);
+      color: #831843;
+    }
+
+    .bar-col.state-scan .bar-rect {
+      background: var(--warning);
+      box-shadow: 0 6px 14px rgba(194, 89, 0, 0.24);
+    }
+    .bar-col.state-scan .bar-tag {
+      background: var(--warning-container);
+      color: #5c2700;
+    }
+
+    .bar-col.state-base .bar-rect {
+      background: var(--secondary);
+      box-shadow: 0 6px 14px rgba(79, 70, 229, 0.24);
+    }
+    .bar-col.state-base .bar-tag {
+      background: var(--secondary-container);
+      color: #312e81;
+    }
+
+    .bar-index {
+      margin-top: 0.4rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .bars-area.is-dense { gap: 0.32rem; }
+    .bars-area.is-dense .bar-col { min-width: 30px; max-width: 52px; }
+    .bars-area.is-dense .bar-rect { font-size: 0.72rem; border-radius: 9px 9px 6px 6px; padding: 0 2px 0.35rem; }
+    .bars-area.is-dense .bar-tag { font-size: 0.62rem; padding: 0.1rem 0.28rem; }
+    .bars-area.is-dense .bar-index { font-size: 0.68rem; }
+
+    .hint-banner {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-radius: 1rem;
+      padding: 0.85rem 1.1rem;
+      font-weight: 700;
+      font-size: 0.96rem;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 1rem;
+    }
+
+    .sim-stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .stat-pill {
+      background: var(--surface-soft);
+      border: 1.5px solid var(--outline-variant);
+      border-radius: 1rem;
+      padding: 0.65rem 0.9rem;
+      text-align: center;
+    }
+
+    .stat-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .stat-value {
+      font-family: var(--font-mono);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .speed-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .code-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    .code-panel {
+      background: #132038;
+      color: #eef5ff;
+      border-radius: 1.25rem;
+      overflow: hidden;
+      border: 1.5px solid #243b61;
+    }
+
+    .code-panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.7rem 1rem;
+      background: #1b2c4b;
+      border-bottom: 1px solid #2b426b;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .code-block {
+      margin: 0;
+      padding: 1rem 1.1rem;
+      overflow-x: auto;
+      font-size: 0.88rem;
+      line-height: 1.7;
+    }
+
+    .code-line {
+      display: block;
+      padding: 0.08rem 0.45rem;
+      border-radius: 6px;
+    }
+
+    .code-line.active-line {
+      background: rgba(56, 189, 248, 0.22);
+      box-shadow: inset 3px 0 0 #38bdf8;
+    }
+
+    .kw { color: #93c5fd; font-weight: 700; }
+    .fn { color: #f9a8d4; font-weight: 700; }
+    .cm { color: #94a3b8; }
+    .num { color: #fcd34d; }
+
+    .explain-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .explain-item {
+      background: var(--surface-soft);
+      border: 1.5px solid var(--outline-variant);
+      border-radius: 1.1rem;
+      padding: 0.85rem 1rem;
+      font-size: 0.92rem;
+    }
+
+    .explain-item strong {
+      color: var(--primary);
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+
+    .quiz-progress-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .progress-bar-bg {
+      flex: 1;
+      min-width: 180px;
+      height: 12px;
+      background: var(--primary-container);
+      border-radius: 9999px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      border-radius: 9999px;
+      transition: width 0.3s ease;
+    }
+
+    .quiz-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    .quiz-card {
+      background: var(--surface-soft);
+      border: 1.5px solid var(--outline-variant);
+      border-radius: 1.25rem;
+      padding: 1.25rem;
+    }
+
+    .quiz-q {
+      font-weight: 800;
+      font-size: 1.02rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.65rem;
+    }
+
+    .quiz-opt {
+      min-height: 44px;
+      padding: 0.65rem 1rem;
+      border-radius: 1rem;
+      border: 1.5px solid var(--outline-variant);
+      background: var(--surface);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.2s, background-color 0.2s;
+    }
+
+    .quiz-opt:hover:not(:disabled) {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      background: #f0f7ff;
+    }
+
+    .quiz-opt.is-correct {
+      background: var(--success-container);
+      border-color: var(--success);
+      color: #064e3b;
+    }
+
+    .quiz-opt.is-wrong {
+      background: #ffe4e6;
+      border-color: #e11d48;
+      color: #881337;
+    }
+
+    .quiz-feedback {
+      margin-top: 0.8rem;
+      padding: 0.75rem 1rem;
+      border-radius: 0.9rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      background: var(--surface);
+      border: 1.5px solid var(--outline-variant);
+    }
+
+    .footer-card {
+      background: var(--surface);
+      border-radius: 1.5rem;
+      border: 1.5px solid var(--outline-variant);
+      padding: 1.4rem 1.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      z-index: 1200;
+      background: var(--text);
+      color: #ffffff;
+      padding: 0.7rem 1.15rem;
+      border-radius: 9999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      box-shadow: 0 10px 24px rgba(21, 34, 56, 0.24);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 820px) {
+      .steps-grid, .code-grid { grid-template-columns: 1fr; }
+      .sim-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .quiz-options { grid-template-columns: 1fr; }
+      .hero-card, .section-card { padding: 1.35rem; }
+    }
+  
+    .algo-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--surface);
+      border: 1.5px solid var(--outline-variant);
+      border-radius: 1.25rem;
+      padding: 0.65rem 0.9rem;
+      box-shadow: 0 4px 14px var(--shadow-color);
+    }
+    .algo-switcher-label {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-right: 0.25rem;
+    }
+    .switcher-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 36px;
+      padding: 0.28rem 0.85rem;
+      border-radius: 9999px;
+      border: 1.5px solid var(--outline-variant);
+      background: var(--surface-soft);
+      color: var(--on-primary-container);
+      font-size: 0.83rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.15s, border-color 0.15s;
+    }
+    .switcher-pill:hover {
+      transform: scale(1.03);
+      background: var(--primary-container);
+      border-color: var(--primary);
+    }
+    .switcher-pill.is-current {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <a href="../index.html" class="brand-badge">🏠 ポータルへ戻る</a>
+        <a href="./index.html" class="nav-pill">🔬 比較ラボへ</a>
+        <span class="unit-badge">第3章｜挿入法</span>
+      </div>
+      <nav class="topbar-nav" aria-label="ページ内ナビゲーション">
+        <a href="#overview" class="nav-pill">しくみ</a>
+        <a href="#simulator" class="nav-pill">体験シミュレーター</a>
+        <a href="#code" class="nav-pill">Pythonコード</a>
+        <a href="#quiz" class="nav-pill">確認クイズ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <nav class="algo-switcher" aria-label="並べ替え教材メニュー">
+      <span class="algo-switcher-label">教材切替:</span>
+      <a href="./index.html" class="switcher-pill">🔬 比較ラボ</a>
+      <a href="./selection_sort.html" class="switcher-pill">選択法</a>
+      <a href="./bubble_sort.html" class="switcher-pill">バブルソート</a>
+      <a href="./insertion_sort.html" class="switcher-pill is-current" aria-current="page">挿入法</a>
+      <a href="./quick_sort.html" class="switcher-pill">クイックソート</a>
+      <a href="./merge_sort.html" class="switcher-pill">マージソート</a>
+    </nav>
+    <section class="hero-card">
+      <span class="kicker">🃏 トランプの手札を並べるイメージ</span>
+      <h1 class="hero-title"><span class="accent">挿入法（挿入ソート）</span>を動かして理解しよう</h1>
+      <p class="hero-desc">
+        「まだ並んでいない部分から値を1つ取り出し、すでに並んでいる左側の列の<strong>正しい位置へ差し込む（挿入する）</strong>」ことをくり返すアルゴリズムです。すでにほぼ並んでいるデータにとても強いのが特徴です。
+      </p>
+      <div class="hero-chips">
+        <span class="info-chip">🎯 ポイント：整列済みの適切な位置へ挿入</span>
+        <span class="info-chip">⚡ 特徴：ほぼ整列済みなら比較が少なく速い</span>
+        <span class="info-chip">🐍 Python初級対応</span>
+      </div>
+    </section>
+
+    <section id="overview" class="section-card">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <span class="section-icon">💡</span>
+          <h2 class="section-title">1. 挿入法の3ステップ</h2>
+        </div>
+      </div>
+
+      <div class="steps-grid">
+        <article class="step-card">
+          <span class="step-num s1">STEP 1｜取り出す</span>
+          <h3>未整列の先頭を key にする</h3>
+          <p>位置 <code>0</code> は最初から整列済みとみなし、位置 <code>i = 1</code> から順に値を取り出して <code>key</code> に控えます。</p>
+        </article>
+        <article class="step-card">
+          <span class="step-num s2">STEP 2｜ずらす</span>
+          <h3>大きい値を右へ1つずらす</h3>
+          <p><code>key</code> より大きい（降順なら小さい）左側の要素を、右隣へ1つずつずらしてスペースを空けます。</p>
+        </article>
+        <article class="step-card">
+          <span class="step-num s3">STEP 3｜挿入する</span>
+          <h3>空いた位置に key を入れる</h3>
+          <p>ずらし終わって空いた正しい位置に <code>key</code> を入れれば、<code>0〜i</code> までが整列済みになります。</p>
+        </article>
+      </div>
+
+      <div class="highlight-box">
+        <div class="metric-item">
+          <strong>ほぼ整列済みの場合</strong>
+          <span>すぐ挿入位置が決まるため比較回数が大幅減（最小 n-1 回）</span>
+        </div>
+        <div class="metric-item">
+          <strong>逆順の場合（最悪ケース・5個）</strong>
+          <span>1 + 2 + 3 + 4 = 10 回比較</span>
+        </div>
+        <div class="metric-item">
+          <strong>選択法との違い</strong>
+          <span>最小値を探すのではなく、左側の整列済み列へ差し込む</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="simulator" class="section-card">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <span class="section-icon">🎛️</span>
+          <h2 class="section-title">2. 体験シミュレーター</h2>
+        </div>
+        <div class="order-group" role="group" aria-label="並べ替えの向き">
+          <button type="button" class="btn btn-outline active" id="btnAsc" aria-pressed="true">昇順（小さい順）</button>
+          <button type="button" class="btn btn-outline" id="btnDesc" aria-pressed="false">降順（大きい順）</button>
+        </div>
+      </div>
+
+      <div class="sim-toolbar">
+        <div class="preset-group">
+          <button type="button" class="btn btn-outline" data-preset="5,2,8,1,4">基本 [5, 2, 8, 1, 4]</button>
+          <button type="button" class="btn btn-outline" data-preset="1,2,5,3,4">ほぼ整列 [1, 2, 5, 3, 4]</button>
+          <button type="button" class="btn btn-outline" data-preset="9,7,5,3,1">逆順 [9, 7, 5, 3, 1]</button>
+          <button type="button" class="btn btn-outline" id="btnRandom">🎲 ランダム生成</button>
+        </div>
+        <div class="speed-wrap">
+          <label for="speedRange">再生速度</label>
+          <input type="range" id="speedRange" min="150" max="1100" step="50" value="650">
+          <span id="speedLabel">ふつう</span>
+        </div>
+      </div>
+
+      <div class="custom-input-wrap">
+        <label for="customData" style="font-weight:700; font-size:0.9rem;">自由入力（カンマ区切り・2〜20個、0〜10000）:</label>
+        <input type="text" id="customData" class="text-input" value="5, 2, 8, 1, 4" aria-label="並べ替える数値">
+        <button type="button" class="btn btn-outline" id="btnApplyCustom">データをセット</button>
+      </div>
+
+      <div class="legend" aria-label="色の説明">
+        <span class="legend-item"><span class="dot dot-sorted"></span>整列済み（左側）</span>
+        <span class="legend-item"><span class="dot dot-best"></span>挿入する値 key</span>
+        <span class="legend-item"><span class="dot dot-scan"></span>比較中 j</span>
+        <span class="legend-item"><span class="dot dot-base"></span>ずらし先 / 挿入位置</span>
+      </div>
+
+      <div class="stage-box">
+        <div class="bars-area" id="barsArea" aria-live="polite"></div>
+      </div>
+
+      <div class="hint-banner" id="hintBanner">
+        <span>💬</span>
+        <span id="hintText">「1ステップ進む」または「自動再生」を押して動きを確認しましょう。</span>
+      </div>
+
+      <div class="sim-stats">
+        <div class="stat-pill">
+          <span class="stat-label">現在のステップ</span>
+          <span class="stat-value" id="statStep">0 / 0</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">取り出し位置 i</span>
+          <span class="stat-value" id="statI">-</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">累計比較回数</span>
+          <span class="stat-value" id="statComp">0</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">累計移動・挿入回数</span>
+          <span class="stat-value" id="statSwap">0</span>
+        </div>
+      </div>
+
+      <div class="playback-group">
+        <button type="button" class="btn btn-primary" id="btnPlay">▶ 自動再生</button>
+        <button type="button" class="btn btn-secondary" id="btnNext">⏭ 1ステップ進む</button>
+        <button type="button" class="btn btn-outline" id="btnPrev">⏮ 1ステップ戻る</button>
+        <button type="button" class="btn btn-outline" id="btnReset">🔄 最初に戻す</button>
+      </div>
+    </section>
+
+    <section id="code" class="section-card">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <span class="section-icon">🐍</span>
+          <h2 class="section-title">3. Pythonのプログラム例</h2>
+        </div>
+        <button type="button" class="btn btn-outline" id="btnCopyCode">📋 コードをコピー</button>
+      </div>
+
+      <div class="code-grid">
+        <div class="code-panel">
+          <div class="code-panel-header">
+            <span>insertion_sort.py</span>
+            <span>シミュレーターと連動してハイライト</span>
+          </div>
+          <pre class="code-block" id="codeBlock"><code><span class="code-line" data-line="1">data = [<span class="num">5</span>, <span class="num">2</span>, <span class="num">8</span>, <span class="num">1</span>, <span class="num">4</span>]</span>
+<span class="code-line" data-line="2">n = <span class="fn">len</span>(data)</span>
+<span class="code-line" data-line="3"></span>
+<span class="code-line" data-line="4"><span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="num">1</span>, n):</span>
+<span class="code-line" data-line="5">    key = data[i]  <span class="cm"># 挿入したい値を取り出す</span></span>
+<span class="code-line" data-line="6">    j = i - <span class="num">1</span></span>
+<span class="code-line" data-line="7">    <span class="kw">while</span> j &gt;= <span class="num">0</span> <span class="kw">and</span> data[j] &gt; key:</span>
+<span class="code-line" data-line="8">        data[j + <span class="num">1</span>] = data[j]  <span class="cm"># 大きい値を右へずらす</span></span>
+<span class="code-line" data-line="9">        j -= <span class="num">1</span></span>
+<span class="code-line" data-line="10">    data[j + <span class="num">1</span>] = key  <span class="cm"># 空いた位置に挿入する</span></span>
+<span class="code-line" data-line="11"></span>
+<span class="code-line" data-line="12"><span class="fn">print</span>(data)  <span class="cm"># [1, 2, 4, 5, 8]</span></span></code></pre>
+        </div>
+
+        <div class="explain-list">
+          <div class="explain-item">
+            <strong>4行目：for i in range(1, n):</strong>
+            先頭 <code>data[0]</code> は1個だけなので整列済みと考え、2番目の <code>i = 1</code> からスタートします。
+          </div>
+          <div class="explain-item">
+            <strong>7〜9行目：while j &gt;= 0 and data[j] &gt; key:</strong>
+            左端（<code>0</code>）に到達するか、<code>key</code> 以下の値が見つかったところでループが止まるため、不要な比較をしません。
+          </div>
+          <div class="explain-item">
+            <strong>10行目：data[j + 1] = key</strong>
+            ループを抜けたとき <code>j</code> は「挿入位置の1つ左」を指しているため、<code>j + 1</code> 番目に <code>key</code> を入れます。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="quiz" class="section-card">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <span class="section-icon">📝</span>
+          <h2 class="section-title">4. 理解度チェック（全4問）</h2>
+        </div>
+        <button type="button" class="btn btn-outline" id="btnResetQuiz">🔁 クイズをやり直す</button>
+      </div>
+
+      <div class="quiz-progress-wrap">
+        <span style="font-weight:800; font-size:0.92rem;" id="quizScoreText">正答状況：0 / 4 問回答</span>
+        <div class="progress-bar-bg" aria-hidden="true">
+          <div class="progress-bar-fill" id="quizProgressFill"></div>
+        </div>
+      </div>
+
+      <div class="quiz-list" id="quizList"></div>
+    </section>
+
+    <footer class="footer-card">
+      <div>
+        <strong>出典：</strong>高等学校『新編 情報Ⅰ』第3章（アルゴリズムとプログラミング）
+      </div>
+      <div class="footer-actions">
+        <a href="./bubble_sort.html" class="nav-pill">◀ バブルソート</a><a href="./index.html" class="nav-pill">🔬 比較ラボ</a><a href="./quick_sort.html" class="nav-pill">クイックソート ▶</a><a href="../index.html" class="nav-pill">🏠 ポータルへ</a><a href="#top" class="nav-pill">▲ 先頭へ</a>
+      </div>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'info1_insertion_sort_quiz_v1';
+
+      let rawArray = [5, 2, 8, 1, 4];
+      let order = 'asc';
+      let steps = [];
+      let currentStepIdx = 0;
+      let timerId = null;
+
+      const barsArea = document.getElementById('barsArea');
+      const hintText = document.getElementById('hintText');
+      const statStep = document.getElementById('statStep');
+      const statI = document.getElementById('statI');
+      const statComp = document.getElementById('statComp');
+      const statSwap = document.getElementById('statSwap');
+      const btnPlay = document.getElementById('btnPlay');
+      const btnNext = document.getElementById('btnNext');
+      const btnPrev = document.getElementById('btnPrev');
+      const btnReset = document.getElementById('btnReset');
+      const btnAsc = document.getElementById('btnAsc');
+      const btnDesc = document.getElementById('btnDesc');
+      const btnRandom = document.getElementById('btnRandom');
+      const btnApplyCustom = document.getElementById('btnApplyCustom');
+      const customDataInput = document.getElementById('customData');
+      const speedRange = document.getElementById('speedRange');
+      const speedLabel = document.getElementById('speedLabel');
+      const codeBlock = document.getElementById('codeBlock');
+      const btnCopyCode = document.getElementById('btnCopyCode');
+      const quizList = document.getElementById('quizList');
+      const quizScoreText = document.getElementById('quizScoreText');
+      const quizProgressFill = document.getElementById('quizProgressFill');
+      const btnResetQuiz = document.getElementById('btnResetQuiz');
+      const toastEl = document.getElementById('toast');
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastEl._timer);
+        toastEl._timer = setTimeout(() => {
+          toastEl.classList.remove('show');
+        }, 2200);
+      }
+
+      function buildSteps(inputArr, sortOrder) {
+        const arr = inputArr.slice();
+        const n = arr.length;
+        const result = [];
+        let comp = 0;
+        let moves = 0;
+
+        result.push({
+          arr: arr.slice(),
+          sortedCount: 1,
+          i: -1,
+          keyIdx: -1,
+          scanIdx: -1,
+          targetIdx: -1,
+          swapping: false,
+          comp,
+          moves,
+          line: 1,
+          hint: `初期状態です。先頭 [0]（${arr[0]}）を整列済みとみなし、i=1 から順に挿入します。`
+        });
+
+        for (let i = 1; i < n; i++) {
+          const key = arr[i];
+          result.push({
+            arr: arr.slice(),
+            sortedCount: i,
+            i,
+            keyIdx: i,
+            scanIdx: -1,
+            targetIdx: -1,
+            swapping: false,
+            comp,
+            moves,
+            line: 5,
+            hint: `i=${i}：値 ${key} を取り出し（key=${key}）、左側の整列済み部分から挿入場所を探します。`
+          });
+
+          let j = i - 1;
+          while (j >= 0) {
+            comp++;
+            const shouldShift = sortOrder === 'asc' ? arr[j] > key : arr[j] < key;
+            result.push({
+              arr: arr.slice(),
+              sortedCount: i,
+              i,
+              keyIdx: j + 1,
+              scanIdx: j,
+              targetIdx: -1,
+              swapping: false,
+              comp,
+              moves,
+              line: 7,
+              hint: `左隣の [${j}]（${arr[j]}）と key（${key}）を比較します。`
+            });
+
+            if (shouldShift) {
+              arr[j + 1] = arr[j];
+              arr[j] = key;
+              moves++;
+              result.push({
+                arr: arr.slice(),
+                sortedCount: i,
+                i,
+                keyIdx: j,
+                scanIdx: -1,
+                targetIdx: j + 1,
+                swapping: true,
+                comp,
+                moves,
+                line: 8,
+                hint: `${arr[j + 1]} を右（[${j + 1}]）へずらしました。`
+              });
+              j--;
+            } else {
+              break;
+            }
+          }
+
+          arr[j + 1] = key;
+          moves++;
+          result.push({
+            arr: arr.slice(),
+            sortedCount: i + 1,
+            i,
+            keyIdx: -1,
+            scanIdx: -1,
+            targetIdx: j + 1,
+            swapping: false,
+            comp,
+            moves,
+            line: 10,
+            hint: `位置 [${j + 1}] に key=${key} を挿入！ 0〜${i} が整列済みになりました。`
+          });
+        }
+
+        result.push({
+          arr: arr.slice(),
+          sortedCount: n,
+          i: -1,
+          keyIdx: -1,
+          scanIdx: -1,
+          targetIdx: -1,
+          swapping: false,
+          comp,
+          moves,
+          line: 12,
+          hint: `並べ替え完了！比較 ${comp} 回、移動・挿入 ${moves} 回で整列しました。`
+        });
+
+        return result;
+      }
+
+      function renderStep() {
+        const s = steps[currentStepIdx];
+        const maxVal = Math.max(...rawArray, 1);
+        barsArea.classList.toggle('is-dense', rawArray.length > 10);
+        barsArea.innerHTML = '';
+
+        s.arr.forEach((val, idx) => {
+          const col = document.createElement('div');
+          col.className = 'bar-col';
+
+          let stateClass = '';
+          let tagText = '';
+
+          if (idx === s.keyIdx) {
+            stateClass = 'state-best';
+            tagText = 'key';
+            if (s.swapping) col.classList.add('is-swapping');
+          } else if (idx === s.scanIdx) {
+            stateClass = 'state-scan';
+            tagText = '比較中 j';
+          } else if (idx === s.targetIdx) {
+            stateClass = 'state-base';
+            tagText = s.swapping ? 'ずらし先' : '挿入位置';
+          } else if (idx < s.sortedCount) {
+            stateClass = 'state-sorted';
+            tagText = '整列済み';
+          }
+
+          if (stateClass) col.classList.add(stateClass);
+
+          const tag = document.createElement('span');
+          tag.className = 'bar-tag';
+          tag.textContent = tagText;
+
+          const rect = document.createElement('div');
+          rect.className = 'bar-rect';
+          const heightPx = Math.max(42, Math.round((val / maxVal) * 155));
+          rect.style.height = heightPx + 'px';
+          rect.textContent = String(val);
+
+          const indexEl = document.createElement('span');
+          indexEl.className = 'bar-index';
+          indexEl.textContent = `[${idx}]`;
+
+          col.appendChild(tag);
+          col.appendChild(rect);
+          col.appendChild(indexEl);
+          barsArea.appendChild(col);
+        });
+
+        hintText.textContent = s.hint;
+        statStep.textContent = `${currentStepIdx} / ${steps.length - 1}`;
+        statI.textContent = s.i >= 0 ? String(s.i) : '-';
+        statComp.textContent = String(s.comp);
+        statSwap.textContent = String(s.moves);
+
+        const lines = codeBlock.querySelectorAll('.code-line');
+        lines.forEach((el) => {
+          el.classList.toggle('active-line', Number(el.dataset.line) === s.line);
+        });
+
+        btnPrev.disabled = currentStepIdx === 0;
+        btnNext.disabled = currentStepIdx >= steps.length - 1;
+        if (currentStepIdx >= steps.length - 1 && timerId) {
+          stopPlay();
+        }
+      }
+
+      function stopPlay() {
+        if (timerId) {
+          clearInterval(timerId);
+          timerId = null;
+        }
+        btnPlay.textContent = '▶ 自動再生';
+      }
+
+      function getDelayMs() {
+        return 1250 - Number(speedRange.value);
+      }
+
+      function startPlay() {
+        if (currentStepIdx >= steps.length - 1) {
+          currentStepIdx = 0;
+        }
+        stopPlay();
+        btnPlay.textContent = '⏸ 一時停止';
+        timerId = setInterval(() => {
+          if (currentStepIdx < steps.length - 1) {
+            currentStepIdx++;
+            renderStep();
+          } else {
+            stopPlay();
+          }
+        }, getDelayMs());
+      }
+
+      function resetSimulation(newArr) {
+        stopPlay();
+        if (newArr) {
+          rawArray = newArr.slice();
+          customDataInput.value = rawArray.join(', ');
+        }
+        steps = buildSteps(rawArray, order);
+        currentStepIdx = 0;
+        renderStep();
+      }
+
+      btnPlay.addEventListener('click', () => {
+        if (timerId) stopPlay();
+        else startPlay();
+      });
+
+      btnNext.addEventListener('click', () => {
+        stopPlay();
+        if (currentStepIdx < steps.length - 1) {
+          currentStepIdx++;
+          renderStep();
+        }
+      });
+
+      btnPrev.addEventListener('click', () => {
+        stopPlay();
+        if (currentStepIdx > 0) {
+          currentStepIdx--;
+          renderStep();
+        }
+      });
+
+      btnReset.addEventListener('click', () => resetSimulation());
+
+      btnAsc.addEventListener('click', () => {
+        order = 'asc';
+        btnAsc.classList.add('active');
+        btnAsc.setAttribute('aria-pressed', 'true');
+        btnDesc.classList.remove('active');
+        btnDesc.setAttribute('aria-pressed', 'false');
+        resetSimulation();
+      });
+
+      btnDesc.addEventListener('click', () => {
+        order = 'desc';
+        btnDesc.classList.add('active');
+        btnDesc.setAttribute('aria-pressed', 'true');
+        btnAsc.classList.remove('active');
+        btnAsc.setAttribute('aria-pressed', 'false');
+        resetSimulation();
+      });
+
+      document.querySelectorAll('[data-preset]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const parsed = btn.dataset.preset.split(',').map(Number);
+          resetSimulation(parsed);
+        });
+      });
+
+      btnRandom.addEventListener('click', () => {
+        const len = 6;
+        const arr = [];
+        for (let k = 0; k < len; k++) {
+          arr.push(Math.floor(Math.random() * 18) + 2);
+        }
+        resetSimulation(arr);
+      });
+
+      btnApplyCustom.addEventListener('click', () => {
+        const tokens = customDataInput.value
+          .split(/[,、\s]+/)
+          .map((s) => s.trim())
+          .filter(Boolean);
+        const parts = tokens
+          .map(Number)
+          .filter((n) => Number.isInteger(n) && n >= 0 && n <= 10000);
+
+        if (parts.length !== tokens.length || parts.length < 2 || parts.length > 20) {
+          showToast('0〜10000の整数を2〜20個入力してください');
+          return;
+        }
+        resetSimulation(parts);
+        showToast('データをセットしました');
+      });
+
+      speedRange.addEventListener('input', () => {
+        const v = Number(speedRange.value);
+        if (v < 450) speedLabel.textContent = 'ゆっくり';
+        else if (v < 850) speedLabel.textContent = 'ふつう';
+        else speedLabel.textContent = 'はやい';
+
+        if (timerId) startPlay();
+      });
+
+      btnCopyCode.addEventListener('click', async () => {
+        const plainCode = `data = [5, 2, 8, 1, 4]
+n = len(data)
+
+for i in range(1, n):
+    key = data[i]
+    j = i - 1
+    while j >= 0 and data[j] > key:
+        data[j + 1] = data[j]
+        j -= 1
+    data[j + 1] = key
+
+print(data)`;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(plainCode);
+          } else {
+            throw new Error('fallback');
+          }
+        } catch (e) {
+          const ta = document.createElement('textarea');
+          ta.value = plainCode;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+        }
+        showToast('Pythonコードをコピーしました');
+      });
+
+      const baseQuestions = [
+        {
+          id: 'q1',
+          question: 'Q1. 挿入法（挿入ソート）の基本的な動作として正しいものはどれですか？',
+          options: [
+            { text: '未整列の要素を1つ取り出し、整列済み部分の正しい位置へ差し込む', correct: true },
+            { text: '未確定部分から最小値を見つけて先頭と交換する', correct: false },
+            { text: '隣り合う2つの値を比べて、毎回すぐに入れ替える', correct: false },
+            { text: '常に中央の値を基準にして左右にグループ分けする', correct: false }
+          ],
+          explanation: '挿入法は、トランプの手札を並べるように、取り出した要素を整列済み列の適切な位置へ挿入します。'
+        },
+        {
+          id: 'q2',
+          question: 'Q2. データ [5, 2, 8, 1] を挿入法で昇順に並べ替えるとき、i=2（3番目の 8 を挿入し終えた直後）の並びはどれですか？',
+          options: [
+            { text: '[2, 5, 8, 1]', correct: true },
+            { text: '[1, 2, 5, 8]', correct: false },
+            { text: '[2, 8, 5, 1]', correct: false },
+            { text: '[5, 2, 8, 1]', correct: false }
+          ],
+          explanation: 'i=1 で 2 を 5 の左へ挿入して [2, 5, 8, 1]、i=2 では 8 は 5 より大きいのでそのまま [2, 5, 8, 1] になります。'
+        },
+        {
+          id: 'q3',
+          question: 'Q3. 挿入法が選択法と比べて特に少ない比較回数で終わるのはどのようなデータですか？',
+          options: [
+            { text: 'すでにほぼ整列済みのデータ', correct: true },
+            { text: '完全に逆順になっているデータ', correct: false },
+            { text: 'すべての値がバラバラでランダムなデータ', correct: false },
+            { text: '最大値と最小値だけが入れ替わったデータ', correct: false }
+          ],
+          explanation: 'ほぼ整列済みなら while ループがすぐに終了するため、比較回数が最小 n-1 回程度で済みます。'
+        },
+        {
+          id: 'q4',
+          question: 'Q4. Pythonの挿入法コードで、昇順から「降順（大きい順）」に変えるにはどこを変更すればよいですか？',
+          options: [
+            { text: 'while j >= 0 and data[j] > key: の「>」を「<」に変える', correct: true },
+            { text: 'for i in range(1, n): を range(0, n) に変える', correct: false },
+            { text: 'j = i - 1 を j = i + 1 に変える', correct: false },
+            { text: 'data[j + 1] = key を data[j] = key に変える', correct: false }
+          ],
+          explanation: 'key より小さい値を右へずらすように data[j] < key へ変えると、大きい値が左側へ集まり降順になります。'
+        }
+      ];
+
+      let quizSession = [];
+      let quizAnswers = {};
+
+      function shuffleArray(arr) {
+        const copy = arr.slice();
+        for (let k = copy.length - 1; k > 0; k--) {
+          const r = Math.floor(Math.random() * (k + 1));
+          const tmp = copy[k];
+          copy[k] = copy[r];
+          copy[r] = tmp;
+        }
+        return copy;
+      }
+
+      function loadQuizState() {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            if (parsed && parsed.answers) quizAnswers = parsed.answers;
+          }
+        } catch (e) {
+          quizAnswers = {};
+        }
+      }
+
+      function saveQuizState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({ answers: quizAnswers }));
+        } catch (e) {
+        }
+      }
+
+      function initQuiz(forceShuffle) {
+        if (forceShuffle || quizSession.length === 0) {
+          quizSession = baseQuestions.map((q) => ({
+            ...q,
+            options: shuffleArray(q.options)
+          }));
+        }
+        renderQuiz();
+      }
+
+      function renderQuiz() {
+        quizList.innerHTML = '';
+        let answeredCount = 0;
+        let correctCount = 0;
+
+        quizSession.forEach((q) => {
+          const card = document.createElement('div');
+          card.className = 'quiz-card';
+
+          const title = document.createElement('div');
+          title.className = 'quiz-q';
+          title.textContent = q.question;
+          card.appendChild(title);
+
+          const optsWrap = document.createElement('div');
+          optsWrap.className = 'quiz-options';
+
+          const chosenText = quizAnswers[q.id];
+          const isAnswered = typeof chosenText === 'string';
+          if (isAnswered) answeredCount++;
+
+          q.options.forEach((opt) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'quiz-opt';
+            btn.textContent = opt.text;
+
+            if (isAnswered) {
+              btn.disabled = true;
+              if (opt.correct) btn.classList.add('is-correct');
+              else if (chosenText === opt.text) btn.classList.add('is-wrong');
+              if (chosenText === opt.text && opt.correct) correctCount++;
+            } else {
+              btn.addEventListener('click', () => {
+                quizAnswers[q.id] = opt.text;
+                saveQuizState();
+                renderQuiz();
+              });
+            }
+            optsWrap.appendChild(btn);
+          });
+
+          card.appendChild(optsWrap);
+
+          if (isAnswered) {
+            const fb = document.createElement('div');
+            fb.className = 'quiz-feedback';
+            const selectedOpt = q.options.find((o) => o.text === chosenText);
+            const isRight = selectedOpt && selectedOpt.correct;
+            fb.textContent = (isRight ? '⭕ 正解！ ' : '❌ おしい！ ') + q.explanation;
+            card.appendChild(fb);
+          }
+
+          quizList.appendChild(card);
+        });
+
+        quizScoreText.textContent = `正答状況：${correctCount} / ${quizSession.length} 問正解（${answeredCount} 問回答済み）`;
+        quizProgressFill.style.width = `${Math.round((answeredCount / quizSession.length) * 100)}%`;
+      }
+
+      btnResetQuiz.addEventListener('click', () => {
+        quizAnswers = {};
+        saveQuizState();
+        initQuiz(true);
+        showToast('クイズをリセットしました');
+      });
+
+      loadQuizState();
+      resetSimulation();
+      initQuiz(true);
+    })();
+  </script>
+</body>
+</html>

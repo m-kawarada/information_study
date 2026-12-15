@@ -130,7 +130,7 @@
       align-items: center;
       justify-content: center;
       min-height: 38px;
-      padding: 0.35rem 0.9rem;
+      padding: 0.32rem 0.78rem;
       border-radius: 9999px;
       background: var(--surface);
       color: var(--on-primary-container);
@@ -186,7 +186,7 @@
       color: var(--on-primary-container);
       font-size: 0.82rem;
       font-weight: 800;
-      padding: 0.35rem 0.9rem;
+      padding: 0.32rem 0.78rem;
       border-radius: 9999px;
       margin-bottom: 0.9rem;
     }
@@ -488,6 +488,7 @@
       border-radius: 1.35rem;
       padding: 1.4rem 1rem 1.2rem;
       margin-bottom: 1rem;
+      overflow-x: auto;
     }
 
     .bars-area {
@@ -584,6 +585,30 @@
       font-size: 0.78rem;
       font-weight: 700;
       color: var(--text-muted);
+    }
+
+    .bars-area.is-dense {
+      gap: 0.32rem;
+    }
+
+    .bars-area.is-dense .bar-col {
+      min-width: 30px;
+      max-width: 52px;
+    }
+
+    .bars-area.is-dense .bar-rect {
+      font-size: 0.72rem;
+      border-radius: 9px 9px 6px 6px;
+      padding: 0 2px 0.35rem;
+    }
+
+    .bars-area.is-dense .bar-tag {
+      font-size: 0.62rem;
+      padding: 0.1rem 0.28rem;
+    }
+
+    .bars-area.is-dense .bar-index {
+      font-size: 0.68rem;
     }
 
     .hint-banner {
@@ -860,14 +885,58 @@
         padding: 1.35rem;
       }
     }
+  
+    .algo-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--surface);
+      border: 1.5px solid var(--outline-variant);
+      border-radius: 1.25rem;
+      padding: 0.65rem 0.9rem;
+      box-shadow: 0 4px 14px var(--shadow-color);
+    }
+    .algo-switcher-label {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-right: 0.25rem;
+    }
+    .switcher-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 36px;
+      padding: 0.28rem 0.85rem;
+      border-radius: 9999px;
+      border: 1.5px solid var(--outline-variant);
+      background: var(--surface-soft);
+      color: var(--on-primary-container);
+      font-size: 0.83rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.15s, border-color 0.15s;
+    }
+    .switcher-pill:hover {
+      transform: scale(1.03);
+      background: var(--primary-container);
+      border-color: var(--primary);
+    }
+    .switcher-pill.is-current {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
       <div class="topbar-left">
-        <a href="#top" class="brand-badge">📘 情報Ⅰ 学習ラボ</a>
-        <span class="unit-badge">第3章 アルゴリズム｜並べ替え（選択法）</span>
+        <a href="../index.html" class="brand-badge">🏠 ポータルへ戻る</a>
+        <a href="./index.html" class="nav-pill">🔬 比較ラボへ</a>
+        <span class="unit-badge">第3章｜選択法</span>
       </div>
       <nav class="topbar-nav" aria-label="ページ内ナビゲーション">
         <a href="#overview" class="nav-pill">しくみ</a>
@@ -879,6 +948,15 @@
   </header>
 
   <main id="top" class="container">
+    <nav class="algo-switcher" aria-label="並べ替え教材メニュー">
+      <span class="algo-switcher-label">教材切替:</span>
+      <a href="./index.html" class="switcher-pill">🔬 比較ラボ</a>
+      <a href="./selection_sort.html" class="switcher-pill is-current" aria-current="page">選択法</a>
+      <a href="./bubble_sort.html" class="switcher-pill">バブルソート</a>
+      <a href="./insertion_sort.html" class="switcher-pill">挿入法</a>
+      <a href="./quick_sort.html" class="switcher-pill">クイックソート</a>
+      <a href="./merge_sort.html" class="switcher-pill">マージソート</a>
+    </nav>
     <section class="hero-card">
       <span class="kicker">🔍 並べ替えアルゴリズムの基本</span>
       <h1 class="hero-title"><span class="accent">選択法（選択ソート）</span>を動かして理解しよう</h1>
@@ -961,7 +1039,7 @@
       </div>
 
       <div class="custom-input-wrap">
-        <label for="customData" style="font-weight:700; font-size:0.9rem;">自由入力（カンマ区切り・最大8個）:</label>
+        <label for="customData" style="font-weight:700; font-size:0.9rem;">自由入力（カンマ区切り・2〜20個、0〜10000）:</label>
         <input type="text" id="customData" class="text-input" value="5, 2, 8, 1, 4" aria-label="並べ替える数値">
         <button type="button" class="btn btn-outline" id="btnApplyCustom">データをセット</button>
       </div>
@@ -1079,7 +1157,7 @@
         <strong>出典：</strong>高等学校『新編 情報Ⅰ』第3章（アルゴリズムとプログラミング）
       </div>
       <div class="footer-actions">
-        <a href="#top" class="nav-pill">▲ ページの先頭へ</a>
+        <a href="./merge_sort.html" class="nav-pill">◀ マージソート</a><a href="./index.html" class="nav-pill">🔬 比較ラボ</a><a href="./bubble_sort.html" class="nav-pill">バブルソート ▶</a><a href="../index.html" class="nav-pill">🏠 ポータルへ</a><a href="#top" class="nav-pill">▲ 先頭へ</a>
       </div>
     </footer>
   </main>
@@ -1252,6 +1330,7 @@
       function renderStep() {
         const s = steps[currentStepIdx];
         const maxVal = Math.max(...rawArray, 1);
+        barsArea.classList.toggle('is-dense', rawArray.length > 10);
         barsArea.innerHTML = '';
 
         s.arr.forEach((val, idx) => {
@@ -1422,15 +1501,16 @@
       });
 
       btnApplyCustom.addEventListener('click', () => {
-        const parts = customDataInput.value
+        const tokens = customDataInput.value
           .split(/[,、\s]+/)
           .map((s) => s.trim())
-          .filter(Boolean)
+          .filter(Boolean);
+        const parts = tokens
           .map(Number)
-          .filter((n) => Number.isFinite(n) && n >= 1 && n <= 99);
+          .filter((n) => Number.isInteger(n) && n >= 0 && n <= 10000);
 
-        if (parts.length < 2 || parts.length > 8) {
-          showToast('1〜99の整数を2〜8個入力してください');
+        if (parts.length !== tokens.length || parts.length < 2 || parts.length > 20) {
+          showToast('0〜10000の整数を2〜20個入力してください');
           return;
         }
         resetSimulation(parts);
