@@ -1,0 +1,2116 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="sticker">
+  <title>情報Ⅰ 学習ポータル｜高校生のための教科書ナビ＆コンテンツハブ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..900;1,9..40,400..900&family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Portal Pink-Lavender Sticker) */
+      --background: #fef7ff;
+      --surface-container-low: #ffffff;
+      --surface-container: #f8eef8;
+      --surface-container-high: #f1e3f2;
+
+      /* Ink */
+      --on-surface: #2e1a28;
+      --on-surface-variant: #5e4766;
+
+      /* Rules */
+      --outline: #8d7496;
+      --outline-variant: #dfcbe3;
+
+      /* Portal Accents */
+      --primary: #c2207f;
+      --on-primary: #ffffff;
+      --primary-container: #f9d8ec;
+      --on-primary-container: #4a0d32;
+      --secondary: #7c52aa;
+      --on-secondary: #ffffff;
+      --secondary-container: #ede4f7;
+      --tertiary: #0096cc;
+      --tertiary-container: #ddf3fc;
+
+      /* Chapter Specific Palettes */
+      --ch1: #0b7d63;
+      --ch1-bg: #c8f2e4;
+      --ch1-ink: #074436;
+      --ch2: #c2207f;
+      --ch2-bg: #f9d8ec;
+      --ch2-ink: #4a0d32;
+      --ch3: #006cc7;
+      --ch3-bg: #d2e8ff;
+      --ch3-ink: #063566;
+      --ch4: #c25900;
+      --ch4-bg: #ffe3c2;
+      --ch4-ink: #5c2700;
+
+      /* Semantic */
+      --positive: #15803d;
+      --positive-container: #dcfce7;
+      --focus: var(--primary);
+
+      /* Fonts */
+      --font-headline: 'Noto Sans JP', 'DM Sans', sans-serif;
+      --font-body: 'Noto Sans JP', 'DM Sans', sans-serif;
+      --font-mono: 'JetBrains Mono', 'Noto Sans JP', monospace;
+
+      /* Shape */
+      --rounded-sm: 0.75rem;
+      --rounded: 1.25rem;
+      --rounded-lg: 1.75rem;
+      --rounded-full: 9999px;
+
+      /* Shadows */
+      --shadow-card: 0 4px 16px rgb(194 32 127 / 0.10);
+      --shadow-card-hover: 0 10px 26px rgb(194 32 127 / 0.18);
+      --shadow-grape: 0 4px 16px rgb(124 82 170 / 0.12);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: clip;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    code, pre, .mono {
+      font-family: var(--font-mono);
+      font-variant-ligatures: none;
+      font-feature-settings: "liga" 0, "calt" 0;
+    }
+
+    button, input {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Sticky Topbar */
+    .topbar-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      background: rgb(254 247 255 / 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1.5px solid var(--outline-variant);
+    }
+
+    .topbar {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.6rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      color: var(--on-surface);
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      color: var(--on-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px rgb(194 32 127 / 0.28);
+    }
+
+    .brand-title {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: 1.05rem;
+      line-height: 1.15;
+      margin: 0;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+
+    .topbar-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      min-height: 40px;
+      padding: 0.35rem 0.85rem;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      border: 1.5px solid var(--outline-variant);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: transform 0.2s var(--ease-bounce), background-color 0.15s var(--ease-out), border-color 0.15s;
+    }
+
+    .nav-pill:hover {
+      transform: scale(1.03);
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+
+    .nav-progress-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      min-height: 40px;
+      padding: 0.3rem 0.8rem;
+      border-radius: var(--rounded-full);
+      background: var(--secondary-container);
+      color: var(--secondary);
+      font-weight: 800;
+      font-size: 0.8rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Main Container */
+    .page-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1.25rem 1.25rem 3.5rem;
+      display: grid;
+      gap: 1.75rem;
+    }
+
+    .page-container > * { min-width: 0; }
+
+    /* Compact Hero Strip */
+    .hero-strip {
+      background: var(--surface-container-low);
+      border: 1.5px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-card);
+      padding: 1.15rem 1.4rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 1rem 1.5rem;
+      align-items: center;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-radius: var(--rounded-full);
+      padding: 0.2rem 0.7rem;
+      font-size: 0.74rem;
+      font-weight: 800;
+      margin-bottom: 0.4rem;
+    }
+
+    .hero-title {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: clamp(1.3rem, 1.1rem + 0.9vw, 1.7rem);
+      line-height: 1.25;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .hero-title em {
+      font-style: normal;
+      color: var(--primary);
+    }
+
+    .hero-sub {
+      margin: 0.3rem 0 0;
+      font-size: 0.86rem;
+      color: var(--on-surface-variant);
+    }
+
+    .hero-tools {
+      display: grid;
+      gap: 0.65rem;
+    }
+
+    .quick-search-form {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--surface-container);
+      border: 1.5px solid var(--outline-variant);
+      border-radius: var(--rounded-full);
+      padding: 0.2rem 0.3rem 0.2rem 0.9rem;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .quick-search-form:focus-within {
+      background: var(--surface-container-low);
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgb(194 32 127 / 0.18);
+    }
+
+    .quick-search-input {
+      flex: 1 1 auto;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      min-height: 38px;
+      font-size: 0.88rem;
+      color: var(--on-surface);
+    }
+
+    .quick-search-input:focus { outline: none; }
+
+    .quick-search-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.3rem;
+      min-height: 38px;
+      padding: 0 0.9rem;
+      border-radius: var(--rounded-full);
+      border: none;
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.2s var(--ease-bounce);
+    }
+
+    .quick-search-btn:hover { transform: scale(1.03); }
+
+    .hero-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .mini-progress-wrap {
+      flex: 1 1 180px;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .mini-progress-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--on-surface-variant);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress-track {
+      flex: 1 1 auto;
+      height: 10px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-high);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      transition: width 0.35s var(--ease-out);
+    }
+
+    .resume-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      min-height: 34px;
+      padding: 0.25rem 0.75rem;
+      border-radius: var(--rounded-full);
+      background: var(--tertiary-container);
+      color: #064563;
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 800;
+      max-width: 100%;
+      transition: transform 0.2s var(--ease-bounce);
+    }
+
+    .resume-chip:hover { transform: scale(1.03); }
+    .resume-chip span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 24ch;
+    }
+
+    /* Section Headers */
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.85rem;
+    }
+
+    .section-kicker {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--secondary);
+      margin-bottom: 0.15rem;
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: clamp(1.18rem, 1.05rem + 0.5vw, 1.42rem);
+      line-height: 1.25;
+      margin: 0;
+    }
+
+    .section-sub {
+      margin: 0.15rem 0 0;
+      font-size: 0.86rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      border-radius: var(--rounded-full);
+      padding: 0.18rem 0.65rem;
+      font-size: 0.74rem;
+      font-weight: 800;
+      line-height: 1.4;
+      white-space: nowrap;
+    }
+
+    .badge-ch1 { background: var(--ch1-bg); color: var(--ch1-ink); }
+    .badge-ch2 { background: var(--ch2-bg); color: var(--ch2-ink); }
+    .badge-ch3 { background: var(--ch3-bg); color: var(--ch3-ink); }
+    .badge-ch4 { background: var(--ch4-bg); color: var(--ch4-ink); }
+    .badge-neutral { background: var(--surface-container); color: var(--on-surface-variant); }
+    .badge-grape { background: var(--secondary-container); color: var(--secondary); }
+    .badge-positive { background: var(--positive-container); color: var(--positive); }
+
+    /* Section 1: Chapter Roadmap Grid (Top Priority) */
+    .chapters-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .chapter-card {
+      background: var(--surface-container-low);
+      border: 1.5px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-card);
+      padding: 1.1rem 1.2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.75rem;
+      transition: transform 0.22s var(--ease-bounce), box-shadow 0.22s var(--ease-out);
+    }
+
+    .chapter-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-card-hover);
+    }
+
+    .ch-card-1 { border-top: 5px solid var(--ch1); }
+    .ch-card-2 { border-top: 5px solid var(--ch2); }
+    .ch-card-3 { border-top: 5px solid var(--ch3); }
+    .ch-card-4 { border-top: 5px solid var(--ch4); }
+
+    .fill-ch1 { background: var(--ch1); }
+    .fill-ch2 { background: var(--ch2); }
+    .fill-ch3 { background: var(--ch3); }
+    .fill-ch4 { background: var(--ch4); }
+
+    .chapter-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .chapter-title {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: 1.12rem;
+      line-height: 1.3;
+      margin: 0.2rem 0 0;
+    }
+
+    .chapter-summary {
+      margin: 0.35rem 0 0;
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+      line-height: 1.5;
+    }
+
+    .chapter-progress-row {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      margin-top: 0.55rem;
+    }
+
+    .chapter-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      padding-top: 0.15rem;
+    }
+
+    .ch-action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      min-height: 40px;
+      padding: 0.35rem 0.78rem;
+      border-radius: var(--rounded-full);
+      border: 1.5px solid var(--outline-variant);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.18s var(--ease-bounce), background-color 0.15s, border-color 0.15s;
+    }
+
+    .ch-action-btn:hover {
+      transform: scale(1.03);
+      background: var(--surface-container-low);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .ch-action-primary {
+      border-color: transparent;
+      color: #ffffff;
+    }
+    .ch-card-1 .ch-action-primary { background: var(--ch1); }
+    .ch-card-2 .ch-action-primary { background: var(--ch2); }
+    .ch-card-3 .ch-action-primary { background: var(--ch3); }
+    .ch-card-4 .ch-action-primary { background: var(--ch4); }
+    .ch-action-primary:hover {
+      color: #ffffff;
+      filter: brightness(1.06);
+      border-color: transparent;
+    }
+
+    /* Section 2: Content Hub with Tabs */
+    .hub-panel {
+      background: var(--surface-container-low);
+      border: 1.5px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-grape);
+      padding: 1.2rem 1.35rem;
+      display: grid;
+      gap: 1rem;
+    }
+
+    .hub-tablist {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      border-bottom: 1.5px solid var(--outline-variant);
+      padding-bottom: 0.85rem;
+    }
+
+    .hub-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      min-height: 44px;
+      padding: 0.45rem 1rem;
+      border-radius: var(--rounded-full);
+      border: 1.5px solid var(--outline-variant);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: transform 0.2s var(--ease-bounce), background-color 0.15s, color 0.15s, border-color 0.15s;
+    }
+
+    .hub-tab:hover {
+      transform: scale(1.03);
+      border-color: var(--primary);
+    }
+
+    .hub-tab[aria-selected="true"] {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+      box-shadow: 0 4px 12px rgb(194 32 127 / 0.26);
+    }
+
+    .hub-tab-count {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.1rem 0.48rem;
+      border-radius: var(--rounded-full);
+      background: rgb(255 255 255 / 0.72);
+      color: var(--on-surface);
+    }
+
+    .hub-tab[aria-selected="true"] .hub-tab-count {
+      background: rgb(255 255 255 / 0.24);
+      color: #ffffff;
+    }
+
+    .hub-subbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .hub-desc {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--on-surface-variant);
+    }
+
+    .subfilter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .chip-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.3rem;
+      min-height: 38px;
+      padding: 0.28rem 0.82rem;
+      border-radius: var(--rounded-full);
+      border: 1.5px solid var(--outline-variant);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: transform 0.18s var(--ease-bounce), background-color 0.15s, color 0.15s;
+    }
+
+    .chip-btn:hover { transform: scale(1.03); }
+
+    .chip-btn.is-active {
+      background: var(--secondary);
+      border-color: var(--secondary);
+      color: var(--on-secondary);
+    }
+
+    .chip-btn.is-active-ch1 { background: var(--ch1); border-color: var(--ch1); color: #ffffff; }
+    .chip-btn.is-active-ch2 { background: var(--ch2); border-color: var(--ch2); color: #ffffff; }
+    .chip-btn.is-active-ch3 { background: var(--ch3); border-color: var(--ch3); color: #ffffff; }
+    .chip-btn.is-active-ch4 { background: var(--ch4); border-color: var(--ch4); color: #ffffff; }
+
+    /* Compact 2-column Resource List */
+    .resource-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.65rem;
+    }
+
+    .resource-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      background: var(--surface-container);
+      border: 1.5px solid transparent;
+      border-radius: var(--rounded-sm);
+      padding: 0.72rem 0.9rem;
+      transition: transform 0.18s var(--ease-bounce), background-color 0.15s, border-color 0.15s;
+    }
+
+    .resource-row:hover {
+      background: var(--surface-container-low);
+      border-color: var(--outline-variant);
+      transform: translateY(-2px);
+    }
+
+    .resource-info {
+      min-width: 0;
+      display: grid;
+      gap: 0.18rem;
+    }
+
+    .resource-title-line {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .resource-title {
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .resource-detail {
+      margin: 0;
+      font-size: 0.79rem;
+      color: var(--on-surface-variant);
+      line-height: 1.4;
+    }
+
+    .open-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      min-height: 36px;
+      padding: 0.25rem 0.75rem;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      border: 1.5px solid var(--outline-variant);
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.78rem;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: transform 0.18s var(--ease-bounce), background-color 0.15s, color 0.15s, border-color 0.15s;
+    }
+
+    .open-pill:hover {
+      transform: scale(1.04);
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .pending-pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 34px;
+      padding: 0.2rem 0.65rem;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-high);
+      color: var(--on-surface-variant);
+      font-weight: 700;
+      font-size: 0.75rem;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Section 3: Collapsible Unit Checklist */
+    .toc-shell {
+      background: var(--surface-container-low);
+      border: 1.5px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    .toc-accordion-head {
+      width: 100%;
+      border: none;
+      background: var(--surface-container-low);
+      padding: 1.1rem 1.35rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      cursor: pointer;
+      text-align: left;
+      transition: background-color 0.15s;
+    }
+
+    .toc-accordion-head:hover {
+      background: var(--surface-container);
+    }
+
+    .toc-head-left {
+      display: grid;
+      gap: 0.15rem;
+    }
+
+    .toc-head-right {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-shrink: 0;
+    }
+
+    .toc-toggle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      min-height: 40px;
+      padding: 0.35rem 0.9rem;
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 800;
+      font-size: 0.84rem;
+    }
+
+    .toc-body {
+      border-top: 1.5px solid var(--outline-variant);
+      padding: 1.15rem 1.35rem 1.35rem;
+      display: grid;
+      gap: 1rem;
+    }
+
+    .toc-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: 0.85rem 1rem;
+    }
+
+    .toc-filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .toc-search-inline {
+      min-height: 40px;
+      padding: 0.35rem 0.9rem;
+      border-radius: var(--rounded-full);
+      border: 1.5px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      font-size: 0.86rem;
+      min-width: 220px;
+      flex: 1 1 220px;
+      max-width: 340px;
+    }
+
+    .toc-search-inline:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgb(194 32 127 / 0.16);
+    }
+
+    .toc-meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    .reset-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      min-height: 36px;
+      padding: 0.25rem 0.75rem;
+      border-radius: var(--rounded-full);
+      border: 1.5px solid var(--outline-variant);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .reset-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Compact Checklist Rows */
+    .unit-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.55rem;
+    }
+
+    .unit-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      background: var(--surface-container);
+      border: 1.5px solid transparent;
+      border-radius: var(--rounded-sm);
+      padding: 0.55rem 0.75rem;
+      transition: background-color 0.15s, border-color 0.15s;
+    }
+
+    .unit-row.is-done {
+      background: #f0fdf4;
+      border-color: #bbf7d0;
+    }
+
+    .unit-check-trigger {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex: 1 1 auto;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      padding: 0.2rem 0;
+      min-height: 40px;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .check-circle {
+      width: 24px;
+      height: 24px;
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline);
+      background: var(--surface-container-low);
+      color: transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+    }
+
+    .unit-row.is-done .check-circle {
+      background: var(--positive);
+      border-color: var(--positive);
+      color: #ffffff;
+    }
+
+    .unit-text-wrap {
+      min-width: 0;
+      display: grid;
+      gap: 0.1rem;
+    }
+
+    .unit-badges {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      flex-wrap: wrap;
+    }
+
+    .unit-label {
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--on-surface);
+      line-height: 1.3;
+    }
+
+    .unit-row.is-done .unit-label {
+      color: #166534;
+    }
+
+    .unit-slide-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.2rem;
+      min-height: 34px;
+      padding: 0.2rem 0.65rem;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      border: 1.5px solid var(--outline-variant);
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      font-size: 0.74rem;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+    }
+
+    .unit-slide-link:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 2rem 1rem;
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      display: grid;
+      gap: 0.6rem;
+      justify-items: center;
+    }
+
+    /* Footer */
+    .portal-footer {
+      background: var(--surface-container-low);
+      border: 1.5px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-card);
+      padding: 1.15rem 1.4rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+    }
+
+    .footer-note {
+      margin: 0.25rem 0 0;
+      font-size: 0.8rem;
+      color: var(--on-surface-variant);
+      max-width: 68ch;
+    }
+
+    /* Floating Back to Top */
+    .back-to-top {
+      position: fixed;
+      right: 1.25rem;
+      bottom: 1.25rem;
+      z-index: 950;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      min-height: 44px;
+      padding: 0.45rem 0.95rem;
+      border-radius: var(--rounded-full);
+      border: 1.5px solid var(--primary);
+      background: var(--surface-container-low);
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 0.82rem;
+      box-shadow: var(--shadow-card-hover);
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity 0.2s, transform 0.2s var(--ease-bounce);
+    }
+
+    .back-to-top.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .back-to-top:hover {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    /* Responsive */
+    @media (max-width: 860px) {
+      .hero-strip {
+        grid-template-columns: 1fr;
+      }
+      .chapters-grid,
+      .resource-list,
+      .unit-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .topbar {
+        padding: 0.55rem 0.9rem;
+      }
+      .page-container {
+        padding: 0.9rem 0.9rem 3rem;
+        gap: 1.35rem;
+      }
+      .hero-strip,
+      .hub-panel,
+      .toc-body,
+      .toc-accordion-head {
+        padding-left: 1rem;
+        padding-right: 1rem;
+      }
+      .toc-accordion-head {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .nav-pill span {
+        font-size: 0.78rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Topbar -->
+  <header class="topbar-wrap">
+    <nav class="topbar" aria-label="メインナビゲーション">
+      <a class="brand-group" href="#top">
+        <span class="brand-mark" aria-hidden="true">
+          <i data-lucide="sparkles" width="18" height="18"></i>
+        </span>
+        <div>
+          <p class="brand-title">情報Ⅰ 学習ポータル</p>
+          <span class="brand-sub">高校情報科・全4章ナビ</span>
+        </div>
+      </a>
+
+      <div class="topbar-nav">
+        <a class="nav-pill" href="#chapters">
+          <i data-lucide="book-open" aria-hidden="true" width="15" height="15"></i>
+          <span>章マップ</span>
+        </a>
+        <a class="nav-pill" href="#content-hub">
+          <i data-lucide="layout-grid" aria-hidden="true" width="15" height="15"></i>
+          <span>教材・アプリ</span>
+        </a>
+        <button type="button" class="nav-pill" id="nav-toc-btn">
+          <i data-lucide="check-square" aria-hidden="true" width="15" height="15"></i>
+          <span>単元チェック</span>
+        </button>
+        <span class="nav-progress-pill" id="nav-progress-pill" aria-label="全体の学習進捗">0 / 64 (0%)</span>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top" class="page-container">
+    <!-- Compact Hero Strip -->
+    <section class="hero-strip" aria-labelledby="hero-heading">
+      <div>
+        <span class="hero-kicker">
+          <i data-lucide="compass" aria-hidden="true" width="13" height="13"></i>
+          新編 情報Ⅰ・学習スタートハブ
+        </span>
+        <h1 id="hero-heading" class="hero-title">情報Ⅰの学びを、<em>もっと楽しく</em></h1>
+        <p class="hero-sub">全4章の解説スライド・確認クイズ（165問）・体験アプリ（11種）・定期考査解説へ最短アクセス。</p>
+      </div>
+
+      <div class="hero-tools">
+        <form class="quick-search-form" id="hero-search-form" role="search">
+          <i data-lucide="search" aria-hidden="true" width="16" height="16" style="color: var(--on-surface-variant); flex-shrink: 0;"></i>
+          <input
+            id="hero-search-input"
+            class="quick-search-input"
+            type="search"
+            aria-label="単元名・キーワードで検索"
+            placeholder="キーワード検索（例：著作権、2進法、IPアドレス）"
+          >
+          <button type="submit" class="quick-search-btn">検索</button>
+        </form>
+
+        <div class="hero-meta-row">
+          <div class="mini-progress-wrap">
+            <span class="mini-progress-label" id="hero-progress-label">進捗 0 / 64</span>
+            <div class="progress-track" aria-hidden="true">
+              <div class="progress-fill" id="hero-progress-bar"></div>
+            </div>
+          </div>
+          <a id="resume-chip" class="resume-chip" href="./slides/chapter-1/lesson-1-3.html" hidden>
+            <i data-lucide="history" aria-hidden="true" width="14" height="14"></i>
+            <span id="resume-chip-text">前回の続き</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1 (Top Priority): Chapter Roadmap -->
+    <section id="chapters" aria-labelledby="chapters-heading">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">CHAPTER ROADMAP</span>
+          <h2 id="chapters-heading" class="section-title">章別カリキュラムマップ</h2>
+          <p class="section-sub">今学んでいる章から、スライド一覧・確認クイズ・補足資料・単元チェックへすぐ移動できます。</p>
+        </div>
+      </div>
+      <div class="chapters-grid" id="chapters-grid"></div>
+    </section>
+
+    <!-- Section 2: Purpose-Based Content Hub (Tabbed & Compact) -->
+    <section id="content-hub" aria-labelledby="hub-heading">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">CONTENT HUB</span>
+          <h2 id="hub-heading" class="section-title">目的別コンテンツ一覧</h2>
+          <p class="section-sub">タブで切り替えて、必要なスライド・確認クイズ・体験アプリ・考査解説を一覧表示します。</p>
+        </div>
+      </div>
+
+      <div class="hub-panel">
+        <div class="hub-tablist" role="tablist" aria-label="教材カテゴリ切り替え" id="hub-tablist">
+          <button type="button" role="tab" id="tab-slides" class="hub-tab" data-hub="slides" aria-selected="true" aria-controls="hub-tabpanel">
+            <i data-lucide="presentation" aria-hidden="true" width="16" height="16"></i>
+            <span>解説スライド</span>
+            <span class="hub-tab-count">25</span>
+          </button>
+          <button type="button" role="tab" id="tab-quiz" class="hub-tab" data-hub="quiz" aria-selected="false" aria-controls="hub-tabpanel">
+            <i data-lucide="help-circle" aria-hidden="true" width="16" height="16"></i>
+            <span>確認クイズ</span>
+            <span class="hub-tab-count">165問</span>
+          </button>
+          <button type="button" role="tab" id="tab-cases" class="hub-tab" data-hub="cases" aria-selected="false" aria-controls="hub-tabpanel">
+            <i data-lucide="gamepad-2" aria-hidden="true" width="16" height="16"></i>
+            <span>体験アプリ</span>
+            <span class="hub-tab-count">11種</span>
+          </button>
+          <button type="button" role="tab" id="tab-exams" class="hub-tab" data-hub="exams" aria-selected="false" aria-controls="hub-tabpanel">
+            <i data-lucide="file-check-2" aria-hidden="true" width="16" height="16"></i>
+            <span>定期考査解説</span>
+            <span class="hub-tab-count">3回</span>
+          </button>
+        </div>
+
+        <div id="hub-tabpanel" role="tabpanel" aria-labelledby="tab-slides">
+          <div class="hub-subbar">
+            <p class="hub-desc" id="hub-desc"></p>
+            <div class="subfilter-row" id="slide-chapter-filters" role="group" aria-label="スライドの章絞り込み"></div>
+          </div>
+          <div class="resource-list" id="hub-resource-list" style="margin-top: 0.85rem;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Collapsible Unit Checklist -->
+    <section id="toc-explorer" aria-labelledby="explorer-heading">
+      <div class="toc-shell">
+        <button
+          type="button"
+          class="toc-accordion-head"
+          id="toc-accordion-btn"
+          aria-expanded="false"
+          aria-controls="toc-body"
+        >
+          <div class="toc-head-left">
+            <span class="section-kicker">TEXTBOOK CHECKLIST</span>
+            <h2 id="explorer-heading" class="section-title">全単元・理解度チェック（基本40単元＋その他24項目）</h2>
+            <p class="section-sub">復習が終わった単元にチェックを入れて進捗を記録できます。各単元から対応スライドも直接開けます。</p>
+          </div>
+          <div class="toc-head-right">
+            <span class="badge badge-positive" id="toc-head-done-badge">完了 0 / 64</span>
+            <span class="toc-toggle-pill" id="toc-toggle-label">
+              <span>一覧を開く</span>
+              <i data-lucide="chevron-down" aria-hidden="true" width="16" height="16"></i>
+            </span>
+          </div>
+        </button>
+
+        <div class="toc-body" id="toc-body" hidden>
+          <div class="toc-controls">
+            <div class="toc-filter-group" role="group" aria-label="章で絞り込み" id="toc-chapter-filters">
+              <button type="button" class="chip-btn" data-toc-ch="1">1章</button>
+              <button type="button" class="chip-btn" data-toc-ch="2">2章</button>
+              <button type="button" class="chip-btn" data-toc-ch="3">3章</button>
+              <button type="button" class="chip-btn" data-toc-ch="4">4章</button>
+              <button type="button" class="chip-btn" data-toc-ch="all">すべて(64)</button>
+            </div>
+
+            <div class="toc-filter-group" role="group" aria-label="種別で絞り込み" id="toc-type-filters">
+              <button type="button" class="chip-btn" data-toc-type="all">全種別</button>
+              <button type="button" class="chip-btn" data-toc-type="core">基本単元</button>
+              <button type="button" class="chip-btn" data-toc-type="extra">その他</button>
+              <button type="button" class="chip-btn" data-toc-type="unchecked">未チェック</button>
+            </div>
+
+            <input
+              id="toc-search-input"
+              class="toc-search-inline"
+              type="search"
+              aria-label="単元リストをキーワードで絞り込み"
+              placeholder="単元名で絞り込み..."
+            >
+          </div>
+
+          <div class="toc-meta-bar">
+            <span id="explorer-result-count">表示中: 16 / 64 項目</span>
+            <button type="button" class="reset-btn" id="reset-progress-btn">
+              <i data-lucide="rotate-ccw" aria-hidden="true" width="14" height="14"></i>
+              <span>チェックをリセット</span>
+            </button>
+          </div>
+
+          <div class="unit-list" id="toc-unit-list"></div>
+
+          <div class="empty-state" id="toc-empty-state" hidden>
+            <p style="margin: 0; font-weight: 800;">条件に一致する単元が見つかりませんでした</p>
+            <p style="margin: 0; font-size: 0.85rem; color: var(--on-surface-variant);">検索語を変えるか、絞り込みをリセットしてみてください。</p>
+            <button type="button" class="quick-search-btn" id="clear-filters-btn">絞り込みをリセット</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="portal-footer">
+      <div>
+        <p class="brand-title">情報Ⅰ 学習ポータル</p>
+        <p class="footer-note">
+          出典：高等学校『新編 情報Ⅰ』全4章（1章 情報で問題を解決する／2章 情報を伝える／3章 コンピュータを活用する／4章 データを活用する）。チェック記録はブラウザ内に自動保存されます。
+        </p>
+      </div>
+      <a class="nav-pill" href="#top">
+        <i data-lucide="arrow-up" aria-hidden="true" width="15" height="15"></i>
+        <span>先頭へ戻る</span>
+      </a>
+    </footer>
+  </main>
+
+  <button type="button" class="back-to-top" id="back-to-top-btn" aria-label="ページの先頭へ戻る">
+    <i data-lucide="arrow-up" aria-hidden="true" width="16" height="16"></i>
+    <span>先頭へ</span>
+  </button>
+
+  <script>
+    const CHAPTERS = [
+      {
+        id: '1',
+        code: 'CHAPTER 01',
+        title: '1章 情報で問題を解決する',
+        summary: '情報とメディア、問題解決・発想法、情報モラル、知的財産権、AI時代のリテラシー。',
+        slideCount: 4,
+        quizHref: './quizzes/quiz-chapter1.html',
+        extraHref: './slides/chapter-1/lesson-other1.html',
+        examHref: './exams/term1-final.html'
+      },
+      {
+        id: '2',
+        code: 'CHAPTER 02',
+        title: '2章 情報を伝える',
+        summary: 'コミュニケーションの変化、数値・文字・音・画像・色のデジタル表現、情報デザイン。',
+        slideCount: 4,
+        quizHref: './quizzes/quiz-chapter2.html',
+        extraHref: './slides/chapter-2/lesson-other2.html',
+        examHref: './exams/term1-final.html'
+      },
+      {
+        id: '3',
+        code: 'CHAPTER 03',
+        title: '3章 コンピュータを活用する',
+        summary: 'コンピュータとソフトウェア、演算、アルゴリズム、プログラム構造、モデル化とシミュレーション。',
+        slideCount: 11,
+        quizHref: './quizzes/quiz-chapter3.html',
+        extraHref: './slides/chapter-3/lesson-other3.html',
+        examHref: './exams/term2-final.html'
+      },
+      {
+        id: '4',
+        code: 'CHAPTER 04',
+        title: '4章 データを活用する',
+        summary: 'ネットワークとインターネット、情報セキュリティ、データベース、データ分析と相関。',
+        slideCount: 6,
+        quizHref: './quizzes/quiz-chapter4.html',
+        extraHref: './slides/chapter-4/lesson-other4.html',
+        examHref: './exams/term2-final.html'
+      }
+    ];
+
+    const TOC_ITEMS = [
+      // 1章 基本 (10)
+      { id: 'ch1-01', chapter: '1', type: 'core', num: 1, title: '情報とメディアの特性', href: './slides/chapter-1/lesson-1-3.html' },
+      { id: 'ch1-02', chapter: '1', type: 'core', num: 2, title: '問題解決の流れ', href: './slides/chapter-1/lesson-1-3.html' },
+      { id: 'ch1-03', chapter: '1', type: 'core', num: 3, title: '発想法', href: './slides/chapter-1/lesson-1-3.html' },
+      { id: 'ch1-04', chapter: '1', type: 'core', num: 4, title: '情報モラル', href: './slides/chapter-1/lesson-4-7.html' },
+      { id: 'ch1-05', chapter: '1', type: 'core', num: 5, title: '個人情報の流出', href: './slides/chapter-1/lesson-4-7.html' },
+      { id: 'ch1-06', chapter: '1', type: 'core', num: 6, title: '傷つかない傷つけないために', href: './slides/chapter-1/lesson-4-7.html' },
+      { id: 'ch1-07', chapter: '1', type: 'core', num: 7, title: '知的財産権', href: './slides/chapter-1/lesson-4-7.html' },
+      { id: 'ch1-08', chapter: '1', type: 'core', num: 8, title: '情報技術の発展', href: './slides/chapter-1/lesson-8-10.html' },
+      { id: 'ch1-09', chapter: '1', type: 'core', num: 9, title: '情報化と私たちの生活の変化', href: './slides/chapter-1/lesson-8-10.html' },
+      { id: 'ch1-10', chapter: '1', type: 'core', num: 10, title: 'よりよい情報社会へ', href: './slides/chapter-1/lesson-8-10.html' },
+      // 1章 その他 (6)
+      { id: 'ch1-ex1', chapter: '1', type: 'extra', num: 1, title: '著作権の例外規定', href: './slides/chapter-1/lesson-other1.html' },
+      { id: 'ch1-ex2', chapter: '1', type: 'extra', num: 2, title: '引用のルール', href: './slides/chapter-1/lesson-other1.html' },
+      { id: 'ch1-ex3', chapter: '1', type: 'extra', num: 3, title: 'クリエイティブ・コモンズ', href: './slides/chapter-1/lesson-other1.html' },
+      { id: 'ch1-ex4', chapter: '1', type: 'extra', num: 4, title: 'インターネットと選挙', href: './slides/chapter-1/lesson-other1.html' },
+      { id: 'ch1-ex5', chapter: '1', type: 'extra', num: 5, title: '情報セキュリティポリシー', href: './slides/chapter-1/lesson-other1.html' },
+      { id: 'ch1-ex6', chapter: '1', type: 'extra', num: 6, title: 'ディープラーニング（深層学習）', href: './slides/chapter-1/lesson-other1.html' },
+
+      // 2章 基本 (10)
+      { id: 'ch2-01', chapter: '2', type: 'core', num: 1, title: 'コミュニケーション手段の変化', href: './slides/chapter-2/lesson-11-13.html' },
+      { id: 'ch2-02', chapter: '2', type: 'core', num: 2, title: 'ネットコミュニケーションの特徴', href: './slides/chapter-2/lesson-11-13.html' },
+      { id: 'ch2-03', chapter: '2', type: 'core', num: 3, title: 'デジタルの世界へ', href: './slides/chapter-2/lesson-11-13.html' },
+      { id: 'ch2-04', chapter: '2', type: 'core', num: 4, title: '数値と文字のデジタル表現', href: './slides/chapter-2/lesson-14-17.html' },
+      { id: 'ch2-05', chapter: '2', type: 'core', num: 5, title: '音と画像のデジタル表現', href: './slides/chapter-2/lesson-14-17.html' },
+      { id: 'ch2-06', chapter: '2', type: 'core', num: 6, title: '色と画像のデジタル表現', href: './slides/chapter-2/lesson-14-17.html' },
+      { id: 'ch2-07', chapter: '2', type: 'core', num: 7, title: '目的に応じたデジタル化', href: './slides/chapter-2/lesson-14-17.html' },
+      { id: 'ch2-08', chapter: '2', type: 'core', num: 8, title: '情報デザイン', href: './slides/chapter-2/lesson-18-20.html' },
+      { id: 'ch2-09', chapter: '2', type: 'core', num: 9, title: 'ユニバーサルデザイン', href: './slides/chapter-2/lesson-18-20.html' },
+      { id: 'ch2-10', chapter: '2', type: 'core', num: 10, title: '情報デザインの流れ', href: './slides/chapter-2/lesson-18-20.html' },
+      // 2章 その他 (7)
+      { id: 'ch2-ex1', chapter: '2', type: 'extra', num: 1, title: 'アラブの春', href: './slides/chapter-2/lesson-other2.html' },
+      { id: 'ch2-ex2', chapter: '2', type: 'extra', num: 2, title: 'クラウドファンディング', href: './slides/chapter-2/lesson-other2.html' },
+      { id: 'ch2-ex3', chapter: '2', type: 'extra', num: 3, title: '集団による情報の創造', href: './slides/chapter-2/lesson-other2.html' },
+      { id: 'ch2-ex4', chapter: '2', type: 'extra', num: 4, title: 'QRコード', href: './slides/chapter-2/lesson-other2.html' },
+      { id: 'ch2-ex5', chapter: '2', type: 'extra', num: 5, title: 'データの計算', href: './slides/chapter-2/lesson-other2.html' },
+      { id: 'ch2-ex6', chapter: '2', type: 'extra', num: 6, title: '文字コードの世界をつなぐ', href: './slides/chapter-2/lesson-other2.html' },
+      { id: 'ch2-ex7', chapter: '2', type: 'extra', num: 7, title: 'ペルソナ手法', href: './slides/chapter-2/lesson-other2.html' },
+
+      // 3章 基本 (10)
+      { id: 'ch3-01', chapter: '3', type: 'core', num: 1, title: 'コンピュータとは何か', href: './slides/chapter-3/lesson-21.html' },
+      { id: 'ch3-02', chapter: '3', type: 'core', num: 2, title: 'ソフトウェアの仕組み', href: './slides/chapter-3/lesson-22.html' },
+      { id: 'ch3-03', chapter: '3', type: 'core', num: 3, title: '演算の仕組みとコンピュータの限界', href: './slides/chapter-3/lesson-23.html' },
+      { id: 'ch3-04', chapter: '3', type: 'core', num: 4, title: 'アルゴリズムの表現', href: './slides/chapter-3/lesson-24.html' },
+      { id: 'ch3-05', chapter: '3', type: 'core', num: 5, title: 'プログラムの基本構造1', href: './slides/chapter-3/lesson-25.html' },
+      { id: 'ch3-06', chapter: '3', type: 'core', num: 6, title: 'プログラムの基本構造2', href: './slides/chapter-3/lesson-26.html' },
+      { id: 'ch3-07', chapter: '3', type: 'core', num: 7, title: 'プログラミングの工夫', href: './slides/chapter-3/lesson-27.html' },
+      { id: 'ch3-08', chapter: '3', type: 'core', num: 8, title: '発展的なプログラム', href: './slides/chapter-3/lesson-28.html' },
+      { id: 'ch3-09', chapter: '3', type: 'core', num: 9, title: 'モデル化とシミュレーション', href: './slides/chapter-3/lesson-29.html' },
+      { id: 'ch3-10', chapter: '3', type: 'core', num: 10, title: 'シミュレーションの活用', href: './slides/chapter-3/lesson-30.html' },
+      // 3章 その他 (5)
+      { id: 'ch3-ex1', chapter: '3', type: 'extra', num: 1, title: 'CPUとメモリ', href: './slides/chapter-3/lesson-other3.html' },
+      { id: 'ch3-ex2', chapter: '3', type: 'extra', num: 2, title: 'CPUの処理能力', href: './slides/chapter-3/lesson-other3.html' },
+      { id: 'ch3-ex3', chapter: '3', type: 'extra', num: 3, title: '2進法の足し算回路', href: './slides/chapter-3/lesson-other3.html' },
+      { id: 'ch3-ex4', chapter: '3', type: 'extra', num: 4, title: 'チューリングテスト', href: './slides/chapter-3/lesson-other3.html' },
+      { id: 'ch3-ex5', chapter: '3', type: 'extra', num: 5, title: '完全自動運転を目指して', href: './slides/chapter-3/lesson-other3.html' },
+
+      // 4章 基本 (10)
+      { id: 'ch4-01', chapter: '4', type: 'core', num: 1, title: 'ネットワークとインターネット', href: './slides/chapter-4/lesson-31-32.html' },
+      { id: 'ch4-02', chapter: '4', type: 'core', num: 2, title: 'インターネットの仕組み', href: './slides/chapter-4/lesson-31-32.html' },
+      { id: 'ch4-03', chapter: '4', type: 'core', num: 3, title: 'サーバとクライアント', href: './slides/chapter-4/lesson-33-34.html' },
+      { id: 'ch4-04', chapter: '4', type: 'core', num: 4, title: 'インターネット上のサービス', href: './slides/chapter-4/lesson-33-34.html' },
+      { id: 'ch4-05', chapter: '4', type: 'core', num: 5, title: '情報セキュリティ', href: './slides/chapter-4/lesson-35.html' },
+      { id: 'ch4-06', chapter: '4', type: 'core', num: 6, title: 'データの活用とデータベース', href: './slides/chapter-4/lesson-36-37.html' },
+      { id: 'ch4-07', chapter: '4', type: 'core', num: 7, title: 'さまざまなデータモデル', href: './slides/chapter-4/lesson-36-37.html' },
+      { id: 'ch4-08', chapter: '4', type: 'core', num: 8, title: 'データの形式', href: './slides/chapter-4/lesson-38-40.html' },
+      { id: 'ch4-09', chapter: '4', type: 'core', num: 9, title: 'データ分析の流れ', href: './slides/chapter-4/lesson-38-40.html' },
+      { id: 'ch4-10', chapter: '4', type: 'core', num: 10, title: '2つの事柄の関係', href: './slides/chapter-4/lesson-38-40.html' },
+      // 4章 その他 (6)
+      { id: 'ch4-ex1', chapter: '4', type: 'extra', num: 1, title: 'IPアドレスの種類', href: './slides/chapter-4/lesson-other4.html' },
+      { id: 'ch4-ex2', chapter: '4', type: 'extra', num: 2, title: 'ルートDNSサーバ', href: './slides/chapter-4/lesson-other4.html' },
+      { id: 'ch4-ex3', chapter: '4', type: 'extra', num: 3, title: '多要素認証', href: './slides/chapter-4/lesson-other4.html' },
+      { id: 'ch4-ex4', chapter: '4', type: 'extra', num: 4, title: 'IoTでつながる世界', href: './slides/chapter-4/lesson-other4.html' },
+      { id: 'ch4-ex5', chapter: '4', type: 'extra', num: 5, title: 'フェイルセーフとフールプルーフ', href: './slides/chapter-4/lesson-other4.html' },
+      { id: 'ch4-ex6', chapter: '4', type: 'extra', num: 6, title: '予約システム', href: './slides/chapter-4/lesson-other4.html' }
+    ];
+
+    const HUB_DATA = {
+      slides: {
+        desc: '章を選んで授業スライドを開けます（全4章・25資料公開中）。',
+        slots: [
+          { ch: '1', label: '1〜3. 情報と問題解決のステップ', detail: '情報社会と問題解決の基本', href: './slides/chapter-1/lesson-1-3.html' },
+          { ch: '1', label: '4〜7. 情報モラル・個人情報と権利', detail: '個人情報、著作権、肖像権など', href: './slides/chapter-1/lesson-4-7.html' },
+          { ch: '1', label: '8〜10. 情報技術の発展と未来の社会', detail: '情報技術の発展と社会のこれから', href: './slides/chapter-1/lesson-8-10.html' },
+          { ch: '1', label: '1章 補足資料｜重要資料1〜6', detail: '情報社会を生き抜く6つのルールと技術', href: './slides/chapter-1/lesson-other1.html' },
+          { ch: '2', label: '11〜13. コミュニケーションとデジタルの基本', detail: 'コミュニケーションの変化とデジタル表現', href: './slides/chapter-2/lesson-11-13.html' },
+          { ch: '2', label: '14〜17. データのデジタル表現と計算', detail: '数値・文字・音・画像と目的別のデジタル化', href: './slides/chapter-2/lesson-14-17.html' },
+          { ch: '2', label: '18〜20. 情報デザインと問題解決', detail: '情報デザイン、ユニバーサルデザイン、問題解決の流れ', href: './slides/chapter-2/lesson-18-20.html' },
+          { ch: '2', label: '2章 補足資料｜重要資料1〜7', detail: 'SNS、QRコード、文字コード、ペルソナなど', href: './slides/chapter-2/lesson-other2.html' },
+          { ch: '3', label: '21. コンピュータとは何か', detail: 'コンピュータの基本的な仕組み', href: './slides/chapter-3/lesson-21.html' },
+          { ch: '3', label: '22. ソフトウェアの仕組み', detail: 'ソフトウェアが動く仕組み', href: './slides/chapter-3/lesson-22.html' },
+          { ch: '3', label: '23. 演算の仕組みとコンピュータの限界', detail: '演算の仕組みとコンピュータの限界', href: './slides/chapter-3/lesson-23.html' },
+          { ch: '3', label: '24. アルゴリズムの表現', detail: '手順を図や言葉で見える化する方法', href: './slides/chapter-3/lesson-24.html' },
+          { ch: '3', label: '25. プログラムの基本構造1', detail: '順次・分岐・反復の基本構造', href: './slides/chapter-3/lesson-25.html' },
+          { ch: '3', label: '26. プログラムの基本構造2', detail: '条件分岐と繰り返しの処理', href: './slides/chapter-3/lesson-26.html' },
+          { ch: '3', label: '27. プログラミングの工夫', detail: '組み合わせとまとまりを活用した工夫', href: './slides/chapter-3/lesson-27.html' },
+          { ch: '3', label: '28. 発展的なプログラム', detail: '発展的なプログラムの考え方', href: './slides/chapter-3/lesson-28.html' },
+          { ch: '3', label: '29. モデル化とシミュレーション', detail: 'モデルを使って未来をシミュレーション', href: './slides/chapter-3/lesson-29.html' },
+          { ch: '3', label: '30. シミュレーションの活用', detail: 'コンピュータを活用したシミュレーション', href: './slides/chapter-3/lesson-30.html' },
+          { ch: '3', label: '3章 補足資料｜重要資料1〜5', detail: 'コンピュータの仕組みから未来のAIまで', href: './slides/chapter-3/lesson-other3.html' },
+          { ch: '4', label: '31〜32. ネットワークの基礎と通信の仕組み', detail: 'LAN/WAN・ネットワーク機器・パケット交換・TCP/IP', href: './slides/chapter-4/lesson-31-32.html' },
+          { ch: '4', label: '33〜34. インターネットの仕組みとサービス', detail: 'クライアントサーバ・DNS・HTTPS・メール・クラウド', href: './slides/chapter-4/lesson-33-34.html' },
+          { ch: '4', label: '35. 情報セキュリティ', detail: 'CIA・暗号化・ディジタル署名・多要素認証・マルウェア対策', href: './slides/chapter-4/lesson-35.html' },
+          { ch: '4', label: '36〜37. データベースとデータの活用', detail: 'RDB・主キーと外部キー・正規化・排他制御', href: './slides/chapter-4/lesson-36-37.html' },
+          { ch: '4', label: '38〜40. データの形式・分析の流れ・2つの事柄の関係', detail: 'JSON/CSV・オープンデータ・散布図・相関係数・疑似相関', href: './slides/chapter-4/lesson-38-40.html' },
+          { ch: '4', label: '4章 補足資料｜重要資料1〜6', detail: 'IPアドレス・ルートDNS・多要素認証・IoT・安全設計・予約システム', href: './slides/chapter-4/lesson-other4.html' }
+        ]
+      },
+      quiz: {
+        desc: '授業後や考査前の定着チェック用クイズです（クイック10問・単元別・全問マラソン・苦手復習対応）。',
+        slots: [
+          { ch: '1', label: '1章 確認クイズ（全40問）', detail: '情報モラル・著作権・問題解決・重要資料の定着チェック', href: './quizzes/quiz-chapter1.html' },
+          { ch: '2', label: '2章 確認クイズ（全40問）', detail: '2進法・文字コード・音と画像・情報デザイン問題', href: './quizzes/quiz-chapter2.html' },
+          { ch: '3', label: '3章 確認クイズ（全40問）', detail: '2の補数・論理回路・アルゴリズム・シミュレーション演習', href: './quizzes/quiz-chapter3.html' },
+          { ch: '4', label: '4章 確認クイズ（全45問）', detail: 'IP・DNS・暗号化・DBモデル・相関分析の確認テスト', href: './quizzes/quiz-chapter4.html' }
+        ]
+      },
+      cases: {
+        desc: '色・画像・音・データ圧縮・ネットワーク・データ分析をブラウザ上のアプリで体験できます。',
+        slots: [
+          { label: '色あてゲーム', detail: 'RGBの値を調整して、お題の色に近づけるゲームです。', href: './colorMaster/index.html' },
+          { label: 'イメージ変換', detail: '画像の標本化・量子化を調整し、デジタル画像の変化を確認できます。', href: './DigitalImage/index.html' },
+          { label: '音のデジタル化', detail: '標本化・量子化の設定を変えて、音のデジタル化を体験できます。', href: './DigitalSound/index.html' },
+          { label: 'ハフマン符号シミュレーター', detail: '文字列とハフマン符号の仕組み、符号化の変化を確認できます。', href: './HuffmanCoding/index.html' },
+          { label: 'ランレングス圧縮', detail: '連続するデータの繰り返しを圧縮し、ランレングス符号を学べます。', href: './RunLengthEncoding/index.html' },
+          { ch: '3', label: '並べ替えアルゴリズム体験ラボ', detail: '選択法・バブル・挿入・クイック・マージの5種を同時比較＆個別学習できます。', href: './sorting_lab/index.html' },
+          { label: 'TCP/IPシミュレーター', detail: 'ネットワーク層ごとの通信やパケットの流れを体験できます。', href: './tcpip_sim/index.html' },
+          { label: 'HTTPSシミュレーター', detail: '偽Wi-Fiや通信の盗聴・改ざんを通してHTTPSの役割を学べます。', href: './https_simulation/index.html' },
+          { label: '疑似相関ケーススタディ', detail: '相関関係と因果関係を区別し、データから読み取れることを考えます。', href: 'https://script.google.com/macros/s/AKfycbxoKbwnKkTn6BtQiKN4InXowgZ7KR2t0agymObdC3zorbTsDV4y8aVQxGXUFgZzVBhu/exec' },
+          { label: '食卓データラボ', detail: '身近な食卓データを使い、統計と分析の問いを探ります。', href: 'https://script.google.com/macros/s/AKfycbxgeC8GEMvMD7kPOr_TAsZIzOFCiaT7At62xGTEfw2GSI7lvyxu6Elr5uT3JZ28BK9v2w/exec' },
+          { label: 'ポケモンデータラボ', detail: 'pokemon801体のデータをデータを使い、データの分析を行います。', href: './SampleApps/pokemon801.html' }
+        ]
+      },
+      exams: {
+        desc: '年間3回の定期考査（1学期・2学期・学年末）の解答と解説アーカイブです。',
+        slots: [
+          { label: '1学期期末考査 解説', detail: '1章・2章中心の出題ポイントと解答解説', href: './exams/term1-final.html' },
+          { label: '2学期期末考査 解説', detail: '3章・4章中心の出題ポイントと解答解説', href: './exams/term2-final.html' },
+          { label: '学年末考査 解説', detail: '全4章の総まとめ（公開準備中）', href: '' }
+        ]
+      }
+    };
+
+    const PORTAL_LS_KEY = 'info_study_portal_state';
+
+    const appState = {
+      checkedIds: [],
+      selectedHub: 'slides',
+      slideChapter: '1',
+      tocOpen: false,
+      chapterFilter: '1',
+      typeFilter: 'all',
+      searchQuery: '',
+      lastVisited: null
+    };
+
+    function getCheckedSet() {
+      return new Set(appState.checkedIds);
+    }
+
+    function persistState() {
+      const payload = {
+        checkedIds: appState.checkedIds,
+        selectedHub: appState.selectedHub,
+        slideChapter: appState.slideChapter,
+        chapterFilter: appState.chapterFilter,
+        typeFilter: appState.typeFilter,
+        searchQuery: appState.searchQuery,
+        lastVisited: appState.lastVisited
+      };
+      try {
+        localStorage.setItem(PORTAL_LS_KEY, JSON.stringify(payload));
+      } catch (err) {}
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          window.notebookAppApi.setAppState(payload);
+        } catch (err) {}
+      }
+    }
+
+    function recordLastVisited(label, href) {
+      if (!href) return;
+      appState.lastVisited = { label, href };
+      renderResumeChip();
+      persistState();
+    }
+
+    function refreshIcons() {
+      if (typeof lucide !== 'undefined' && typeof lucide.createIcons === 'function') {
+        lucide.createIcons();
+      }
+    }
+
+    function renderResumeChip() {
+      const chip = document.getElementById('resume-chip');
+      const text = document.getElementById('resume-chip-text');
+      if (!chip || !text) return;
+      if (appState.lastVisited && appState.lastVisited.href) {
+        chip.href = appState.lastVisited.href;
+        if (appState.lastVisited.href.startsWith('http')) {
+          chip.target = '_blank';
+          chip.rel = 'noopener noreferrer';
+        } else {
+          chip.removeAttribute('target');
+          chip.removeAttribute('rel');
+        }
+        text.textContent = `前回：${appState.lastVisited.label}`;
+        chip.hidden = false;
+      } else {
+        chip.hidden = true;
+      }
+    }
+
+    function renderProgress() {
+      const done = appState.checkedIds.length;
+      const total = TOC_ITEMS.length;
+      const pct = Math.round((done / total) * 100);
+
+      const navPill = document.getElementById('nav-progress-pill');
+      const heroLabel = document.getElementById('hero-progress-label');
+      const heroBar = document.getElementById('hero-progress-bar');
+      const tocBadge = document.getElementById('toc-head-done-badge');
+
+      if (navPill) navPill.textContent = `${done} / ${total} (${pct}%)`;
+      if (heroLabel) heroLabel.textContent = `進捗 ${done} / ${total}（${pct}%）`;
+      if (heroBar) heroBar.style.width = `${pct}%`;
+      if (tocBadge) tocBadge.textContent = `完了 ${done} / ${total}`;
+    }
+
+    function renderChapters() {
+      const grid = document.getElementById('chapters-grid');
+      if (!grid) return;
+      const checkedSet = getCheckedSet();
+
+      grid.innerHTML = CHAPTERS.map((ch) => {
+        const items = TOC_ITEMS.filter((i) => i.chapter === ch.id);
+        const doneCount = items.filter((i) => checkedSet.has(i.id)).length;
+        const pct = Math.round((doneCount / items.length) * 100);
+
+        return `
+          <article class="chapter-card ch-card-${ch.id}">
+            <div>
+              <div class="chapter-top">
+                <div>
+                  <span class="badge badge-ch${ch.id}">${ch.code}</span>
+                  <h3 class="chapter-title">${ch.title}</h3>
+                </div>
+                <span class="badge ${doneCount === items.length ? 'badge-positive' : 'badge-neutral'}">${doneCount} / ${items.length} 完了</span>
+              </div>
+              <p class="chapter-summary">${ch.summary}</p>
+              <div class="chapter-progress-row">
+                <div class="progress-track" aria-hidden="true">
+                  <div class="progress-fill fill-ch${ch.id}" style="width: ${pct}%;"></div>
+                </div>
+                <span class="mini-progress-label">${pct}%</span>
+              </div>
+            </div>
+
+            <div class="chapter-actions">
+              <button type="button" class="ch-action-btn ch-action-primary" data-open-slides="${ch.id}">
+                <i data-lucide="presentation" aria-hidden="true" width="15" height="15"></i>
+                <span>スライド (${ch.slideCount})</span>
+              </button>
+              <a class="ch-action-btn" href="${ch.quizHref}" data-track-label="${ch.id}章 確認クイズ">
+                <i data-lucide="help-circle" aria-hidden="true" width="15" height="15"></i>
+                <span>確認クイズ</span>
+              </a>
+              <a class="ch-action-btn" href="${ch.extraHref}" data-track-label="${ch.id}章 補足資料">
+                <i data-lucide="sparkles" aria-hidden="true" width="15" height="15"></i>
+                <span>補足資料</span>
+              </a>
+              <button type="button" class="ch-action-btn" data-open-toc="${ch.id}">
+                <i data-lucide="check-square" aria-hidden="true" width="15" height="15"></i>
+                <span>単元チェック</span>
+              </button>${ch.id === '3' ? `
+              <a class="ch-action-btn" href="./sorting_lab/index.html" data-track-label="3章 並べ替え体験ラボ">
+                <i data-lucide="flask-conical" aria-hidden="true" width="15" height="15"></i>
+                <span>並べ替えラボ</span>
+              </a>` : ''}
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      refreshIcons();
+    }
+
+    function renderHub() {
+      const hubKey = appState.selectedHub;
+      const hub = HUB_DATA[hubKey] || HUB_DATA.slides;
+
+      document.querySelectorAll('.hub-tab').forEach((tab) => {
+        const isSelected = tab.dataset.hub === hubKey;
+        tab.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+        tab.tabIndex = isSelected ? 0 : -1;
+      });
+
+      const panel = document.getElementById('hub-tabpanel');
+      if (panel) panel.setAttribute('aria-labelledby', `tab-${hubKey}`);
+
+      const descEl = document.getElementById('hub-desc');
+      if (descEl) descEl.textContent = hub.desc;
+
+      const filterBar = document.getElementById('slide-chapter-filters');
+      if (filterBar) {
+        if (hubKey === 'slides') {
+          filterBar.hidden = false;
+          const opts = [
+            { id: '1', label: '1章 (4)' },
+            { id: '2', label: '2章 (4)' },
+            { id: '3', label: '3章 (11)' },
+            { id: '4', label: '4章 (6)' },
+            { id: 'all', label: 'すべて (25)' }
+          ];
+          filterBar.innerHTML = opts.map((o) => {
+            const activeClass = appState.slideChapter === o.id
+              ? (o.id === 'all' ? 'is-active' : `is-active-ch${o.id}`)
+              : '';
+            return `<button type="button" class="chip-btn ${activeClass}" data-slide-ch="${o.id}">${o.label}</button>`;
+          }).join('');
+        } else {
+          filterBar.hidden = true;
+          filterBar.innerHTML = '';
+        }
+      }
+
+      const listEl = document.getElementById('hub-resource-list');
+      if (!listEl) return;
+
+      const slots = hubKey === 'slides' && appState.slideChapter !== 'all'
+        ? hub.slots.filter((s) => s.ch === appState.slideChapter)
+        : hub.slots;
+
+      listEl.innerHTML = slots.map((slot) => {
+        const isExternal = slot.href && slot.href.startsWith('http');
+        const chBadge = slot.ch
+          ? `<span class="badge badge-ch${slot.ch}">${slot.ch}章</span>`
+          : '';
+        const actionHtml = slot.href
+          ? `<a class="open-pill" href="${slot.href}" data-track-label="${slot.label}"${isExternal ? ' target="_blank" rel="noopener noreferrer"' : ''}>
+              <span>開く</span>
+              <i data-lucide="${isExternal ? 'external-link' : 'arrow-right'}" aria-hidden="true" width="14" height="14"></i>
+            </a>`
+          : `<span class="pending-pill">準備中</span>`;
+
+        return `
+          <div class="resource-row">
+            <div class="resource-info">
+              <div class="resource-title-line">
+                ${chBadge}
+                <h3 class="resource-title">${slot.label}</h3>
+              </div>
+              <p class="resource-detail">${slot.detail}</p>
+            </div>
+            ${actionHtml}
+          </div>
+        `;
+      }).join('');
+
+      refreshIcons();
+    }
+
+    function setTocOpen(isOpen) {
+      appState.tocOpen = isOpen;
+      const btn = document.getElementById('toc-accordion-btn');
+      const body = document.getElementById('toc-body');
+      const label = document.getElementById('toc-toggle-label');
+      if (btn) btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      if (body) body.hidden = !isOpen;
+      if (label) {
+        label.innerHTML = isOpen
+          ? `<span>一覧を閉じる</span><i data-lucide="chevron-up" aria-hidden="true" width="16" height="16"></i>`
+          : `<span>一覧を開く</span><i data-lucide="chevron-down" aria-hidden="true" width="16" height="16"></i>`;
+        refreshIcons();
+      }
+    }
+
+    function renderTocFilters() {
+      document.querySelectorAll('[data-toc-ch]').forEach((btn) => {
+        const val = btn.dataset.tocCh;
+        btn.classList.remove('is-active', 'is-active-ch1', 'is-active-ch2', 'is-active-ch3', 'is-active-ch4');
+        if (val === appState.chapterFilter) {
+          btn.classList.add(val === 'all' ? 'is-active' : `is-active-ch${val}`);
+        }
+      });
+
+      document.querySelectorAll('[data-toc-type]').forEach((btn) => {
+        btn.classList.toggle('is-active', btn.dataset.tocType === appState.typeFilter);
+      });
+
+      const tocSearch = document.getElementById('toc-search-input');
+      if (tocSearch && tocSearch.value !== appState.searchQuery) {
+        tocSearch.value = appState.searchQuery;
+      }
+      const heroSearch = document.getElementById('hero-search-input');
+      if (heroSearch && heroSearch.value !== appState.searchQuery) {
+        heroSearch.value = appState.searchQuery;
+      }
+    }
+
+    function getFilteredUnits() {
+      const checkedSet = getCheckedSet();
+      const q = appState.searchQuery.trim().toLowerCase();
+
+      return TOC_ITEMS.filter((item) => {
+        if (appState.chapterFilter !== 'all' && item.chapter !== appState.chapterFilter) return false;
+        if (appState.typeFilter === 'core' && item.type !== 'core') return false;
+        if (appState.typeFilter === 'extra' && item.type !== 'extra') return false;
+        if (appState.typeFilter === 'unchecked' && checkedSet.has(item.id)) return false;
+        if (q) {
+          const hay = `${item.title} ${item.chapter}章`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderTocList() {
+      const listEl = document.getElementById('toc-unit-list');
+      const emptyEl = document.getElementById('toc-empty-state');
+      const countEl = document.getElementById('explorer-result-count');
+      if (!listEl || !emptyEl) return;
+
+      const filtered = getFilteredUnits();
+      const checkedSet = getCheckedSet();
+
+      if (countEl) countEl.textContent = `表示中: ${filtered.length} / ${TOC_ITEMS.length} 項目`;
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = '';
+        emptyEl.hidden = false;
+        return;
+      }
+
+      emptyEl.hidden = true;
+      listEl.innerHTML = filtered.map((item) => {
+        const isDone = checkedSet.has(item.id);
+        const seqNum = item.type === 'core' ? (Number(item.chapter) - 1) * 10 + item.num : null;
+        const typeLabel = item.type === 'core' ? `単元 ${seqNum}` : `その他 ${item.num}`;
+
+        return `
+          <div class="unit-row ${isDone ? 'is-done' : ''}">
+            <button
+              type="button"
+              class="unit-check-trigger"
+              data-toggle-unit="${item.id}"
+              aria-pressed="${isDone ? 'true' : 'false'}"
+            >
+              <span class="check-circle" aria-hidden="true">
+                <i data-lucide="check" width="14" height="14"></i>
+              </span>
+              <span class="unit-text-wrap">
+                <span class="unit-badges">
+                  <span class="badge badge-ch${item.chapter}">${item.chapter}章</span>
+                  <span class="badge ${item.type === 'core' ? 'badge-neutral' : 'badge-grape'}">${typeLabel}</span>
+                </span>
+                <span class="unit-label">${item.title}</span>
+              </span>
+            </button>
+            <a class="unit-slide-link" href="${item.href}" data-track-label="${item.title}">
+              <span>スライド</span>
+              <i data-lucide="arrow-right" aria-hidden="true" width="12" height="12"></i>
+            </a>
+          </div>
+        `;
+      }).join('');
+
+      refreshIcons();
+    }
+
+    function toggleUnitCheck(unitId) {
+      const set = getCheckedSet();
+      if (set.has(unitId)) set.delete(unitId);
+      else set.add(unitId);
+      appState.checkedIds = Array.from(set);
+      renderProgress();
+      renderChapters();
+      renderTocList();
+      persistState();
+    }
+
+    function openSlidesForChapter(chId) {
+      appState.selectedHub = 'slides';
+      appState.slideChapter = chId;
+      renderHub();
+      persistState();
+      const el = document.getElementById('content-hub');
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function openTocForChapter(chId) {
+      appState.chapterFilter = chId;
+      setTocOpen(true);
+      renderTocFilters();
+      renderTocList();
+      persistState();
+      const el = document.getElementById('toc-explorer');
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function bindEvents() {
+      // Topbar "単元チェック" button
+      const navTocBtn = document.getElementById('nav-toc-btn');
+      if (navTocBtn) {
+        navTocBtn.addEventListener('click', () => {
+          setTocOpen(true);
+          const el = document.getElementById('toc-explorer');
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      }
+
+      // Hero search form
+      const heroForm = document.getElementById('hero-search-form');
+      const heroInput = document.getElementById('hero-search-input');
+      if (heroForm && heroInput) {
+        heroForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          appState.searchQuery = heroInput.value;
+          if (appState.searchQuery.trim()) {
+            appState.chapterFilter = 'all';
+            appState.typeFilter = 'all';
+          }
+          setTocOpen(true);
+          renderTocFilters();
+          renderTocList();
+          persistState();
+          const el = document.getElementById('toc-explorer');
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      }
+
+      // Chapter card delegated clicks
+      const chaptersGrid = document.getElementById('chapters-grid');
+      if (chaptersGrid) {
+        chaptersGrid.addEventListener('click', (e) => {
+          const slideBtn = e.target.closest('[data-open-slides]');
+          if (slideBtn) {
+            openSlidesForChapter(slideBtn.dataset.openSlides);
+            return;
+          }
+          const tocBtn = e.target.closest('[data-open-toc]');
+          if (tocBtn) {
+            openTocForChapter(tocBtn.dataset.openToc);
+          }
+        });
+      }
+
+      // Hub tabs (click + keyboard arrows)
+      const tablist = document.getElementById('hub-tablist');
+      if (tablist) {
+        tablist.addEventListener('click', (e) => {
+          const tab = e.target.closest('.hub-tab');
+          if (!tab) return;
+          appState.selectedHub = tab.dataset.hub;
+          renderHub();
+          persistState();
+        });
+
+        tablist.addEventListener('keydown', (e) => {
+          const tabs = Array.from(tablist.querySelectorAll('.hub-tab'));
+          const idx = tabs.indexOf(document.activeElement);
+          if (idx === -1) return;
+          if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+            e.preventDefault();
+            const nextIdx = e.key === 'ArrowRight'
+              ? (idx + 1) % tabs.length
+              : (idx - 1 + tabs.length) % tabs.length;
+            tabs[nextIdx].focus();
+            appState.selectedHub = tabs[nextIdx].dataset.hub;
+            renderHub();
+            persistState();
+          }
+        });
+      }
+
+      // Slide chapter sub-filters
+      const slideFilters = document.getElementById('slide-chapter-filters');
+      if (slideFilters) {
+        slideFilters.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-slide-ch]');
+          if (!btn) return;
+          appState.slideChapter = btn.dataset.slideCh;
+          renderHub();
+          persistState();
+        });
+      }
+
+      // TOC Accordion toggle
+      const tocAccBtn = document.getElementById('toc-accordion-btn');
+      if (tocAccBtn) {
+        tocAccBtn.addEventListener('click', () => {
+          setTocOpen(!appState.tocOpen);
+        });
+      }
+
+      // TOC chapter filters
+      const tocChFilters = document.getElementById('toc-chapter-filters');
+      if (tocChFilters) {
+        tocChFilters.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-toc-ch]');
+          if (!btn) return;
+          appState.chapterFilter = btn.dataset.tocCh;
+          renderTocFilters();
+          renderTocList();
+          persistState();
+        });
+      }
+
+      // TOC type filters
+      const tocTypeFilters = document.getElementById('toc-type-filters');
+      if (tocTypeFilters) {
+        tocTypeFilters.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-toc-type]');
+          if (!btn) return;
+          appState.typeFilter = btn.dataset.tocType;
+          renderTocFilters();
+          renderTocList();
+          persistState();
+        });
+      }
+
+      // TOC inline search
+      const tocSearchInput = document.getElementById('toc-search-input');
+      if (tocSearchInput) {
+        tocSearchInput.addEventListener('input', (e) => {
+          appState.searchQuery = e.target.value;
+          if (appState.searchQuery.trim() && appState.chapterFilter !== 'all') {
+            appState.chapterFilter = 'all';
+            renderTocFilters();
+          }
+          renderTocList();
+          persistState();
+        });
+      }
+
+      // TOC unit check delegation
+      const tocUnitList = document.getElementById('toc-unit-list');
+      if (tocUnitList) {
+        tocUnitList.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-toggle-unit]');
+          if (!btn) return;
+          toggleUnitCheck(btn.dataset.toggleUnit);
+        });
+      }
+
+      // Clear filters button
+      const clearBtn = document.getElementById('clear-filters-btn');
+      if (clearBtn) {
+        clearBtn.addEventListener('click', () => {
+          appState.chapterFilter = '1';
+          appState.typeFilter = 'all';
+          appState.searchQuery = '';
+          renderTocFilters();
+          renderTocList();
+          persistState();
+        });
+      }
+
+      // Reset progress (two-step inline confirmation)
+      const resetBtn = document.getElementById('reset-progress-btn');
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          if (resetBtn.dataset.armed !== 'true') {
+            resetBtn.dataset.armed = 'true';
+            resetBtn.innerHTML = '<span>もう一度押してリセット</span>';
+            return;
+          }
+          resetBtn.dataset.armed = 'false';
+          resetBtn.innerHTML = '<i data-lucide="rotate-ccw" aria-hidden="true" width="14" height="14"></i><span>チェックをリセット</span>';
+          appState.checkedIds = [];
+          renderProgress();
+          renderChapters();
+          renderTocList();
+          refreshIcons();
+          persistState();
+        });
+      }
+
+      // Track last visited link globally
+      document.addEventListener('click', (e) => {
+        const link = e.target.closest('a[data-track-label]');
+        if (!link) return;
+        recordLastVisited(link.dataset.trackLabel, link.getAttribute('href'));
+      });
+
+      // Back to top button visibility
+      const bttBtn = document.getElementById('back-to-top-btn');
+      if (bttBtn) {
+        window.addEventListener('scroll', () => {
+          bttBtn.classList.toggle('is-visible', window.scrollY > 360);
+        }, { passive: true });
+        bttBtn.addEventListener('click', () => {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+    }
+
+    async function initApp() {
+      let saved = null;
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          saved = await window.notebookAppApi.getAppState();
+        } catch (err) {}
+      }
+      if (!saved) {
+        try {
+          const raw = localStorage.getItem(PORTAL_LS_KEY);
+          if (raw) saved = JSON.parse(raw);
+        } catch (err) {}
+      }
+
+      if (saved && typeof saved === 'object') {
+        if (Array.isArray(saved.checkedIds)) {
+          const validIds = new Set(TOC_ITEMS.map((i) => i.id));
+          appState.checkedIds = saved.checkedIds.filter((id) => validIds.has(id));
+        }
+        if (typeof saved.selectedHub === 'string' && HUB_DATA[saved.selectedHub]) {
+          appState.selectedHub = saved.selectedHub;
+        }
+        if (typeof saved.slideChapter === 'string' && ['1', '2', '3', '4', 'all'].includes(saved.slideChapter)) {
+          appState.slideChapter = saved.slideChapter;
+        }
+        if (typeof saved.chapterFilter === 'string' && ['1', '2', '3', '4', 'all'].includes(saved.chapterFilter)) {
+          appState.chapterFilter = saved.chapterFilter;
+        }
+        if (typeof saved.typeFilter === 'string' && ['all', 'core', 'extra', 'unchecked'].includes(saved.typeFilter)) {
+          appState.typeFilter = saved.typeFilter;
+        }
+        if (saved.lastVisited && typeof saved.lastVisited.href === 'string' && typeof saved.lastVisited.label === 'string') {
+          appState.lastVisited = saved.lastVisited;
+        }
+      }
+
+      bindEvents();
+      renderProgress();
+      renderResumeChip();
+      renderChapters();
+      renderHub();
+      renderTocFilters();
+      renderTocList();
+      setTocOpen(false);
+      refreshIcons();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
